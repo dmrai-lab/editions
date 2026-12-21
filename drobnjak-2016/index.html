@@ -36,6 +36,18 @@ header.top p{margin:4px 0;color:#444}
 .audit td:first-child{white-space:nowrap;width:120px}
 .audit .ok{color:#1f6b2e;font-weight:600}.audit .no{color:#8a5a00;font-weight:600}
 @media (max-width:600px){.audit td:first-child{white-space:normal;width:auto}}
+.ctrl details.code{font-size:12.5px;min-width:0;width:100%;box-sizing:border-box}
+.ctrl details.code>summary{font-weight:600;cursor:pointer}
+.code .run{margin:6px 0;color:#444}.code .run code{background:#efede8;padding:1px 4px;border-radius:3px}
+.codefile{margin:8px 0;min-width:0;max-width:100%}
+.codehead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#f0ede6;border:1px solid #cfcac0;border-bottom:0;padding:5px 8px;border-radius:3px 3px 0 0}
+.codehead .step{background:var(--accent);color:#fff;border-radius:50%;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.codehead .what{font-weight:600}.codehead .path{font:11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#555}
+.codehead button{margin-left:auto;font:inherit;font-size:12px;border:1px solid #9a948a;background:#fff;border-radius:3px;padding:2px 10px;cursor:pointer}
+.codehead button.done{background:#1f6b2e;color:#fff;border-color:#1f6b2e}
+.codefile pre{margin:0;max-height:440px;overflow:auto;width:100%;box-sizing:border-box;background:#1d1d1b;color:#f3f1ec;padding:10px 12px;border-radius:0 0 3px 3px;
+  font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;white-space:pre}
+.code details.shared{margin-top:6px}.code details.shared>summary{cursor:pointer;color:#555}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition (test build): PGSE, OGSE, and Sensitivity to Axon Diameter in Diffusion MRI</h1>
@@ -93,6 +105,635 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig2/replay.py</code> then <code>papers//figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: from the packs to the signals.
+
+What it does: for a single PGSE pulse pair (N = 1, delta = 5 ms) at G = 10..300 mT/m and Delta up to 100 ms, it
+reads the simulated restricted signal S_r across the fibre from the lab&#x27;s cylinder packs (a = 2, 4, 6, 8, 10 um), and
+its derivative with respect to the diameter. Beside it, the paper&#x27;s own model (the Gaussian-phase cylinder) on the
+same waveforms. Each replayed value gets its 1-sigma bar, and the audit checks are run.
+
+Fig. 2: the restricted signal S_r(Delta) of PGSE (N = 1, delta = 5 ms) across the fibre, and its derivative with
+respect to the diameter, over G = 10..300 mT/m and Delta up to 100 ms, for a = 2, 4, 6, 8, 10 um.
+
+Replayed: the canonical-pores cylinder packs at the paper&#x27;s diffusivity; the derivative is a central difference at
+a(1 +- 2%) read through the pack&#x27;s own length-scale view of the SAME walkers. Paper&#x27;s model: the Gaussian-phase
+cylinder (C4) on the same waveforms. The printed derivative&#x27;s colour scale is per micrometre of radius (twice per
+diameter); the replay follows the print.
+
+Input: the packs (or, with --from-signals, the signals.json already written, without re-reading the packs).
+Output: signals.json beside this script (every value the figure needs, with each S_r value&#x27;s 1-sigma as &quot;Sr_sig&quot;),
+and the checks in ../../checks/fig2_*.json (printed anchors, candidate differences, the exact matrix method, the
+derivative&#x27;s colour scale). Part 2, figure.py, arranges signals.json as the paper&#x27;s figure.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig2/replay.py [--from-signals]
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig2/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import drobnjak as DB  # noqa: E402
+from drobnjak import P  # noqa: E402
+from replay_tools import uncertainty as U  # noqa: E402
+
+PAPER = HERE.parents[1]
+CHECKS = PAPER / &quot;checks&quot;
+SIGNALS = HERE / &quot;signals.json&quot;
+A_LIST = [2.0, 4.0, 6.0, 8.0, 10.0]
+G_LIST = list(range(10, 301, 10))                       # mT/m
+DELTA_SMALL = 5.0                                         # ms, the full lobe (ramps included)
+BIG_DELTA = [5.05] + [round(2.5 * k, 2) for k in range(3, 41)]   # ms; the waveform builder needs Delta &gt; delta
+EPS = 0.02
+# printed values the replay is held to (read off the figure and its text): (a, G, Delta) -&gt; S_r
+ANCHORS = [dict(a=2.0, G=300, Delta=100.0, printed=0.99837), dict(a=10.0, G=300, Delta=100.0, printed=0.689)]
+
+
+def seq_for(G):
+    n = len(BIG_DELTA)
+    d = DELTA_SMALL * 1e-3
+    return P.trapezoid_ogse([DB.X] * n, 1, d, np.array(BIG_DELTA) * 1e-3, G * 1e-3, slew=DB.SLEW)
+
+
+def preflight_items():
+    return [(f&quot;G{G}&quot;, DB.pack(a), DB.D, seq_for(G), DB.Z) for G in (G_LIST[0], G_LIST[-1]) for a in (A_LIST[0], A_LIST[-1])]
+
+
+def compute():
+    raw = {&quot;G&quot;: G_LIST, &quot;Delta&quot;: BIG_DELTA, &quot;a&quot;: {}, &quot;packs&quot;: {}}
+    if SIGNALS.exists():
+        raw = json.load(open(SIGNALS))
+    for a in A_LIST:
+        if str(a) in raw[&quot;a&quot;]:
+            continue
+        t0 = time.time()
+        uri = DB.pack(a)
+        raw[&quot;packs&quot;][str(a)] = P.pack_meta(uri)
+        views = {k: P.view(uri, DB.D, s) for k, s in ((&quot;0&quot;, 1.0), (&quot;p&quot;, 1 + EPS), (&quot;m&quot;, 1 - EPS))}
+        mc = {k: [] for k in views}
+        gp = {k: [] for k in views}
+        for G in G_LIST:
+            seq = seq_for(G)
+            sch = P.scheme(seq)
+            for k, s in ((&quot;0&quot;, 1.0), (&quot;p&quot;, 1 + EPS), (&quot;m&quot;, 1 - EPS)):
+                mc[k].append(P.replay(views[k], seq, orientation=DB.Z).tolist())
+                gp[k].append(P.cylinder_gpd(sch, a * s * 1e-6, DB.D, DB.Z).tolist())
+        h = 2 * EPS * a  # um of diameter
+        raw[&quot;a&quot;][str(a)] = dict(
+            Sr_mc=mc[&quot;0&quot;], Sr_gpd=gp[&quot;0&quot;],
+            dSr_mc=(np.abs(np.array(mc[&quot;p&quot;]) - np.array(mc[&quot;m&quot;])) / h).tolist(),
+            dSr_gpd=(np.abs(np.array(gp[&quot;p&quot;]) - np.array(gp[&quot;m&quot;])) / h).tolist())
+        print(&quot;a&quot;, a, round(time.time() - t0, 1), flush=True)
+        json.dump(raw, open(SIGNALS, &quot;w&quot;))
+    return raw
+
+
+def sig_of(raw, a, S):
+    return U.sigma_bound(S, raw[&quot;packs&quot;][str(a)][&quot;floor_max&quot;])
+
+
+def add_sigmas(raw):
+    &quot;&quot;&quot;Each S_r value&#x27;s 1-sigma (G by Delta, per diameter), stored beside the values as &quot;Sr_sig&quot;.&quot;&quot;&quot;
+    for a, g in raw[&quot;a&quot;].items():
+        g[&quot;Sr_sig&quot;] = sig_of(raw, float(a), np.array(g[&quot;Sr_mc&quot;])).tolist()
+    json.dump(raw, open(SIGNALS, &quot;w&quot;))
+
+
+def checks(raw):
+    CHECKS.mkdir(exist_ok=True)
+    out = []
+    for r in ANCHORS:
+        g = raw[&quot;a&quot;][str(r[&quot;a&quot;])]
+        i, j = raw[&quot;G&quot;].index(r[&quot;G&quot;]), raw[&quot;Delta&quot;].index(r[&quot;Delta&quot;])
+        out.append(dict(r, replay=round(g[&quot;Sr_mc&quot;][i][j], 5), model=round(g[&quot;Sr_gpd&quot;][i][j], 5)))
+    json.dump(out, open(CHECKS / &quot;fig2_anchors.json&quot;, &quot;w&quot;), indent=1)
+    cand, zmax = [], 0.0
+    for a in A_LIST:
+        g = raw[&quot;a&quot;][str(a)]
+        mc, gp = np.array(g[&quot;Sr_mc&quot;]), np.array(g[&quot;Sr_gpd&quot;])
+        sig = np.array(g[&quot;Sr_sig&quot;])
+        z = U.zscores(mc, gp, sig)
+        zmax = max(zmax, float(np.abs(z).max()))
+        for i, G in enumerate(raw[&quot;G&quot;]):
+            cand += U.candidates(f&quot;a={a} G={G}&quot;, raw[&quot;Delta&quot;], mc[i], gp[i], sig[i], x_name=&quot;Delta_ms&quot;)
+    json.dump(dict(max_abs_z=round(zmax, 2), candidates=cand), open(CHECKS / &quot;fig2_candidates.json&quot;, &quot;w&quot;), indent=1)
+    print(&quot;anchors&quot;, out, &quot;max |z|&quot;, round(zmax, 2), &quot;candidates&quot;, len(cand))
+
+
+def exact_check(raw):
+    &quot;&quot;&quot;Matrix method (exact) at a = 10 um, G = 250 and 300, Delta = 20..80 ms: replay and model against it.&quot;&quot;&quot;
+    out = []
+    for G in (250, 300):
+        seq = seq_for(G)
+        sch = P.scheme(seq)
+        ex = P.cylinder_exact(sch, 10e-6, DB.D, DB.Z)
+        i = raw[&quot;G&quot;].index(G)
+        for Dl in (20.0, 40.0, 60.0, 80.0):
+            j = raw[&quot;Delta&quot;].index(Dl)
+            mc, gp = raw[&quot;a&quot;][&quot;10.0&quot;][&quot;Sr_mc&quot;][i][j], raw[&quot;a&quot;][&quot;10.0&quot;][&quot;Sr_gpd&quot;][i][j]
+            out.append(dict(G=G, Delta=Dl, replay=mc, exact=float(ex[j]), gpd=gp,
+                            replay_minus_exact=round(mc - float(ex[j]), 5), gpd_minus_exact=round(gp - float(ex[j]), 5)))
+    json.dump(out, open(CHECKS / &quot;fig2_exact.json&quot;, &quot;w&quot;), indent=1)
+    for r in out:
+        print(&quot;exact&quot;, r)
+
+
+def scale_check(raw):
+    &quot;&quot;&quot;The printed colour bars of the derivative maps top out at about 6.5e-3 (a = 2 um) and 0.13 (a = 10 um).
+    The paper&#x27;s model gives the derivative per um of diameter; per um of radius is twice that.&quot;&quot;&quot;
+    out = []
+    for a, printed in ((&quot;2.0&quot;, 6.5e-3), (&quot;10.0&quot;, 0.13)):
+        per_d = float(np.max(raw[&quot;a&quot;][a][&quot;dSr_gpd&quot;]))
+        out.append(dict(a_um=float(a), printed_max=printed, model_max_per_um_diameter=round(per_d, 5),
+                        model_max_per_um_radius=round(2 * per_d, 5)))
+    json.dump(out, open(CHECKS / &quot;fig2_scale.json&quot;, &quot;w&quot;), indent=1)
+    print(out)
+
+
+if __name__ == &quot;__main__&quot;:
+    raw = json.load(open(SIGNALS)) if &quot;--from-signals&quot; in sys.argv else compute()
+    add_sigmas(raw)
+    checks(raw)
+    exact_check(raw)
+    scale_check(raw)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig2/figure.py</span><button type="button" data-copy="code-fig2-1">Copy</button></div><pre id="code-fig2-1"><code>&quot;&quot;&quot;Fig. 2, part 2 of 2: arranged as the paper&#x27;s figure.
+
+What it does: lays out the values of signals.json the way the paper printed Fig. 2. Top: S_r against Delta for five
+gradient strengths, at two diameters the reader picks. Bottom: the derivative maps over G and Delta, on the paper&#x27;s
+colour scale (per micrometre of radius, twice the value per micrometre of diameter, as printed). Each view also has
+its difference from the paper&#x27;s model, with the bar carried along; in the maps, differences within twice the
+derivative&#x27;s Monte Carlo ripple are greyed. Nothing is simulated or modelled here: the replayed values and their
+bars come from part 1 (replay.py); this script only arranges them and places the figure on the paper&#x27;s page.
+
+Input: signals.json beside this script, and the paper&#x27;s PDF (where the figure sits on its page).
+Output: figure.json beside this script, what the page&#x27;s renderer draws.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig2/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+PAPER = HERE.parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import pages  # noqa: E402
+
+# ── what is drawn ─────────────────────────────────────────────────────────────────────────────────────────────────
+AX = {&quot;TL&quot;: [102, 625, 37, 459], &quot;TR&quot;: [734, 1276, 35, 459], &quot;BL&quot;: [74, 532, 560, 955], &quot;BR&quot;: [724, 1182, 560, 955]}
+CB = {&quot;L&quot;: [544, 572, 560, 955], &quot;R&quot;: [1195, 1223, 560, 955]}
+GC = [100, 150, 200, 250, 300]
+COL = [&quot;#ff0000&quot;, &quot;#00ff00&quot;, &quot;#ff00ff&quot;, &quot;#0000ff&quot;, &quot;#000000&quot;]
+YR = {&quot;2.0&quot;: dict(lo=0.9965, hi=1.0, step=0.0005), &quot;10.0&quot;: dict(lo=0.6, hi=1.0, step=0.05)}
+
+
+def flat_mark(row):
+    &quot;&quot;&quot;The first Delta after which the curve stays within 1% of its long-Delta value (the printed X).&quot;&quot;&quot;
+    inf = row[-1]
+    for j in range(len(row)):
+        if all(abs(v - inf) / inf &lt; 0.01 for v in row[j:]):
+            return j
+    return len(row) - 1
+
+
+def draw(raw):
+    keys = list(raw[&quot;a&quot;])          # the diameters, in the order replayed (2, 4, 6, 8, 10 um)
+    Ds = raw[&quot;Delta&quot;]
+
+    def curves_data(a):
+        g = raw[&quot;a&quot;][a]
+        ser = []
+        for k, G in enumerate(GC):
+            i = raw[&quot;G&quot;].index(G)
+            mc, gp = g[&quot;Sr_mc&quot;][i], g[&quot;Sr_gpd&quot;][i]
+            sig = g[&quot;Sr_sig&quot;][i]
+            ser.append(dict(label=f&quot;G={G}mT/m&quot;, color=COL[k], mark=flat_mark(mc),
+                            replay=dict(y=mc, sig=sig), diff=dict(y=[x - m for x, m in zip(mc, gp)], sig=sig)))
+        y = YR.get(a, {})
+        return dict(series=ser, title=f&quot;a={float(a):g} μm&quot;, title_diff=f&quot;a={float(a):g} μm, replayed − paper’s model&quot;,
+                    y=dict(y, label=&quot;Sᵣ&quot;, diff_label=&quot;ΔSᵣ: replayed − model&quot;))
+
+    def map_data(a):
+        g = raw[&quot;a&quot;][a]
+        rep = (2 * np.array(g[&quot;dSr_mc&quot;])).tolist()          # per um of radius, as printed
+        dif = (2 * (np.array(g[&quot;dSr_mc&quot;]) - np.array(g[&quot;dSr_gpd&quot;])))
+        last = dif[-1][np.array(Ds) &gt;= 20]
+        noise = float(np.sqrt(np.mean((last - last.mean()) ** 2)))   # the derivative&#x27;s Monte Carlo ripple (rms)
+        zero = [0.0] * len(Ds)
+        return dict(replay=dict(z=[zero] + rep, zmin=0.0), diff=dict(z=[zero] + dif.tolist(), mask=2 * noise),
+                    title=f&quot;Sᵣ′, a={float(a):g} μm&quot;, title_diff=f&quot;Sᵣ′, a={float(a):g} μm, replayed − model&quot;)
+
+    xcurve = dict(lo=0, hi=100, step=20, label=&quot;Δ (ms)&quot;)
+    panels = []
+    for pos, sel in ((&quot;TL&quot;, &quot;aL&quot;), (&quot;TR&quot;, &quot;aR&quot;)):
+        p = dict(type=&quot;curves&quot;, rect=AX[pos], xs=Ds, by=sel, x=xcurve, ylabel_dx=82, xlabel_dy=30,
+                 data={k: curves_data(k) for k in keys})
+        if pos == &quot;TL&quot;:
+            p[&quot;legend&quot;] = dict(x=461, y=333, w=158, row=23.5, cols=1, font=18)
+        panels.append(p)
+    for pos, sel, cb in ((&quot;BL&quot;, &quot;aL&quot;, &quot;L&quot;), (&quot;BR&quot;, &quot;aR&quot;, &quot;R&quot;)):
+        panels.append(dict(type=&quot;map&quot;, rect=AX[pos], colorbar=CB[cb], by=sel, xs=Ds, ys=[0] + raw[&quot;G&quot;], ylabel_dx=62,
+                           x=dict(lo=0, hi=100, step=20, label=&quot;Δ (ms)&quot;), y=dict(lo=0, hi=300, step=50, label=&quot;G (mT/m)&quot;),
+                           xlabel_dy=30, data={k: map_data(k) for k in keys}))
+    pdf = PAPER / &quot;source&quot; / &quot;paper.pdf&quot;
+    box = pages.box_fraction(pages.image_boxes(pdf, 4)[0], pages.page_size(pdf, 4))
+    fig = dict(id=&quot;fig2&quot;, frame=[1292, 1004], box=box, panels=panels, fonts=dict(tick=21, label=24, title=24, inside=17, dot=3),
+               selectors=[dict(id=&quot;aL&quot;, label=&quot;left a (diameter)&quot;, unit=&quot;μm&quot;, options=keys, default=&quot;2.0&quot;),
+                          dict(id=&quot;aR&quot;, label=&quot;right a (diameter)&quot;, unit=&quot;μm&quot;, options=keys, default=&quot;10.0&quot;)])
+    json.dump(fig, open(HERE / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    print(&quot;figure.json written&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    draw(json.load(open(HERE / &quot;signals.json&quot;)))
+</code></pre></div>
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig2-s0">Copy</button></div><pre id="code-fig2-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+PAPER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402
+
+C = yaml.safe_load(open(PAPER / &quot;paper.yaml&quot;))[&quot;conventions&quot;]
+D = float(C[&quot;D_par&quot;])
+F = float(C[&quot;f_intra&quot;])
+D_PERP = D * (1 - F)
+T2 = float(C[&quot;T2&quot;])
+SLEW = float(C[&quot;slew&quot;])
+P180 = float(C[&quot;p180&quot;])
+TE_EXTRA = float(C[&quot;te_extra&quot;])
+FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+
+# Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+# b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
+PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
+             &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
+             &quot;kappa16&quot;: {300: [16309, 6635, 7443, 4493, 5180], 60: [3378, 1243, 953, 476, 457]}}
+X = (1.0, 0.0, 0.0)   # the gradient direction
+Z = (0.0, 0.0, 1.0)   # the fibre axis when perpendicular
+
+
+def axis_tilted(theta_deg):
+    &quot;&quot;&quot;A fibre tilted by theta out of the plane perpendicular to the gradient (towards it).&quot;&quot;&quot;
+    t = np.deg2rad(theta_deg)
+    return (float(np.sin(t)), 0.0, float(np.cos(t)))
+
+
+def sequence(N, delta_ms, G_mTm):
+    &quot;&quot;&quot;One Table 1 sequence as the paper plays it: Delta = delta + 10 ms, TE = delta + Delta + 20 ms.&quot;&quot;&quot;
+    d = delta_ms * 1e-3
+    Delta = d + P180
+    return P.trapezoid_ogse([X], N, d, Delta, G_mTm * 1e-3, slew=SLEW, TE=d + Delta + TE_EXTRA)
+
+
+def pack(a_um):
+    return P.pack_uri(FAMILY, GEOM, a_um)
+
+
+def case_orientation(case):
+    &quot;&quot;&quot;(axis, watson kappa) for the three Fig. 7 cases.&quot;&quot;&quot;
+    return {&quot;perp&quot;: (Z, None), &quot;theta10&quot;: (axis_tilted(10.0), None), &quot;kappa16&quot;: (Z, 16.0)}[case]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-fig2-s1">Copy</button></div><pre id="code-fig2-s1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+which validated function computes which quantity, with which arguments. No formula of physics is written here.
+
+Sources (each validated in its own repository):
+- waveforms and b: dmipy_replay.sequences (``ogse`` with ``shape=&quot;trapezoid&quot;`` is Drobnjak et al. 2016&#x27;s train;
+  one lobe is a PGSE lobe), ``ScannerSequence.b()``;
+- Monte Carlo signal: dmipy_replay replay packs, read with ``ReplayPack.replay``; diffusivity and size through the
+  packs&#x27; similarity views ``at_diffusivity`` and ``at_length_scale``; Watson dispersion through
+  ``replay.so3.Distribution.watson``;
+- tissue assembly (compartment fractions, T2, orientation fields): dmipy_replay.phantom.Phantom;
+- analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
+  sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
+&quot;&quot;&quot;
+import os
+import sys
+import warnings
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+# The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
+# no one&#x27;s Hub credentials are read.
+os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
+for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import dmipy_replay as dr  # noqa: E402
+from dmipy_analytic import relaxation  # noqa: E402
+from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
+from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
+from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
+from dmipy_replay.phantom import Phantom  # noqa: E402
+from dmipy_replay.phantom.grid import Grid  # noqa: E402
+from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
+from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay.so3 import Distribution  # noqa: E402
+
+N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
+
+
+# ── sequences ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def trapezoid_ogse(directions, N, delta, Delta, G, *, slew=200.0, TE=None, n_t=N_T):
+    &quot;&quot;&quot;Drobnjak et al.&#x27;s trapezoidal OGSE: per block N alternating lobes filling ``delta`` (ramps included); N = 1 is
+    a PGSE lobe. ``Delta`` is block start to block start. Arrays broadcast over measurements.&quot;&quot;&quot;
+    directions = np.atleast_2d(directions)
+    n = len(directions)
+    delta, Delta, G, N = (np.broadcast_to(np.asarray(v, float), (n,)) for v in (delta, Delta, G, N))
+    return dr.ogse(directions, N / (2 * delta), delta, shape=&quot;trapezoid&quot;, Delta=Delta, gradient_strengths=G,
+                   slew_rate=slew, TE=TE, n_t=n_t)
+
+
+def b_value(seq):
+    &quot;&quot;&quot;b (s/m^2) per measurement, the package&#x27;s one b integral.&quot;&quot;&quot;
+    return np.asarray(seq.b(), float)
+
+
+def echo_time(seq):
+    return float(np.max(seq.encoding.TE))
+
+
+# ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
+CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+
+
+def pack_uri(family, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+
+
+def _pinned_file(uri):
+    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
+    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
+    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    rev = REVISIONS.get(repo[1])
+    if not rev:
+        return None
+    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+
+
+@lru_cache(maxsize=4)
+def loaded_pack(uri):
+    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
+    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
+    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
+    pinned = _pinned_file(uri)
+    if pinned is not None and pinned.exists():
+        return dr.ReplayPack.load(str(pinned))
+    pk = dr.ReplayPack.open(uri).load()
+    if pinned is not None and not pinned.exists():
+        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
+    return pk
+
+
+def reader_record():
+    &quot;&quot;&quot;Which pack reader and waveform code made these values: dmipy_replay&#x27;s version, where it was imported from and,
+    for a git checkout, its commit. Stored with every figure&#x27;s signals, so a later run can tell what changed.&quot;&quot;&quot;
+    import subprocess
+    where = Path(dr.__file__).resolve().parent
+    git = lambda *a: subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    top = git(&quot;rev-parse&quot;, &quot;--show-toplevel&quot;)   # a checkout of dmipy-replay itself, not a repo that holds an install
+    checkout = bool(top) and Path(top) == where.parent
+    commit = git(&quot;rev-parse&quot;, &quot;--short&quot;, &quot;HEAD&quot;) if checkout else &quot;&quot;
+    rec = dict(dmipy_replay=getattr(dr, &quot;__version__&quot;, &quot;&quot;), path=str(where), commit=commit or None,
+               source=&quot;checkout&quot; if checkout else &quot;installed&quot;)
+    if not rec[&quot;dmipy_replay&quot;] or (checkout and not commit):
+        raise RuntimeError(f&quot;the pack reader cannot be recorded ({rec}): no figure run without its provenance&quot;)
+    if checkout and git(&quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;):
+        raise RuntimeError(f&quot;the pack reader is a checkout with uncommitted changes ({where}): its values could not be &quot;
+                           &quot;reproduced from a commit; commit or use an installed release&quot;)
+    return rec
+
+
+def pack_meta(uri):
+    pk = loaded_pack(uri)
+    wp = pk.meta[&quot;walk_params&quot;]
+    pinned = _pinned_file(uri)
+    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+                n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
+                seed=int(wp[&quot;seed&quot;]), reader=reader_record())
+
+
+def view(uri, D, length_scale=1.0):
+    &quot;&quot;&quot;The pack at diffusivity ``D``, optionally at ``length_scale`` times its size (both the packs&#x27; own similarity
+    views).&quot;&quot;&quot;
+    pk = loaded_pack(uri)
+    if length_scale != 1.0:
+        pk = pk.at_length_scale(length_scale)
+    return pk.at_diffusivity(D)
+
+
+def replay(pk, seq, orientation=None, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;Monte Carlo signal of a pack for every measurement of ``seq``, every stored band read (``tol=None``).
+    ``orientation``: the cylinder axis (single pose); ``watson_kappa``: a Watson distribution about ``orientation``.&quot;&quot;&quot;
+    kw = {}
+    if watson_kappa is not None:
+        kw[&quot;orientation&quot;] = Distribution.watson(watson_kappa, mu=tuple(orientation), lmax=lmax, nmax=0)
+    elif orientation is not None:
+        kw[&quot;orientation&quot;] = tuple(orientation)
+    return np.real(np.asarray(pk.replay(seq, tol=None, **kw))).ravel()
+
+
+# ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
+# (dmipy_replay&#x27;s Phantom assembles the same tissue, but holding a pack inside it took over 40 GB on one sequence in
+# a test on 16 Dec 2026, so the compartments are read separately here and weighted by their fractions.)
+def model_watson(model, seq, axis, kappa, lmax=16, **params):
+    &quot;&quot;&quot;A dmipy_fit model under a Watson distribution about ``axis``, by dmipy_replay&#x27;s Phantom (a model substrate, no
+    pack): the composition the lab validated against a direct sphere average (G2 zeppelin, 16 Dec 2026). When the
+    composition reports that its sphere rule has not converged at ``lmax``, the order is raised (24, 32) until it
+    accepts: the convergence judgement is the composition&#x27;s own.&quot;&quot;&quot;
+    one, mu = np.ones((1, 1, 1)), np.asarray(axis, float).reshape(1, 1, 1, 3)
+    last = None
+    for L in sorted({lmax, 24, 32}):
+        if L &lt; lmax:
+            continue
+        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
+                             orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
+        try:
+            return np.real(np.asarray(ph.replay(seq))).ravel()
+        except ValueError as e:
+            if &quot;has not converged&quot; not in str(e):
+                raise
+            last = e
+        except MemoryError as e:  # the order the composition asks for does not fit in memory
+            raise NotComposable(f&quot;Watson composition needs lmax &gt; {L - 8} at this b; lmax {L} exceeds the memory cap&quot;) from e
+    raise NotComposable(str(last))
+
+
+class NotComposable(RuntimeError):
+    &quot;&quot;&quot;The lab&#x27;s composition cannot serve this case here (not converged, or beyond memory): the value is not replayed.&quot;&quot;&quot;
+
+
+def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
+    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+
+
+def stick(sch, D, axis):
+    &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
+    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+
+
+def stick_watson(seq, D, axis, kappa, lmax=16):
+    &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
+    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+
+
+def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;S* with a Monte Carlo restricted part: the pack&#x27;s replay (one fibre along ``axis``, or a Watson distribution
+    about it) and the G2 zeppelin, weighted by the fractions, times the T2 decay at the sequence&#x27;s echo time.
+    Returns (S*, restricted signal) so the restricted part&#x27;s bar can be carried.&quot;&quot;&quot;
+    Sr = replay(view(uri, D), seq, orientation=axis, watson_kappa=watson_kappa, lmax=lmax)
+    if watson_kappa is None:
+        Sh = zeppelin(scheme(seq), D, D_perp_extra, axis)
+    else:
+        Sh = zeppelin_watson(seq, D, D_perp_extra, axis, watson_kappa, lmax=lmax)
+    E = t2_decay(echo_time(seq), T2)
+    return E * (f_intra * Sr + (1 - f_intra) * Sh), Sr
+
+
+# ── analytic references on the same waveform ──────────────────────────────────────────────────────────────────────
+def _mu(axis):
+    x, y, z = np.asarray(axis, float) / np.linalg.norm(axis)
+    return [float(np.arccos(np.clip(z, -1, 1))), float(np.arctan2(y, x))]
+
+
+def scheme(seq):
+    return AcquisitionScheme(seq, require_b0=False)
+
+
+def cylinder_gpd(sch, diameter, D, axis):
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def cylinder_exact(sch, diameter, D, axis):
+    &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
+    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def zeppelin(sch, D_par, D_perp, axis):
+    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+
+
+def t2_decay(TE, T2):
+    return float(relaxation.transverse_decay(TE, T2))
+
+
+def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, axis):
+    &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
+    weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
+    return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-fig2-s2">Copy</button></div><pre id="code-fig2-s2"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+
+The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
+Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
+``floor_max * sqrt(1 - S^2)``: the largest standard error an average of unit phasors can have at mean S, scaled to
+the certificate and never above it. It is cautious near S = 1, and the edition says so.
+&quot;&quot;&quot;
+import numpy as np
+
+RESOLVED_SIGMA = 2.0  # PROTOCOL.md section 2: a difference counts only beyond 2 sigma
+
+
+def sigma_bound(S, floor):
+    &quot;&quot;&quot;The per-value 1-sigma bound for a replayed signal ``S`` read from a pack with certified ``floor``.&quot;&quot;&quot;
+    S = np.asarray(S, float)
+    return floor * np.sqrt(np.clip(1.0 - S ** 2, 0.0, 1.0))
+
+
+def quadrature(*sig):
+    &quot;&quot;&quot;Independent errors combined (values from packs with independent seeds).&quot;&quot;&quot;
+    return np.sqrt(sum(np.asarray(s, float) ** 2 for s in sig))
+
+
+def neighbour_abs_diff(y, sig, lag):
+    &quot;&quot;&quot;|y[i] - y[i - lag]| and its sigma (independent packs), None where i - lag &lt; 0.&quot;&quot;&quot;
+    y, sig = list(y), list(sig)
+    ok = lambda i: i &gt;= lag and y[i] is not None and y[i - lag] is not None  # noqa: E731
+    d = [abs(y[i] - y[i - lag]) if ok(i) else None for i in range(len(y))]
+    s = [float(np.hypot(sig[i], sig[i - lag])) if ok(i) else None for i in range(len(y))]
+    return d, s
+
+
+def zscores(replay, model, sig):
+    &quot;&quot;&quot;(replay - model) / sigma, 0 where sigma is 0 (exact points such as a = 0).&quot;&quot;&quot;
+    r, m, s = (np.asarray([np.nan if x is None else x for x in v], float) for v in (replay, model, sig))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        return np.nan_to_num(np.where(s &gt; 0, (r - m) / s, 0.0))
+
+
+def candidates(label, x, replay, model, sig, x_name=&quot;x&quot;):
+    &quot;&quot;&quot;Every point beyond RESOLVED_SIGMA, as a list of dicts: the raw material a finding may be written from.&quot;&quot;&quot;
+    z = zscores(replay, model, sig)
+    return [dict(where=label, **{x_name: float(x[i])}, replay=float(replay[i]), model=float(model[i]), sigma=float(sig[i]),
+                 z=round(float(z[i]), 2)) for i in np.flatnonzero(np.abs(z) &gt; RESOLVED_SIGMA)]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-fig2-s3">Copy</button></div><pre id="code-fig2-s3"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+import re
+import subprocess
+from pathlib import Path
+
+
+def render_pages(pdf, out_dir, dpi=150):
+    &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.jpg`` at ``dpi`` (poppler&#x27;s pdftoppm). Returns the page paths.&quot;&quot;&quot;
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-jpeg&quot;, str(pdf), str(out / &quot;p&quot;)], check=True)
+    pages = sorted(out.glob(&quot;p-*.jpg&quot;))
+    for p in pages:  # pdftoppm pads to the page count&#x27;s width; keep two digits
+        n = int(p.stem.split(&quot;-&quot;)[1])
+        p.rename(out / f&quot;p-{n:02d}.jpg&quot;)
+    return sorted(out.glob(&quot;p-*.jpg&quot;))
+
+
+def page_size(pdf, page):
+    &quot;&quot;&quot;(width, height) of a page in points.&quot;&quot;&quot;
+    info = subprocess.run([&quot;pdfinfo&quot;, &quot;-f&quot;, str(page), &quot;-l&quot;, str(page), str(pdf)], capture_output=True, text=True, check=True).stdout
+    m = re.search(r&quot;Page\s+%d size:\s+([\d.]+) x ([\d.]+)&quot; % page, info)
+    return float(m.group(1)), float(m.group(2))
+
+
+def image_boxes(pdf, page):
+    &quot;&quot;&quot;The raster images placed on a page, from mupdf&#x27;s trace: a list of dicts with the box in points from the top
+    left (x, y, w, h) and the image&#x27;s own pixel size. A printed figure is one of these boxes.&quot;&quot;&quot;
+    tr = subprocess.run([&quot;mutool&quot;, &quot;trace&quot;, str(pdf), str(page)], capture_output=True, text=True).stdout
+    out = []
+    for m in re.finditer(r&#x27;&lt;fill_image[^&gt;]*transform=&quot;([^&quot;]+)&quot;[^&gt;]*width=&quot;(\d+)&quot; height=&quot;(\d+)&quot;&#x27;, tr):
+        a, b, c, d, e, f = map(float, m.group(1).split())
+        out.append(dict(x=e, y=f, w=a, h=d, px_w=int(m.group(2)), px_h=int(m.group(3))))
+    return out
+
+
+def box_fraction(box, size):
+    &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
+    W, H = size
+    return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+</code></pre></div></details>
+  </details>
 </div>
   <div class="sheet"><img src="pages/p-04.jpg" alt="Page 4 of the original article" loading="eager">
   <div class="figbox" id="fig2" style="left:12.1075%;top:9.2533%;width:75.9997%;height:44.5840%"><canvas></canvas></div>
@@ -148,6 +789,636 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig7/replay.py</code> then <code>papers//figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: from the packs to the signals.
+
+What it does: for each sequence of the paper&#x27;s Table 1 (G = 300 and 60 mT/m, N = 1..5) and each of the three
+cases (fibre perpendicular to the gradient; tilted by theta = 10 deg; Watson dispersion kappa = 16), it reads the
+simulated restricted signal from the lab&#x27;s cylinder packs (one pack per diameter, a = 0.5..10 um) and combines it with
+the hindered compartment and T2 decay into S*(a). Beside it, the paper&#x27;s own model: the same tissue with the
+Gaussian-phase cylinder in place of the pack. Each replayed value gets its 1-sigma bar, and the audit checks are run.
+
+Fig. 7: S*(a) for the Table 1 sequences (G = 300 and 60 mT/m, N = 1..5), a = 0..10 um, three cases (n perp G;
+theta = 10 deg; Watson kappa = 16), with the differences between neighbouring diameters (1 and 0.5 um).
+
+Replayed: the canonical-pores cylinder packs at the paper&#x27;s diffusivity, single pose or Watson, plus the G2 zeppelin
+and T2 (tools/replay_tools/physics.py). Paper&#x27;s model: the Gaussian-phase cylinder (C4) in place of the pack.
+Under Watson there is no validated Gaussian-phase composition for these waveforms yet, so those panels have no
+difference view.
+
+Input: the packs (or, with --from-signals, the signals.json already written, without re-reading the packs).
+Output: signals.json beside this script (every value the figure needs, with each value&#x27;s 1-sigma as &quot;sig&quot;), and the
+checks in ../../checks/fig7_*.json (b-values against the print, candidate differences, the exact matrix method, the
+echo time). Part 2, figure.py, arranges signals.json as the paper&#x27;s figure.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig7/replay.py [--from-signals]
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig7/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import drobnjak as DB  # noqa: E402
+from drobnjak import P  # noqa: E402
+from replay_tools import uncertainty as U  # noqa: E402
+
+PAPER = HERE.parents[1]
+CHECKS = PAPER / &quot;checks&quot;
+SIGNALS = HERE / &quot;signals.json&quot;
+A_LIST = [round(0.5 * k, 1) for k in range(1, 21)]
+CASES = [&quot;perp&quot;, &quot;theta10&quot;, &quot;kappa16&quot;]
+SEQS = [(c, G, N, DB.TABLE1[c][G][N - 1]) for c in CASES for G in (300, 60) for N in range(1, 6)]
+
+
+def preflight_items():
+    return [(f&quot;{c} G{G} N{N}&quot;, DB.pack(a), DB.D, DB.sequence(N, d, G), DB.case_orientation(c)[0])
+            for (c, G, N, d) in SEQS for a in (A_LIST[0], A_LIST[-1])]
+
+
+def compute():
+    raw = {&quot;a&quot;: [0.0] + A_LIST, &quot;seqs&quot;: [], &quot;packs&quot;: {}}
+    for (c, G, N, d) in SEQS:
+        seq = DB.sequence(N, d, G)
+        axis, kappa = DB.case_orientation(c)
+        sch = P.scheme(seq)
+        E = P.t2_decay(P.echo_time(seq), DB.T2)
+        if kappa is None:  # a = 0: the stick, exact in both
+            s0 = float((E * (DB.F * P.stick(sch, DB.D, axis) + (1 - DB.F) * P.zeppelin(sch, DB.D, DB.D_PERP, axis)))[0])
+        else:  # the lab&#x27;s Watson composition refuses the stick at these b (its sphere rule has not converged)
+            s0 = None
+        raw[&quot;seqs&quot;].append(dict(case=c, G=G, N=N, delta_ms=d, b=float(P.b_value(seq)[0]), TE=P.echo_time(seq),
+                                b_printed=DB.PRINTED_B[c][G][N - 1], mc=[s0], sr=[None if s0 is None else 1.0], model=[s0]))
+    for a in A_LIST:
+        t0 = time.time()
+        uri = DB.pack(a)
+        raw[&quot;packs&quot;][str(a)] = P.pack_meta(uri)
+        for k, (c, G, N, d) in enumerate(SEQS):
+            seq = DB.sequence(N, d, G)
+            axis, kappa = DB.case_orientation(c)
+            s, sr = P.two_compartment_mc(uri, seq, D=DB.D, f_intra=DB.F, D_perp_extra=DB.D_PERP, T2=DB.T2, axis=axis, watson_kappa=kappa)
+            raw[&quot;seqs&quot;][k][&quot;mc&quot;].append(float(s[0]))
+            raw[&quot;seqs&quot;][k][&quot;sr&quot;].append(float(sr[0]))
+            if kappa is None:
+                sch = P.scheme(seq)
+                m = P.two_compartment_model(P.cylinder_gpd(sch, a * 1e-6, DB.D, axis), sch, P.echo_time(seq), D=DB.D,
+                                            f_intra=DB.F, D_perp_extra=DB.D_PERP, T2=DB.T2, axis=axis)
+                raw[&quot;seqs&quot;][k][&quot;model&quot;].append(float(m[0]))
+            else:
+                raw[&quot;seqs&quot;][k][&quot;model&quot;].append(None)
+        print(&quot;a&quot;, a, round(time.time() - t0, 1), flush=True)
+        json.dump(raw, open(SIGNALS, &quot;w&quot;))
+    return raw
+
+
+def sigmas(raw, sq):
+    &quot;&quot;&quot;1-sigma of S* per diameter: the restricted part&#x27;s bound carried by f and the T2 decay (S* is linear in it).&quot;&quot;&quot;
+    E = P.t2_decay(sq[&quot;TE&quot;], DB.T2)
+    return [None if sq[&quot;mc&quot;][0] is None else 0.0] + [DB.F * E * float(U.sigma_bound(sq[&quot;sr&quot;][i], raw[&quot;packs&quot;][str(a)][&quot;floor_max&quot;]))
+                    for i, a in enumerate(raw[&quot;a&quot;][1:], start=1)]
+
+
+def add_sigmas(raw):
+    &quot;&quot;&quot;Each sequence&#x27;s 1-sigma per diameter, stored beside its values as &quot;sig&quot;.&quot;&quot;&quot;
+    for sq in raw[&quot;seqs&quot;]:
+        sq[&quot;sig&quot;] = sigmas(raw, sq)
+    json.dump(raw, open(SIGNALS, &quot;w&quot;))
+
+
+def checks(raw):
+    CHECKS.mkdir(exist_ok=True)
+    b = [dict(case=s[&quot;case&quot;], G=s[&quot;G&quot;], N=s[&quot;N&quot;], b_replay=round(s[&quot;b&quot;] / 1e6), b_printed=s[&quot;b_printed&quot;],
+              rel=round(s[&quot;b&quot;] / 1e6 / s[&quot;b_printed&quot;] - 1, 5)) for s in raw[&quot;seqs&quot;]]
+    json.dump(dict(max_abs_rel=max(abs(r[&quot;rel&quot;]) for r in b), rows=b), open(CHECKS / &quot;fig7_b_values.json&quot;, &quot;w&quot;), indent=1)
+    cand = []
+    for s in raw[&quot;seqs&quot;]:
+        if s[&quot;model&quot;][1] is None:
+            continue
+        cand += U.candidates(f&#x27;{s[&quot;case&quot;]} G={s[&quot;G&quot;]} N={s[&quot;N&quot;]}&#x27;, raw[&quot;a&quot;], s[&quot;mc&quot;], s[&quot;model&quot;], s[&quot;sig&quot;], x_name=&quot;a_um&quot;)
+    json.dump(cand, open(CHECKS / &quot;fig7_candidates.json&quot;, &quot;w&quot;), indent=1)
+    print(&quot;b max rel&quot;, max(abs(r[&quot;rel&quot;]) for r in b), &quot;candidates&quot;, len(cand))
+
+
+def exact_check(raw):
+    &quot;&quot;&quot;The matrix method (exact) against the replay and the Gaussian-phase model at
+    theta = 10 deg, G = 300, N = 1 and 2, a = 6..10 um. Restricted signal and S*.&quot;&quot;&quot;
+    out = []
+    for s in raw[&quot;seqs&quot;]:
+        if not (s[&quot;case&quot;] == &quot;theta10&quot; and s[&quot;G&quot;] == 300 and s[&quot;N&quot;] &lt;= 2):
+            continue
+        seq = DB.sequence(s[&quot;N&quot;], s[&quot;delta_ms&quot;], s[&quot;G&quot;])
+        sch, axis = P.scheme(seq), DB.case_orientation(&quot;theta10&quot;)[0]
+        for a in (6.0, 8.0, 9.0, 10.0):
+            i = raw[&quot;a&quot;].index(a)
+            ex = float(P.cylinder_exact(sch, a * 1e-6, DB.D, axis)[0])
+            gp = float(P.cylinder_gpd(sch, a * 1e-6, DB.D, axis)[0])
+            out.append(dict(N=s[&quot;N&quot;], a_um=a, sr_replay=s[&quot;sr&quot;][i], sr_exact=ex, sr_gpd=gp,
+                            replay_minus_exact=round(s[&quot;sr&quot;][i] - ex, 5), gpd_minus_exact=round(gp - ex, 5)))
+    json.dump(out, open(CHECKS / &quot;fig7_exact.json&quot;, &quot;w&quot;), indent=1)
+    for r in out:
+        print(&quot;exact&quot;, r)
+
+
+def echo_time_check():
+    &quot;&quot;&quot;S*(0) of the perp G, N = 1 curves at two echo times (delta + Delta plus 20 ms and plus 30 ms), against the
+    printed 0.165 (G = 300) and 0.168 (G = 60).&quot;&quot;&quot;
+    out = []
+    for G, printed in ((300, 0.165), (60, 0.168)):
+        d = DB.TABLE1[&quot;perp&quot;][G][0]
+        for extra in (0.020, 0.030):
+            dd = d * 1e-3
+            seq = P.trapezoid_ogse([DB.X], 1, dd, dd + DB.P180, G * 1e-3, slew=DB.SLEW, TE=2 * dd + DB.P180 + extra)
+            sch = P.scheme(seq)
+            s0 = P.t2_decay(P.echo_time(seq), DB.T2) * (DB.F * P.stick(sch, DB.D, DB.Z) + (1 - DB.F) * P.zeppelin(sch, DB.D, DB.D_PERP, DB.Z))
+            out.append(dict(G=G, tau_extra_ms=extra * 1e3, S0=round(float(s0[0]), 4), printed=printed))
+    json.dump(out, open(CHECKS / &quot;fig7_echo_time.json&quot;, &quot;w&quot;), indent=1)
+    print(out)
+
+
+if __name__ == &quot;__main__&quot;:
+    if &quot;--echo-time&quot; in sys.argv:
+        echo_time_check()
+        sys.exit()
+    raw = json.load(open(SIGNALS)) if &quot;--from-signals&quot; in sys.argv else compute()
+    add_sigmas(raw)
+    checks(raw)
+    exact_check(raw)
+    echo_time_check()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig7/figure.py</span><button type="button" data-copy="code-fig7-1">Copy</button></div><pre id="code-fig7-1"><code>&quot;&quot;&quot;Fig. 7, part 2 of 2: arranged as the paper&#x27;s figure.
+
+What it does: lays out the values of signals.json the way the paper printed Fig. 7. Three columns (fibre
+perpendicular to the gradient; tilted by theta = 10 deg; Watson dispersion kappa = 16), three rows: S*(a), then the
+differences between neighbouring diameters 1 um and 0.5 um apart, with the paper&#x27;s SNR lines. For each value it also
+lays out the difference from the paper&#x27;s model, with the bar carried along. Nothing is simulated or modelled here:
+the replayed values and their bars come from part 1 (replay.py); this script only arranges them, takes neighbour
+differences and places the figure on the paper&#x27;s page.
+
+Input: signals.json beside this script, and the paper&#x27;s PDF (where the figure sits on its page).
+Output: figure.json beside this script, what the page&#x27;s renderer draws.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig7/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+PAPER = HERE.parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import pages  # noqa: E402
+from replay_tools import uncertainty as U  # noqa: E402
+
+CASES = [&quot;perp&quot;, &quot;theta10&quot;, &quot;kappa16&quot;]   # the three columns, left to right
+
+# ── what is drawn ─────────────────────────────────────────────────────────────────────────────────────────────────
+COL = [&quot;#0000ff&quot;, &quot;#00c000&quot;, &quot;#ff0000&quot;, &quot;#00e0e0&quot;, &quot;#000000&quot;]
+XS = [[60, 430], [505, 875], [950, 1320]]
+YS = [[42, 318, 0.25], [343, 635, 0.0445], [660, 952, 0.0445]]
+TITLES = [&quot;n ⊥ G   (θ = 0°)&quot;, &quot;n ⊥̸ G   (θ = 10°)&quot;, &quot;Fibre dispersion (κ = 16)&quot;]
+SNR = [(10, np.exp(-120 / 70) / 10), (20, np.exp(-120 / 70) / 20), (50, np.exp(-120 / 70) / 50)]  # the paper&#x27;s lines
+
+
+def draw(raw):
+    A = raw[&quot;a&quot;]
+    panels = []
+    for ci, case in enumerate(CASES):
+        seqs = [s for s in raw[&quot;seqs&quot;] if s[&quot;case&quot;] == case]
+        for ri in range(3):
+            series = []
+            for s in seqs:
+                sig = s[&quot;sig&quot;]
+                has_model = s[&quot;model&quot;][1] is not None
+                if ri == 0:
+                    ry, rs = s[&quot;mc&quot;], sig
+                    dy = [None if (x is None or m is None) else m - x for x, m in zip(s[&quot;model&quot;], s[&quot;mc&quot;])] if has_model else None
+                    ds = sig
+                else:
+                    lag = 2 if ri == 1 else 1
+                    ry, rs = U.neighbour_abs_diff(s[&quot;mc&quot;], sig, lag)
+                    if has_model:
+                        my, _ = U.neighbour_abs_diff(s[&quot;model&quot;], [0] * len(A), lag)
+                        dy = [None if r is None else r - m for r, m in zip(ry, my)]
+                    else:
+                        dy = None
+                    ds = rs
+                series.append(dict(label=f&#x27;N={s[&quot;N&quot;]}, b={s[&quot;b_printed&quot;]}&#x27;, color=COL[s[&quot;N&quot;] - 1],
+                                   dash=[6, 5] if s[&quot;G&quot;] == 60 else [], hollow=s[&quot;G&quot;] == 60,
+                                   replay=dict(y=ry, sig=rs), diff=dict(y=dy or [None] * len(A), sig=ds)))
+            x0, x1 = XS[ci]
+            y0, y1, ymax = YS[ri]
+            p = dict(type=&quot;curves&quot;, rect=[x0, x1, y0, y1], xs=A, series=series,
+                     x=dict(lo=0, hi=10, step=2, label=&quot;Axon diameter a (μ m)&quot; if ri == 2 else &quot;&quot;),
+                     y=dict(lo=0, hi=ymax, step=0.05 if ri == 0 else 0.01,
+                            label=[&quot;S*(a)&quot;, &quot;|S*(a)−S*(a−1)|&quot;, &quot;|S*(a)−S*(a−0.5)|&quot;][ri],
+                            diff_label=[&quot;S*: replayed − model&quot;, &quot;|ΔS*| over 1 μm: replayed − model&quot;, &quot;|ΔS*| over 0.5 μm: replayed − model&quot;][ri]),
+                     title=TITLES[ci] if ri == 0 else &quot;&quot;, xlabel_dy=22)
+            if ri &gt; 0:
+                p[&quot;hlines&quot;] = [dict(y=v, label=f&quot;SNR={n}&quot;) for n, v in SNR]
+            if ri == 2:
+                p[&quot;legend&quot;] = dict(x=x0 + 10, y=y0 + 8, w=350, row=25, cols=2, colmajor=True, font=17,
+                                   diff=dict(y=y0 + 28))
+            if case == &quot;kappa16&quot;:
+                p[&quot;diff_note&quot;] = &quot;No validated model reference under dispersion yet: no difference shown&quot;
+            panels.append(p)
+    fig = dict(id=&quot;fig7&quot;, frame=[1329, 995], box=P_box(), panels=panels,
+               fonts=dict(tick=16, label=25, ylabel=16, title=27, inside=15, hline=17),
+               note=&quot;b-values as printed (s/mm²).&quot;)
+    json.dump(fig, open(HERE / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    print(&quot;figure.json written&quot;)
+
+
+def P_box():
+    pdf = PAPER / &quot;source&quot; / &quot;paper.pdf&quot;
+    return pages.box_fraction(pages.image_boxes(pdf, 9)[0], pages.page_size(pdf, 9))
+
+
+if __name__ == &quot;__main__&quot;:
+    draw(json.load(open(HERE / &quot;signals.json&quot;)))
+</code></pre></div>
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig7-s0">Copy</button></div><pre id="code-fig7-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+PAPER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402
+
+C = yaml.safe_load(open(PAPER / &quot;paper.yaml&quot;))[&quot;conventions&quot;]
+D = float(C[&quot;D_par&quot;])
+F = float(C[&quot;f_intra&quot;])
+D_PERP = D * (1 - F)
+T2 = float(C[&quot;T2&quot;])
+SLEW = float(C[&quot;slew&quot;])
+P180 = float(C[&quot;p180&quot;])
+TE_EXTRA = float(C[&quot;te_extra&quot;])
+FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+
+# Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+# b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
+PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
+             &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
+             &quot;kappa16&quot;: {300: [16309, 6635, 7443, 4493, 5180], 60: [3378, 1243, 953, 476, 457]}}
+X = (1.0, 0.0, 0.0)   # the gradient direction
+Z = (0.0, 0.0, 1.0)   # the fibre axis when perpendicular
+
+
+def axis_tilted(theta_deg):
+    &quot;&quot;&quot;A fibre tilted by theta out of the plane perpendicular to the gradient (towards it).&quot;&quot;&quot;
+    t = np.deg2rad(theta_deg)
+    return (float(np.sin(t)), 0.0, float(np.cos(t)))
+
+
+def sequence(N, delta_ms, G_mTm):
+    &quot;&quot;&quot;One Table 1 sequence as the paper plays it: Delta = delta + 10 ms, TE = delta + Delta + 20 ms.&quot;&quot;&quot;
+    d = delta_ms * 1e-3
+    Delta = d + P180
+    return P.trapezoid_ogse([X], N, d, Delta, G_mTm * 1e-3, slew=SLEW, TE=d + Delta + TE_EXTRA)
+
+
+def pack(a_um):
+    return P.pack_uri(FAMILY, GEOM, a_um)
+
+
+def case_orientation(case):
+    &quot;&quot;&quot;(axis, watson kappa) for the three Fig. 7 cases.&quot;&quot;&quot;
+    return {&quot;perp&quot;: (Z, None), &quot;theta10&quot;: (axis_tilted(10.0), None), &quot;kappa16&quot;: (Z, 16.0)}[case]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-fig7-s1">Copy</button></div><pre id="code-fig7-s1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+which validated function computes which quantity, with which arguments. No formula of physics is written here.
+
+Sources (each validated in its own repository):
+- waveforms and b: dmipy_replay.sequences (``ogse`` with ``shape=&quot;trapezoid&quot;`` is Drobnjak et al. 2016&#x27;s train;
+  one lobe is a PGSE lobe), ``ScannerSequence.b()``;
+- Monte Carlo signal: dmipy_replay replay packs, read with ``ReplayPack.replay``; diffusivity and size through the
+  packs&#x27; similarity views ``at_diffusivity`` and ``at_length_scale``; Watson dispersion through
+  ``replay.so3.Distribution.watson``;
+- tissue assembly (compartment fractions, T2, orientation fields): dmipy_replay.phantom.Phantom;
+- analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
+  sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
+&quot;&quot;&quot;
+import os
+import sys
+import warnings
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+# The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
+# no one&#x27;s Hub credentials are read.
+os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
+for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import dmipy_replay as dr  # noqa: E402
+from dmipy_analytic import relaxation  # noqa: E402
+from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
+from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
+from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
+from dmipy_replay.phantom import Phantom  # noqa: E402
+from dmipy_replay.phantom.grid import Grid  # noqa: E402
+from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
+from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay.so3 import Distribution  # noqa: E402
+
+N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
+
+
+# ── sequences ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def trapezoid_ogse(directions, N, delta, Delta, G, *, slew=200.0, TE=None, n_t=N_T):
+    &quot;&quot;&quot;Drobnjak et al.&#x27;s trapezoidal OGSE: per block N alternating lobes filling ``delta`` (ramps included); N = 1 is
+    a PGSE lobe. ``Delta`` is block start to block start. Arrays broadcast over measurements.&quot;&quot;&quot;
+    directions = np.atleast_2d(directions)
+    n = len(directions)
+    delta, Delta, G, N = (np.broadcast_to(np.asarray(v, float), (n,)) for v in (delta, Delta, G, N))
+    return dr.ogse(directions, N / (2 * delta), delta, shape=&quot;trapezoid&quot;, Delta=Delta, gradient_strengths=G,
+                   slew_rate=slew, TE=TE, n_t=n_t)
+
+
+def b_value(seq):
+    &quot;&quot;&quot;b (s/m^2) per measurement, the package&#x27;s one b integral.&quot;&quot;&quot;
+    return np.asarray(seq.b(), float)
+
+
+def echo_time(seq):
+    return float(np.max(seq.encoding.TE))
+
+
+# ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
+CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+
+
+def pack_uri(family, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+
+
+def _pinned_file(uri):
+    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
+    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
+    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    rev = REVISIONS.get(repo[1])
+    if not rev:
+        return None
+    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+
+
+@lru_cache(maxsize=4)
+def loaded_pack(uri):
+    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
+    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
+    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
+    pinned = _pinned_file(uri)
+    if pinned is not None and pinned.exists():
+        return dr.ReplayPack.load(str(pinned))
+    pk = dr.ReplayPack.open(uri).load()
+    if pinned is not None and not pinned.exists():
+        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
+    return pk
+
+
+def reader_record():
+    &quot;&quot;&quot;Which pack reader and waveform code made these values: dmipy_replay&#x27;s version, where it was imported from and,
+    for a git checkout, its commit. Stored with every figure&#x27;s signals, so a later run can tell what changed.&quot;&quot;&quot;
+    import subprocess
+    where = Path(dr.__file__).resolve().parent
+    git = lambda *a: subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    top = git(&quot;rev-parse&quot;, &quot;--show-toplevel&quot;)   # a checkout of dmipy-replay itself, not a repo that holds an install
+    checkout = bool(top) and Path(top) == where.parent
+    commit = git(&quot;rev-parse&quot;, &quot;--short&quot;, &quot;HEAD&quot;) if checkout else &quot;&quot;
+    rec = dict(dmipy_replay=getattr(dr, &quot;__version__&quot;, &quot;&quot;), path=str(where), commit=commit or None,
+               source=&quot;checkout&quot; if checkout else &quot;installed&quot;)
+    if not rec[&quot;dmipy_replay&quot;] or (checkout and not commit):
+        raise RuntimeError(f&quot;the pack reader cannot be recorded ({rec}): no figure run without its provenance&quot;)
+    if checkout and git(&quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;):
+        raise RuntimeError(f&quot;the pack reader is a checkout with uncommitted changes ({where}): its values could not be &quot;
+                           &quot;reproduced from a commit; commit or use an installed release&quot;)
+    return rec
+
+
+def pack_meta(uri):
+    pk = loaded_pack(uri)
+    wp = pk.meta[&quot;walk_params&quot;]
+    pinned = _pinned_file(uri)
+    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+                n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
+                seed=int(wp[&quot;seed&quot;]), reader=reader_record())
+
+
+def view(uri, D, length_scale=1.0):
+    &quot;&quot;&quot;The pack at diffusivity ``D``, optionally at ``length_scale`` times its size (both the packs&#x27; own similarity
+    views).&quot;&quot;&quot;
+    pk = loaded_pack(uri)
+    if length_scale != 1.0:
+        pk = pk.at_length_scale(length_scale)
+    return pk.at_diffusivity(D)
+
+
+def replay(pk, seq, orientation=None, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;Monte Carlo signal of a pack for every measurement of ``seq``, every stored band read (``tol=None``).
+    ``orientation``: the cylinder axis (single pose); ``watson_kappa``: a Watson distribution about ``orientation``.&quot;&quot;&quot;
+    kw = {}
+    if watson_kappa is not None:
+        kw[&quot;orientation&quot;] = Distribution.watson(watson_kappa, mu=tuple(orientation), lmax=lmax, nmax=0)
+    elif orientation is not None:
+        kw[&quot;orientation&quot;] = tuple(orientation)
+    return np.real(np.asarray(pk.replay(seq, tol=None, **kw))).ravel()
+
+
+# ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
+# (dmipy_replay&#x27;s Phantom assembles the same tissue, but holding a pack inside it took over 40 GB on one sequence in
+# a test on 16 Dec 2026, so the compartments are read separately here and weighted by their fractions.)
+def model_watson(model, seq, axis, kappa, lmax=16, **params):
+    &quot;&quot;&quot;A dmipy_fit model under a Watson distribution about ``axis``, by dmipy_replay&#x27;s Phantom (a model substrate, no
+    pack): the composition the lab validated against a direct sphere average (G2 zeppelin, 16 Dec 2026). When the
+    composition reports that its sphere rule has not converged at ``lmax``, the order is raised (24, 32) until it
+    accepts: the convergence judgement is the composition&#x27;s own.&quot;&quot;&quot;
+    one, mu = np.ones((1, 1, 1)), np.asarray(axis, float).reshape(1, 1, 1, 3)
+    last = None
+    for L in sorted({lmax, 24, 32}):
+        if L &lt; lmax:
+            continue
+        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
+                             orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
+        try:
+            return np.real(np.asarray(ph.replay(seq))).ravel()
+        except ValueError as e:
+            if &quot;has not converged&quot; not in str(e):
+                raise
+            last = e
+        except MemoryError as e:  # the order the composition asks for does not fit in memory
+            raise NotComposable(f&quot;Watson composition needs lmax &gt; {L - 8} at this b; lmax {L} exceeds the memory cap&quot;) from e
+    raise NotComposable(str(last))
+
+
+class NotComposable(RuntimeError):
+    &quot;&quot;&quot;The lab&#x27;s composition cannot serve this case here (not converged, or beyond memory): the value is not replayed.&quot;&quot;&quot;
+
+
+def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
+    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+
+
+def stick(sch, D, axis):
+    &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
+    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+
+
+def stick_watson(seq, D, axis, kappa, lmax=16):
+    &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
+    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+
+
+def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;S* with a Monte Carlo restricted part: the pack&#x27;s replay (one fibre along ``axis``, or a Watson distribution
+    about it) and the G2 zeppelin, weighted by the fractions, times the T2 decay at the sequence&#x27;s echo time.
+    Returns (S*, restricted signal) so the restricted part&#x27;s bar can be carried.&quot;&quot;&quot;
+    Sr = replay(view(uri, D), seq, orientation=axis, watson_kappa=watson_kappa, lmax=lmax)
+    if watson_kappa is None:
+        Sh = zeppelin(scheme(seq), D, D_perp_extra, axis)
+    else:
+        Sh = zeppelin_watson(seq, D, D_perp_extra, axis, watson_kappa, lmax=lmax)
+    E = t2_decay(echo_time(seq), T2)
+    return E * (f_intra * Sr + (1 - f_intra) * Sh), Sr
+
+
+# ── analytic references on the same waveform ──────────────────────────────────────────────────────────────────────
+def _mu(axis):
+    x, y, z = np.asarray(axis, float) / np.linalg.norm(axis)
+    return [float(np.arccos(np.clip(z, -1, 1))), float(np.arctan2(y, x))]
+
+
+def scheme(seq):
+    return AcquisitionScheme(seq, require_b0=False)
+
+
+def cylinder_gpd(sch, diameter, D, axis):
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def cylinder_exact(sch, diameter, D, axis):
+    &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
+    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def zeppelin(sch, D_par, D_perp, axis):
+    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+
+
+def t2_decay(TE, T2):
+    return float(relaxation.transverse_decay(TE, T2))
+
+
+def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, axis):
+    &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
+    weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
+    return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-fig7-s2">Copy</button></div><pre id="code-fig7-s2"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+
+The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
+Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
+``floor_max * sqrt(1 - S^2)``: the largest standard error an average of unit phasors can have at mean S, scaled to
+the certificate and never above it. It is cautious near S = 1, and the edition says so.
+&quot;&quot;&quot;
+import numpy as np
+
+RESOLVED_SIGMA = 2.0  # PROTOCOL.md section 2: a difference counts only beyond 2 sigma
+
+
+def sigma_bound(S, floor):
+    &quot;&quot;&quot;The per-value 1-sigma bound for a replayed signal ``S`` read from a pack with certified ``floor``.&quot;&quot;&quot;
+    S = np.asarray(S, float)
+    return floor * np.sqrt(np.clip(1.0 - S ** 2, 0.0, 1.0))
+
+
+def quadrature(*sig):
+    &quot;&quot;&quot;Independent errors combined (values from packs with independent seeds).&quot;&quot;&quot;
+    return np.sqrt(sum(np.asarray(s, float) ** 2 for s in sig))
+
+
+def neighbour_abs_diff(y, sig, lag):
+    &quot;&quot;&quot;|y[i] - y[i - lag]| and its sigma (independent packs), None where i - lag &lt; 0.&quot;&quot;&quot;
+    y, sig = list(y), list(sig)
+    ok = lambda i: i &gt;= lag and y[i] is not None and y[i - lag] is not None  # noqa: E731
+    d = [abs(y[i] - y[i - lag]) if ok(i) else None for i in range(len(y))]
+    s = [float(np.hypot(sig[i], sig[i - lag])) if ok(i) else None for i in range(len(y))]
+    return d, s
+
+
+def zscores(replay, model, sig):
+    &quot;&quot;&quot;(replay - model) / sigma, 0 where sigma is 0 (exact points such as a = 0).&quot;&quot;&quot;
+    r, m, s = (np.asarray([np.nan if x is None else x for x in v], float) for v in (replay, model, sig))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        return np.nan_to_num(np.where(s &gt; 0, (r - m) / s, 0.0))
+
+
+def candidates(label, x, replay, model, sig, x_name=&quot;x&quot;):
+    &quot;&quot;&quot;Every point beyond RESOLVED_SIGMA, as a list of dicts: the raw material a finding may be written from.&quot;&quot;&quot;
+    z = zscores(replay, model, sig)
+    return [dict(where=label, **{x_name: float(x[i])}, replay=float(replay[i]), model=float(model[i]), sigma=float(sig[i]),
+                 z=round(float(z[i]), 2)) for i in np.flatnonzero(np.abs(z) &gt; RESOLVED_SIGMA)]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-fig7-s3">Copy</button></div><pre id="code-fig7-s3"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+import re
+import subprocess
+from pathlib import Path
+
+
+def render_pages(pdf, out_dir, dpi=150):
+    &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.jpg`` at ``dpi`` (poppler&#x27;s pdftoppm). Returns the page paths.&quot;&quot;&quot;
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-jpeg&quot;, str(pdf), str(out / &quot;p&quot;)], check=True)
+    pages = sorted(out.glob(&quot;p-*.jpg&quot;))
+    for p in pages:  # pdftoppm pads to the page count&#x27;s width; keep two digits
+        n = int(p.stem.split(&quot;-&quot;)[1])
+        p.rename(out / f&quot;p-{n:02d}.jpg&quot;)
+    return sorted(out.glob(&quot;p-*.jpg&quot;))
+
+
+def page_size(pdf, page):
+    &quot;&quot;&quot;(width, height) of a page in points.&quot;&quot;&quot;
+    info = subprocess.run([&quot;pdfinfo&quot;, &quot;-f&quot;, str(page), &quot;-l&quot;, str(page), str(pdf)], capture_output=True, text=True, check=True).stdout
+    m = re.search(r&quot;Page\s+%d size:\s+([\d.]+) x ([\d.]+)&quot; % page, info)
+    return float(m.group(1)), float(m.group(2))
+
+
+def image_boxes(pdf, page):
+    &quot;&quot;&quot;The raster images placed on a page, from mupdf&#x27;s trace: a list of dicts with the box in points from the top
+    left (x, y, w, h) and the image&#x27;s own pixel size. A printed figure is one of these boxes.&quot;&quot;&quot;
+    tr = subprocess.run([&quot;mutool&quot;, &quot;trace&quot;, str(pdf), str(page)], capture_output=True, text=True).stdout
+    out = []
+    for m in re.finditer(r&#x27;&lt;fill_image[^&gt;]*transform=&quot;([^&quot;]+)&quot;[^&gt;]*width=&quot;(\d+)&quot; height=&quot;(\d+)&quot;&#x27;, tr):
+        a, b, c, d, e, f = map(float, m.group(1).split())
+        out.append(dict(x=e, y=f, w=a, h=d, px_w=int(m.group(2)), px_h=int(m.group(3))))
+    return out
+
+
+def box_fraction(box, size):
+    &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
+    W, H = size
+    return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+</code></pre></div></details>
+  </details>
 </div>
   <div class="sheet"><img src="pages/p-09.jpg" alt="Page 9 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:11.0144%;top:9.2533%;width:78.1760%;height:44.2087%"><canvas></canvas></div>
@@ -175,12 +1446,605 @@ header.top p{margin:4px 0;color:#444}
   replay is 0.010 below it in the intra-axonal signal (1.3 times that pack's certified floor of 0.0075) and the model 0.006 above it.
   So this is not a finding. Elsewhere the replay is within 2&sigma; of the paper's model.</p>
   <p><b>Not replayed:</b> in the left panel (b &asymp; 264,000 s/mm&sup2;), the two dispersion curves (&kappa; = 16 and 8). The reader's
-  Watson composition of the extra-axonal compartment needs a sphere order there that exceeds the memory budget of this build. At
+  Watson composition of the extra-axonal compartment needs a sphere order there that is too large for memory. At
   a = 0 under dispersion, the same holds for the intra-axonal limit. Under dispersion there is also no validated
   model reference yet, so those curves have no difference view.</p>
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig8/replay.py</code> then <code>papers//figures/fig8/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: from the packs to the signals.
+
+What it does: takes the three sequences optimised in Fig. 7 and evaluates each on fibres the sequence was not
+optimised for, reading the simulated restricted signal from the lab&#x27;s cylinder packs (a = 0.5..10 um) and combining
+it with the hindered compartment and T2 decay into S*(a). Beside it, the paper&#x27;s own model (Gaussian-phase cylinder)
+where a validated one exists. Each replayed value gets its 1-sigma bar, and the audit checks are run.
+
+Fig. 8: the three sequences optimised in Fig. 7 at G = 300 mT/m (n perp G: N = 1; theta = 10 deg: N = 4;
+kappa = 16: N = 4; delta from Table 1), each evaluated for theta in {0, 2, 6, 10} deg and Watson kappa in {16, 8}.
+Same packs, waveforms and tissue as Fig. 7 (../drobnjak.py, tools/replay_tools/physics.py).
+
+Input: the packs (or, with --from-signals, the signals.json already written, without re-reading the packs).
+Output: signals.json beside this script (every value the figure needs, with each value&#x27;s 1-sigma as &quot;sig&quot;), and the
+checks in ../../checks/fig8_*.json (S*(0) against the print, candidate differences, the exact matrix method at each
+candidate). Part 2, figure.py, arranges signals.json as the paper&#x27;s figure.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig8/replay.py [--from-signals]
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig8/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import drobnjak as DB  # noqa: E402
+from drobnjak import P  # noqa: E402
+from replay_tools import uncertainty as U  # noqa: E402
+
+PAPER = HERE.parents[1]
+CHECKS = PAPER / &quot;checks&quot;
+SIGNALS = HERE / &quot;signals.json&quot;
+A_LIST = [round(0.5 * k, 1) for k in range(1, 21)]
+OPT = [(&quot;perp&quot;, 300, 1), (&quot;theta10&quot;, 300, 4), (&quot;kappa16&quot;, 300, 4)]
+EVAL = [(&quot;theta&quot;, 0.0), (&quot;theta&quot;, 2.0), (&quot;theta&quot;, 6.0), (&quot;theta&quot;, 10.0), (&quot;kappa&quot;, 16.0), (&quot;kappa&quot;, 8.0)]
+# S*(0) read off the printed panels (left to right, curves in legend order): the anchors
+PRINTED_S0 = {&quot;perp&quot;: [0.163, 0.094, 0.001, 0.0, 0.030, 0.021],
+              &quot;theta10&quot;: [0.226, 0.224, 0.212, 0.190, 0.193, 0.169],
+              &quot;kappa16&quot;: [0.208, 0.206, 0.191, 0.166, 0.170, 0.146]}
+
+
+def orient(mode, v):
+    return (DB.axis_tilted(v), None) if mode == &quot;theta&quot; else (DB.Z, v)
+
+
+def preflight_items():
+    return [(f&quot;opt {c}&quot;, DB.pack(a), DB.D, DB.sequence(N, DB.TABLE1[c][G][N - 1], G), DB.Z) for (c, G, N) in OPT for a in (0.5, 10.0)]
+
+
+def compute():
+    raw = {&quot;a&quot;: [0.0] + A_LIST, &quot;panels&quot;: [], &quot;packs&quot;: {}}
+    for (c, G, N) in OPT:
+        d = DB.TABLE1[c][G][N - 1]
+        seq = DB.sequence(N, d, G)
+        sch, TE = P.scheme(seq), P.echo_time(seq)
+        E = P.t2_decay(TE, DB.T2)
+        pan = dict(opt=c, G=G, N=N, delta_ms=d, b=float(P.b_value(seq)[0]), TE=TE, curves=[])
+        for (mode, v) in EVAL:
+            axis, kappa = orient(mode, v)
+            if kappa is None:
+                s0 = E * (DB.F * P.stick(sch, DB.D, axis) + (1 - DB.F) * P.zeppelin(sch, DB.D, DB.D_PERP, axis))
+                s0 = float(s0[0])
+            else:  # as in Fig. 7: the stick under Watson needs a sphere order too large for memory; not replayed
+                s0 = None
+            pan[&quot;curves&quot;].append(dict(mode=mode, v=v, mc=[s0], sr=[None if s0 is None else 1.0], model=[s0 if kappa is None else None]))
+        raw[&quot;panels&quot;].append(pan)
+    for a in A_LIST:
+        t0 = time.time()
+        uri = DB.pack(a)
+        raw[&quot;packs&quot;][str(a)] = P.pack_meta(uri)
+        for pan in raw[&quot;panels&quot;]:
+            seq = DB.sequence(pan[&quot;N&quot;], pan[&quot;delta_ms&quot;], pan[&quot;G&quot;])
+            sch = P.scheme(seq)
+            for cur in pan[&quot;curves&quot;]:
+                axis, kappa = orient(cur[&quot;mode&quot;], cur[&quot;v&quot;])
+                if cur.get(&quot;not_replayed&quot;):
+                    cur[&quot;mc&quot;].append(None); cur[&quot;sr&quot;].append(None); cur[&quot;model&quot;].append(None)
+                    continue
+                try:
+                    s, sr = P.two_compartment_mc(uri, seq, D=DB.D, f_intra=DB.F, D_perp_extra=DB.D_PERP, T2=DB.T2, axis=axis, watson_kappa=kappa)
+                except P.NotComposable as e:
+                    cur[&quot;not_replayed&quot;] = str(e)
+                    cur[&quot;mc&quot;] = [None] * len(cur[&quot;mc&quot;]) + [None]; cur[&quot;sr&quot;] = [None] * len(cur[&quot;sr&quot;]) + [None]
+                    cur[&quot;model&quot;] = [None] * len(cur[&quot;model&quot;]) + [None]
+                    continue
+                cur[&quot;mc&quot;].append(float(s[0]))
+                cur[&quot;sr&quot;].append(float(sr[0]))
+                if kappa is None:
+                    m = P.two_compartment_model(P.cylinder_gpd(sch, a * 1e-6, DB.D, axis), sch, pan[&quot;TE&quot;], D=DB.D, f_intra=DB.F,
+                                                D_perp_extra=DB.D_PERP, T2=DB.T2, axis=axis)
+                    cur[&quot;model&quot;].append(float(m[0]))
+                else:
+                    cur[&quot;model&quot;].append(None)
+        print(&quot;a&quot;, a, round(time.time() - t0, 1), flush=True)
+        json.dump(raw, open(SIGNALS, &quot;w&quot;))
+    return raw
+
+
+def sigmas(raw, pan, cur):
+    E = P.t2_decay(pan[&quot;TE&quot;], DB.T2)
+    return [None if cur[&quot;mc&quot;][0] is None else 0.0] + [None if cur[&quot;sr&quot;][i] is None else
+                    DB.F * E * float(U.sigma_bound(cur[&quot;sr&quot;][i], raw[&quot;packs&quot;][str(a)][&quot;floor_max&quot;]))
+                    for i, a in enumerate(raw[&quot;a&quot;][1:], start=1)]
+
+
+def add_sigmas(raw):
+    &quot;&quot;&quot;Each curve&#x27;s 1-sigma per diameter, stored beside its values as &quot;sig&quot;.&quot;&quot;&quot;
+    for pan in raw[&quot;panels&quot;]:
+        for cur in pan[&quot;curves&quot;]:
+            cur[&quot;sig&quot;] = sigmas(raw, pan, cur)
+    json.dump(raw, open(SIGNALS, &quot;w&quot;))
+
+
+def checks(raw):
+    CHECKS.mkdir(exist_ok=True)
+    anchors, cand = [], []
+    for pan in raw[&quot;panels&quot;]:
+        for k, cur in enumerate(pan[&quot;curves&quot;]):
+            lab = f&#x27;opt {pan[&quot;opt&quot;]} N={pan[&quot;N&quot;]}, {cur[&quot;mode&quot;]}={cur[&quot;v&quot;]:g}&#x27;
+            if cur[&quot;mc&quot;][0] is not None:
+                anchors.append(dict(where=lab, replay_S0=round(cur[&quot;mc&quot;][0], 4), printed_S0=PRINTED_S0[pan[&quot;opt&quot;]][k],
+                                    diff=round(cur[&quot;mc&quot;][0] - PRINTED_S0[pan[&quot;opt&quot;]][k], 4)))
+            if cur[&quot;model&quot;][1] is not None:
+                cand += U.candidates(lab, raw[&quot;a&quot;], cur[&quot;mc&quot;], cur[&quot;model&quot;], cur[&quot;sig&quot;], x_name=&quot;a_um&quot;)
+    json.dump(anchors, open(CHECKS / &quot;fig8_anchors.json&quot;, &quot;w&quot;), indent=1)
+    json.dump(cand, open(CHECKS / &quot;fig8_candidates.json&quot;, &quot;w&quot;), indent=1)
+    print(&quot;anchors max |diff|&quot;, max(abs(r[&quot;diff&quot;]) for r in anchors), &quot;candidates&quot;, len(cand))
+
+
+def exact_check(raw):
+    &quot;&quot;&quot;The matrix method (exact) at every candidate point: which side is right where replay and model disagree.&quot;&quot;&quot;
+    out = []
+    cand = json.load(open(CHECKS / &quot;fig8_candidates.json&quot;))
+    for c in cand:
+        opt = c[&quot;where&quot;].split()[1]
+        pan = next(p for p in raw[&quot;panels&quot;] if p[&quot;opt&quot;] == opt)
+        mode, v = c[&quot;where&quot;].split(&quot;, &quot;)[1].split(&quot;=&quot;)
+        axis, _ = orient(mode, float(v))
+        seq = DB.sequence(pan[&quot;N&quot;], pan[&quot;delta_ms&quot;], pan[&quot;G&quot;])
+        sch = P.scheme(seq)
+        a = c[&quot;a_um&quot;]
+        cur = next(k for k in pan[&quot;curves&quot;] if k[&quot;mode&quot;] == mode and k[&quot;v&quot;] == float(v))
+        i = raw[&quot;a&quot;].index(a)
+        ex = float(P.cylinder_exact(sch, a * 1e-6, DB.D, axis)[0])
+        gp = float(P.cylinder_gpd(sch, a * 1e-6, DB.D, axis)[0])
+        out.append(dict(where=c[&quot;where&quot;], a_um=a, sr_replay=cur[&quot;sr&quot;][i], sr_exact=ex, sr_gpd=gp,
+                        replay_minus_exact=round(cur[&quot;sr&quot;][i] - ex, 5), gpd_minus_exact=round(gp - ex, 5)))
+    json.dump(out, open(CHECKS / &quot;fig8_exact.json&quot;, &quot;w&quot;), indent=1)
+    for r in out:
+        print(&quot;exact&quot;, r)
+
+
+if __name__ == &quot;__main__&quot;:
+    raw = json.load(open(SIGNALS)) if &quot;--from-signals&quot; in sys.argv else compute()
+    add_sigmas(raw)
+    checks(raw)
+    exact_check(raw)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig8/figure.py</span><button type="button" data-copy="code-fig8-1">Copy</button></div><pre id="code-fig8-1"><code>&quot;&quot;&quot;Fig. 8, part 2 of 2: arranged as the paper&#x27;s figure.
+
+What it does: lays out the values of signals.json the way the paper printed Fig. 8. One panel per optimised
+sequence, one curve per fibre it is evaluated on (tilts theta = 0, 2, 6, 10 deg; Watson kappa = 16, 8), and for the
+tilted fibres the difference from the paper&#x27;s model, with the bar carried along. Nothing is simulated or modelled
+here: the replayed values and their bars come from part 1 (replay.py); this script only arranges them and places the
+figure on the paper&#x27;s page.
+
+Input: signals.json beside this script, and the paper&#x27;s PDF (where the figure sits on its page).
+Output: figure.json beside this script, what the page&#x27;s renderer draws.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/fig8/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PAPER = HERE.parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import pages  # noqa: E402
+
+COL = [&quot;#ff0000&quot;, &quot;#0000ff&quot;, &quot;#00c000&quot;, &quot;#00d0d0&quot;, &quot;#ff00ff&quot;, &quot;#000000&quot;]
+XS = [[60, 430], [505, 875], [950, 1320]]
+Y0, Y1 = 32, 318
+TITLES = {&quot;perp&quot;: &quot;Optimised for θ = 0°&quot;, &quot;theta10&quot;: &quot;Optimised for θ = 10°&quot;, &quot;kappa16&quot;: &quot;Optimised for κ = 16&quot;}
+
+
+def draw(raw):
+    A, panels = raw[&quot;a&quot;], []
+    for pi, pan in enumerate(raw[&quot;panels&quot;]):
+        x0, x1 = XS[pi]
+        series = []
+        for k, cur in enumerate(pan[&quot;curves&quot;]):
+            sig = cur[&quot;sig&quot;]
+            dy = [None if (m is None or r is None) else r - m for r, m in zip(cur[&quot;mc&quot;], cur[&quot;model&quot;])]
+            series.append(dict(label=(f&#x27;θ={cur[&quot;v&quot;]:g}°&#x27; if cur[&quot;mode&quot;] == &quot;theta&quot; else f&#x27;κ={cur[&quot;v&quot;]:g}&#x27;), color=COL[k],
+                               replay=dict(y=cur[&quot;mc&quot;], sig=sig), diff=dict(y=dy, sig=sig)))
+        panels.append(dict(type=&quot;curves&quot;, rect=[x0, x1, Y0, Y1], xs=A, series=series, title=TITLES[pan[&quot;opt&quot;]],
+                           x=dict(lo=0, hi=10, step=2, label=&quot;Axon diameter a (μ m)&quot;),
+                           y=dict(lo=0, hi=0.25, step=0.05, label=&quot;S*(a)&quot;, diff_label=&quot;S*: replayed − model (θ curves)&quot;),
+                           xlabel_dy=20, badge=dict(text=f&#x27;N={pan[&quot;N&quot;]}&#x27;, x=x1 - 152, y=Y0 + 44, w=58, h=36),
+                           legend=dict(x=x1 - 86, y=Y0 + 3, w=83, row=22, cols=1, font=15)))
+    pdf = PAPER / &quot;source&quot; / &quot;paper.pdf&quot;
+    box = pages.box_fraction(pages.image_boxes(pdf, 10)[0], pages.page_size(pdf, 10))
+    fig = dict(id=&quot;fig8&quot;, frame=[1329, 356], box=box, panels=panels, fonts=dict(tick=15, label=15, ylabel=15, title=22, inside=14),
+               note=&quot;κ curves have no difference view: no validated model reference under dispersion yet.&quot;)
+    json.dump(fig, open(HERE / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    print(&quot;figure.json written&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    draw(json.load(open(HERE / &quot;signals.json&quot;)))
+</code></pre></div>
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig8-s0">Copy</button></div><pre id="code-fig8-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+PAPER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402
+
+C = yaml.safe_load(open(PAPER / &quot;paper.yaml&quot;))[&quot;conventions&quot;]
+D = float(C[&quot;D_par&quot;])
+F = float(C[&quot;f_intra&quot;])
+D_PERP = D * (1 - F)
+T2 = float(C[&quot;T2&quot;])
+SLEW = float(C[&quot;slew&quot;])
+P180 = float(C[&quot;p180&quot;])
+TE_EXTRA = float(C[&quot;te_extra&quot;])
+FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+
+# Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+# b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
+PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
+             &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
+             &quot;kappa16&quot;: {300: [16309, 6635, 7443, 4493, 5180], 60: [3378, 1243, 953, 476, 457]}}
+X = (1.0, 0.0, 0.0)   # the gradient direction
+Z = (0.0, 0.0, 1.0)   # the fibre axis when perpendicular
+
+
+def axis_tilted(theta_deg):
+    &quot;&quot;&quot;A fibre tilted by theta out of the plane perpendicular to the gradient (towards it).&quot;&quot;&quot;
+    t = np.deg2rad(theta_deg)
+    return (float(np.sin(t)), 0.0, float(np.cos(t)))
+
+
+def sequence(N, delta_ms, G_mTm):
+    &quot;&quot;&quot;One Table 1 sequence as the paper plays it: Delta = delta + 10 ms, TE = delta + Delta + 20 ms.&quot;&quot;&quot;
+    d = delta_ms * 1e-3
+    Delta = d + P180
+    return P.trapezoid_ogse([X], N, d, Delta, G_mTm * 1e-3, slew=SLEW, TE=d + Delta + TE_EXTRA)
+
+
+def pack(a_um):
+    return P.pack_uri(FAMILY, GEOM, a_um)
+
+
+def case_orientation(case):
+    &quot;&quot;&quot;(axis, watson kappa) for the three Fig. 7 cases.&quot;&quot;&quot;
+    return {&quot;perp&quot;: (Z, None), &quot;theta10&quot;: (axis_tilted(10.0), None), &quot;kappa16&quot;: (Z, 16.0)}[case]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-fig8-s1">Copy</button></div><pre id="code-fig8-s1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+which validated function computes which quantity, with which arguments. No formula of physics is written here.
+
+Sources (each validated in its own repository):
+- waveforms and b: dmipy_replay.sequences (``ogse`` with ``shape=&quot;trapezoid&quot;`` is Drobnjak et al. 2016&#x27;s train;
+  one lobe is a PGSE lobe), ``ScannerSequence.b()``;
+- Monte Carlo signal: dmipy_replay replay packs, read with ``ReplayPack.replay``; diffusivity and size through the
+  packs&#x27; similarity views ``at_diffusivity`` and ``at_length_scale``; Watson dispersion through
+  ``replay.so3.Distribution.watson``;
+- tissue assembly (compartment fractions, T2, orientation fields): dmipy_replay.phantom.Phantom;
+- analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
+  sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
+&quot;&quot;&quot;
+import os
+import sys
+import warnings
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+# The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
+# no one&#x27;s Hub credentials are read.
+os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
+for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import dmipy_replay as dr  # noqa: E402
+from dmipy_analytic import relaxation  # noqa: E402
+from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
+from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
+from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
+from dmipy_replay.phantom import Phantom  # noqa: E402
+from dmipy_replay.phantom.grid import Grid  # noqa: E402
+from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
+from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay.so3 import Distribution  # noqa: E402
+
+N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
+
+
+# ── sequences ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def trapezoid_ogse(directions, N, delta, Delta, G, *, slew=200.0, TE=None, n_t=N_T):
+    &quot;&quot;&quot;Drobnjak et al.&#x27;s trapezoidal OGSE: per block N alternating lobes filling ``delta`` (ramps included); N = 1 is
+    a PGSE lobe. ``Delta`` is block start to block start. Arrays broadcast over measurements.&quot;&quot;&quot;
+    directions = np.atleast_2d(directions)
+    n = len(directions)
+    delta, Delta, G, N = (np.broadcast_to(np.asarray(v, float), (n,)) for v in (delta, Delta, G, N))
+    return dr.ogse(directions, N / (2 * delta), delta, shape=&quot;trapezoid&quot;, Delta=Delta, gradient_strengths=G,
+                   slew_rate=slew, TE=TE, n_t=n_t)
+
+
+def b_value(seq):
+    &quot;&quot;&quot;b (s/m^2) per measurement, the package&#x27;s one b integral.&quot;&quot;&quot;
+    return np.asarray(seq.b(), float)
+
+
+def echo_time(seq):
+    return float(np.max(seq.encoding.TE))
+
+
+# ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
+CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+
+
+def pack_uri(family, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+
+
+def _pinned_file(uri):
+    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
+    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
+    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    rev = REVISIONS.get(repo[1])
+    if not rev:
+        return None
+    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+
+
+@lru_cache(maxsize=4)
+def loaded_pack(uri):
+    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
+    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
+    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
+    pinned = _pinned_file(uri)
+    if pinned is not None and pinned.exists():
+        return dr.ReplayPack.load(str(pinned))
+    pk = dr.ReplayPack.open(uri).load()
+    if pinned is not None and not pinned.exists():
+        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
+    return pk
+
+
+def reader_record():
+    &quot;&quot;&quot;Which pack reader and waveform code made these values: dmipy_replay&#x27;s version, where it was imported from and,
+    for a git checkout, its commit. Stored with every figure&#x27;s signals, so a later run can tell what changed.&quot;&quot;&quot;
+    import subprocess
+    where = Path(dr.__file__).resolve().parent
+    git = lambda *a: subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    top = git(&quot;rev-parse&quot;, &quot;--show-toplevel&quot;)   # a checkout of dmipy-replay itself, not a repo that holds an install
+    checkout = bool(top) and Path(top) == where.parent
+    commit = git(&quot;rev-parse&quot;, &quot;--short&quot;, &quot;HEAD&quot;) if checkout else &quot;&quot;
+    rec = dict(dmipy_replay=getattr(dr, &quot;__version__&quot;, &quot;&quot;), path=str(where), commit=commit or None,
+               source=&quot;checkout&quot; if checkout else &quot;installed&quot;)
+    if not rec[&quot;dmipy_replay&quot;] or (checkout and not commit):
+        raise RuntimeError(f&quot;the pack reader cannot be recorded ({rec}): no figure run without its provenance&quot;)
+    if checkout and git(&quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;):
+        raise RuntimeError(f&quot;the pack reader is a checkout with uncommitted changes ({where}): its values could not be &quot;
+                           &quot;reproduced from a commit; commit or use an installed release&quot;)
+    return rec
+
+
+def pack_meta(uri):
+    pk = loaded_pack(uri)
+    wp = pk.meta[&quot;walk_params&quot;]
+    pinned = _pinned_file(uri)
+    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+                n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
+                seed=int(wp[&quot;seed&quot;]), reader=reader_record())
+
+
+def view(uri, D, length_scale=1.0):
+    &quot;&quot;&quot;The pack at diffusivity ``D``, optionally at ``length_scale`` times its size (both the packs&#x27; own similarity
+    views).&quot;&quot;&quot;
+    pk = loaded_pack(uri)
+    if length_scale != 1.0:
+        pk = pk.at_length_scale(length_scale)
+    return pk.at_diffusivity(D)
+
+
+def replay(pk, seq, orientation=None, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;Monte Carlo signal of a pack for every measurement of ``seq``, every stored band read (``tol=None``).
+    ``orientation``: the cylinder axis (single pose); ``watson_kappa``: a Watson distribution about ``orientation``.&quot;&quot;&quot;
+    kw = {}
+    if watson_kappa is not None:
+        kw[&quot;orientation&quot;] = Distribution.watson(watson_kappa, mu=tuple(orientation), lmax=lmax, nmax=0)
+    elif orientation is not None:
+        kw[&quot;orientation&quot;] = tuple(orientation)
+    return np.real(np.asarray(pk.replay(seq, tol=None, **kw))).ravel()
+
+
+# ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
+# (dmipy_replay&#x27;s Phantom assembles the same tissue, but holding a pack inside it took over 40 GB on one sequence in
+# a test on 16 Dec 2026, so the compartments are read separately here and weighted by their fractions.)
+def model_watson(model, seq, axis, kappa, lmax=16, **params):
+    &quot;&quot;&quot;A dmipy_fit model under a Watson distribution about ``axis``, by dmipy_replay&#x27;s Phantom (a model substrate, no
+    pack): the composition the lab validated against a direct sphere average (G2 zeppelin, 16 Dec 2026). When the
+    composition reports that its sphere rule has not converged at ``lmax``, the order is raised (24, 32) until it
+    accepts: the convergence judgement is the composition&#x27;s own.&quot;&quot;&quot;
+    one, mu = np.ones((1, 1, 1)), np.asarray(axis, float).reshape(1, 1, 1, 3)
+    last = None
+    for L in sorted({lmax, 24, 32}):
+        if L &lt; lmax:
+            continue
+        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
+                             orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
+        try:
+            return np.real(np.asarray(ph.replay(seq))).ravel()
+        except ValueError as e:
+            if &quot;has not converged&quot; not in str(e):
+                raise
+            last = e
+        except MemoryError as e:  # the order the composition asks for does not fit in memory
+            raise NotComposable(f&quot;Watson composition needs lmax &gt; {L - 8} at this b; lmax {L} exceeds the memory cap&quot;) from e
+    raise NotComposable(str(last))
+
+
+class NotComposable(RuntimeError):
+    &quot;&quot;&quot;The lab&#x27;s composition cannot serve this case here (not converged, or beyond memory): the value is not replayed.&quot;&quot;&quot;
+
+
+def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
+    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+
+
+def stick(sch, D, axis):
+    &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
+    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+
+
+def stick_watson(seq, D, axis, kappa, lmax=16):
+    &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
+    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+
+
+def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;S* with a Monte Carlo restricted part: the pack&#x27;s replay (one fibre along ``axis``, or a Watson distribution
+    about it) and the G2 zeppelin, weighted by the fractions, times the T2 decay at the sequence&#x27;s echo time.
+    Returns (S*, restricted signal) so the restricted part&#x27;s bar can be carried.&quot;&quot;&quot;
+    Sr = replay(view(uri, D), seq, orientation=axis, watson_kappa=watson_kappa, lmax=lmax)
+    if watson_kappa is None:
+        Sh = zeppelin(scheme(seq), D, D_perp_extra, axis)
+    else:
+        Sh = zeppelin_watson(seq, D, D_perp_extra, axis, watson_kappa, lmax=lmax)
+    E = t2_decay(echo_time(seq), T2)
+    return E * (f_intra * Sr + (1 - f_intra) * Sh), Sr
+
+
+# ── analytic references on the same waveform ──────────────────────────────────────────────────────────────────────
+def _mu(axis):
+    x, y, z = np.asarray(axis, float) / np.linalg.norm(axis)
+    return [float(np.arccos(np.clip(z, -1, 1))), float(np.arctan2(y, x))]
+
+
+def scheme(seq):
+    return AcquisitionScheme(seq, require_b0=False)
+
+
+def cylinder_gpd(sch, diameter, D, axis):
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def cylinder_exact(sch, diameter, D, axis):
+    &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
+    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def zeppelin(sch, D_par, D_perp, axis):
+    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+
+
+def t2_decay(TE, T2):
+    return float(relaxation.transverse_decay(TE, T2))
+
+
+def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, axis):
+    &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
+    weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
+    return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-fig8-s2">Copy</button></div><pre id="code-fig8-s2"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+
+The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
+Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
+``floor_max * sqrt(1 - S^2)``: the largest standard error an average of unit phasors can have at mean S, scaled to
+the certificate and never above it. It is cautious near S = 1, and the edition says so.
+&quot;&quot;&quot;
+import numpy as np
+
+RESOLVED_SIGMA = 2.0  # PROTOCOL.md section 2: a difference counts only beyond 2 sigma
+
+
+def sigma_bound(S, floor):
+    &quot;&quot;&quot;The per-value 1-sigma bound for a replayed signal ``S`` read from a pack with certified ``floor``.&quot;&quot;&quot;
+    S = np.asarray(S, float)
+    return floor * np.sqrt(np.clip(1.0 - S ** 2, 0.0, 1.0))
+
+
+def quadrature(*sig):
+    &quot;&quot;&quot;Independent errors combined (values from packs with independent seeds).&quot;&quot;&quot;
+    return np.sqrt(sum(np.asarray(s, float) ** 2 for s in sig))
+
+
+def neighbour_abs_diff(y, sig, lag):
+    &quot;&quot;&quot;|y[i] - y[i - lag]| and its sigma (independent packs), None where i - lag &lt; 0.&quot;&quot;&quot;
+    y, sig = list(y), list(sig)
+    ok = lambda i: i &gt;= lag and y[i] is not None and y[i - lag] is not None  # noqa: E731
+    d = [abs(y[i] - y[i - lag]) if ok(i) else None for i in range(len(y))]
+    s = [float(np.hypot(sig[i], sig[i - lag])) if ok(i) else None for i in range(len(y))]
+    return d, s
+
+
+def zscores(replay, model, sig):
+    &quot;&quot;&quot;(replay - model) / sigma, 0 where sigma is 0 (exact points such as a = 0).&quot;&quot;&quot;
+    r, m, s = (np.asarray([np.nan if x is None else x for x in v], float) for v in (replay, model, sig))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        return np.nan_to_num(np.where(s &gt; 0, (r - m) / s, 0.0))
+
+
+def candidates(label, x, replay, model, sig, x_name=&quot;x&quot;):
+    &quot;&quot;&quot;Every point beyond RESOLVED_SIGMA, as a list of dicts: the raw material a finding may be written from.&quot;&quot;&quot;
+    z = zscores(replay, model, sig)
+    return [dict(where=label, **{x_name: float(x[i])}, replay=float(replay[i]), model=float(model[i]), sigma=float(sig[i]),
+                 z=round(float(z[i]), 2)) for i in np.flatnonzero(np.abs(z) &gt; RESOLVED_SIGMA)]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-fig8-s3">Copy</button></div><pre id="code-fig8-s3"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+import re
+import subprocess
+from pathlib import Path
+
+
+def render_pages(pdf, out_dir, dpi=150):
+    &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.jpg`` at ``dpi`` (poppler&#x27;s pdftoppm). Returns the page paths.&quot;&quot;&quot;
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-jpeg&quot;, str(pdf), str(out / &quot;p&quot;)], check=True)
+    pages = sorted(out.glob(&quot;p-*.jpg&quot;))
+    for p in pages:  # pdftoppm pads to the page count&#x27;s width; keep two digits
+        n = int(p.stem.split(&quot;-&quot;)[1])
+        p.rename(out / f&quot;p-{n:02d}.jpg&quot;)
+    return sorted(out.glob(&quot;p-*.jpg&quot;))
+
+
+def page_size(pdf, page):
+    &quot;&quot;&quot;(width, height) of a page in points.&quot;&quot;&quot;
+    info = subprocess.run([&quot;pdfinfo&quot;, &quot;-f&quot;, str(page), &quot;-l&quot;, str(page), str(pdf)], capture_output=True, text=True, check=True).stdout
+    m = re.search(r&quot;Page\s+%d size:\s+([\d.]+) x ([\d.]+)&quot; % page, info)
+    return float(m.group(1)), float(m.group(2))
+
+
+def image_boxes(pdf, page):
+    &quot;&quot;&quot;The raster images placed on a page, from mupdf&#x27;s trace: a list of dicts with the box in points from the top
+    left (x, y, w, h) and the image&#x27;s own pixel size. A printed figure is one of these boxes.&quot;&quot;&quot;
+    tr = subprocess.run([&quot;mutool&quot;, &quot;trace&quot;, str(pdf), str(page)], capture_output=True, text=True).stdout
+    out = []
+    for m in re.finditer(r&#x27;&lt;fill_image[^&gt;]*transform=&quot;([^&quot;]+)&quot;[^&gt;]*width=&quot;(\d+)&quot; height=&quot;(\d+)&quot;&#x27;, tr):
+        a, b, c, d, e, f = map(float, m.group(1).split())
+        out.append(dict(x=e, y=f, w=a, h=d, px_w=int(m.group(2)), px_h=int(m.group(3))))
+    return out
+
+
+def box_fraction(box, size):
+    &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
+    W, H = size
+    return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+</code></pre></div></details>
+  </details>
 </div>
   <div class="sheet"><img src="pages/p-10.jpg" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig8" style="left:11.0144%;top:72.2476%;width:78.1760%;height:15.8226%"><canvas></canvas></div>
@@ -403,5 +2267,23 @@ header.top p{margin:4px 0;color:#444}
 
   (window.REPLAY_FIGURES || []).forEach(mount);
 })();
+
+// Copy buttons of the code panels: copies the file exactly as shown.
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-copy]");
+  if (!b) return;
+  const text = document.getElementById(b.dataset.copy).textContent;
+  const done = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallback(text) && done());
+  } else if (fallback(text)) done();
+  function fallback(t) {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove(); return ok;
+  }
+});
 </script>
 </body></html>
