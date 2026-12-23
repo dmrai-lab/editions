@@ -36,6 +36,8 @@ header.top p{margin:4px 0;color:#444}
 .audit td:first-child{white-space:nowrap;width:120px}
 .audit .ok{color:#1f6b2e;font-weight:600}.audit .no{color:#8a5a00;font-weight:600}
 .ctrl details.packs{min-width:0;max-width:100%}.packs p,.packs code,.packs a{overflow-wrap:anywhere}
+.ctrl details.tab{min-width:0;max-width:100%}.scroll{overflow-x:auto}.replayed{border-collapse:collapse;font-size:12px;white-space:nowrap}.replayed th,.replayed td{border:1px solid #ddd6ca;padding:3px 7px;text-align:center}
+.replayed .case{text-align:left;background:#efece5}.replayed .n{color:#777}
 .packs table{border-collapse:collapse;width:100%}.packs th,.packs td{text-align:left;padding:3px 12px 3px 0;vertical-align:top}.packs code{font-size:11px}
 @media (max-width:600px){.audit td:first-child{white-space:normal;width:auto}}
 .ctrl details.code{font-size:12.5px;min-width:0;width:100%;box-sizing:border-box}
@@ -53,13 +55,13 @@ header.top p{margin:4px 0;color:#444}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition (test build): PGSE, OGSE, and Sensitivity to Axon Diameter in Diffusion MRI</h1>
-<p>The article's own pages, as published under CC BY 4.0. Fig. 2 (page 4), Fig. 7 (page 9), Fig. 8 (page 10) are live: switch between the original, the replay and the difference.</p>
+<p>The article's own pages, as published under CC BY 4.0. Fig. 2 (page 4), Fig. 7 (page 9), Fig. 8 (page 10) are live: switch between the original, the replay and the difference. Table 2 (page 10) has its replayed values beside the printed ones.</p>
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">Where this replay stands</h2>
 <p class="lede">We are recomputing the article's figures from simulated water diffusion in cylinders and comparing them, value by value, with what was printed. This edition is a work in progress. Test build: the replayed figures are read from packs whose certificate is pending and have not yet been checked by the lab. Findings will be published only after that check and after the authors have seen them.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A sequence diagram, nothing to replay.</td></tr><tr><td><a href="#page-4">Fig. 2</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td>Figs. 3&ndash;6</td><td><span class="no">Not yet replayed.</span> Partly coverable: the packs serve pulse durations up to about 53 ms of the printed 0&ndash;60 ms. Some printed optima sit at 60 ms, so these wait for longer packs.</td></tr><tr><td><a href="#page-9">Fig. 7</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td><a href="#page-10">Fig. 8</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td>Table 1</td><td><span class="no">Not yet replayed.</span> Read off the optimisation of Figs. 3&ndash;6, which wait for longer packs.</td></tr><tr><td>Table 2</td><td><span class="no">Not yet replayed.</span> Read off the Fig. 7 curves; it can follow.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A sequence diagram, nothing to replay.</td></tr><tr><td><a href="#page-4">Fig. 2</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td>Figs. 3&ndash;6</td><td><span class="no">Not yet replayed.</span> Partly coverable: the packs serve pulse durations up to about 53 ms of the printed 0&ndash;60 ms. Some printed optima sit at 60 ms, so these wait for longer packs.</td></tr><tr><td><a href="#page-9">Fig. 7</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td><a href="#page-10">Fig. 8</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Live below: switch between the original, the replay and the difference.</td></tr><tr><td>Table 1</td><td><span class="no">Not yet replayed.</span> Read off the optimisation of Figs. 3&ndash;6, which wait for longer packs.</td></tr><tr><td><a href="#page-10">Table 2</a></td><td><span class="no">Replayed in a test build; not yet checked.</span> Its replayed values stand beside the printed ones.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -381,9 +383,9 @@ DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quo
 P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
-TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
-          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
-          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 80: [36, 36, 37, 38, 39], 150: [36, 37, 38, 40, 41], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 80: [19, 28, 31, 35, 36], 150: [13, 23, 26, 31, 33], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 80: [21, 29, 32, 35, 37], 150: [16, 24, 27, 32, 34], 300: [13, 20, 24, 29, 32]}}
 # b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
 PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
              &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
@@ -1079,9 +1081,9 @@ DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quo
 P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
-TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
-          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
-          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 80: [36, 36, 37, 38, 39], 150: [36, 37, 38, 40, 41], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 80: [19, 28, 31, 35, 36], 150: [13, 23, 26, 31, 33], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 80: [21, 29, 32, 35, 37], 150: [16, 24, 27, 32, 34], 300: [13, 20, 24, 29, 32]}}
 # b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
 PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
              &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
@@ -1456,6 +1458,600 @@ def box_fraction(box, size):
 </section>
 <section class="page" id="page-10">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures regenerated from replay packs; text and layout as published under CC BY 4.0. Original: Drobnjak I, Zhang H, Ianu&#351; A, Kaden E, Alexander DC. Magn Reson Med 2016;75:688&ndash;700, <a href='https://doi.org/10.1002/mrm.25631'>doi:10.1002/mrm.25631</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
+<div class="ctrl" id="ctrl-table2">
+  <span class="figname">Table 2</span>
+  <span class="cert">Read from uncertified packs; certificate pending</span>
+  <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">G (mT/m)</th><th colspan="2">N = 1, SNR 10</th><th colspan="2">N = 1, SNR 20</th><th colspan="2">N = 1, SNR 50</th><th colspan="2">best N &gt; 1, SNR 10</th><th colspan="2">best N &gt; 1, SNR 20</th><th colspan="2">best N &gt; 1, SNR 50</th></tr><tr><th>printed</th><th>replayed</th><th>printed</th><th>replayed</th><th>printed</th><th>replayed</th><th>printed</th><th>replayed</th><th>printed</th><th>replayed</th><th>printed</th><th>replayed</th></tr></thead><tbody><tr><th colspan="13" class="case">n &perp; G</th></tr><tr><th>60</th><td>7.2</td><td><b>7.09</b> &plusmn; 0.06</td><td>6.0</td><td><b>5.89</b> &plusmn; 0.10</td><td>4.6</td><td><b>4.63</b> &plusmn; 0.12</td><td>7.5</td><td><b>7.36</b> &plusmn; 0.07 <span class="n">N = 2</span></td><td>6.1</td><td><b>6.03</b> &plusmn; 0.09 <span class="n">N = 2</span></td><td>4.7</td><td><b>4.71</b> &plusmn; 0.12 <span class="n">N = 2</span></td></tr><tr><th>80</th><td>6.2</td><td><b>6.12</b> &plusmn; 0.06</td><td>5.1</td><td><b>5.09</b> &plusmn; 0.07</td><td>4.0</td><td><b>4.02</b> &plusmn; 0.08</td><td>6.4</td><td><b>6.29</b> &plusmn; 0.08 <span class="n">N = 2</span></td><td>5.2</td><td><b>5.19</b> &plusmn; 0.07 <span class="n">N = 2</span></td><td>4.1</td><td><b>4.07</b> &plusmn; 0.08 <span class="n">N = 2</span></td></tr><tr><th>150</th><td>4.5</td><td><b>4.44</b> &plusmn; 0.06</td><td>3.7</td><td><b>3.71</b> &plusmn; 0.05</td><td>3.0</td><td><b>2.94</b> &plusmn; 0.08</td><td>4.5</td><td><b>4.53</b> &plusmn; 0.05 <span class="n">N = 2</span></td><td>3.8</td><td><b>3.76</b> &plusmn; 0.05 <span class="n">N = 2</span></td><td>3.0</td><td><b>2.97</b> &plusmn; 0.08 <span class="n">N = 2</span></td></tr><tr><th>300</th><td>3.2</td><td><b>3.17</b> &plusmn; 0.03</td><td>2.7</td><td><b>2.64</b> &plusmn; 0.03</td><td>2.1</td><td><b>2.09</b> &plusmn; 0.06</td><td>3.2</td><td><b>3.22</b> &plusmn; 0.03 <span class="n">N = 2</span></td><td>2.7</td><td><b>2.68</b> &plusmn; 0.03 <span class="n">N = 2</span></td><td>2.1</td><td><b>2.12</b> &plusmn; 0.06 <span class="n">N = 2</span></td></tr><tr><th colspan="13" class="case">n tilted, &theta; = 10&deg;</th></tr><tr><th>60</th><td>7.8</td><td><b>7.72</b> &plusmn; 0.11</td><td>6.5</td><td><b>6.41</b> &plusmn; 0.31</td><td>5.0</td><td><b>4.95</b> &plusmn; 0.67</td><td>7.7</td><td><b>7.69</b> &plusmn; 0.11 <span class="n">N = 2</span></td><td>6.3</td><td><b>6.25</b> &plusmn; 0.15 <span class="n">N = 2</span></td><td>4.9</td><td><b>4.87</b> &plusmn; 0.27 <span class="n">N = 2</span></td></tr><tr><th>80</th><td>6.9</td><td><b>6.78</b> &plusmn; 0.12</td><td>5.7</td><td><b>5.63</b> &plusmn; 0.22</td><td>4.5</td><td><b>4.24</b> &plusmn; 0.29</td><td>6.7</td><td><b>6.62</b> &plusmn; 0.11 <span class="n">N = 2</span></td><td>5.4</td><td><b>5.41</b> &plusmn; 0.15 <span class="n">N = 2</span></td><td>4.2</td><td><b>4.17</b> &plusmn; 0.27 <span class="n">N = 2</span></td></tr><tr><th>150</th><td>5.3</td><td><b>5.33</b> &plusmn; 0.17</td><td>4.4</td><td><b>4.28</b> &plusmn; 0.19</td><td>3.5</td><td><b>3.65</b> &plusmn; 0.34</td><td>4.9</td><td><b>4.91</b> &plusmn; 0.11 <span class="n">N = 2</span></td><td>4.1</td><td><b>4.03</b> &plusmn; 0.15 <span class="n">N = 2</span></td><td>3.2</td><td><b>3.16</b> &plusmn; 0.16 <span class="n">N = 4</span></td></tr><tr><th>300</th><td>4.3</td><td><b>4.24</b> &plusmn; 0.12</td><td>3.5</td><td><b>3.68</b> &plusmn; 0.18</td><td>2.8</td><td><b>2.87</b> &plusmn; 0.43</td><td>3.7</td><td><b>3.66</b> &plusmn; 0.07 <span class="n">N = 4</span></td><td>3.1</td><td><b>3.06</b> &plusmn; 0.10 <span class="n">N = 4</span></td><td>2.4</td><td><b>2.39</b> &plusmn; 0.28 <span class="n">N = 2</span></td></tr><tr><th colspan="13" class="case">dispersion, &kappa; = 16</th></tr><tr><th>60</th><td>7.7</td><td><b>7.65</b> &plusmn; 0.13</td><td>6.4</td><td><b>6.35</b> &plusmn; 0.23</td><td>5.0</td><td><b>4.95</b> &plusmn; 0.57</td><td>7.7</td><td><b>7.69</b> &plusmn; 0.10 <span class="n">N = 2</span></td><td>6.3</td><td><b>6.25</b> &plusmn; 0.16 <span class="n">N = 2</span></td><td>4.9</td><td><b>4.87</b> &plusmn; 0.28 <span class="n">N = 2</span></td></tr><tr><th>80</th><td>6.8</td><td><b>6.73</b> &plusmn; 0.16</td><td>5.7</td><td><b>5.61</b> &plusmn; 0.21</td><td>4.4</td><td><b>4.30</b> &plusmn; 0.37</td><td>6.7</td><td><b>6.61</b> &plusmn; 0.11 <span class="n">N = 2</span></td><td>5.4</td><td><b>5.43</b> &plusmn; 0.17 <span class="n">N = 2</span></td><td>4.2</td><td><b>4.17</b> &plusmn; 0.28 <span class="n">N = 2</span></td></tr><tr><th>150</th><td>5.2</td><td><b>5.24</b> &plusmn; 0.16</td><td>4.4</td><td><b>4.27</b> &plusmn; 0.24</td><td>3.4</td><td><b>3.44</b> &plusmn; 0.55</td><td>4.9</td><td><b>4.89</b> &plusmn; 0.10 <span class="n">N = 2</span></td><td>4.1</td><td><b>4.00</b> &plusmn; 0.14 <span class="n">N = 2</span></td><td>3.2</td><td><b>3.15</b> &plusmn; 0.16 <span class="n">N = 4</span></td></tr><tr><th>300</th><td>4.1</td><td><b>4.09</b> &plusmn; 0.12</td><td>3.4</td><td><b>3.38</b> &plusmn; 0.28</td><td>2.7</td><td><b>2.73</b> &plusmn; 0.22</td><td>3.7</td><td><b>3.66</b> &plusmn; 0.07 <span class="n">N = 4</span></td><td>3.0</td><td><b>3.02</b> &plusmn; 0.09 <span class="n">N = 4</span></td><td>2.4</td><td><b>2.37</b> &plusmn; 0.25 <span class="n">N = 2</span></td></tr></tbody></table>
+</div></details>
+  <details><summary>How this table was replayed</summary>
+  <p><b>Replayed:</b> a<sub>0</sub> (&micro;m), the smallest axon diameter whose signal differs from that of zero diameter by one noise level, &sigma; = exp(&minus;120 ms / T2) / SNR,
+  for the sequences of Table 1. The signal is that of Figure 7: water inside from the canonical-pores cylinder packs, the hindered compartment and T2 decay. The stored diameters
+  bracket a<sub>0</sub>; inside the bracket the packs' own length view is read. For N &gt; 1 the best of N = 2 to 5 is taken, as in the paper.</p>
+  <p><b>Result:</b> 62 of the 72 values are within 0.1 &micro;m of the print, 70 within 0.15. One lies beyond two of its error bounds (n &perp; G, 60 mT/m, SNR 10, N &gt; 1:
+  7.36 against 7.5); the paper's own model gives 7.38 there.</p>
+  <p><b>Errors:</b> &plusmn; is a cautious bound on one standard error, from the packs' certified floors. The measured errors are several times smaller; they will be shown once the reader returns them.</p>
+
+  <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2016/figures/table2/replay.py</code> then <code>papers/drobnjak-2016/figures/table2/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/drobnjak-2016/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2: a0, the smallest axon diameter that can be told from zero, read from the packs.
+
+The paper&#x27;s definition: a0 is the smallest a with |S*(a) - S*(0)| at least the noise, sigma = exp(-TE0 / T2) / SNR with
+TE0 = 120 ms and SNR = 10, 20, 50, for the Table 1 sequences (G = 60, 80, 150, 300 mT/m). The table gives N = 1, and the
+best of N = 2 to 5.
+
+S*(a) is the Fig. 7 signal: the packs&#x27; cylinder signal, the hindered compartment and the T2 decay. a0 is searched in two
+steps: the stored diameters (every 0.5 um) bracket it, then the reader&#x27;s own length view of the nearer pack is read inside
+the bracket. Where the pack&#x27;s certificate does not reach (gradient or time after the view), the other neighbour is taken; where
+neither reaches, a0 is interpolated between the reads there are and the cell says so (&quot;view_refused&quot;). S*(0) is the stick, the limit of zero diameter. The error of a0 is the 1-sigma bound of S*(a0)
+over the slope there; the bound is cautious (tools/replay_tools/uncertainty.py), so the error is too.
+A case the lab&#x27;s composition refuses (a Watson distribution at a large b) is listed as not served.
+
+Input: the packs. Output: values.json beside this script (every read, every a0), and the comparison with the print in
+../../checks/table2.json.
+
+    PYTHONPATH=tools OMP_NUM_THREADS=2 python papers/drobnjak-2016/figures/table2/replay.py [CASE ...]
+&quot;&quot;&quot;
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import drobnjak as DB  # noqa: E402
+from drobnjak import P  # noqa: E402
+from replay_tools import uncertainty as U  # noqa: E402
+
+VALUES, CHECK = HERE / &quot;values.json&quot;, HERE.parents[1] / &quot;checks&quot; / &quot;table2.json&quot;
+SNR = [10, 20, 50]
+NOISE = {s: math.exp(-0.120 / DB.T2) / s for s in SNR}
+G_LIST = [60, 80, 150, 300]
+# As printed: a0 (um) at SNR 10, 20, 50 for N = 1, then for the best N &gt; 1 with that N
+PRINTED = {
+    &quot;perp&quot;: {60: ([7.2, 6.0, 4.6], [7.5, 6.1, 4.7], 2), 80: ([6.2, 5.1, 4.0], [6.4, 5.2, 4.1], 2),
+             150: ([4.5, 3.7, 3.0], [4.5, 3.8, 3.0], 2), 300: ([3.2, 2.7, 2.1], [3.2, 2.7, 2.1], 2)},
+    &quot;theta10&quot;: {60: ([7.8, 6.5, 5.0], [7.7, 6.3, 4.9], 2), 80: ([6.9, 5.7, 4.5], [6.7, 5.4, 4.2], 2),
+                150: ([5.3, 4.4, 3.5], [4.9, 4.1, 3.2], 2), 300: ([4.3, 3.5, 2.8], [3.7, 3.1, 2.4], 4)},
+    &quot;kappa16&quot;: {60: ([7.7, 6.4, 5.0], [7.7, 6.3, 4.9], 2), 80: ([6.8, 5.7, 4.4], [6.7, 5.4, 4.2], 2),
+                150: ([5.2, 4.4, 3.4], [4.9, 4.1, 3.2], 4), 300: ([4.1, 3.4, 2.7], [3.7, 3.0, 2.4], 4)}}
+
+
+class Curve:
+    &quot;&quot;&quot;S*(a) of one sequence, each diameter read once.&quot;&quot;&quot;
+
+    def __init__(self, case, G, N):
+        self.seq = DB.sequence(N, DB.TABLE1[case][G][N - 1], G)
+        self.axis, self.kappa = DB.case_orientation(case)
+        self.E = float(P.t2_decay(P.echo_time(self.seq), DB.T2))
+        self.read, self.refusals = {}, []
+        if self.kappa is None:
+            sch = P.scheme(self.seq)
+            sr, sh = P.stick(sch, DB.D, self.axis), P.zeppelin(sch, DB.D, DB.D_PERP, self.axis)
+        else:
+            sr = P.stick_watson(self.seq, DB.D, self.axis, self.kappa)
+            sh = P.zeppelin_watson(self.seq, DB.D, DB.D_PERP, self.axis, self.kappa)
+        self.hindered = float(sh[0])
+        self.zero = self.E * (DB.F * float(sr[0]) + (1 - DB.F) * self.hindered)
+
+    def drop(self, a, stored=None):
+        &quot;&quot;&quot;(S*(0) - S*(a), its 1-sigma bound). ``stored``: the pack&#x27;s diameter when ``a`` is a length view of it.&quot;&quot;&quot;
+        if a not in self.read:
+            uri = DB.pack(stored or a)
+            sr = float(P.replay(P.view(uri, DB.D, a / (stored or a)), self.seq, orientation=self.axis, watson_kappa=self.kappa)[0])
+            floor = float(P.loaded_pack(uri).meta[&quot;fidelity&quot;][&quot;floor_max&quot;])
+            s = self.E * (DB.F * sr + (1 - DB.F) * self.hindered)
+            self.read[a] = (self.zero - s, DB.F * self.E * float(U.sigma_bound(sr, floor)), stored or a)
+        return self.read[a][:2]
+
+    def view_drop(self, x, lo):
+        &quot;&quot;&quot;The drop at ``x`` from the nearer of the packs at ``lo`` and ``lo + 0.5``, else the other; None if both refuse.&quot;&quot;&quot;
+        for st in sorted((lo, lo + 0.5), key=lambda q: abs(math.log(x / q))):
+            try:
+                return self.drop(x, stored=st)
+            except ValueError as e:                                 # the reader refuses: its reason is kept with the row
+                self.refusals.append(dict(a=x, pack=st, why=str(e)))
+        return None
+
+    def a0(self, noise, start):
+        &quot;&quot;&quot;The smallest diameter whose drop reaches ``noise``, near ``start``.&quot;&quot;&quot;
+        lo = max(0.5, math.floor(2 * start) / 2 - 0.5)
+        while lo &gt; 0.5 and self.drop(lo)[0] &gt;= noise:
+            lo -= 0.5
+        while self.drop(lo + 0.5)[0] &lt; noise:
+            lo += 0.5
+            if lo &gt;= 9.5:
+                return None
+        a, b = (lo, *self.drop(lo)), (lo + 0.5, *self.drop(lo + 0.5))
+        refused = False
+        for _ in range(2):                                          # inside the bracket: a length view of a stored pack
+            x = round(a[0] + (b[0] - a[0]) * (noise - a[1]) / (b[1] - a[1]), 2)
+            if x &lt;= a[0] or x &gt;= b[0]:
+                break
+            got = self.view_drop(x, lo)
+            if got is None:
+                refused = True
+                break
+            p = (x, *got)
+            a, b = (p, b) if p[1] &lt; noise else (a, p)
+        slope = (b[1] - a[1]) / (b[0] - a[0]) if b[0] - a[0] &gt; 0.05 else (self.drop(lo + 0.5)[0] - self.drop(lo)[0]) / 0.5
+        near = min((a, b), key=lambda q: abs(q[1] - noise))
+        x = a[0] + (b[0] - a[0]) * (noise - a[1]) / (b[1] - a[1])
+        return dict(a0=round(x, 3), se_bound=round(near[2] / abs(slope), 3), **({&quot;view_refused&quot;: True} if refused else {}))
+
+
+def main(cases):
+    out = json.load(open(VALUES)) if VALUES.exists() else {&quot;packs&quot;: {}, &quot;rows&quot;: []}
+    out[&quot;rows&quot;] = [r for r in out[&quot;rows&quot;] if r[&quot;case&quot;] not in cases]
+    for case in cases:
+        for G in G_LIST:
+            for N in range(1, 6):
+                t0, row = time.time(), dict(case=case, G=G, N=N, delta_ms=DB.TABLE1[case][G][N - 1])
+                try:
+                    c = Curve(case, G, N)
+                    printed = PRINTED[case][G][0 if N == 1 else 1]
+                    row.update(TE_s=P.echo_time(c.seq), b_s_per_mm2=round(float(P.b_value(c.seq)[0]) / 1e6),
+                               a0={s: c.a0(NOISE[s], p) for s, p in zip(SNR, printed)})
+                    row[&quot;reads&quot;] = [dict(a=a, pack=st, drop=d, bound=e) for a, (d, e, st) in sorted(c.read.items())]
+                    row[&quot;refusals&quot;] = c.refusals
+                    for st in {r[&quot;pack&quot;] for r in row[&quot;reads&quot;]}:
+                        out[&quot;packs&quot;].setdefault(str(st), P.pack_meta(DB.pack(st)))
+                except P.NotComposable as e:
+                    row[&quot;not_served&quot;] = str(e)
+                row[&quot;seconds&quot;] = round(time.time() - t0, 1)
+                out[&quot;rows&quot;].append(row)
+                json.dump(out, open(VALUES, &quot;w&quot;), indent=1)
+                print(case, G, N, row.get(&quot;a0&quot;) or row[&quot;not_served&quot;], row[&quot;seconds&quot;], flush=True)
+    compare(json.load(open(VALUES)))
+
+
+def compare(out):
+    rows = []
+    for case in PRINTED:
+        for G in G_LIST:
+            here = {r[&quot;N&quot;]: r for r in out[&quot;rows&quot;] if r[&quot;case&quot;] == case and r[&quot;G&quot;] == G}
+            for k, s in enumerate(SNR):
+                at = {n: r[&quot;a0&quot;][str(s)] for n, r in here.items() if r.get(&quot;a0&quot;) and r[&quot;a0&quot;].get(str(s))}
+                many = {n: v for n, v in at.items() if n &gt; 1}
+                best = min(many, key=lambda n: many[n][&quot;a0&quot;]) if many else None
+                for what, n, p in ((&quot;N=1&quot;, 1, PRINTED[case][G][0][k]), (&quot;N&gt;1&quot;, best, PRINTED[case][G][1][k])):
+                    v = at.get(n)
+                    rows.append(dict(case=case, G=G, SNR=s, column=what, printed=p, N_printed=1 if n == 1 else PRINTED[case][G][2],
+                                     N_replayed=n, replayed=v and v[&quot;a0&quot;], se_bound=v and v[&quot;se_bound&quot;],
+                                     difference=v and round(v[&quot;a0&quot;] - p, 3), N_not_served=[m for m in range(1, 6) if m not in at]))
+    json.dump(rows, open(CHECK, &quot;w&quot;), indent=1)
+    got = [r for r in rows if r[&quot;replayed&quot;]]
+    print(len(got), &quot;of&quot;, len(rows), &quot;cells; largest difference&quot;, max((abs(r[&quot;difference&quot;]) for r in got), default=None))
+
+
+if __name__ == &quot;__main__&quot;:
+    main(sys.argv[1:] or list(PRINTED))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Table: beside the printed values</span><span class="path">papers/drobnjak-2016/figures/table2/table.py</span><button type="button" data-copy="code-table2-1">Copy</button></div><pre id="code-table2-1"><code>&quot;&quot;&quot;Table 2, part 2 of 2: the replayed values beside the printed ones, as the page shows them.
+
+Input: ../../checks/table2.json (written by replay.py). Output: table.html beside this script. Nothing is computed here.
+
+    python papers/drobnjak-2016/figures/table2/table.py
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+rows = json.load(open(HERE.parents[1] / &quot;checks&quot; / &quot;table2.json&quot;))
+NAME = {&quot;perp&quot;: &quot;n &amp;perp; G&quot;, &quot;theta10&quot;: &quot;n tilted, &amp;theta; = 10&amp;deg;&quot;, &quot;kappa16&quot;: &quot;dispersion, &amp;kappa; = 16&quot;}
+at = {(r[&quot;case&quot;], r[&quot;G&quot;], r[&quot;SNR&quot;], r[&quot;column&quot;]): r for r in rows}
+
+
+def cell(r):
+    n = f&#x27; &lt;span class=&quot;n&quot;&gt;N = {r[&quot;N_replayed&quot;]}&lt;/span&gt;&#x27; if r[&quot;column&quot;] != &quot;N=1&quot; else &quot;&quot;
+    return f&#x27;&lt;td&gt;{r[&quot;printed&quot;]:.1f}&lt;/td&gt;&lt;td&gt;&lt;b&gt;{r[&quot;replayed&quot;]:.2f}&lt;/b&gt; &amp;plusmn; {r[&quot;se_bound&quot;]:.2f}{n}&lt;/td&gt;&#x27;
+
+
+head = &quot;&quot;.join(f&#x27;&lt;th colspan=&quot;2&quot;&gt;{c}, SNR {s}&lt;/th&gt;&#x27; for c in (&quot;N = 1&quot;, &quot;best N &amp;gt; 1&quot;) for s in (10, 20, 50))
+sub = &quot;&lt;th&gt;printed&lt;/th&gt;&lt;th&gt;replayed&lt;/th&gt;&quot; * 6
+body = &quot;&quot;
+for case, name in NAME.items():
+    body += f&#x27;&lt;tr&gt;&lt;th colspan=&quot;13&quot; class=&quot;case&quot;&gt;{name}&lt;/th&gt;&lt;/tr&gt;&#x27;
+    for G in (60, 80, 150, 300):
+        body += f&quot;&lt;tr&gt;&lt;th&gt;{G}&lt;/th&gt;&quot; + &quot;&quot;.join(cell(at[case, G, s, c]) for c in (&quot;N=1&quot;, &quot;N&gt;1&quot;) for s in (10, 20, 50)) + &quot;&lt;/tr&gt;&quot;
+(HERE / &quot;table.html&quot;).write_text(f&#x27;&lt;table class=&quot;replayed&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;G (mT/m)&lt;/th&gt;{head}&lt;/tr&gt;&lt;tr&gt;{sub}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{body}&lt;/tbody&gt;&lt;/table&gt;\n&#x27;)
+print(len(rows), &quot;cells&quot;)
+</code></pre></div>
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/drobnjak.py</span><button type="button" data-copy="code-table2-s0">Copy</button></div><pre id="code-table2-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+PAPER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PAPER.parents[1] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402
+
+C = yaml.safe_load(open(PAPER / &quot;paper.yaml&quot;))[&quot;conventions&quot;]
+D = float(C[&quot;D_par&quot;])
+F = float(C[&quot;f_intra&quot;])
+D_PERP = D * (1 - F)
+T2 = float(C[&quot;T2&quot;])
+SLEW = float(C[&quot;slew&quot;])
+P180 = float(C[&quot;p180&quot;])
+TE_EXTRA = float(C[&quot;te_extra&quot;])
+DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
+
+# Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 80: [36, 36, 37, 38, 39], 150: [36, 37, 38, 40, 41], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 80: [19, 28, 31, 35, 36], 150: [13, 23, 26, 31, 33], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 80: [21, 29, 32, 35, 37], 150: [16, 24, 27, 32, 34], 300: [13, 20, 24, 29, 32]}}
+# b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
+PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
+             &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
+             &quot;kappa16&quot;: {300: [16309, 6635, 7443, 4493, 5180], 60: [3378, 1243, 953, 476, 457]}}
+X = (1.0, 0.0, 0.0)   # the gradient direction
+Z = (0.0, 0.0, 1.0)   # the fibre axis when perpendicular
+
+
+def axis_tilted(theta_deg):
+    &quot;&quot;&quot;A fibre tilted by theta out of the plane perpendicular to the gradient (towards it).&quot;&quot;&quot;
+    t = np.deg2rad(theta_deg)
+    return (float(np.sin(t)), 0.0, float(np.cos(t)))
+
+
+def sequence(N, delta_ms, G_mTm):
+    &quot;&quot;&quot;One Table 1 sequence as the paper plays it: Delta = delta + 10 ms, TE = delta + Delta + 20 ms.&quot;&quot;&quot;
+    d = delta_ms * 1e-3
+    Delta = d + P180
+    return P.trapezoid_ogse([X], N, d, Delta, G_mTm * 1e-3, slew=SLEW, TE=d + Delta + TE_EXTRA)
+
+
+def pack(a_um):
+    return P.pack_uri(DATASET, GEOM, a_um)
+
+
+def case_orientation(case):
+    &quot;&quot;&quot;(axis, watson kappa) for the three Fig. 7 cases.&quot;&quot;&quot;
+    return {&quot;perp&quot;: (Z, None), &quot;theta10&quot;: (axis_tilted(10.0), None), &quot;kappa16&quot;: (Z, 16.0)}[case]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-table2-s1">Copy</button></div><pre id="code-table2-s1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+which validated function computes which quantity, with which arguments. No formula of physics is written here.
+
+Sources (each validated in its own repository):
+- waveforms and b: dmipy_replay.sequences (``ogse`` with ``shape=&quot;trapezoid&quot;`` is Drobnjak et al. 2016&#x27;s train;
+  one lobe is a PGSE lobe), ``ScannerSequence.b()``;
+- Monte Carlo signal: dmipy_replay replay packs, read with ``ReplayPack.replay``; diffusivity and size through the
+  packs&#x27; similarity views ``at_diffusivity`` and ``at_length_scale``; Watson dispersion through
+  ``replay.so3.Distribution.watson``;
+- tissue assembly (compartment fractions, T2, orientation fields): dmipy_replay.phantom.Phantom;
+- analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
+  sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
+&quot;&quot;&quot;
+import hashlib
+import os
+import re
+import sys
+import warnings
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+# The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
+# no one&#x27;s Hub credentials are read.
+os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
+for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import dmipy_replay as dr  # noqa: E402
+from dmipy_analytic import relaxation  # noqa: E402
+from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
+from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
+from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
+from dmipy_replay.phantom import Phantom  # noqa: E402
+from dmipy_replay.phantom.grid import Grid  # noqa: E402
+from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
+from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay import hub  # noqa: E402
+from dmipy_replay.replay.so3 import Distribution  # noqa: E402
+
+N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
+
+
+# ── sequences ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def trapezoid_ogse(directions, N, delta, Delta, G, *, slew=200.0, TE=None, n_t=N_T):
+    &quot;&quot;&quot;Drobnjak et al.&#x27;s trapezoidal OGSE: per block N alternating lobes filling ``delta`` (ramps included); N = 1 is
+    a PGSE lobe. ``Delta`` is block start to block start. Arrays broadcast over measurements.&quot;&quot;&quot;
+    directions = np.atleast_2d(directions)
+    n = len(directions)
+    delta, Delta, G, N = (np.broadcast_to(np.asarray(v, float), (n,)) for v in (delta, Delta, G, N))
+    return dr.ogse(directions, N / (2 * delta), delta, shape=&quot;trapezoid&quot;, Delta=Delta, gradient_strengths=G,
+                   slew_rate=slew, TE=TE, n_t=n_t)
+
+
+def b_value(seq):
+    &quot;&quot;&quot;b (s/m^2) per measurement, the package&#x27;s one b integral.&quot;&quot;&quot;
+    return np.asarray(seq.b(), float)
+
+
+def echo_time(seq):
+    return float(np.max(seq.encoding.TE))
+
+
+# ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
+SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
+
+
+def pack_uri(dataset, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{dataset}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+
+
+def pinned_revision(uri):
+    &quot;&quot;&quot;The Hub commit this pack is read at. Every pack behind a figure is on the Hub, named by dataset, path and commit
+    (PROTOCOL.md section 5); a local file, or a dataset without a full commit hash, is refused.&quot;&quot;&quot;
+    if not str(uri).startswith(&quot;hf://&quot;):
+        raise ValueError(f&quot;{uri}: not on the Hub. A figure reads hf://owner/dataset/path at a pinned commit, never a local file&quot;)
+    parts = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)
+    if len(parts) &lt; 3:
+        raise ValueError(f&quot;{uri}: name the pack as hf://owner/dataset/path&quot;)
+    rev = REVISIONS.get(parts[1])
+    if not re.fullmatch(r&quot;[0-9a-f]{40}&quot;, str(rev or &quot;&quot;)):
+        raise ValueError(f&quot;{uri}: dataset {parts[1]} has no pinned commit (got {rev!r}); a branch or a tag can move&quot;)
+    return rev
+
+
+@lru_cache(maxsize=4)
+def _fetched(uri):
+    &quot;&quot;&quot;(pack, sha256) of ``uri`` at its pinned commit: downloaded once by the reader&#x27;s Hub client and read whole. A copy
+    already in the client&#x27;s cache under that commit is used without asking the Hub, which a private dataset would refuse
+    without a login; such a copy needs a sha256 stated in the paper&#x27;s spec, and is checked against it.&quot;&quot;&quot;
+    rev = pinned_revision(uri)
+    repo, name = &quot;--&quot;.join(uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2]), uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    path = Path(hub.cache_dir()) / f&quot;datasets--{repo}&quot; / rev / name.replace(&quot;/&quot;, &quot;__&quot;)
+    if not (path.is_file() and uri in SHA256):
+        path = hub.fetch(uri, revision=rev)
+    with open(path, &quot;rb&quot;) as f:
+        sha = hashlib.file_digest(f, &quot;sha256&quot;).hexdigest()
+    if uri in SHA256 and sha != SHA256[uri]:
+        raise ValueError(f&quot;{uri}: the file&#x27;s sha256 is {sha}, the paper&#x27;s spec states {SHA256[uri]}&quot;)
+    return dr.ReplayPack.load(str(path)), sha
+
+
+def loaded_pack(uri):
+    return _fetched(uri)[0]
+
+
+def reader_record():
+    &quot;&quot;&quot;Which pack reader and waveform code made these values: dmipy_replay&#x27;s version, where it was imported from and,
+    for a git checkout, its commit. Stored with every figure&#x27;s signals, so a later run can tell what changed.&quot;&quot;&quot;
+    import subprocess
+    where = Path(dr.__file__).resolve().parent
+    git = lambda *a: subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    top = git(&quot;rev-parse&quot;, &quot;--show-toplevel&quot;)   # a checkout of dmipy-replay itself, not a repo that holds an install
+    checkout = bool(top) and Path(top) == where.parent
+    commit = git(&quot;rev-parse&quot;, &quot;--short&quot;, &quot;HEAD&quot;) if checkout else &quot;&quot;
+    rec = dict(dmipy_replay=getattr(dr, &quot;__version__&quot;, &quot;&quot;), path=str(where), commit=commit or None,
+               source=&quot;checkout&quot; if checkout else &quot;installed&quot;)
+    if not rec[&quot;dmipy_replay&quot;] or (checkout and not commit):
+        raise RuntimeError(f&quot;the pack reader cannot be recorded ({rec}): no figure run without its provenance&quot;)
+    if checkout and git(&quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;):
+        raise RuntimeError(f&quot;the pack reader is a checkout with uncommitted changes ({where}): its values could not be &quot;
+                           &quot;reproduced from a commit; commit or use an installed release&quot;)
+    return rec
+
+
+def pack_meta(uri):
+    pk = loaded_pack(uri)
+    wp = pk.meta[&quot;walk_params&quot;]
+    return dict(uri=uri, revision=pinned_revision(uri), sha256=_fetched(uri)[1], floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+                n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
+                seed=int(wp[&quot;seed&quot;]), reader=reader_record())
+
+
+def view(uri, D, length_scale=1.0):
+    &quot;&quot;&quot;The pack at diffusivity ``D``, optionally at ``length_scale`` times its size (both the packs&#x27; own similarity
+    views).&quot;&quot;&quot;
+    pk = loaded_pack(uri)
+    if length_scale != 1.0:
+        pk = pk.at_length_scale(length_scale)
+    return pk.at_diffusivity(D)
+
+
+def replay(pk, seq, orientation=None, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;Monte Carlo signal of a pack for every measurement of ``seq``, every stored band read (``tol=None``).
+    ``orientation``: the cylinder axis (single pose); ``watson_kappa``: a Watson distribution about ``orientation``.&quot;&quot;&quot;
+    kw = {}
+    if watson_kappa is not None:
+        kw[&quot;orientation&quot;] = Distribution.watson(watson_kappa, mu=tuple(orientation), lmax=lmax, nmax=0)
+    elif orientation is not None:
+        kw[&quot;orientation&quot;] = tuple(orientation)
+    return np.real(np.asarray(pk.replay(seq, tol=None, **kw))).ravel()
+
+
+# ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
+# (dmipy_replay&#x27;s Phantom assembles the same tissue, but holding a pack inside it took over 40 GB on one sequence in
+# a test on 16 Dec 2026, so the compartments are read separately here and weighted by their fractions.)
+def model_watson(model, seq, axis, kappa, lmax=16, **params):
+    &quot;&quot;&quot;A dmipy_fit model under a Watson distribution about ``axis``, by dmipy_replay&#x27;s Phantom (a model substrate, no
+    pack): the composition the lab validated against a direct sphere average (G2 zeppelin, 16 Dec 2026). When the
+    composition reports that its sphere rule has not converged at ``lmax``, the order is raised (24, 32) until it
+    accepts: the convergence judgement is the composition&#x27;s own.&quot;&quot;&quot;
+    one, mu = np.ones((1, 1, 1)), np.asarray(axis, float).reshape(1, 1, 1, 3)
+    last = None
+    for L in sorted({lmax, 24, 32}):
+        if L &lt; lmax:
+            continue
+        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
+                             orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
+        try:
+            return np.real(np.asarray(ph.replay(seq))).ravel()
+        except ValueError as e:
+            if &quot;has not converged&quot; not in str(e):
+                raise
+            last = e
+        except MemoryError as e:  # the order the composition asks for does not fit in memory
+            raise NotComposable(f&quot;Watson composition needs lmax &gt; {L - 8} at this b; lmax {L} exceeds the memory cap&quot;) from e
+    raise NotComposable(str(last))
+
+
+class NotComposable(RuntimeError):
+    &quot;&quot;&quot;The lab&#x27;s composition cannot serve this case here (not converged, or beyond memory): the value is not replayed.&quot;&quot;&quot;
+
+
+def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
+    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+
+
+def stick(sch, D, axis):
+    &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
+    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+
+
+def stick_watson(seq, D, axis, kappa, lmax=16):
+    &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
+    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+
+
+def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;S* with a Monte Carlo restricted part: the pack&#x27;s replay (one fibre along ``axis``, or a Watson distribution
+    about it) and the G2 zeppelin, weighted by the fractions, times the T2 decay at the sequence&#x27;s echo time.
+    Returns (S*, restricted signal) so the restricted part&#x27;s bar can be carried.&quot;&quot;&quot;
+    Sr = replay(view(uri, D), seq, orientation=axis, watson_kappa=watson_kappa, lmax=lmax)
+    if watson_kappa is None:
+        Sh = zeppelin(scheme(seq), D, D_perp_extra, axis)
+    else:
+        Sh = zeppelin_watson(seq, D, D_perp_extra, axis, watson_kappa, lmax=lmax)
+    E = t2_decay(echo_time(seq), T2)
+    return E * (f_intra * Sr + (1 - f_intra) * Sh), Sr
+
+
+# ── analytic references on the same waveform ──────────────────────────────────────────────────────────────────────
+def _mu(axis):
+    x, y, z = np.asarray(axis, float) / np.linalg.norm(axis)
+    return [float(np.arccos(np.clip(z, -1, 1))), float(np.arctan2(y, x))]
+
+
+def scheme(seq):
+    return AcquisitionScheme(seq, require_b0=False)
+
+
+def cylinder_gpd(sch, diameter, D, axis):
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
+    the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def cylinder_exact(sch, diameter, D, axis):
+    &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
+    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def zeppelin(sch, D_par, D_perp, axis):
+    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+
+
+def t2_decay(TE, T2):
+    return float(relaxation.transverse_decay(TE, T2))
+
+
+def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, axis):
+    &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
+    weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
+    return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-table2-s2">Copy</button></div><pre id="code-table2-s2"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+
+The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
+Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
+``floor_max * sqrt(1 - S^2)``: the largest standard error an average of unit phasors can have at mean S, scaled to
+the certificate and never above it. It is cautious near S = 1, and the edition says so.
+&quot;&quot;&quot;
+import numpy as np
+
+RESOLVED_SIGMA = 2.0  # PROTOCOL.md section 2: a difference counts only beyond 2 sigma
+
+
+def sigma_bound(S, floor):
+    &quot;&quot;&quot;The per-value 1-sigma bound for a replayed signal ``S`` read from a pack with certified ``floor``.&quot;&quot;&quot;
+    S = np.asarray(S, float)
+    return floor * np.sqrt(np.clip(1.0 - S ** 2, 0.0, 1.0))
+
+
+def quadrature(*sig):
+    &quot;&quot;&quot;Independent errors combined (values from packs with independent seeds).&quot;&quot;&quot;
+    return np.sqrt(sum(np.asarray(s, float) ** 2 for s in sig))
+
+
+def neighbour_abs_diff(y, sig, lag):
+    &quot;&quot;&quot;|y[i] - y[i - lag]| and its sigma (independent packs), None where i - lag &lt; 0.&quot;&quot;&quot;
+    y, sig = list(y), list(sig)
+    ok = lambda i: i &gt;= lag and y[i] is not None and y[i - lag] is not None  # noqa: E731
+    d = [abs(y[i] - y[i - lag]) if ok(i) else None for i in range(len(y))]
+    s = [float(np.hypot(sig[i], sig[i - lag])) if ok(i) else None for i in range(len(y))]
+    return d, s
+
+
+def zscores(replay, model, sig):
+    &quot;&quot;&quot;(replay - model) / sigma, 0 where sigma is 0 (exact points such as a = 0).&quot;&quot;&quot;
+    r, m, s = (np.asarray([np.nan if x is None else x for x in v], float) for v in (replay, model, sig))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        return np.nan_to_num(np.where(s &gt; 0, (r - m) / s, 0.0))
+
+
+def candidates(label, x, replay, model, sig, x_name=&quot;x&quot;):
+    &quot;&quot;&quot;Every point beyond RESOLVED_SIGMA, as a list of dicts: the raw material a finding may be written from.&quot;&quot;&quot;
+    z = zscores(replay, model, sig)
+    return [dict(where=label, **{x_name: float(x[i])}, replay=float(replay[i]), model=float(model[i]), sigma=float(sig[i]),
+                 z=round(float(z[i]), 2)) for i in np.flatnonzero(np.abs(z) &gt; RESOLVED_SIGMA)]
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-table2-s3">Copy</button></div><pre id="code-table2-s3"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+import re
+import subprocess
+from pathlib import Path
+
+
+def render_pages(pdf, out_dir, dpi=150):
+    &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.jpg`` at ``dpi`` (poppler&#x27;s pdftoppm). Returns the page paths.&quot;&quot;&quot;
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-jpeg&quot;, str(pdf), str(out / &quot;p&quot;)], check=True)
+    pages = sorted(out.glob(&quot;p-*.jpg&quot;))
+    for p in pages:  # pdftoppm pads to the page count&#x27;s width; keep two digits
+        n = int(p.stem.split(&quot;-&quot;)[1])
+        p.rename(out / f&quot;p-{n:02d}.jpg&quot;)
+    return sorted(out.glob(&quot;p-*.jpg&quot;))
+
+
+def page_size(pdf, page):
+    &quot;&quot;&quot;(width, height) of a page in points.&quot;&quot;&quot;
+    info = subprocess.run([&quot;pdfinfo&quot;, &quot;-f&quot;, str(page), &quot;-l&quot;, str(page), str(pdf)], capture_output=True, text=True, check=True).stdout
+    m = re.search(r&quot;Page\s+%d size:\s+([\d.]+) x ([\d.]+)&quot; % page, info)
+    return float(m.group(1)), float(m.group(2))
+
+
+def image_boxes(pdf, page):
+    &quot;&quot;&quot;The raster images placed on a page, from mupdf&#x27;s trace: a list of dicts with the box in points from the top
+    left (x, y, w, h) and the image&#x27;s own pixel size. A printed figure is one of these boxes.&quot;&quot;&quot;
+    tr = subprocess.run([&quot;mutool&quot;, &quot;trace&quot;, str(pdf), str(page)], capture_output=True, text=True).stdout
+    out = []
+    for m in re.finditer(r&#x27;&lt;fill_image[^&gt;]*transform=&quot;([^&quot;]+)&quot;[^&gt;]*width=&quot;(\d+)&quot; height=&quot;(\d+)&quot;&#x27;, tr):
+        a, b, c, d, e, f = map(float, m.group(1).split())
+        out.append(dict(x=e, y=f, w=a, h=d, px_w=int(m.group(2)), px_h=int(m.group(3))))
+    return out
+
+
+def box_fraction(box, size):
+    &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
+    W, H = size
+    return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+</code></pre></div></details>
+  </details>
+  <details class="packs"><summary>The packs behind this figure (17)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.50um.rpk">packs/cylinder/d05.50um.rpk</a></td><td><code>8b903fd4d18996769d2c59f3878c541dfb028e09060b5e94459213b60123d26b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.50um.rpk">packs/cylinder/d04.50um.rpk</a></td><td><code>cdbc8125c9c18309875971bf799e6117abb01f96d36b2a665ef3b194d25e8abc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.50um.rpk">packs/cylinder/d06.50um.rpk</a></td><td><code>990b372548dd71c9826cb63350c1e511f26a79d272e1eceb0fef69350049bcd3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.50um.rpk">packs/cylinder/d07.50um.rpk</a></td><td><code>f3f65e5d0f505b2d0d872fcb6dba59d22dd2fd9f4940dbb7e4f3ef2c97f26dba</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.00um.rpk">packs/cylinder/d08.00um.rpk</a></td><td><code>64bd9979ba78f869ccb57c92ddf3bc293ba5b101b4c13a1982af432f0b4f214b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.50um.rpk">packs/cylinder/d08.50um.rpk</a></td><td><code>01676cbdc7c86d17e07d2f5888fc9264502c8b082a410b0c693ebe1d9dfff7f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.00um.rpk">packs/cylinder/d09.00um.rpk</a></td><td><code>16e477b3e353ab6c2a0ab3aea76768b3b91ee51c1c496750312a174dfa86fb22</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.50um.rpk">packs/cylinder/d09.50um.rpk</a></td><td><code>bb54f2ee16c406dc84af2baa983f92f964aa352fe7a9d6e0aaccee1ba32bf980</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.50um.rpk">packs/cylinder/d03.50um.rpk</a></td><td><code>fa4da681056b1638b01bfc0c4c1a08d9cc292501bbc19e3404a8f6bc8d6bd9ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.50um.rpk">packs/cylinder/d02.50um.rpk</a></td><td><code>7171a6e11050223d71888241fc6f0d9127acee785180e3f437d9af58fab4e362</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.50um.rpk">packs/cylinder/d01.50um.rpk</a></td><td><code>7ce7dcc82a58ae756ac6a67c7f38983b09c916f4290dccc141c006c5b5bd0c90</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr></tbody></table></details>
+</div>
 <div class="ctrl" id="ctrl-fig8">
   <span class="figname">Fig. 8</span>
   <span class="seg" role="group" aria-label="view">
@@ -1720,9 +2316,9 @@ DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quo
 P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
-TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
-          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 300: [10, 18, 21, 27, 29]},
-          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 300: [13, 20, 24, 29, 32]}}
+TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 80: [36, 36, 37, 38, 39], 150: [36, 37, 38, 40, 41], 300: [36, 38, 40, 42, 45]},
+          &quot;theta10&quot;: {60: [21, 30, 33, 35, 37], 80: [19, 28, 31, 35, 36], 150: [13, 23, 26, 31, 33], 300: [10, 18, 21, 27, 29]},
+          &quot;kappa16&quot;: {60: [23, 31, 33, 36, 37], 80: [21, 29, 32, 35, 37], 150: [16, 24, 27, 32, 34], 300: [13, 20, 24, 29, 32]}}
 # b-values printed in Fig. 7&#x27;s legends (s/mm^2), N = 1..5: the anchors for the waveforms
 PRINTED_B = {&quot;perp&quot;: {300: [264565, 51892, 34360, 15577, 15320], 60: [10378, 1954, 1305, 561, 529]},
              &quot;theta10&quot;: {300: [7974, 4678, 4934, 3505, 3745], 60: [2662, 1125, 953, 437, 457]},
