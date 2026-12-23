@@ -35,6 +35,8 @@ header.top p{margin:4px 0;color:#444}
 .audit th{font-weight:600;color:#555;border-top:0}
 .audit td:first-child{white-space:nowrap;width:120px}
 .audit .ok{color:#1f6b2e;font-weight:600}.audit .no{color:#8a5a00;font-weight:600}
+.ctrl details.packs{min-width:0;max-width:100%}.packs p,.packs code,.packs a{overflow-wrap:anywhere}
+.packs table{border-collapse:collapse;width:100%}.packs th,.packs td{text-align:left;padding:3px 12px 3px 0;vertical-align:top}.packs code{font-size:11px}
 @media (max-width:600px){.audit td:first-child{white-space:normal;width:auto}}
 .ctrl details.code{font-size:12.5px;min-width:0;width:100%;box-sizing:border-box}
 .ctrl details.code>summary{font-weight:600;cursor:pointer}
@@ -106,8 +108,8 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig2/replay.py</code> then <code>papers//figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: from the packs to the signals.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2016/figures/fig2/replay.py</code> then <code>papers/drobnjak-2016/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/drobnjak-2016/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: from the packs to the signals.
 
 What it does: for a single PGSE pulse pair (N = 1, delta = 5 ms) at G = 10..300 mT/m and Delta up to 100 ms, it
 reads the simulated restricted signal S_r across the fibre from the lab&#x27;s cylinder packs (a = 2, 4, 6, 8, 10 um), and
@@ -262,7 +264,7 @@ if __name__ == &quot;__main__&quot;:
     checks(raw)
     exact_check(raw)
     scale_check(raw)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig2/figure.py</span><button type="button" data-copy="code-fig2-1">Copy</button></div><pre id="code-fig2-1"><code>&quot;&quot;&quot;Fig. 2, part 2 of 2: arranged as the paper&#x27;s figure.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/drobnjak-2016/figures/fig2/figure.py</span><button type="button" data-copy="code-fig2-1">Copy</button></div><pre id="code-fig2-1"><code>&quot;&quot;&quot;Fig. 2, part 2 of 2: arranged as the paper&#x27;s figure.
 
 What it does: lays out the values of signals.json the way the paper printed Fig. 2. Top: S_r against Delta for five
 gradient strengths, at two diameters the reader picks. Bottom: the derivative maps over G and Delta, on the paper&#x27;s
@@ -355,7 +357,7 @@ def draw(raw):
 if __name__ == &quot;__main__&quot;:
     draw(json.load(open(HERE / &quot;signals.json&quot;)))
 </code></pre></div>
-  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig2-s0">Copy</button></div><pre id="code-fig2-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/drobnjak.py</span><button type="button" data-copy="code-fig2-s0">Copy</button></div><pre id="code-fig2-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
 in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -375,8 +377,8 @@ T2 = float(C[&quot;T2&quot;])
 SLEW = float(C[&quot;slew&quot;])
 P180 = float(C[&quot;p180&quot;])
 TE_EXTRA = float(C[&quot;te_extra&quot;])
-FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
-P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
 TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
@@ -404,7 +406,7 @@ def sequence(N, delta_ms, G_mTm):
 
 
 def pack(a_um):
-    return P.pack_uri(FAMILY, GEOM, a_um)
+    return P.pack_uri(DATASET, GEOM, a_um)
 
 
 def case_orientation(case):
@@ -423,7 +425,9 @@ Sources (each validated in its own repository):
 - analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
   sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
 &quot;&quot;&quot;
+import hashlib
 import os
+import re
 import sys
 import warnings
 from functools import lru_cache
@@ -452,6 +456,7 @@ from dmipy_replay.phantom import Phantom  # noqa: E402
 from dmipy_replay.phantom.grid import Grid  # noqa: E402
 from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
 from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay import hub  # noqa: E402
 from dmipy_replay.replay.so3 import Distribution  # noqa: E402
 
 N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
@@ -478,36 +483,47 @@ def echo_time(seq):
 
 
 # ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
-CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
+SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
 
 
-def pack_uri(family, geometry, diameter_um):
-    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+def pack_uri(dataset, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{dataset}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
 
 
-def _pinned_file(uri):
-    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
-    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
-    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
-    rev = REVISIONS.get(repo[1])
-    if not rev:
-        return None
-    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+def pinned_revision(uri):
+    &quot;&quot;&quot;The Hub commit this pack is read at. Every pack behind a figure is on the Hub, named by dataset, path and commit
+    (PROTOCOL.md section 5); a local file, or a dataset without a full commit hash, is refused.&quot;&quot;&quot;
+    if not str(uri).startswith(&quot;hf://&quot;):
+        raise ValueError(f&quot;{uri}: not on the Hub. A figure reads hf://owner/dataset/path at a pinned commit, never a local file&quot;)
+    parts = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)
+    if len(parts) &lt; 3:
+        raise ValueError(f&quot;{uri}: name the pack as hf://owner/dataset/path&quot;)
+    rev = REVISIONS.get(parts[1])
+    if not re.fullmatch(r&quot;[0-9a-f]{40}&quot;, str(rev or &quot;&quot;)):
+        raise ValueError(f&quot;{uri}: dataset {parts[1]} has no pinned commit (got {rev!r}); a branch or a tag can move&quot;)
+    return rev
 
 
 @lru_cache(maxsize=4)
+def _fetched(uri):
+    &quot;&quot;&quot;(pack, sha256) of ``uri`` at its pinned commit: downloaded once by the reader&#x27;s Hub client and read whole. A copy
+    already in the client&#x27;s cache under that commit is used without asking the Hub, which a private dataset would refuse
+    without a login; such a copy needs a sha256 stated in the paper&#x27;s spec, and is checked against it.&quot;&quot;&quot;
+    rev = pinned_revision(uri)
+    repo, name = &quot;--&quot;.join(uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2]), uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    path = Path(hub.cache_dir()) / f&quot;datasets--{repo}&quot; / rev / name.replace(&quot;/&quot;, &quot;__&quot;)
+    if not (path.is_file() and uri in SHA256):
+        path = hub.fetch(uri, revision=rev)
+    with open(path, &quot;rb&quot;) as f:
+        sha = hashlib.file_digest(f, &quot;sha256&quot;).hexdigest()
+    if uri in SHA256 and sha != SHA256[uri]:
+        raise ValueError(f&quot;{uri}: the file&#x27;s sha256 is {sha}, the paper&#x27;s spec states {SHA256[uri]}&quot;)
+    return dr.ReplayPack.load(str(path)), sha
+
+
 def loaded_pack(uri):
-    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
-    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
-    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
-    pinned = _pinned_file(uri)
-    if pinned is not None and pinned.exists():
-        return dr.ReplayPack.load(str(pinned))
-    pk = dr.ReplayPack.open(uri).load()
-    if pinned is not None and not pinned.exists():
-        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
-    return pk
+    return _fetched(uri)[0]
 
 
 def reader_record():
@@ -532,8 +548,7 @@ def reader_record():
 def pack_meta(uri):
     pk = loaded_pack(uri)
     wp = pk.meta[&quot;walk_params&quot;]
-    pinned = _pinned_file(uri)
-    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+    return dict(uri=uri, revision=pinned_revision(uri), sha256=_fetched(uri)[1], floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
                 n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
                 seed=int(wp[&quot;seed&quot;]), reader=reader_record())
 
@@ -627,13 +642,14 @@ def scheme(seq):
 
 
 def cylinder_gpd(sch, diameter, D, axis):
-    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
-    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
+    the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def cylinder_exact(sch, diameter, D, axis):
     &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
-    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def zeppelin(sch, D_par, D_perp, axis):
@@ -734,6 +750,7 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 </code></pre></div></details>
   </details>
+  <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.00um.rpk">packs/cylinder/d08.00um.rpk</a></td><td><code>64bd9979ba78f869ccb57c92ddf3bc293ba5b101b4c13a1982af432f0b4f214b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d10.00um.rpk">packs/cylinder/d10.00um.rpk</a></td><td><code>228155e2c8aae017baffebf3011ca2d2a33bb1cf65a4a3dc4ee0f1f3677f4e5f</code></td></tr></tbody></table></details>
 </div>
   <div class="sheet"><img src="pages/p-04.jpg" alt="Page 4 of the original article" loading="eager">
   <div class="figbox" id="fig2" style="left:12.1075%;top:9.2533%;width:75.9997%;height:44.5840%"><canvas></canvas></div>
@@ -777,21 +794,19 @@ def box_fraction(box, size):
   tortuosity), the fractions (f = 0.7) and T2 = 70 ms come from the lab's model and relaxation code.</p>
   <p><b>Check against the print:</b> the waveforms' b-values match all 30 legend values to within 0.53%. S*(0) is 0.163 and
   0.168 against the printed 0.165 and 0.168 (N = 1).</p>
-  <p><b></p>
   <p><b>Resolution:</b> each replayed value is a dot with a bar that bounds its one standard error from above. The bar is the
   pack's certified floor scaled by &radic;(1&minus;S<sub>r</sub><sup>2</sup>), carried into S*, and is cautious near S<sub>r</sub> = 1. Neighbouring
   diameters come from packs with independent seeds, so in the rows of differences between diameters the two bars add in
   quadrature. The thin line between dots only guides the eye. A difference counts as resolved only beyond 2&sigma;.</p>
-  <p><b></p>
   <p><b>Not compared:</b> under dispersion (&kappa; = 16) the lab has no validated Gaussian-phase reference for these waveforms
   yet, so those panels have no difference view. At a = 0 under dispersion the reader's composition does not converge
- , so that point is not replayed.</p>
+  within the memory available, so that point is not replayed.</p>
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig7/replay.py</code> then <code>papers//figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: from the packs to the signals.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2016/figures/fig7/replay.py</code> then <code>papers/drobnjak-2016/figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/drobnjak-2016/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: from the packs to the signals.
 
 What it does: for each sequence of the paper&#x27;s Table 1 (G = 300 and 60 mT/m, N = 1..5) and each of the three
 cases (fibre perpendicular to the gradient; tilted by theta = 10 deg; Watson dispersion kappa = 16), it reads the
@@ -947,7 +962,7 @@ if __name__ == &quot;__main__&quot;:
     checks(raw)
     exact_check(raw)
     echo_time_check()
-</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig7/figure.py</span><button type="button" data-copy="code-fig7-1">Copy</button></div><pre id="code-fig7-1"><code>&quot;&quot;&quot;Fig. 7, part 2 of 2: arranged as the paper&#x27;s figure.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/drobnjak-2016/figures/fig7/figure.py</span><button type="button" data-copy="code-fig7-1">Copy</button></div><pre id="code-fig7-1"><code>&quot;&quot;&quot;Fig. 7, part 2 of 2: arranged as the paper&#x27;s figure.
 
 What it does: lays out the values of signals.json the way the paper printed Fig. 7. Three columns (fibre
 perpendicular to the gradient; tilted by theta = 10 deg; Watson dispersion kappa = 16), three rows: S*(a), then the
@@ -1040,7 +1055,7 @@ def P_box():
 if __name__ == &quot;__main__&quot;:
     draw(json.load(open(HERE / &quot;signals.json&quot;)))
 </code></pre></div>
-  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig7-s0">Copy</button></div><pre id="code-fig7-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/drobnjak.py</span><button type="button" data-copy="code-fig7-s0">Copy</button></div><pre id="code-fig7-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
 in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -1060,8 +1075,8 @@ T2 = float(C[&quot;T2&quot;])
 SLEW = float(C[&quot;slew&quot;])
 P180 = float(C[&quot;p180&quot;])
 TE_EXTRA = float(C[&quot;te_extra&quot;])
-FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
-P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
 TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
@@ -1089,7 +1104,7 @@ def sequence(N, delta_ms, G_mTm):
 
 
 def pack(a_um):
-    return P.pack_uri(FAMILY, GEOM, a_um)
+    return P.pack_uri(DATASET, GEOM, a_um)
 
 
 def case_orientation(case):
@@ -1108,7 +1123,9 @@ Sources (each validated in its own repository):
 - analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
   sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
 &quot;&quot;&quot;
+import hashlib
 import os
+import re
 import sys
 import warnings
 from functools import lru_cache
@@ -1137,6 +1154,7 @@ from dmipy_replay.phantom import Phantom  # noqa: E402
 from dmipy_replay.phantom.grid import Grid  # noqa: E402
 from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
 from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay import hub  # noqa: E402
 from dmipy_replay.replay.so3 import Distribution  # noqa: E402
 
 N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
@@ -1163,36 +1181,47 @@ def echo_time(seq):
 
 
 # ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
-CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
+SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
 
 
-def pack_uri(family, geometry, diameter_um):
-    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+def pack_uri(dataset, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{dataset}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
 
 
-def _pinned_file(uri):
-    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
-    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
-    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
-    rev = REVISIONS.get(repo[1])
-    if not rev:
-        return None
-    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+def pinned_revision(uri):
+    &quot;&quot;&quot;The Hub commit this pack is read at. Every pack behind a figure is on the Hub, named by dataset, path and commit
+    (PROTOCOL.md section 5); a local file, or a dataset without a full commit hash, is refused.&quot;&quot;&quot;
+    if not str(uri).startswith(&quot;hf://&quot;):
+        raise ValueError(f&quot;{uri}: not on the Hub. A figure reads hf://owner/dataset/path at a pinned commit, never a local file&quot;)
+    parts = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)
+    if len(parts) &lt; 3:
+        raise ValueError(f&quot;{uri}: name the pack as hf://owner/dataset/path&quot;)
+    rev = REVISIONS.get(parts[1])
+    if not re.fullmatch(r&quot;[0-9a-f]{40}&quot;, str(rev or &quot;&quot;)):
+        raise ValueError(f&quot;{uri}: dataset {parts[1]} has no pinned commit (got {rev!r}); a branch or a tag can move&quot;)
+    return rev
 
 
 @lru_cache(maxsize=4)
+def _fetched(uri):
+    &quot;&quot;&quot;(pack, sha256) of ``uri`` at its pinned commit: downloaded once by the reader&#x27;s Hub client and read whole. A copy
+    already in the client&#x27;s cache under that commit is used without asking the Hub, which a private dataset would refuse
+    without a login; such a copy needs a sha256 stated in the paper&#x27;s spec, and is checked against it.&quot;&quot;&quot;
+    rev = pinned_revision(uri)
+    repo, name = &quot;--&quot;.join(uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2]), uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    path = Path(hub.cache_dir()) / f&quot;datasets--{repo}&quot; / rev / name.replace(&quot;/&quot;, &quot;__&quot;)
+    if not (path.is_file() and uri in SHA256):
+        path = hub.fetch(uri, revision=rev)
+    with open(path, &quot;rb&quot;) as f:
+        sha = hashlib.file_digest(f, &quot;sha256&quot;).hexdigest()
+    if uri in SHA256 and sha != SHA256[uri]:
+        raise ValueError(f&quot;{uri}: the file&#x27;s sha256 is {sha}, the paper&#x27;s spec states {SHA256[uri]}&quot;)
+    return dr.ReplayPack.load(str(path)), sha
+
+
 def loaded_pack(uri):
-    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
-    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
-    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
-    pinned = _pinned_file(uri)
-    if pinned is not None and pinned.exists():
-        return dr.ReplayPack.load(str(pinned))
-    pk = dr.ReplayPack.open(uri).load()
-    if pinned is not None and not pinned.exists():
-        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
-    return pk
+    return _fetched(uri)[0]
 
 
 def reader_record():
@@ -1217,8 +1246,7 @@ def reader_record():
 def pack_meta(uri):
     pk = loaded_pack(uri)
     wp = pk.meta[&quot;walk_params&quot;]
-    pinned = _pinned_file(uri)
-    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+    return dict(uri=uri, revision=pinned_revision(uri), sha256=_fetched(uri)[1], floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
                 n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
                 seed=int(wp[&quot;seed&quot;]), reader=reader_record())
 
@@ -1312,13 +1340,14 @@ def scheme(seq):
 
 
 def cylinder_gpd(sch, diameter, D, axis):
-    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
-    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
+    the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def cylinder_exact(sch, diameter, D, axis):
     &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
-    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def zeppelin(sch, D_par, D_perp, axis):
@@ -1419,6 +1448,7 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 </code></pre></div></details>
   </details>
+  <details class="packs"><summary>The packs behind this figure (20)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.50um.rpk">packs/cylinder/d00.50um.rpk</a></td><td><code>6040f6519797a70107984ab89fbf5a4467483de111936027a745b87ce46d68db</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.00um.rpk">packs/cylinder/d01.00um.rpk</a></td><td><code>5d688468c55fd428ed0134e8fc367b8030437901b9a885bf37f0e8a397e60979</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.50um.rpk">packs/cylinder/d01.50um.rpk</a></td><td><code>7ce7dcc82a58ae756ac6a67c7f38983b09c916f4290dccc141c006c5b5bd0c90</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.50um.rpk">packs/cylinder/d02.50um.rpk</a></td><td><code>7171a6e11050223d71888241fc6f0d9127acee785180e3f437d9af58fab4e362</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.50um.rpk">packs/cylinder/d03.50um.rpk</a></td><td><code>fa4da681056b1638b01bfc0c4c1a08d9cc292501bbc19e3404a8f6bc8d6bd9ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.50um.rpk">packs/cylinder/d04.50um.rpk</a></td><td><code>cdbc8125c9c18309875971bf799e6117abb01f96d36b2a665ef3b194d25e8abc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.50um.rpk">packs/cylinder/d05.50um.rpk</a></td><td><code>8b903fd4d18996769d2c59f3878c541dfb028e09060b5e94459213b60123d26b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.50um.rpk">packs/cylinder/d06.50um.rpk</a></td><td><code>990b372548dd71c9826cb63350c1e511f26a79d272e1eceb0fef69350049bcd3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.50um.rpk">packs/cylinder/d07.50um.rpk</a></td><td><code>f3f65e5d0f505b2d0d872fcb6dba59d22dd2fd9f4940dbb7e4f3ef2c97f26dba</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.00um.rpk">packs/cylinder/d08.00um.rpk</a></td><td><code>64bd9979ba78f869ccb57c92ddf3bc293ba5b101b4c13a1982af432f0b4f214b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.50um.rpk">packs/cylinder/d08.50um.rpk</a></td><td><code>01676cbdc7c86d17e07d2f5888fc9264502c8b082a410b0c693ebe1d9dfff7f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.00um.rpk">packs/cylinder/d09.00um.rpk</a></td><td><code>16e477b3e353ab6c2a0ab3aea76768b3b91ee51c1c496750312a174dfa86fb22</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.50um.rpk">packs/cylinder/d09.50um.rpk</a></td><td><code>bb54f2ee16c406dc84af2baa983f92f964aa352fe7a9d6e0aaccee1ba32bf980</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d10.00um.rpk">packs/cylinder/d10.00um.rpk</a></td><td><code>228155e2c8aae017baffebf3011ca2d2a33bb1cf65a4a3dc4ee0f1f3677f4e5f</code></td></tr></tbody></table></details>
 </div>
   <div class="sheet"><img src="pages/p-09.jpg" alt="Page 9 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:11.0144%;top:9.2533%;width:78.1760%;height:44.2087%"><canvas></canvas></div>
@@ -1453,8 +1483,8 @@ def box_fraction(box, size):
 
   <p>Test build. Not checked by the lab&#x27;s science gate yet.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers//figures/fig8/replay.py</code> then <code>papers//figures/fig8/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers//figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: from the packs to the signals.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2016/figures/fig8/replay.py</code> then <code>papers/drobnjak-2016/figures/fig8/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/drobnjak-2016/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: from the packs to the signals.
 
 What it does: takes the three sequences optimised in Fig. 7 and evaluates each on fibres the sequence was not
 optimised for, reading the simulated restricted signal from the lab&#x27;s cylinder packs (a = 0.5..10 um) and combining
@@ -1612,7 +1642,7 @@ if __name__ == &quot;__main__&quot;:
     add_sigmas(raw)
     checks(raw)
     exact_check(raw)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers//figures/fig8/figure.py</span><button type="button" data-copy="code-fig8-1">Copy</button></div><pre id="code-fig8-1"><code>&quot;&quot;&quot;Fig. 8, part 2 of 2: arranged as the paper&#x27;s figure.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/drobnjak-2016/figures/fig8/figure.py</span><button type="button" data-copy="code-fig8-1">Copy</button></div><pre id="code-fig8-1"><code>&quot;&quot;&quot;Fig. 8, part 2 of 2: arranged as the paper&#x27;s figure.
 
 What it does: lays out the values of signals.json the way the paper printed Fig. 8. One panel per optimised
 sequence, one curve per fibre it is evaluated on (tilts theta = 0, 2, 6, 10 deg; Watson kappa = 16, 8), and for the
@@ -1666,7 +1696,7 @@ def draw(raw):
 if __name__ == &quot;__main__&quot;:
     draw(json.load(open(HERE / &quot;signals.json&quot;)))
 </code></pre></div>
-  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers//figures/drobnjak.py</span><button type="button" data-copy="code-fig8-s0">Copy</button></div><pre id="code-fig8-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
+  <details class="shared"><summary>What this code imports: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/drobnjak.py</span><button type="button" data-copy="code-fig8-s0">Copy</button></div><pre id="code-fig8-s0"><code>&quot;&quot;&quot;What this paper&#x27;s figures share: its conventions (from paper.yaml), its Table 1 sequences and the values printed
 in its legends. Read from the paper; no physics is computed here.&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -1686,8 +1716,8 @@ T2 = float(C[&quot;T2&quot;])
 SLEW = float(C[&quot;slew&quot;])
 P180 = float(C[&quot;p180&quot;])
 TE_EXTRA = float(C[&quot;te_extra&quot;])
-FAMILY, GEOM = C[&quot;sources&quot;][&quot;family&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
-P.REVISIONS[FAMILY] = C[&quot;sources&quot;][&quot;revision&quot;]
+DATASET, GEOM = C[&quot;sources&quot;][&quot;dataset&quot;], C[&quot;sources&quot;][&quot;geometry&quot;]
+P.REVISIONS[DATASET] = C[&quot;sources&quot;][&quot;revision&quot;]
 
 # Table 1: the optimal delta (ms) per case, G (mT/m) and N = 1..5
 TABLE1 = {&quot;perp&quot;: {60: [35, 36, 37, 38, 39], 300: [36, 38, 40, 42, 45]},
@@ -1715,7 +1745,7 @@ def sequence(N, delta_ms, G_mTm):
 
 
 def pack(a_um):
-    return P.pack_uri(FAMILY, GEOM, a_um)
+    return P.pack_uri(DATASET, GEOM, a_um)
 
 
 def case_orientation(case):
@@ -1734,7 +1764,9 @@ Sources (each validated in its own repository):
 - analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
   sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
 &quot;&quot;&quot;
+import hashlib
 import os
+import re
 import sys
 import warnings
 from functools import lru_cache
@@ -1763,6 +1795,7 @@ from dmipy_replay.phantom import Phantom  # noqa: E402
 from dmipy_replay.phantom.grid import Grid  # noqa: E402
 from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
 from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay import hub  # noqa: E402
 from dmipy_replay.replay.so3 import Distribution  # noqa: E402
 
 N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
@@ -1789,36 +1822,47 @@ def echo_time(seq):
 
 
 # ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-REVISIONS = {}   # dataset -&gt; pinned revision (set from the paper&#x27;s spec: conventions.sources.revision)
-CACHE = Path.home() / &quot;.cache&quot; / &quot;dmipy-replay&quot;
+REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
+SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
 
 
-def pack_uri(family, geometry, diameter_um):
-    return f&quot;hf://SubstrateCommons/{family}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+def pack_uri(dataset, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{dataset}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
 
 
-def _pinned_file(uri):
-    &quot;&quot;&quot;Where the reader keeps this pack downloaded at the pinned revision of its dataset (``REVISIONS``):
-    &lt;cache&gt;/datasets--Org--name/&lt;revision&gt;/&lt;path with __&gt;. None when the dataset has no pinned revision.&quot;&quot;&quot;
-    repo, path = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2], uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
-    rev = REVISIONS.get(repo[1])
-    if not rev:
-        return None
-    return CACHE / f&quot;datasets--{repo[0]}--{repo[1]}&quot; / rev / path.replace(&quot;/&quot;, &quot;__&quot;)
+def pinned_revision(uri):
+    &quot;&quot;&quot;The Hub commit this pack is read at. Every pack behind a figure is on the Hub, named by dataset, path and commit
+    (PROTOCOL.md section 5); a local file, or a dataset without a full commit hash, is refused.&quot;&quot;&quot;
+    if not str(uri).startswith(&quot;hf://&quot;):
+        raise ValueError(f&quot;{uri}: not on the Hub. A figure reads hf://owner/dataset/path at a pinned commit, never a local file&quot;)
+    parts = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)
+    if len(parts) &lt; 3:
+        raise ValueError(f&quot;{uri}: name the pack as hf://owner/dataset/path&quot;)
+    rev = REVISIONS.get(parts[1])
+    if not re.fullmatch(r&quot;[0-9a-f]{40}&quot;, str(rev or &quot;&quot;)):
+        raise ValueError(f&quot;{uri}: dataset {parts[1]} has no pinned commit (got {rev!r}); a branch or a tag can move&quot;)
+    return rev
 
 
 @lru_cache(maxsize=4)
+def _fetched(uri):
+    &quot;&quot;&quot;(pack, sha256) of ``uri`` at its pinned commit: downloaded once by the reader&#x27;s Hub client and read whole. A copy
+    already in the client&#x27;s cache under that commit is used without asking the Hub, which a private dataset would refuse
+    without a login; such a copy needs a sha256 stated in the paper&#x27;s spec, and is checked against it.&quot;&quot;&quot;
+    rev = pinned_revision(uri)
+    repo, name = &quot;--&quot;.join(uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2]), uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    path = Path(hub.cache_dir()) / f&quot;datasets--{repo}&quot; / rev / name.replace(&quot;/&quot;, &quot;__&quot;)
+    if not (path.is_file() and uri in SHA256):
+        path = hub.fetch(uri, revision=rev)
+    with open(path, &quot;rb&quot;) as f:
+        sha = hashlib.file_digest(f, &quot;sha256&quot;).hexdigest()
+    if uri in SHA256 and sha != SHA256[uri]:
+        raise ValueError(f&quot;{uri}: the file&#x27;s sha256 is {sha}, the paper&#x27;s spec states {SHA256[uri]}&quot;)
+    return dr.ReplayPack.load(str(path)), sha
+
+
 def loaded_pack(uri):
-    &quot;&quot;&quot;The pack, read whole (the remote view with a diffusivity view fails in dmipy_replay 0.2.0; reported). With a
-    pinned dataset revision, the pack must be the one at that revision: it is read from the reader&#x27;s cache, or
-    downloaded and then required to have landed under that revision (else the dataset has moved and we stop).&quot;&quot;&quot;
-    pinned = _pinned_file(uri)
-    if pinned is not None and pinned.exists():
-        return dr.ReplayPack.load(str(pinned))
-    pk = dr.ReplayPack.open(uri).load()
-    if pinned is not None and not pinned.exists():
-        raise RuntimeError(f&quot;{uri}: the Hub&#x27;s current revision is not the pinned {pinned.parent.name}; re-pin deliberately&quot;)
-    return pk
+    return _fetched(uri)[0]
 
 
 def reader_record():
@@ -1843,8 +1887,7 @@ def reader_record():
 def pack_meta(uri):
     pk = loaded_pack(uri)
     wp = pk.meta[&quot;walk_params&quot;]
-    pinned = _pinned_file(uri)
-    return dict(uri=uri, revision=pinned.parent.name if pinned is not None else &quot;&quot;, floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+    return dict(uri=uri, revision=pinned_revision(uri), sha256=_fetched(uri)[1], floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
                 n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
                 seed=int(wp[&quot;seed&quot;]), reader=reader_record())
 
@@ -1938,13 +1981,14 @@ def scheme(seq):
 
 
 def cylinder_gpd(sch, diameter, D, axis):
-    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis.&quot;&quot;&quot;
-    return np.asarray(C4CylinderGaussianPhaseApproximation()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
+    the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def cylinder_exact(sch, diameter, D, axis):
     &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
-    return np.asarray(C5CylinderMatrixMethod()(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def zeppelin(sch, D_par, D_perp, axis):
@@ -2045,6 +2089,7 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 </code></pre></div></details>
   </details>
+  <details class="packs"><summary>The packs behind this figure (20)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.50um.rpk">packs/cylinder/d00.50um.rpk</a></td><td><code>6040f6519797a70107984ab89fbf5a4467483de111936027a745b87ce46d68db</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.00um.rpk">packs/cylinder/d01.00um.rpk</a></td><td><code>5d688468c55fd428ed0134e8fc367b8030437901b9a885bf37f0e8a397e60979</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.50um.rpk">packs/cylinder/d01.50um.rpk</a></td><td><code>7ce7dcc82a58ae756ac6a67c7f38983b09c916f4290dccc141c006c5b5bd0c90</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.50um.rpk">packs/cylinder/d02.50um.rpk</a></td><td><code>7171a6e11050223d71888241fc6f0d9127acee785180e3f437d9af58fab4e362</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.50um.rpk">packs/cylinder/d03.50um.rpk</a></td><td><code>fa4da681056b1638b01bfc0c4c1a08d9cc292501bbc19e3404a8f6bc8d6bd9ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.50um.rpk">packs/cylinder/d04.50um.rpk</a></td><td><code>cdbc8125c9c18309875971bf799e6117abb01f96d36b2a665ef3b194d25e8abc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.50um.rpk">packs/cylinder/d05.50um.rpk</a></td><td><code>8b903fd4d18996769d2c59f3878c541dfb028e09060b5e94459213b60123d26b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.50um.rpk">packs/cylinder/d06.50um.rpk</a></td><td><code>990b372548dd71c9826cb63350c1e511f26a79d272e1eceb0fef69350049bcd3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.50um.rpk">packs/cylinder/d07.50um.rpk</a></td><td><code>f3f65e5d0f505b2d0d872fcb6dba59d22dd2fd9f4940dbb7e4f3ef2c97f26dba</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.00um.rpk">packs/cylinder/d08.00um.rpk</a></td><td><code>64bd9979ba78f869ccb57c92ddf3bc293ba5b101b4c13a1982af432f0b4f214b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d08.50um.rpk">packs/cylinder/d08.50um.rpk</a></td><td><code>01676cbdc7c86d17e07d2f5888fc9264502c8b082a410b0c693ebe1d9dfff7f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.00um.rpk">packs/cylinder/d09.00um.rpk</a></td><td><code>16e477b3e353ab6c2a0ab3aea76768b3b91ee51c1c496750312a174dfa86fb22</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d09.50um.rpk">packs/cylinder/d09.50um.rpk</a></td><td><code>bb54f2ee16c406dc84af2baa983f92f964aa352fe7a9d6e0aaccee1ba32bf980</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d10.00um.rpk">packs/cylinder/d10.00um.rpk</a></td><td><code>228155e2c8aae017baffebf3011ca2d2a33bb1cf65a4a3dc4ee0f1f3677f4e5f</code></td></tr></tbody></table></details>
 </div>
   <div class="sheet"><img src="pages/p-10.jpg" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig8" style="left:11.0144%;top:72.2476%;width:78.1760%;height:15.8226%"><canvas></canvas></div>
