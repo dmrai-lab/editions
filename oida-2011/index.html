@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replayed edition: Acquisition Parameters for Diffusion Tensor Imaging to Emphasize Fractional Anisotropy: Phantom Study</title>
+<style>
+:root{--ink:#1d1d1b;--paper:#fff;--bg:#e9e7e2;--accent:#8a1c1c}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header.top{max-width:900px;margin:0 auto;padding:18px 12px 4px}
+header.top h1{font-size:18px;margin:0 0 4px}
+header.top p{margin:4px 0;color:#444}
+.page{max-width:900px;margin:18px auto 28px;padding:0 12px}
+.banner{background:#1d1d1b;color:#f3f1ec;font-size:12px;padding:7px 10px;border-radius:3px 3px 0 0}
+.banner a{color:#f3f1ec}
+.sheet{position:relative;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);line-height:0}
+.sheet img{width:100%;height:auto;display:block}
+.figbox{position:absolute;background:#fff}
+.figbox canvas{width:100%;height:100%;display:block;box-shadow:0 0 0 2px #fff}
+.figbox.orig{background:transparent}.figbox.orig canvas{visibility:hidden}
+.ctrl{background:#f7f5f0;border:1px solid #cfcac0;border-top:0;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px}
+.ctrl .figname{font-weight:700}
+.seg button{font:inherit;border:1px solid #9a948a;background:#fff;padding:2px 9px;cursor:pointer;margin-right:-1px}
+.seg button:first-child{border-radius:3px 0 0 3px}.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button.on{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+.cert{background:#fbe9d0;border:1px solid #d9a35a;color:#6b3d00;padding:1px 7px;border-radius:9px;font-size:12px}
+.ctrl details{flex-basis:100%;font-size:12.5px;color:#333}.ctrl details p{margin:4px 0}
+.ctrl select{font:inherit}
+.ctrl .note{font-size:12px;color:#555}
+.audit{max-width:876px;margin:8px auto 0;padding:14px 16px 12px;background:#fff;border-left:4px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.audit h2{font-size:17px;margin:0 0 6px}
+.audit .lede{margin:0 0 8px;color:#444}
+.audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
+.audit a{color:var(--accent)}
+.audit table{border-collapse:collapse;width:100%;font-size:13px}
+.audit th,.audit td{text-align:left;padding:4px 8px 4px 0;border-top:1px solid #e3e0da;vertical-align:top}
+.audit th{font-weight:600;color:#555;border-top:0}
+.audit td:first-child{white-space:nowrap;width:120px}
+.audit .ok{color:#1f6b2e;font-weight:600}.audit .no{color:#8a5a00;font-weight:600}
+.player input[type=range]{flex:1 1 160px;min-width:120px}.player .play{font:inherit;font-weight:600;border:1px solid #1d1d1b;background:#1d1d1b;color:#fff;border-radius:3px;padding:3px 14px;cursor:pointer}
+.player .clock{min-width:92px}.player details.stage{width:100%;max-width:100%}.player .stage canvas{display:block;width:100%;margin-top:8px}
+.ctrl details.packs{min-width:0;max-width:100%}.packs p,.packs code,.packs a{overflow-wrap:anywhere}
+.ctrl details.tab{min-width:0;max-width:100%}.scroll{overflow-x:auto}.replayed{border-collapse:collapse;font-size:12px;white-space:nowrap}.replayed th,.replayed td{border:1px solid #ddd6ca;padding:3px 7px;text-align:center}
+.replayed .case{text-align:left;background:#efece5}.replayed .n{color:#777}
+.packs table{border-collapse:collapse;width:100%}.packs th,.packs td{text-align:left;padding:3px 12px 3px 0;vertical-align:top}.packs code{font-size:11px}
+@media (max-width:600px){.audit td:first-child{white-space:normal;width:auto}}
+.ctrl details.code{font-size:12.5px;min-width:0;width:100%;box-sizing:border-box}
+.ctrl details.code>summary{font-weight:600;cursor:pointer}
+.code .run{margin:6px 0;color:#444}.code .run code{background:#efede8;padding:1px 4px;border-radius:3px}
+.codefile{margin:8px 0;min-width:0;max-width:100%}
+.codehead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#f0ede6;border:1px solid #cfcac0;border-bottom:0;padding:5px 8px;border-radius:3px 3px 0 0}
+.codehead .step{background:var(--accent);color:#fff;border-radius:50%;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.codehead .what{font-weight:600}.codehead .path{font:11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#555}
+.codehead button{margin-left:auto;font:inherit;font-size:12px;border:1px solid #9a948a;background:#fff;border-radius:3px;padding:2px 10px;cursor:pointer}
+.codehead button.done{background:#1f6b2e;color:#fff;border-color:#1f6b2e}
+.codefile pre{margin:0;max-height:440px;overflow:auto;width:100%;box-sizing:border-box;background:#1d1d1b;color:#f3f1ec;padding:10px 12px;border-radius:0 0 3px 3px;
+  font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;white-space:pre}
+.code details.shared{margin-top:6px}.code details.shared>summary{cursor:pointer;color:#555}
+</style></head><body>
+<header class="top">
+<h1>Replayed edition: Acquisition Parameters for Diffusion Tensor Imaging to Emphasize Fractional Anisotropy: Phantom Study</h1>
+<p>The article is not openly licensed, so nothing of it is shown here: these are our own figures, and each says where its settings come from. Read it <a href="https://doi.org/10.2463/mrms.10.121">at the publisher</a>, and lay the two side by side.</p>
+</header>
+<section class="audit" aria-labelledby="audit-h">
+<h2 id="audit-h">What this replay shows</h2>
+<p class="lede">Two scans of one b-value can show the same nerve fibre as sharply directed or as blurred: what counts is the timing. In 2011 the authors showed it with simulated water in capillaries, and with real glass in a scanner. Here the simulation runs again, on random walks, with an exact solution beside it. The narrow capillaries agree with the article; the wide ones come out higher.</p>
+<ol class="finds"></ol>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The pulsed gradient spin echo.</td></tr><tr><td>Fig. 2</td><td>The stimulated echo.</td></tr><tr><td>Fig. 3</td><td>Drawing of the cylinder.</td></tr><tr><td>Fig. 4</td><td>Photographs of the glass.</td></tr><tr><td><a href="#page-1">Fig. 5</a></td><td><span class="no">Replayed; differs from print.</span> A and C walked at every point, B exact only. At 20 to 100 um the printed curves lie lower.</td></tr><tr><td>Fig. 6</td><td>Measured in the scanner.</td></tr><tr><td>Fig. 7</td><td>Measured in the scanner, beside the curves of Fig. 5C.</td></tr></tbody></table>
+</section>
+
+<section class="page" id="page-1">
+  <div class="banner"><b>Our own figures, by dmrai-lab.</b> Calculated from the settings stated in: Oida T, Nagahara S, Kobayashi T. Magn Reson Med Sci 2011;10(2):121-128, <a href='https://doi.org/10.2463/mrms.10.121'>doi:10.2463/mrms.10.121</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
+<div class="ctrl" id="ctrl-fig5">
+  <span class="figname">Fig. 5</span>
+  <span class="seg" role="group" aria-label="view">
+    <button data-v="replay" class="on">Replayed</button><button data-v="diff">Difference</button>
+  </span>
+  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="note">Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm².</span>
+  <details><summary>How this figure was replayed</summary>
+  <p><b>What you see:</b> water in glass capillaries of five widths, measured with five pulse pairs of one b-value. A small q means short pulses far apart. Across the capillary (A) the walls hold the water back; along it (B) it moves nearly freely. From six directions follows the anisotropy (C): one means that the water moves in one direction only.</p>
+  <p><b>What to look for:</b> at one and the same b-value the 20 &micro;m capillary looks almost perfectly directed or much less so, only by the timing.</p>
+  <p><b>The walks:</b> the narrow capillaries are the lab's stored cylinders, seen larger. Those of 50 and 100 &micro;m are two walks made for this article. Along the capillary the signal is exact, that of two plates 2 mm apart.</p>
+  <p><b>Beside the print:</b> at 6 and 10 &micro;m and along the capillary the values agree. At 20, 50 and 100 &micro;m the printed curves lie lower than ours, by up to 0.09 in the signal (50 &micro;m, q = 10); we have not found out why.</p>
+  <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.0079, and never more than 2.0 standard errors.</p>
+
+  <p>Checked against an exact solution.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/oida-2011/figures/fig5/replay.py</code> then <code>papers/oida-2011/figures/fig5/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/oida-2011/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the signal across (A) and along (B) capillaries of five widths, and the anisotropy of the tensor of six directions (C), against q at one b-value. A and C walked, beside exact; B exact.
+    PYTHONPATH=tools python papers/oida-2011/figures/fig5/replay.py
+&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import capillary as M  # noqa: E402
+
+if __name__ == &quot;__main__&quot;:
+    half = M.G / np.sqrt(2)
+    out = dict(code=M.P.made_with(), packs=[M.P.pack_meta(M.address(d)) for d in (6, 10, 20, 50, 100)], q=list(M.TABLE), along=[round(M.exact(&quot;plane&quot;, M.LENGTH, q, M.G), 6) for q in M.TABLE], widths={})
+    for d in (6, 10, 20, 50, 100):
+        r = {n: dict(walked=[], error=[], exact=[]) for n in (&quot;across&quot;, &quot;anisotropy&quot;)}
+        for q in M.TABLE:
+            a, s, along = M.spins(d, q, M.G), M.spins(d, q, half), M.exact(&quot;plane&quot;, M.LENGTH, q, half)
+            for name, (v, e), x in ((&quot;across&quot;, M.left_out(lambda m: m, a), M.exact(&quot;cylinder&quot;, d * 1e-6, q, M.G)),
+                                    (&quot;anisotropy&quot;, M.left_out(lambda m, n: M.anisotropy(m, n, along), a, s), M.anisotropy(M.exact(&quot;cylinder&quot;, d * 1e-6, q, M.G), M.exact(&quot;cylinder&quot;, d * 1e-6, q, half), along))):
+                r[name][&quot;walked&quot;].append(round(float(v), 6)), r[name][&quot;error&quot;].append(round(float(e), 6)), r[name][&quot;exact&quot;].append(round(float(x), 6))
+        out[&quot;widths&quot;][d] = r
+        print(d, &quot;um |&quot;, &quot; | &quot;.join(f&quot;{n}: farthest %.4f, in errors %.1f&quot; % (max(abs(a - b) for a, b in zip(r[n][&quot;walked&quot;], r[n][&quot;exact&quot;])), max(abs(a - b) / max(c, 1e-6) for a, b, c in zip(r[n][&quot;walked&quot;], r[n][&quot;exact&quot;], r[n][&quot;error&quot;]))) for n in (&quot;across&quot;, &quot;anisotropy&quot;)), flush=True)
+    json.dump(out, open(HERE / &quot;signals.json&quot;, &quot;w&quot;), indent=0)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/oida-2011/figures/fig5/figure.py</span><button type="button" data-copy="code-fig5-1">Copy</button></div><pre id="code-fig5-1"><code>&quot;&quot;&quot;Fig. 5, part 2 of 2. Nothing is computed here.
+    PYTHONPATH=tools python papers/oida-2011/figures/fig5/figure.py
+&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / &quot;tools&quot;))
+from replay_tools.pages import write_figure  # noqa: E402
+
+INK = {&quot;6&quot;: &quot;#1d1d1b&quot;, &quot;10&quot;: &quot;#7a4fa3&quot;, &quot;20&quot;: &quot;#1f5fbf&quot;, &quot;50&quot;: &quot;#2e8b57&quot;, &quot;100&quot;: &quot;#c4302b&quot;}
+
+
+def main():
+    raw = json.load(open(HERE / &quot;signals.json&quot;))
+    q, panels = raw[&quot;q&quot;], []
+    for x0, key, title, label in ((100, &quot;across&quot;, &quot;A: gradient across the capillary&quot;, &quot;signal&quot;), (1130, &quot;anisotropy&quot;, &quot;C: anisotropy of six directions&quot;, &quot;fractional anisotropy&quot;)):
+        s = [dict(label=&quot;&quot;, color=ink, dash=[], hollow=False, replay=dict(y=raw[&quot;widths&quot;][d][key][&quot;walked&quot;], sig=raw[&quot;widths&quot;][d][key][&quot;error&quot;]),
+                  diff=dict(y=[round(a - b, 6) for a, b in zip(raw[&quot;widths&quot;][d][key][&quot;walked&quot;], raw[&quot;widths&quot;][d][key][&quot;exact&quot;])], sig=raw[&quot;widths&quot;][d][key][&quot;error&quot;])) for d, ink in INK.items()]
+        p = dict(type=&quot;curves&quot;, rect=[x0, x0 + 400, 50, 470], xs=q, series=s, x=dict(lo=5, hi=35, step=5, label=&quot;q (1/mm)&quot;), y=dict(lo=0, hi=1.1, step=.2, label=label, diff_label=&quot;walked − exact&quot;), ylabel_dx=62, title=title)
+        panels.append(p)
+    none = [0.0] * len(q)
+    names = [dict(label=f&quot;{d} μm across&quot;, color=ink, dash=[], hollow=False, replay=dict(y=[None] * len(q), sig=none), diff=dict(y=[None] * len(q), sig=none)) for d, ink in INK.items()]
+    along = dict(label=&quot;all widths, along&quot;, color=&quot;#1d1d1b&quot;, dash=[], hollow=False, exact=True, replay=dict(y=raw[&quot;along&quot;], sig=none), diff=dict(y=[None] * len(q), sig=none))
+    panels.insert(1, dict(type=&quot;curves&quot;, rect=[615, 1015, 50, 470], xs=q, series=[*names, along], legend=dict(x=720, y=110, w=230, row=32, cols=1, font=20, border=False), x=dict(lo=5, hi=35, step=5, label=&quot;q (1/mm)&quot;), y=dict(lo=0, hi=1.1, step=.2, label=&quot;&quot;), title=&quot;B: gradient along it, exact&quot;, diff_note=&quot;exact, not walked&quot;))
+    write_figure(HERE, &quot;fig5&quot;, [1580, 560], panels, dict(tick=19, label=22, ylabel=22, title=20, inside=18, dot=5.5), &quot;Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm².&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div>
+  <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
+  </details>
+  <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>35df0930e9731e0e535b16f3cfc356f466bc0829</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d05.70um.rpk">packs/cylinder/d05.70um.rpk</a></td><td><code>567bf47626c5278496a356c259d186306331fa3cee6102d36d1e25b8154fafb6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d11.50um.rpk">packs/cylinder/d11.50um.rpk</a></td><td><code>00203f1ab9a95b347843f275b0a9e11afd1c5cdd650b21fd6eca4924bbfbba68</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>f7fec1d331fee4a7af847b96bd7c601f59be5f54d947f17ed74eae8af56ae388</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>5b393123996673107b2d8c446bb3d0a90bf7eae23666068a89837ff08d99f158</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/ddfd23b43167c9ce82fdad4ba4568bbe64c1be62">dmipy-fit <code>ddfd23b4</code></a>; <a href="https://github.com/dmrai-lab/dmipy-sim/tree/ce0a2ca5dad9022d4c45b5c5a3a1c96f43a44048">dmipy-sim <code>ce0a2ca5</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45 git+https://github.com/dmrai-lab/dmipy-fit@ddfd23b43167c9ce82fdad4ba4568bbe64c1be62 git+https://github.com/dmrai-lab/dmipy-sim@ce0a2ca5dad9022d4c45b5c5a3a1c96f43a44048</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+</div>
+  <div class="sheet" style="aspect-ratio:1580/560">
+  <div class="figbox" id="fig5" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
+  </div>
+</section>
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/oida-2011/figures/capillary.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Water in glass capillaries, by the settings of Oida et al. 2011: 6 to 100 um wide, 2 mm long, 2.27 um2/ms, one pair of square pulses of 42.73 mT/m with the five timings of its Table (b 1000 s/mm2).
+Across the capillary the water is walked: narrow ones are stored cylinders seen larger, 50 and 100 um are walks ordered for this article. Along it the signal is that of two plates 2 mm apart, exact.
+&quot;&quot;&quot;
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402  (the pinned code first)
+from dmipy_analytic.restricted.matrix_method import MatrixPore  # noqa: E402
+from dmipy_replay.replay import position_integrals as stretches  # noqa: E402
+from dmipy_replay.sequences import from_waveform  # noqa: E402
+
+DATASET = &quot;canonical-pores&quot;
+P.REVISIONS[DATASET] = &quot;35df0930e9731e0e535b16f3cfc356f466bc0829&quot;
+P.WHOLE_PACK_ONLY.add(DATASET)
+# two walks ordered for this article, each stored as positions summed over its pulses: um wide -&gt; pack. They answer these pulses only
+ORDERED = {50: &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk&quot;,
+           100: &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk&quot;}
+P.SHA256.update({ORDERED[50]: &quot;f7fec1d331fee4a7af847b96bd7c601f59be5f54d947f17ed74eae8af56ae388&quot;, ORDERED[100]: &quot;5b393123996673107b2d8c446bb3d0a90bf7eae23666068a89837ff08d99f158&quot;})
+D, G, STEP, LENGTH = 2.27e-9, 42.73e-3, 1e-5, 2e-3                           # m^2/s, T/m, s, m
+TABLE = {10: (5.49, 255.14), 15: (8.24, 115.67), 20: (10.99, 67.00), 25: (13.74, 45.11), 30: (16.48, 33.64)}   # q in 1/mm: length and separation of the pulses, ms
+STORED = {6: 3.4, 10: 5.7, 20: 11.5}                                        # um: the stored cylinder that is seen as wide as this and lasts 261 ms
+SIX = np.array([(1, 1, 0), (-1, 1, 0), (1, 0, 1), (1, 0, -1), (0, 1, 1), (0, -1, 1)]) / np.sqrt(2)
+PARTS = 20
+
+
+def address(d):
+    return ORDERED[d] if d in ORDERED else P.pack_uri(DATASET, &quot;cylinder&quot;, STORED[d])
+
+
+def pulses(q, g):
+    dl, apart = TABLE[q]
+    n1, n2 = round(dl * 1e-3 / STEP), round(apart * 1e-3 / STEP)
+    w = np.zeros(n1 + n2)
+    w[:n1], w[n2:] = g, -g
+    return w
+
+
+@lru_cache(maxsize=None)
+def exact(shape, size, q, g):
+    &quot;&quot;&quot;Between two plates (along) or in a cylinder (across), for strength g.&quot;&quot;&quot;
+    modes = 420 if shape == &quot;plane&quot; else (14, 10)
+    return float(np.real(MatrixPore(shape, size, D, n_modes=modes).signal(pulses(q, g), STEP)))
+
+
+def spins(d, q, g):
+    &quot;&quot;&quot;The signal of every spin across the capillary for strength g; all weigh the same.&quot;&quot;&quot;
+    dl, apart = TABLE[q]
+    if d in ORDERED:
+        wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round((apart + dl) / 1e3, 8), intervals_s=[[0.0, round(dl / 1e3, 8)], [round(apart / 1e3, 8), round((apart + dl) / 1e3, 8)]], gradients_t_per_m=[[g, 0., 0.], [-g, 0., 0.]])
+        return np.real(stretches.walker_signals(P.loaded_pack(ORDERED[d]), wave, orientation=None, compartment=None)[2]).ravel()
+    w = np.append(pulses(q, g), 0.)[None, :, None] * np.array([1., 0, 0])
+    weight, _, E = P.view(address(d), D, d / STORED[d]).walker_signals(from_waveform(w, STEP, np.array([[0., 0, 1.]])), tol=None)
+    if not np.allclose(weight, np.ravel(weight)[0]):
+        raise ValueError(&quot;the spins do not weigh the same&quot;)
+    return np.real(np.asarray(E)).ravel()
+
+
+def anisotropy(across, slanted, along):
+    &quot;&quot;&quot;Of the tensor fitted to the article&#x27;s six directions: two lie across the capillary, four at 45 degrees (signal across times signal along, each at G / sqrt 2).&quot;&quot;&quot;
+    s = np.array([across, across] + [slanted * along] * 4)
+    H = np.array([[x * x, y * y, z * z, 2 * x * y, 2 * x * z, 2 * y * z] for x, y, z in SIX])
+    t = np.linalg.solve(H, -np.log(s))
+    v = np.linalg.eigvalsh(np.array([[t[0], t[3], t[4]], [t[3], t[1], t[5]], [t[4], t[5], t[2]]]))
+    return float(np.sqrt(1.5 * ((v - v.mean())**2).sum() / (v**2).sum()))
+
+
+def left_out(f, *samples):
+    &quot;&quot;&quot;(value, standard error) of f of the means, the error by leaving out a twentieth of the spins at a time.&quot;&quot;&quot;
+    part = np.arange(len(samples[0])) % PARTS
+    v = np.array([f(*(s[part != i].mean() for s in samples)) for i in range(PARTS)])
+    return f(*(s.mean() for s in samples)), float(np.sqrt((PARTS - 1) * ((v - v.mean())**2).mean()))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+which validated function computes which quantity, with which arguments. No formula of physics is written here.
+
+Sources (each validated in its own repository):
+- waveforms and b: dmipy_replay.sequences (``ogse`` with ``shape=&quot;trapezoid&quot;`` is Drobnjak et al. 2016&#x27;s train;
+  one lobe is a PGSE lobe), ``ScannerSequence.b()``;
+- Monte Carlo signal: dmipy_replay replay packs, read with ``ReplayPack.replay``; diffusivity and size through the
+  packs&#x27; similarity views ``at_diffusivity`` and ``at_length_scale``; Watson dispersion through
+  ``replay.so3.Distribution.watson``;
+- tissue assembly (compartment fractions, T2, orientation fields): dmipy_replay.phantom.Phantom;
+- analytic references: dmipy_fit&#x27;s C4 (Gaussian phase) and C5 (matrix method) cylinders and G2 zeppelin on the
+  sequence&#x27;s own waveform (``AcquisitionScheme(seq)``); T2 decay from dmipy_analytic.relaxation.
+&quot;&quot;&quot;
+import hashlib
+import inspect
+import os
+import re
+import sys
+import warnings
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+# The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
+# no one&#x27;s Hub credentials are read.
+os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
+from replay_tools import code as _code  # noqa: E402
+
+if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
+    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
+
+import dmipy_replay as dr  # noqa: E402
+from dmipy_analytic import relaxation  # noqa: E402
+from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
+from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
+from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
+from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
+from dmipy_replay.phantom import Phantom  # noqa: E402
+from dmipy_replay.phantom.grid import Grid  # noqa: E402
+from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
+from dmipy_replay.phantom.substrates import PackSubstrate  # noqa: E402
+from dmipy_replay.replay import hub  # noqa: E402
+from dmipy_replay.replay.fod import FOD  # noqa: E402
+from dmipy_replay.replay.so3 import Distribution  # noqa: E402
+
+N_T = 4000  # waveform samples per sequence: b converges to 0.1% of its limit by here
+
+
+# ── sequences ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def trapezoid_ogse(directions, N, delta, Delta, G, *, slew=200.0, TE=None, n_t=N_T):
+    &quot;&quot;&quot;Drobnjak et al.&#x27;s trapezoidal OGSE: per block N alternating lobes filling ``delta`` (ramps included); N = 1 is
+    a PGSE lobe. ``Delta`` is block start to block start. Arrays broadcast over measurements.&quot;&quot;&quot;
+    directions = np.atleast_2d(directions)
+    n = len(directions)
+    delta, Delta, G, N = (np.broadcast_to(np.asarray(v, float), (n,)) for v in (delta, Delta, G, N))
+    return dr.ogse(directions, N / (2 * delta), delta, shape=&quot;trapezoid&quot;, Delta=Delta, gradient_strengths=G,
+                   slew_rate=slew, TE=TE, n_t=n_t)
+
+
+def b_value(seq):
+    &quot;&quot;&quot;b (s/m^2) per measurement, the package&#x27;s one b integral.&quot;&quot;&quot;
+    return np.asarray(seq.b(), float)
+
+
+def echo_time(seq):
+    return float(np.max(seq.encoding.TE))
+
+
+# ── packs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
+WHOLE_PACK_ONLY = set()   # datasets whose files state their accuracy for the whole pack and not per voxel; today&#x27;s reader opens those only when told so, and the page says it
+SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
+
+
+def pack_uri(dataset, geometry, diameter_um):
+    return f&quot;hf://SubstrateCommons/{dataset}/packs/{geometry}/d{diameter_um:05.2f}um.rpk&quot;
+
+
+def pinned_revision(uri):
+    &quot;&quot;&quot;The Hub commit this pack is read at. Every pack behind a figure is on the Hub, named by dataset, path and commit
+    (PROTOCOL.md section 5); a local file, or a dataset without a full commit hash, is refused.&quot;&quot;&quot;
+    if not str(uri).startswith(&quot;hf://&quot;):
+        raise ValueError(f&quot;{uri}: not on the Hub. A figure reads hf://owner/dataset/path at a pinned commit, never a local file&quot;)
+    parts = uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)
+    if len(parts) &lt; 3:
+        raise ValueError(f&quot;{uri}: name the pack as hf://owner/dataset/path&quot;)
+    rev = REVISIONS.get(parts[1])
+    if not re.fullmatch(r&quot;[0-9a-f]{40}&quot;, str(rev or &quot;&quot;)):
+        raise ValueError(f&quot;{uri}: dataset {parts[1]} has no pinned commit (got {rev!r}); a branch or a tag can move&quot;)
+    return rev
+
+
+@lru_cache(maxsize=4)
+def _fetched(uri):
+    &quot;&quot;&quot;(pack, sha256) of ``uri`` at its pinned commit: downloaded once by the reader&#x27;s Hub client and read whole. A copy
+    already in the client&#x27;s cache under that commit is used without asking the Hub, which a private dataset would refuse
+    without a login; such a copy needs a sha256 stated in the paper&#x27;s spec, and is checked against it.&quot;&quot;&quot;
+    rev = pinned_revision(uri)
+    repo, name = &quot;--&quot;.join(uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[:2]), uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[2]
+    path = Path(hub.cache_dir()) / f&quot;datasets--{repo}&quot; / rev / name.replace(&quot;/&quot;, &quot;__&quot;)
+    if not (path.is_file() and uri in SHA256):
+        path = hub.fetch(uri, revision=rev)
+    with open(path, &quot;rb&quot;) as f:
+        sha = hashlib.file_digest(f, &quot;sha256&quot;).hexdigest()
+    if uri in SHA256 and sha != SHA256[uri]:
+        raise ValueError(f&quot;{uri}: the file&#x27;s sha256 is {sha}, the paper&#x27;s spec states {SHA256[uri]}&quot;)
+    told = {}
+    if uri[len(&quot;hf://&quot;):].split(&quot;/&quot;, 2)[1] in WHOLE_PACK_ONLY and &quot;allow_uncertified&quot; in inspect.signature(dr.ReplayPack.load).parameters:
+        told = dict(allow_uncertified=True)
+    return dr.ReplayPack.load(str(path), **told), sha
+
+
+def loaded_pack(uri):
+    return _fetched(uri)[0]
+
+
+def reader_record():
+    &quot;&quot;&quot;Which pack reader and waveform code made these values: dmipy_replay&#x27;s version, where it was imported from and,
+    for a git checkout, its commit. Stored with every figure&#x27;s signals, so a later run can tell what changed.&quot;&quot;&quot;
+    import subprocess
+    where = Path(dr.__file__).resolve().parent
+    git = lambda *a: subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    top = git(&quot;rev-parse&quot;, &quot;--show-toplevel&quot;)   # a checkout of dmipy-replay itself, not a repo that holds an install
+    checkout = bool(top) and Path(top) == where.parent
+    commit = git(&quot;rev-parse&quot;, &quot;--short&quot;, &quot;HEAD&quot;) if checkout else &quot;&quot;
+    every = _code.record()                   # all the lab&#x27;s packages in use, each with its commit
+    mine = every[&quot;dmipy_replay&quot;]
+    rec = dict(dmipy_replay=mine[&quot;version&quot;] or getattr(dr, &quot;__version__&quot;, &quot;&quot;), path=str(where), commit=commit or mine[&quot;commit&quot;],
+               source=&quot;checkout&quot; if checkout else mine[&quot;source&quot;], code={k: {a: v[a] for a in (&quot;version&quot;, &quot;commit&quot;, &quot;on_public_main&quot;)} for k, v in every.items()})
+    if not rec[&quot;dmipy_replay&quot;] or (checkout and not commit):
+        raise RuntimeError(f&quot;the pack reader cannot be recorded ({rec}): no figure run without its provenance&quot;)
+    if checkout and git(&quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;):
+        raise RuntimeError(f&quot;the pack reader is a checkout with uncommitted changes ({where}): its values could not be &quot;
+                           &quot;reproduced from a commit; commit or use an installed release&quot;)
+    return rec
+
+
+def made_with():
+    &quot;&quot;&quot;{package: commit} of the lab&#x27;s code in use. Stored with every figure&#x27;s values; earlier values are only ever continued by the same code.&quot;&quot;&quot;
+    return {k: v[&quot;commit&quot;] or v[&quot;version&quot;] for k, v in _code.record().items() if k in (&quot;dmipy_replay&quot;, &quot;dmipy_fit&quot;, &quot;dmipy_analytic&quot;)}
+
+
+def to_continue(path):
+    &quot;&quot;&quot;The values already in ``path`` if this very code made them, else None: a run is then started afresh and never mixes two versions.&quot;&quot;&quot;
+    import json
+    old = json.load(open(path)) if Path(path).exists() else {}
+    return old if old.get(&quot;code&quot;) == made_with() else None
+
+
+def pack_meta(uri):
+    pk = loaded_pack(uri)
+    wp = pk.meta[&quot;walk_params&quot;]
+    return dict(uri=uri, revision=pinned_revision(uri), sha256=_fetched(uri)[1], floor_max=float(pk.meta[&quot;fidelity&quot;][&quot;floor_max&quot;]),
+                n_walkers=int(wp[&quot;n_walkers&quot;]), T_max=float(wp[&quot;T_max&quot;]), D_walked=float(wp[&quot;diffusivity&quot;]),
+                seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
+
+
+def pulsed(pk, lobes, echo_ms):
+    &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    from dmipy_replay.replay import position_integrals as stretches
+    lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
+    spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
+    if abs(spins.mean() - signal) &gt; 1e-9:
+        raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
+    return signal, float(spins.std() / np.sqrt(len(spins)))
+
+
+def view(uri, D, length_scale=1.0):
+    &quot;&quot;&quot;The pack at diffusivity ``D``, optionally at ``length_scale`` times its size (both the packs&#x27; own similarity
+    views).&quot;&quot;&quot;
+    pk = loaded_pack(uri)
+    if length_scale != 1.0:
+        pk = pk.at_length_scale(length_scale)
+    return pk.at_diffusivity(D)
+
+
+def fitted_to_walk(pk, seq, lobes):
+    &quot;&quot;&quot;``seq``, or, where its echo lies beyond this pack&#x27;s walk, the same lobes with the echo right after the last one. For water that cannot leave the pore the walk is asked only for the gradients&#x27; phase,
+    and T2 is applied apart from it, so the wait before the echo has no part in the signal: the exact cylinder gives the same to 3e-5. (The replayed value is a new sample: the lobes then play on another
+    stretch of the walk.) ``lobes``: delta, Delta, G, N, slew as the sequence was built. A walk that is too short for the gradients themselves is still refused by the reader.&quot;&quot;&quot;
+    if lobes is None or echo_time(seq) &lt;= pk.T_window * pk.n_windows * (1 + 1e-12):
+        return seq
+    if any(w.permeability is not None and (w.permeability.in_to_out or w.permeability.out_to_in) for w in pk.substrate.walls):
+        raise ValueError(&quot;water can leave this pore: the wait before the echo then belongs to the signal, and a walk shorter than the echo time cannot serve the sequence&quot;)
+    return trapezoid_ogse(np.asarray(seq.encoding.gradient_directions), lobes[&quot;N&quot;], lobes[&quot;delta&quot;], lobes[&quot;Delta&quot;], lobes[&quot;G&quot;], slew=lobes[&quot;slew&quot;], TE=None, n_t=seq.n_t)
+
+
+def replay(pk, seq, orientation=None, watson_kappa=None, lmax=16):
+    &quot;&quot;&quot;Monte Carlo signal of a pack for every measurement of ``seq``, every stored band read (``tol=None``).
+    ``orientation``: the cylinder axis (single pose); ``watson_kappa``: a Watson distribution about ``orientation``.&quot;&quot;&quot;
+    kw = {}
+    if watson_kappa is not None:
+        kw[&quot;orientation&quot;] = Distribution.watson(watson_kappa, mu=tuple(orientation), lmax=lmax, nmax=0)
+    elif orientation is not None:
+        kw[&quot;orientation&quot;] = tuple(orientation)
+    return np.real(np.asarray(pk.replay(seq, tol=None, **kw))).ravel()
+
+
+def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
+    &quot;&quot;&quot;(signal, one standard error) of a pack for every measurement of ``seq``, every stored band read. A Watson distribution about ``axis`` goes through the reader&#x27;s orientation-distribution read, which chooses
+    its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
+    kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
+    r = pk.replay(seq, tol=None, **kw)
+    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+
+
+# ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
+# (dmipy_replay&#x27;s Phantom assembles the same tissue, but holding a pack inside it took over 40 GB on one sequence in
+# a test on 16 Dec 2026, so the compartments are read separately here and weighted by their fractions.)
+def model_watson(model, seq, axis, kappa, lmax=16, **params):
+    &quot;&quot;&quot;A dmipy_fit model under a Watson distribution about ``axis``, by dmipy_replay&#x27;s Phantom (a model substrate, no
+    pack): the composition the lab validated against a direct sphere average (G2 zeppelin, 16 Dec 2026). When the
+    composition reports that its sphere rule has not converged at ``lmax``, the order is raised (24, 32) until it
+    accepts: the convergence judgement is the composition&#x27;s own.&quot;&quot;&quot;
+    one, mu = np.ones((1, 1, 1)), np.asarray(axis, float).reshape(1, 1, 1, 3)
+    last = None
+    for L in sorted({lmax, 24, 32}):
+        if L &lt; lmax:
+            continue
+        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
+                             orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
+        try:
+            return np.real(np.asarray(ph.replay(seq))).ravel()
+        except ValueError as e:
+            if &quot;has not converged&quot; not in str(e):
+                raise
+            last = e
+        except MemoryError as e:  # the order the composition asks for does not fit in memory
+            raise NotComposable(f&quot;Watson composition needs lmax &gt; {L - 8} at this b; lmax {L} exceeds the memory cap&quot;) from e
+    raise NotComposable(str(last))
+
+
+class NotComposable(RuntimeError):
+    &quot;&quot;&quot;The lab&#x27;s composition cannot serve this case here (not converged, or beyond memory): the value is not replayed.&quot;&quot;&quot;
+
+
+def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
+    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+
+
+def stick(sch, D, axis):
+    &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
+    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+
+
+def stick_watson(seq, D, axis, kappa, lmax=16):
+    &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
+    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+
+
+def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16, lobes=None):
+    &quot;&quot;&quot;S* with a Monte Carlo restricted part: the pack&#x27;s replay (one fibre along ``axis``, or a Watson distribution
+    about it) and the G2 zeppelin, weighted by the fractions, times the T2 decay at the sequence&#x27;s echo time.
+    Returns (S*, restricted signal) so the restricted part&#x27;s bar can be carried.&quot;&quot;&quot;
+    pk = view(uri, D)
+    Sr = replay(pk, fitted_to_walk(pk, seq, lobes), orientation=axis, watson_kappa=watson_kappa, lmax=lmax)
+    if watson_kappa is None:
+        Sh = zeppelin(scheme(seq), D, D_perp_extra, axis)
+    else:
+        Sh = zeppelin_watson(seq, D, D_perp_extra, axis, watson_kappa, lmax=lmax)
+    E = t2_decay(echo_time(seq), T2)
+    return E * (f_intra * Sr + (1 - f_intra) * Sh), Sr
+
+
+# ── analytic references on the same waveform ──────────────────────────────────────────────────────────────────────
+def _mu(axis):
+    x, y, z = np.asarray(axis, float) / np.linalg.norm(axis)
+    return [float(np.arccos(np.clip(z, -1, 1))), float(np.arctan2(y, x))]
+
+
+def scheme(seq):
+    return AcquisitionScheme(seq, require_b0=False)
+
+
+def cylinder_gpd(sch, diameter, D, axis):
+    &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
+    the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
+    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def cylinder_exact(sch, diameter, D, axis):
+    &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
+    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+
+
+def zeppelin(sch, D_par, D_perp, axis):
+    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+
+
+def t2_decay(TE, T2):
+    return float(relaxation.transverse_decay(TE, T2))
+
+
+def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, axis):
+    &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
+    weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
+    return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+
+    python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
+    RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
+
+No version of a package is changed or installed: the files are taken from the local clones&#x27; origin/main after a fetch.
+&quot;&quot;&quot;
+import importlib.metadata as md
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
+CLONES = Path.home() / &quot;dmrai-ws&quot;
+OWNER = &quot;https://github.com/dmrai-lab/&quot;
+
+
+def git(where, *a, **k):
+    return subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), *a], capture_output=True, check=k.pop(&quot;check&quot;, True), **k).stdout
+
+
+def snapshot(folder):
+    &quot;&quot;&quot;Today&#x27;s origin/main of each package into ``folder``; returns and stores {package: repository, commit, version, date}.&quot;&quot;&quot;
+    folder = Path(folder)
+    if folder.exists() and any(folder.iterdir()):
+        raise SystemExit(f&quot;{folder} is not empty: a snapshot is written once and never changed&quot;)
+    folder.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for package, repo in PACKAGES.items():
+        clone = CLONES / repo
+        git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
+        commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        tar = git(clone, &quot;archive&quot;, commit, package)
+        subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
+        project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
+        version = re.search(r&#x27;^version\s*=\s*&quot;([^&quot;]+)&quot;&#x27;, project, re.M)
+        out[package] = dict(repository=OWNER + repo, commit=commit, version=version[1] if version else None, date=git(clone, &quot;show&quot;, &quot;-s&quot;, &quot;--format=%cI&quot;, commit).decode().strip(), on_public_main=True)
+    (folder / &quot;CODE.json&quot;).write_text(json.dumps(out, indent=1))
+    return out
+
+
+def use():
+    &quot;&quot;&quot;Put the folder named by RTF_CODE in front of everything else. Called before the first import of a lab package.&quot;&quot;&quot;
+    folder = os.environ.get(&quot;RTF_CODE&quot;)
+    if folder:
+        if not (Path(folder) / &quot;CODE.json&quot;).is_file():
+            raise RuntimeError(f&quot;RTF_CODE={folder}: no CODE.json there; make it with python -m replay_tools.code&quot;)
+        early = [p for p in PACKAGES if p in sys.modules and not str(getattr(sys.modules[p], &quot;__file__&quot;, &quot;&quot;)).startswith(str(Path(folder).resolve()))]
+        if early:
+            raise RuntimeError(f&quot;{early} imported before RTF_CODE={folder} was put in front: import replay_tools.physics (or the paper&#x27;s conventions) first&quot;)
+        sys.path[:] = [str(Path(folder).resolve())] + [p for p in sys.path if p != str(Path(folder).resolve())]
+    return folder
+
+
+def record():
+    &quot;&quot;&quot;{package: version, commit, on_public_main, source} for every lab package imported so far, from where it really came. ``on_public_main`` is None where it was not looked up.&quot;&quot;&quot;
+    out = {}
+    for package, repo in PACKAGES.items():
+        module = sys.modules.get(package)
+        if module is None or getattr(module, &quot;__file__&quot;, None) is None:
+            continue
+        where = Path(module.__file__).resolve().parent
+        stated = where.parent / &quot;CODE.json&quot;
+        if stated.is_file():
+            c = json.loads(stated.read_text())[package]
+            out[package] = dict(version=c[&quot;version&quot;], commit=c[&quot;commit&quot;], on_public_main=c[&quot;on_public_main&quot;], source=&quot;snapshot of main&quot;)
+            continue
+        top = git(where, &quot;rev-parse&quot;, &quot;--show-toplevel&quot;, check=False).decode().strip()
+        if top and Path(top) == where.parent:
+            dirty = bool(git(where, &quot;status&quot;, &quot;--porcelain&quot;, &quot;--untracked-files=no&quot;, check=False).strip())
+            commit = git(where, &quot;rev-parse&quot;, &quot;HEAD&quot;).decode().strip()
+            on_main = subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(where), &quot;merge-base&quot;, &quot;--is-ancestor&quot;, commit, &quot;origin/main&quot;], capture_output=True).returncode == 0
+            out[package] = dict(version=None, commit=commit, on_public_main=on_main and not dirty, source=&quot;checkout with changes&quot; if dirty else &quot;checkout&quot;)
+            continue
+        dist = md.distribution(package.replace(&quot;_&quot;, &quot;-&quot;))
+        url = json.loads(dist.read_text(&quot;direct_url.json&quot;) or &quot;{}&quot;)
+        out[package] = dict(version=dist.version, commit=url.get(&quot;vcs_info&quot;, {}).get(&quot;commit_id&quot;), on_public_main=None, source=&quot;installed&quot;)
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    for k, v in snapshot(sys.argv[1]).items():
+        print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+
+The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
+Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
+``floor_max * sqrt(1 - S^2)``: the largest standard error an average of unit phasors can have at mean S, scaled to
+the certificate and never above it. It is cautious near S = 1, and the edition says so.
+&quot;&quot;&quot;
+import numpy as np
+
+RESOLVED_SIGMA = 2.0  # PROTOCOL.md section 2: a difference counts only beyond 2 sigma
+
+
+def sigma_bound(S, floor):
+    &quot;&quot;&quot;The per-value 1-sigma bound for a replayed signal ``S`` read from a pack with certified ``floor``.&quot;&quot;&quot;
+    S = np.asarray(S, float)
+    return floor * np.sqrt(np.clip(1.0 - S ** 2, 0.0, 1.0))
+
+
+def quadrature(*sig):
+    &quot;&quot;&quot;Independent errors combined (values from packs with independent seeds).&quot;&quot;&quot;
+    return np.sqrt(sum(np.asarray(s, float) ** 2 for s in sig))
+
+
+def neighbour_abs_diff(y, sig, lag):
+    &quot;&quot;&quot;|y[i] - y[i - lag]| and its sigma (independent packs), None where i - lag &lt; 0.&quot;&quot;&quot;
+    y, sig = list(y), list(sig)
+    ok = lambda i: i &gt;= lag and y[i] is not None and y[i - lag] is not None  # noqa: E731
+    d = [abs(y[i] - y[i - lag]) if ok(i) else None for i in range(len(y))]
+    s = [float(np.hypot(sig[i], sig[i - lag])) if ok(i) else None for i in range(len(y))]
+    return d, s
+
+
+def zscores(replay, model, sig):
+    &quot;&quot;&quot;(replay - model) / sigma, 0 where sigma is 0 (exact points such as a = 0).&quot;&quot;&quot;
+    r, m, s = (np.asarray([np.nan if x is None else x for x in v], float) for v in (replay, model, sig))
+    with np.errstate(divide=&quot;ignore&quot;, invalid=&quot;ignore&quot;):
+        return np.nan_to_num(np.where(s &gt; 0, (r - m) / s, 0.0))
+
+
+def candidates(label, x, replay, model, sig, x_name=&quot;x&quot;):
+    &quot;&quot;&quot;Every point beyond RESOLVED_SIGMA, as a list of dicts: the raw material a finding may be written from.&quot;&quot;&quot;
+    z = zscores(replay, model, sig)
+    return [dict(where=label, **{x_name: float(x[i])}, replay=float(replay[i]), model=float(model[i]), sigma=float(sig[i]),
+                 z=round(float(z[i]), 2)) for i in np.flatnonzero(np.abs(z) &gt; RESOLVED_SIGMA)]
+
+
+def slope_through(x, y, sig, at):
+    &quot;&quot;&quot;(slope, its standard error) at ``at`` of the cubic through values that each come from a walk of their own: weighted least squares over the first axis of ``y`` (sizes), the other axes are carried along.
+    Two reads of one walk 1 % apart are no substitute: they are different stretches of it, and their difference is noise.&quot;&quot;&quot;
+    x, y, sig = np.asarray(x, float) - at, np.asarray(y, float), np.asarray(sig, float)
+    if len(x) &lt; 5:
+        raise ValueError(f&quot;{len(x)} sizes: a cubic and its error need five or more&quot;)
+    h = np.abs(x).max()
+    A = np.vander(x / h, 4, increasing=True)
+    flat_y, flat_s = y.reshape(len(x), -1), np.maximum(sig.reshape(len(x), -1), 1e-13)
+    out = np.empty((2, flat_y.shape[1]))
+    for k in range(flat_y.shape[1]):
+        W = A / flat_s[:, k, None]
+        C = np.linalg.pinv(W.T @ W)
+        out[:, k] = (C @ (W.T @ (flat_y[:, k] / flat_s[:, k])))[1] / h, np.sqrt(C[1, 1]) / h
+    return out[0].reshape(y.shape[1:]), out[1].reshape(y.shape[1:])
+
+
+def slope_scatter(x, y, sig, at):
+    &quot;&quot;&quot;(slope, what each size adds to its error) for every cell of ``y`` (sizes first): the size&#x27;s deviation from the cubic, times its weight in the slope. Two cells read from the same walks share these errors,
+    so the error of their difference comes from the difference of the two lists (:func:`error_of_difference`), not from adding their error bars.&quot;&quot;&quot;
+    x, y, sig = np.asarray(x, float) - at, np.asarray(y, float), np.asarray(sig, float)
+    h = np.abs(x).max()
+    A = np.vander(x / h, 4, increasing=True)
+    flat_y, flat_s = y.reshape(len(x), -1), np.maximum(sig.reshape(len(x), -1), 1e-13)
+    slope, part = np.empty(flat_y.shape[1]), np.empty(flat_y.shape)
+    for k in range(flat_y.shape[1]):
+        W = A / flat_s[:, k, None]
+        C = np.linalg.pinv(W.T @ W) @ W.T                                       # coefficients = C (y / s)
+        c = C @ (flat_y[:, k] / flat_s[:, k])
+        weight = C[1] / flat_s[:, k] / h
+        slope[k], part[:, k] = c[1] / h, weight * (flat_y[:, k] - A @ c)
+    return slope.reshape(y.shape[1:]), part.reshape(y.shape)
+
+
+def error_of_difference(part, other, unknowns=4):
+    &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
+    n = len(part)
+    return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import yaml
+
+
+AVIF_QUALITY = 50
+
+
+def render_pages(pdf, out_dir, dpi=150):
+    &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    import tempfile
+
+    from PIL import Image
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
+        for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
+            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+    return sorted(out.glob(&quot;p-*.avif&quot;))
+
+
+def page_size(pdf, page):
+    &quot;&quot;&quot;(width, height) of a page in points.&quot;&quot;&quot;
+    info = subprocess.run([&quot;pdfinfo&quot;, &quot;-f&quot;, str(page), &quot;-l&quot;, str(page), str(pdf)], capture_output=True, text=True, check=True).stdout
+    m = re.search(r&quot;Page\s+%d size:\s+([\d.]+) x ([\d.]+)&quot; % page, info)
+    return float(m.group(1)), float(m.group(2))
+
+
+def image_boxes(pdf, page):
+    &quot;&quot;&quot;The raster images placed on a page, from mupdf&#x27;s trace: a list of dicts with the box in points from the top
+    left (x, y, w, h) and the image&#x27;s own pixel size. A printed figure is one of these boxes.&quot;&quot;&quot;
+    tr = subprocess.run([&quot;mutool&quot;, &quot;trace&quot;, str(pdf), str(page)], capture_output=True, text=True).stdout
+    out = []
+    for m in re.finditer(r&#x27;&lt;fill_image[^&gt;]*transform=&quot;([^&quot;]+)&quot;[^&gt;]*width=&quot;(\d+)&quot; height=&quot;(\d+)&quot;&#x27;, tr):
+        a, b, c, d, e, f = map(float, m.group(1).split())
+        out.append(dict(x=e, y=f, w=a, h=d, px_w=int(m.group(2)), px_h=int(m.group(3))))
+    return out
+
+
+def box_fraction(box, size):
+    &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
+    W, H = size
+    return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
+    &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
+    calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
+    here = Path(here)
+    box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
+    json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
+</code></pre></div></details></div></section>
+<script>window.REPLAY_FIGURES = [{"id":"fig5","frame":[1580,560],"box":{"x":0.0,"y":0.0,"w":1.0,"h":1.0},"panels":[{"type":"curves","rect":[100,500,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99708,0.99523,0.9934,0.99154,0.98963],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]},"diff":{"y":[2.5e-05,2.9e-05,5.6e-05,5.4e-05,-6e-06],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.98526,0.97273,0.95992,0.94632,0.93283],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]},"diff":{"y":[9.3e-05,-3.5e-05,0.000412,0.000306,0.000219],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.9176,0.83212,0.73661,0.64418,0.57778],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]},"diff":{"y":[-1.2e-05,-0.000657,0.000694,-0.001745,-0.001919],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.5498,0.35747,0.28539,0.24652,0.23188],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]},"diff":{"y":[0.001975,0.004963,0.003716,-0.004433,-0.003815],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.26462,0.20712,0.1841,0.17007,0.16176],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]},"diff":{"y":[-0.001227,0.000654,0.001131,-0.000796,-0.002947],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"signal","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"A: gradient across the capillary"},{"type":"curves","rect":[615,1015,50,470],"xs":[10,15,20,25,30],"series":[{"label":"6 \u03bcm across","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"10 \u03bcm across","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"20 \u03bcm across","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"50 \u03bcm across","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"100 \u03bcm across","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"all widths, along","color":"#1d1d1b","dash":[],"hollow":false,"exact":true,"replay":{"y":[0.11169,0.10827,0.1077,0.10707,0.10699],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}}],"legend":{"x":720,"y":110,"w":230,"row":32,"cols":1,"font":20,"border":false},"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":""},"title":"B: gradient along it, exact","diff_note":"exact, not walked"},{"type":"curves","rect":[1130,1530,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99868,0.99786,0.99703,0.9962,0.99534],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]},"diff":{"y":[1.1e-05,1.3e-05,2.5e-05,2.4e-05,-3e-06],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.99324,0.98749,0.98142,0.97483,0.9681],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]},"diff":{"y":[4.3e-05,-1.7e-05,0.000198,0.000151,0.000111],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.95966,0.91167,0.8476,0.77401,0.71276],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]},"diff":{"y":[-6e-06,-0.000403,0.000516,-0.001537,-0.001922],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.67916,0.44931,0.34888,0.29132,0.26954],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]},"diff":{"y":[0.002075,0.007377,0.006276,-0.007934,-0.00711],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.30668,0.2235,0.18588,0.16141,0.14223],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]},"diff":{"y":[-0.002578,0.002448,0.005784,0.002641,-0.004835],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"fractional anisotropy","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"C: anisotropy of six directions"}],"fonts":{"tick":19,"label":22,"ylabel":22,"title":20,"inside":18,"dot":5.5},"note":"Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm\u00b2."}];</script>
+<script>/* Replaying the field: one renderer for every replayed figure.
+ *
+ * A figure is a JSON description (built by tools/replay_tools/figure.py) drawn on a canvas laid over the printed
+ * figure, in the printed image's own pixel frame. Three views: the original (canvas hidden), the replay, and the
+ * replay minus the paper's model. Replayed values are always dots with their +-1 sigma bars, joined by a thin line that
+ * only guides the eye (PROTOCOL.md, "Drawing"). The renderer computes nothing but layout: every value, bar and
+ * difference arrives in the JSON.
+ *
+ * Panel types: "curves" (series over x) and "map" (a value over a 2-D grid, with its colour bar) and "slices" (maps standing one behind
+ * the other along a third axis, in the printed figure's own perspective).
+ * A panel with `by` takes its data from `panel.data[<value of selector by>]`, so a selector can turn the figure.
+ */
+(function () {
+  const FONT = 'Helvetica, Arial, sans-serif';
+
+  function jet(t) {
+    t = Math.max(0, Math.min(1, t));
+    const f = k => 255 * Math.max(0, Math.min(1, 1.5 - Math.abs(4 * t - k)));
+    return [f(3), f(2), f(1)];
+  }
+  function div(t) { // -1..1 -> blue-white-red
+    t = Math.max(-1, Math.min(1, t));
+    return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
+                 : [255 * (1 - t) + 178 * t, 255 * (1 - t) + 24 * t, 255 * (1 - t) + 43 * t];
+  }
+  function nice(lo, hi, n) {
+    const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p;
+    return {lo: Math.floor(lo / step + 1e-9) * step, hi: Math.ceil(hi / step - 1e-9) * step, step};
+  }
+  function ticks(r) { const out = []; for (let v = r.lo; v <= r.hi + r.step * 1e-6; v += r.step) out.push(+v.toPrecision(12)); return out; }
+  function fmt(v, step) { const d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); const t = String(+v.toFixed(d)); return t === '-0' ? '0' : t; }
+  function symRange(vals, n) { const m = Math.max(1e-12, ...vals); const r = nice(-m, m, n || 6); const h = Math.max(-r.lo, r.hi); return {lo: -h, hi: h, step: r.step}; }
+
+  function mount(F) {
+    const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
+    const ctrl = document.getElementById('ctrl-' + F.id);
+    const [W, H] = F.frame, fs = F.fonts || {};
+    const state = {view: 'replay'};
+    (F.selectors || []).forEach(s => { state[s.id] = s.default; });
+
+    function resolved(p) { return p.by ? Object.assign({}, p, p.data[[].concat(p.by).map(k => state[k]).join('|')]) : p; }   // by: one switch, or several: their options joined by |
+
+    function axes(p, xr, yr) {
+      const [x0, x1, y0, y1] = p.rect;
+      const X = v => x0 + (v - xr.lo) / (xr.hi - xr.lo) * (x1 - x0), Y = v => y1 - (v - yr.lo) / (yr.hi - yr.lo) * (y1 - y0);
+      return {X, Y, x0, x1, y0, y1};
+    }
+    function grid(A, xr, yr) {
+      cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
+      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      cx.setLineDash([]);
+    }
+    function frame(A, p, xr, yr, ylab, title) {
+      const tick = fs.tick || 16, lab = fs.label || 18;
+      cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
+      cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
+      (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
+      cx.textAlign = 'right'; cx.textBaseline = 'middle';
+      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
+      if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
+      if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
+        cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'top';
+        const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
+        cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
+      } else if (ylab) {
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+      }
+      if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
+    }
+
+    function dots(xs, ys, sig, A, s, M) { // M.lo, M.hi: a range that is not the same on both sides, in place of sig
+      const r = fs.dot || 3.5;
+      if (s.area) {                                                                                  // a spectrum or a waveform: calculated, drawn as a filled shape down to zero
+        const line = () => { cx.beginPath(); xs.forEach((x, i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(ys[i]))); };
+        line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
+        line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
+      }
+      cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
+      let on = false;
+      xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
+      if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
+      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.exact || s.truth) return;
+      xs.forEach((x, i) => {
+        if (ys[i] === null) return;
+        const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
+        if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
+        if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
+      });
+      if (s.mark !== undefined && s.mark !== null && state.view !== 'diff') { // a marked point, e.g. where a curve flattens
+        const px = A.X(xs[s.mark]), py = A.Y(ys[s.mark]); cx.lineWidth = 3; cx.beginPath();
+        cx.moveTo(px - 9, py - 9); cx.lineTo(px + 9, py + 9); cx.moveTo(px - 9, py + 9); cx.lineTo(px + 9, py - 9); cx.stroke();
+      }
+    }
+
+    function legend(p) {
+      const L = p.legend; if (!L) return;
+      const at = state.view === 'diff' && L.diff ? Object.assign({}, L, L.diff) : L;
+      const row = at.row || 22, cols = at.cols || 1, named = p.series.filter(s => s.label || p.series.length === 1), n = named.length, rows = Math.ceil(n / cols);
+      cx.fillStyle = state.view === 'diff' ? 'rgba(255,255,255,0.75)' : '#fff'; cx.fillRect(at.x, at.y, at.w, rows * row + 8);
+      if (at.border !== false) { cx.strokeStyle = '#000'; cx.lineWidth = 1; cx.strokeRect(at.x, at.y, at.w, rows * row + 8); }
+      cx.font = `${at.font || 15}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'middle';
+      named.forEach((s, k) => {
+        const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
+        const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
+        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
+        if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
+        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
+        if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
+        cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y);
+      });
+    }
+
+    function scatter(p) {                                            // single points: series of {points: [[x, y], ...]}, small dots or, with cross, a cross each
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
+      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); grid(A, xr, yr);
+      cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
+      if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
+      p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+        if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
+        if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
+      cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
+    }
+
+    function boxes(p) {                                              // one box for each set: the middle half, the median, whiskers from the smallest to the largest, and the values themselves as dots
+      const xr = {lo: 0, hi: p.groups.length, step: 1}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr), n = Math.max(...p.groups.map(g => g.sets.length));
+      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.save(); grid(A, {lo: 1, hi: 0, step: 1}, yr); cx.restore();
+      p.groups.forEach((g, i) => {
+        g.sets.forEach((s, k) => {
+          const x = A.X(i + 0.5 + (k - (n - 1) / 2) * 0.72 / n), w = (A.X(1) - A.X(0)) * 0.3 / n, [a, b, m, c, d] = s.box.map(A.Y);
+          cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, a); cx.lineTo(x, d); [a, d].forEach(v => { cx.moveTo(x - w / 2, v); cx.lineTo(x + w / 2, v); }); cx.stroke();
+          cx.fillStyle = s.color; cx.fillRect(x - w, c, 2 * w, b - c); cx.strokeRect(x - w, c, 2 * w, b - c);
+          cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - w, m); cx.lineTo(x + w, m); cx.stroke();
+          cx.fillStyle = 'rgba(90,90,90,0.7)'; s.values.forEach((v, j) => { cx.beginPath(); cx.arc(x + ((j * 0.618) % 1 - 0.5) * w * 0.5, A.Y(v), (fs.dot || 3.5) * 0.8, 0, 7); cx.fill(); });
+        });
+        cx.fillStyle = '#000'; cx.font = `${fs.label || 18}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top'; cx.fillText(g.label, A.X(i + 0.5), A.y1 + 10);
+      });
+      frame(A, p, {lo: 1, hi: 0, step: 1}, yr, p.y.label, p.title); legend(Object.assign({series: p.groups[0].sets.map(s => ({label: s.label, color: s.color, mark: 'square'}))}, {legend: p.legend}));
+    }
+
+    function curves(p) {
+      const v = state.view, key = v === 'diff' ? 'diff' : 'replay';
+      if (v === 'diff' && p.diff_note) { // nothing validated to compare against: an empty frame that says so
+        const [x0, x1, y0, y1] = p.rect, words = p.diff_note.split(' '), lines = [''];
+        cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+        cx.fillStyle = '#555'; cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        words.forEach(w => { const t = (lines[lines.length - 1] + ' ' + w).trim(); if (cx.measureText(t).width > (x1 - x0) * 0.8) lines.push(w); else lines[lines.length - 1] = t; });
+        lines.forEach((t, i) => cx.fillText(t, (x0 + x1) / 2, (y0 + y1) / 2 + (i - (lines.length - 1) / 2) * ((fs.inside || 15) + 6)));
+        if (p.title) { cx.fillStyle = '#000'; cx.font = `${fs.title || 18}px ${FONT}`; cx.textBaseline = 'bottom'; cx.fillText(p.title, (x0 + x1) / 2, y0 - 4); }
+        if (p.x.label) { cx.fillStyle = '#000'; cx.font = `${fs.label || 18}px ${FONT}`; cx.textBaseline = 'top'; cx.fillText(p.x.label, (x0 + x1) / 2, y1 + (p.xlabel_dy || 22)); }
+        return;
+      }
+      let yr;
+      if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      grid(A, xr, yr);
+      cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
+      if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
+      p.series.forEach(s => dots(s.x || p.xs, s[key].y, s[key].sig, A, s, s[key]));
+      if (v !== 'diff') (p.hlines || []).forEach(h => {
+        cx.strokeStyle = '#000'; cx.lineWidth = h.width || 5; cx.beginPath(); cx.moveTo(A.x0, A.Y(h.y)); cx.lineTo(A.x1, A.Y(h.y)); cx.stroke();
+        if (h.label) { cx.fillStyle = '#000'; cx.font = `${fs.hline || 17}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'bottom'; cx.fillText(h.label, A.x0 + 6, A.Y(h.y) - 5); }
+      });
+      cx.restore();
+      frame(A, p, xr, yr, v === 'diff' ? p.y.diff_label : p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
+      if (p.badge) { const b = p.badge; cx.fillStyle = '#ddd'; cx.fillRect(b.x, b.y, b.w, b.h); cx.fillStyle = '#000'; cx.font = `bold ${b.font || 24}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b.text, b.x + b.w / 2, b.y + b.h / 2); }
+      if (!p.legend_only_on || p.legend_only_on === v) legend(p);
+    }
+
+    function contour(p, Z, A, k) { // the line where the map is k.z, straight across each cell of its grid; its label at the right-hand end of the longest run
+      const xs = p.xs, ys = p.ys, X = u => Math.min(A.x1, Math.max(A.x0, A.X(u))), Y = u => Math.min(A.y1, Math.max(A.y0, A.Y(u)));
+      let far = null;
+      cx.strokeStyle = cx.fillStyle = p.contour_color || '#fff'; cx.lineWidth = 1.2; cx.beginPath();
+      for (let i = 1; i < ys.length; i++) for (let j = 1; j < xs.length; j++) {
+        const c = [[xs[j - 1], ys[i - 1], Z[i - 1][j - 1]], [xs[j], ys[i - 1], Z[i - 1][j]], [xs[j], ys[i], Z[i][j]], [xs[j - 1], ys[i], Z[i][j - 1]]], cut = [];
+        c.forEach((q, n) => { const r = c[(n + 1) % 4]; if ((q[2] < k.z) !== (r[2] < k.z)) { const t = (k.z - q[2]) / (r[2] - q[2]); cut.push([X(q[0] + t * (r[0] - q[0])), Y(q[1] + t * (r[1] - q[1]))]); } });
+        for (let n = 0; n + 1 < cut.length; n += 2) { cx.moveTo(...cut[n]); cx.lineTo(...cut[n + 1]); const e = cut[n][0] > cut[n + 1][0] ? cut[n] : cut[n + 1]; if (!far || e[0] > far[0] + 0.5 || (Math.abs(e[0] - far[0]) <= 0.5 && e[1] < far[1])) far = e; }
+      }
+      cx.stroke();
+      if (far && k.label) { cx.font = `${fs.contour || 12}px ${FONT}`; cx.textAlign = 'right'; cx.textBaseline = 'bottom'; cx.fillText(k.label, Math.min(far[0], A.x1 - 4), Math.max(A.y0 + 13, far[1] - 1)); }
+    }
+    function map(p) {
+      const v = state.view, key = v === 'diff' ? 'diff' : 'replay', M = p[key], Z = M.z, xs = p.xs, ys = p.ys;
+      const vals = Z.flat().filter(z => z !== null);
+      const zmax = M.zmax !== undefined ? M.zmax : v === 'diff' ? Math.max(1e-12, ...vals.map(Math.abs)) : Math.max(...vals), zmin = v === 'diff' ? -zmax : (M.zmin !== undefined ? M.zmin : Math.min(...vals));
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
+      const xsPx = Math.round(p.cells ? A.x0 : A.X(xs[0])), xe = Math.round(A.x1), y0 = Math.round(A.y0), y1 = Math.round(A.y1);
+      const img = cx.createImageData(xe - xsPx, y1 - y0);
+      const at = (arr, t) => { let i = arr.findIndex(u => u >= t); if (i <= 0) i = 1; return [i, (t - arr[i - 1]) / (arr[i] - arr[i - 1])]; };
+      const near = (arr, t) => { const w = arr[1] - arr[0], k = Math.round((t - arr[0]) / w); return k < 0 || k >= arr.length ? -1 : k; };   // cells of one width
+      for (let py = 0; py < y1 - y0; py++) {
+        const yv = yr.hi - (py + 0.5) / (y1 - y0) * (yr.hi - yr.lo), [i, fy] = at(ys, yv);
+        for (let px = 0; px < xe - xsPx; px++) {
+          if (p.cells) {                                             // each value fills its own cell; a cell without one is grey
+            const a = near(xs, xr.lo + (px + 0.5) / (xe - xsPx) * (xr.hi - xr.lo)), b = near(ys, yv), z = a < 0 || b < 0 ? null : Z[b][a];
+            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : jet((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
+            img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; continue;
+          }
+          const xv = xs[0] + (px + 0.5) / (xe - xsPx) * (xr.hi - xs[0]), [j, fx] = at(xs, xv);
+          const z = (Z[i - 1][j - 1] * (1 - fx) + Z[i - 1][j] * fx) * (1 - fy) + (Z[i][j - 1] * (1 - fx) + Z[i][j] * fx) * fy;
+          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : jet((z - zmin) / (zmax - zmin));
+          const o = 4 * (py * (xe - xsPx) + px); img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+        }
+      }
+      const off = document.createElement('canvas'); off.width = xe - xsPx; off.height = y1 - y0; off.getContext('2d').putImageData(img, 0, 0);
+      cx.drawImage(off, xsPx, y0);
+      if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
+      (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
+        const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
+        cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
+        (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
+        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+      });
+      frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
+      if (!p.colorbar) return; // it shares the bar of its row
+      const [c0, c1, d0, d1] = p.colorbar, n = d1 - d0;
+      for (let k = 0; k < n; k++) {
+        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : jet(t);
+        cx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; cx.fillRect(c0, d0 + k, c1 - c0, 1.5);
+      }
+      cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(c0, d0, c1 - c0, n);
+      const r = nice(zmin, zmax, 6), sc = Math.pow(10, Math.floor(Math.log10(Math.max(Math.abs(zmin), Math.abs(zmax))))), useExp = sc < 0.01;
+      cx.fillStyle = '#000'; cx.font = `${fs.tick || 16}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'middle';
+      ticks(r).forEach(t => {
+        if (t < zmin - 1e-12 || t > zmax + 1e-12) return;
+        const y = d1 - (t - zmin) / (zmax - zmin) * n;
+        cx.beginPath(); cx.moveTo(c1, y); cx.lineTo(c1 - 6, y); cx.stroke(); cx.fillText(useExp ? fmt(t / sc, r.step / sc) : fmt(t, r.step), c1 + 6, y);
+      });
+      if (useExp) { cx.textBaseline = 'bottom'; cx.fillText(`x 10^${Math.round(Math.log10(sc))}`, c0, d0 - 6); }
+    }
+
+    function bar(rect, zmin, zmax, colour) { // a colour bar with its ticks
+      const [c0, c1, d0, d1] = rect, n = d1 - d0;
+      for (let k = 0; k < n; k++) { const t = 1 - k / n, c = colour(zmin + t * (zmax - zmin)); cx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; cx.fillRect(c0, d0 + k, c1 - c0, 1.5); }
+      cx.strokeStyle = '#000'; cx.lineWidth = 1; cx.strokeRect(c0, d0, c1 - c0, n);
+      const r = nice(zmin, zmax, 6), sc = Math.pow(10, Math.floor(Math.log10(Math.max(Math.abs(zmin), Math.abs(zmax))) + 1e-9)), useExp = sc < 0.015;
+      cx.fillStyle = '#000'; cx.font = `${fs.bar || fs.tick || 16}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'middle';
+      ticks(r).forEach(t => { if (t < zmin * (1 + 1e-9) - 1e-15 || t > zmax * (1 + 1e-9)) return;
+        const y = d1 - (t - zmin) / (zmax - zmin) * n; cx.beginPath(); cx.moveTo(c1, y); cx.lineTo(c1 - 5, y); cx.stroke(); cx.fillText(useExp ? fmt(t / sc, r.step / sc) : fmt(t, r.step), c1 + 4, y); });
+      if (useExp) { cx.textAlign = 'right'; cx.textBaseline = 'bottom'; cx.fillText(`x 10^${Math.round(Math.log10(sc))}`, c1 + 30, d0 - 4); }
+    }
+
+    function slices(p) { // xs along the floor to the front, ys upwards, one map per value of `zs` standing behind the other
+      const v = state.view, M = p[v === 'diff' ? 'diff' : 'replay'], {o, dx, dy, dn} = p.frame3, xm = p.x.hi, ym = p.y.hi, Z = M && M.z;
+      const P3 = (x, y, n) => [o[0] + x / xm * dx[0] + y / ym * dy[0] + n * dn[0], o[1] + x / xm * dx[1] + y / ym * dy[1] + n * dn[1]];
+      const line = (a, b) => { cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); }, last = p.zs.length - 1, tick = fs.tick || 16, lab = fs.label || 18;
+      cx.fillStyle = '#000'; cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; if (v === 'diff' && Z) cx.font = `${Math.round((fs.title || lab) * 0.8)}px ${FONT}`; cx.fillText(v === 'diff' && Z ? p.title_diff || p.title : p.title, p.title_at[0] - (v === 'diff' && Z ? tick : 0), p.title_at[1]); // clear of the colour bar's exponent
+      if (!Z) { cx.fillStyle = '#555'; cx.font = `${fs.inside || 15}px ${FONT}`; const c = P3(xm / 2, ym / 2, last / 2);
+        p.diff_note.split('|').forEach((t, i, all) => cx.fillText(t, c[0], c[1] + (i - (all.length - 1) / 2) * ((fs.inside || 15) + 6))); return; }
+      const top = v !== 'diff' && p.top ? p.top : Math.max(1e-12, ...Z.flat(2).map(Math.abs)), colour = v === 'diff' ? z => div(z / top) : z => jet(z / top);
+      cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]); line(P3(0, ym, 0), P3(0, ym, last)); line(P3(0, ym, last), P3(xm, ym, last)); cx.setLineDash([]);
+      const n = 220, at = (arr, t) => { let i = arr.findIndex(u => u >= t); if (i <= 0) i = i < 0 ? arr.length - 1 : 1; return [i, (t - arr[i - 1]) / (arr[i] - arr[i - 1])]; };
+      for (let k = last; k >= 0; k--) {
+        const img = cx.createImageData(n, n), G1 = M.mask && M.mask[k], B1 = M.behind && M.behind[k], good = B1 && new Uint8Array(n * n);
+        for (let b = 0; b < n; b++) { const y = ym * (1 - (b + 0.5) / n), [j, fy] = at(p.ys, y);
+          for (let a = 0; a < n; a++) { const x = xm * (a + 0.5) / n; if (x < p.zs[k] * y * p.edge || (p.x_ends && x > p.x_ends[k])) continue; // the scanner cannot play it: left out, as in the print
+            const [i, fx] = at(p.xs, x), mix = T => (T[i - 1][j - 1] * (1 - fx) + T[i][j - 1] * fx) * (1 - fy) + (T[i - 1][j] * (1 - fx) + T[i][j] * fx) * fy;
+            if (B1) { const [j2, f2] = at(M.behind_ys, y); good[b * n + a] = (B1[i - 1][j2 - 1] * (1 - fx) + B1[i][j2 - 1] * fx) * (1 - f2) + (B1[i - 1][j2] * (1 - fx) + B1[i][j2] * fx) * f2 < 1 ? 1 : 0; }
+            const z = mix(Z[k]), c = G1 && Math.abs(z) < mix(G1) ? [214, 214, 214] : colour(z), q = 4 * (b * n + a);
+            img.data[q] = c[0]; img.data[q + 1] = c[1]; img.data[q + 2] = c[2]; img.data[q + 3] = 255; } }
+        if (good) for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { // the line around every sequence that does as well as the best
+          if (!good[b * n + a]) continue; const at4 = (i, j) => i >= 0 && j >= 0 && i < n && j < n && good[i * n + j];
+          if (at4(b - 1, a) && at4(b + 1, a) && at4(b, a - 1) && at4(b, a + 1)) continue; const q = 4 * (b * n + a); img.data[q] = img.data[q + 1] = img.data[q + 2] = 255; }
+        const off = document.createElement('canvas'); off.width = off.height = n; off.getContext('2d').putImageData(img, 0, 0);
+        const e = P3(0, ym, k); cx.save(); cx.transform(dx[0], dx[1], -dy[0], -dy[1], e[0], e[1]); cx.drawImage(off, 0, 0, n, n, 0, 0, 1, 1); cx.restore();
+      }
+      cx.strokeStyle = '#000'; cx.lineWidth = 1; line(P3(0, 0, 0), P3(0, ym, 0)); line(P3(0, 0, 0), P3(xm, 0, 0)); line(P3(xm, 0, 0), P3(xm, 0, last));
+      cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'right'; cx.textBaseline = 'middle';
+      ticks({lo: 0, hi: ym, step: p.y.step}).forEach(t => { const c = P3(0, t, 0); cx.fillText(t, c[0] - 6, c[1]); });
+      cx.textBaseline = 'top'; ticks({lo: 0, hi: xm, step: p.x.step}).forEach(t => { const c = P3(t, 0, 0); cx.fillText(t, c[0] - 5, c[1] + (t ? 3 : 9)); });
+      cx.textAlign = 'center'; p.zs.forEach((t, k) => { const c = P3(xm, 0, k); cx.fillText(t, c[0] + (k === last ? 1 : 8), c[1] + 5); }); // the last one straight below its map, clear of the colour bar
+      cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; const bx = P3(xm * 0.42, 0, 0), bn = P3(xm, 0, last * 0.5);
+      cx.fillText(p.x.label, bx[0] - 2.6 * tick, bx[1] + 1.5 * tick); cx.fillText(p.z_label, bn[0] + tick, bn[1] + 1.5 * tick);
+      cx.save(); const by = P3(0, ym / 2, 0); cx.translate(by[0] - 2.75 * tick, by[1]); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(p.y.label, 0, 0); cx.restore();
+      bar(p.colorbar, v === 'diff' ? -top : 0, top, colour);
+      if (v !== 'diff') (p.marks || []).forEach(m => { const c = P3(m.x, m.y, p.zs.indexOf(m.z)), r = p.mark_r || 13;
+        if (m.kind === 'ring') { [['#fff', 5], ['#000', 2.2]].forEach(([s, w]) => { cx.strokeStyle = s; cx.lineWidth = w; cx.beginPath(); cx.arc(c[0], c[1], r * 1.15, 0, 7); cx.stroke(); }); return; }
+        cx.strokeStyle = '#000'; cx.lineWidth = r / 3.6; for (let q = 0; q < 4; q++) { const w = q * Math.PI / 4; line([c[0] - r * Math.cos(w), c[1] - r * Math.sin(w)], [c[0] + r * Math.cos(w), c[1] + r * Math.sin(w)]); } });
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1, rect = box.getBoundingClientRect();
+      if (!rect.width) return;
+      cv.width = Math.round(rect.width * dpr); cv.height = Math.round(rect.height * dpr);
+      cx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+      box.classList.toggle('orig', state.view === 'orig');
+      if (state.view === 'orig') return;
+      F.panels.forEach(p0 => { const p = resolved(p0); ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+    }
+
+    (F.selectors || []).forEach(s => {
+      const el = document.getElementById(`${F.id}-${s.id}`);
+      s.options.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; if (o === s.default) opt.selected = true; el.appendChild(opt); });
+      el.addEventListener('change', () => { state[s.id] = el.value; draw(); });
+    });
+    ctrl.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+      state.view = b.dataset.v; ctrl.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); draw();
+    }));
+    window.addEventListener('resize', draw);
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(box);
+    const under = box.parentElement.querySelector('img'); if (under) under.addEventListener('load', draw);       // none where only our own figures are shown
+    draw();
+  }
+
+  (window.REPLAY_FIGURES || []).forEach(mount);
+})();
+
+// Copy buttons of the code panels: copies the file exactly as shown.
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-copy]");
+  if (!b) return;
+  const text = document.getElementById(b.dataset.copy).textContent;
+  const done = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallback(text) && done());
+  } else if (fallback(text)) done();
+  function fallback(t) {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove(); return ok;
+  }
+});
+</script>
+</body></html>
