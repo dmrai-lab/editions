@@ -1,4 +1,4 @@
-# Replaying the field: editions
+# Replaying Computational MRI: editions
 
 Openly licensed papers on diffusion MRI simulation, republished as their authors published them, each with the
 replay controls its figures will get when the dmrai lab replays them. Served at https://dmrai-lab.org/editions/ and
