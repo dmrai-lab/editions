@@ -1008,5 +1008,25 @@
 "year": 2026,
 "first_author": "Kohler",
 "licence": "cc-by"
+},
+"10.1002/mrm.70602": {
+"slug": "mortensen-2026",
+"id": "",
+"pages": 15,
+"figures": 9,
+"title": "Optimized Gradient Waveforms for Tensor-Valued Diffusion MRI Under Time-Dependent Diffusion Using Double-Isotropic Matched Encoding",
+"year": 2026,
+"first_author": "Mortensen",
+"licence": "cc-by"
+},
+"10.1016/j.neuroimage.2023.119930": {
+"slug": "warner-2023",
+"id": "",
+"pages": 19,
+"figures": 10,
+"title": "Temporal Diffusion Ratio (TDR) for imaging restricted diffusion: Optimisation and pre-clinical demonstration",
+"year": 2023,
+"first_author": "Warner",
+"licence": "cc-by"
 }
 }
