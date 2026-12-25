@@ -57,7 +57,7 @@ header.top p{margin:4px 0;color:#444}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition: Acquisition Parameters for Diffusion Tensor Imaging to Emphasize Fractional Anisotropy: Phantom Study</h1>
-<p>The article is not openly licensed, so nothing of it is shown here: these are our own figures, and each says where its settings come from. Read it <a href="https://doi.org/10.2463/mrms.10.121">at the publisher</a>, and lay the two side by side.</p>
+<p>The article is not openly licensed, so its pages are not shown. These are our own drawings: our values beside the ones the article prints, read from its figures. Read it <a href="https://doi.org/10.2463/mrms.10.121">at the publisher</a>, and lay the two side by side.</p>
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
@@ -71,10 +71,10 @@ header.top p{margin:4px 0;color:#444}
 <div class="ctrl" id="ctrl-fig5">
   <span class="figname">Fig. 5</span>
   <span class="seg" role="group" aria-label="view">
-    <button data-v="replay" class="on">Replayed</button><button data-v="diff">Difference</button>
+    <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button><button data-v="diff">Difference</button>
   </span>
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
-  <span class="note">Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm².</span>
+  <span class="note">Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm². <b>Printed</b>: open squares, read from the article&#x27;s Fig. 5 to about 0.005; where the curves of the two narrowest run into one another both have the one value that can be read.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water in glass capillaries of five widths, measured with five pulse pairs of one b-value. A small q means short pulses far apart. Across the capillary (A) the walls hold the water back; along it (B) it moves nearly freely. From six directions follows the anisotropy (C): one means that the water moves in one direction only.</p>
   <p><b>What to look for:</b> at one and the same b-value the 20 &micro;m capillary looks almost perfectly directed or much less so, only by the timing.</p>
@@ -761,10 +761,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
     here = Path(here)
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
-    json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
+    for k, rows in (read[&quot;panels&quot;] if read else {}).items():
+        panels[int(k)][&quot;printed&quot;] = rows
+    json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
-<script>window.REPLAY_FIGURES = [{"id":"fig5","frame":[1580,560],"box":{"x":0.0,"y":0.0,"w":1.0,"h":1.0},"panels":[{"type":"curves","rect":[100,500,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99708,0.99523,0.9934,0.99154,0.98963],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]},"diff":{"y":[2.5e-05,2.9e-05,5.6e-05,5.4e-05,-6e-06],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.98526,0.97273,0.95992,0.94632,0.93283],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]},"diff":{"y":[9.3e-05,-3.5e-05,0.000412,0.000306,0.000219],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.9176,0.83212,0.73661,0.64418,0.57778],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]},"diff":{"y":[-1.2e-05,-0.000657,0.000694,-0.001745,-0.001919],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.5498,0.35747,0.28539,0.24652,0.23188],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]},"diff":{"y":[0.001975,0.004963,0.003716,-0.004433,-0.003815],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.26462,0.20712,0.1841,0.17007,0.16176],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]},"diff":{"y":[-0.001227,0.000654,0.001131,-0.000796,-0.002947],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"signal","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"A: gradient across the capillary"},{"type":"curves","rect":[615,1015,50,470],"xs":[10,15,20,25,30],"series":[{"label":"6 \u03bcm across","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"10 \u03bcm across","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"20 \u03bcm across","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"50 \u03bcm across","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"100 \u03bcm across","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"all widths, along","color":"#1d1d1b","dash":[],"hollow":false,"exact":true,"replay":{"y":[0.11169,0.10827,0.1077,0.10707,0.10699],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}}],"legend":{"x":720,"y":110,"w":230,"row":32,"cols":1,"font":20,"border":false},"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":""},"title":"B: gradient along it, exact","diff_note":"exact, not walked"},{"type":"curves","rect":[1130,1530,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99868,0.99786,0.99703,0.9962,0.99534],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]},"diff":{"y":[1.1e-05,1.3e-05,2.5e-05,2.4e-05,-3e-06],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.99324,0.98749,0.98142,0.97483,0.9681],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]},"diff":{"y":[4.3e-05,-1.7e-05,0.000198,0.000151,0.000111],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.95966,0.91167,0.8476,0.77401,0.71276],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]},"diff":{"y":[-6e-06,-0.000403,0.000516,-0.001537,-0.001922],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.67916,0.44931,0.34888,0.29132,0.26954],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]},"diff":{"y":[0.002075,0.007377,0.006276,-0.007934,-0.00711],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.30668,0.2235,0.18588,0.16141,0.14223],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]},"diff":{"y":[-0.002578,0.002448,0.005784,0.002641,-0.004835],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"fractional anisotropy","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"C: anisotropy of six directions"}],"fonts":{"tick":19,"label":22,"ylabel":22,"title":20,"inside":18,"dot":5.5},"note":"Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm\u00b2."}];</script>
+<script>window.REPLAY_FIGURES = [{"id":"fig5","frame":[1580,560],"box":{"x":0.0,"y":0.0,"w":1.0,"h":1.0},"panels":[{"type":"curves","rect":[100,500,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99708,0.99523,0.9934,0.99154,0.98963],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]},"diff":{"y":[2.5e-05,2.9e-05,5.6e-05,5.4e-05,-6e-06],"sig":[1.4e-05,3.1e-05,3.3e-05,5.3e-05,4.4e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.98526,0.97273,0.95992,0.94632,0.93283],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]},"diff":{"y":[9.3e-05,-3.5e-05,0.000412,0.000306,0.000219],"sig":[8.6e-05,0.000163,0.000206,0.000236,0.000409]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.9176,0.83212,0.73661,0.64418,0.57778],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]},"diff":{"y":[-1.2e-05,-0.000657,0.000694,-0.001745,-0.001919],"sig":[0.000564,0.000902,0.001463,0.001539,0.002386]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.5498,0.35747,0.28539,0.24652,0.23188],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]},"diff":{"y":[0.001975,0.004963,0.003716,-0.004433,-0.003815],"sig":[0.001919,0.004149,0.004169,0.005645,0.004605]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.26462,0.20712,0.1841,0.17007,0.16176],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]},"diff":{"y":[-0.001227,0.000654,0.001131,-0.000796,-0.002947],"sig":[0.003783,0.005164,0.003341,0.004582,0.003977]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"signal","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"A: gradient across the capillary","printed":[{"label":"printed","color":"#c4302b","points":[[10,0.238],[15,0.197],[20,0.178],[25,0.169],[30,0.164]]},{"label":"printed","color":"#2e8b57","points":[[10,0.462],[15,0.302],[20,0.258],[25,0.24],[30,0.231]]},{"label":"printed","color":"#1f5fbf","points":[[10,0.913],[15,0.809],[20,0.697],[25,0.612],[30,0.56]]},{"label":"printed","color":"#7a4fa3","points":[[10,0.99],[15,0.972],[20,0.958],[25,0.943],[30,0.929]]},{"label":"printed","color":"#1d1d1b","points":[[10,0.99],[15,0.994],[20,0.993],[25,0.991],[30,0.989]]}]},{"type":"curves","rect":[615,1015,50,470],"xs":[10,15,20,25,30],"series":[{"label":"6 \u03bcm across","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"10 \u03bcm across","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"20 \u03bcm across","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"50 \u03bcm across","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"100 \u03bcm across","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}},{"label":"all widths, along","color":"#1d1d1b","dash":[],"hollow":false,"exact":true,"replay":{"y":[0.11169,0.10827,0.1077,0.10707,0.10699],"sig":[0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0]}}],"legend":{"x":720,"y":110,"w":230,"row":32,"cols":1,"font":20,"border":false},"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":""},"title":"B: gradient along it, exact","diff_note":"exact, not walked","printed":[{"label":"printed","color":"#1d1d1b","points":[[10,0.113],[15,0.111],[20,0.109],[25,0.109],[30,0.108]]}]},{"type":"curves","rect":[1130,1530,50,470],"xs":[10,15,20,25,30],"series":[{"label":"","color":"#1d1d1b","dash":[],"hollow":false,"replay":{"y":[0.99868,0.99786,0.99703,0.9962,0.99534],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]},"diff":{"y":[1.1e-05,1.3e-05,2.5e-05,2.4e-05,-3e-06],"sig":[6e-06,1.4e-05,1.5e-05,2.4e-05,2e-05]}},{"label":"","color":"#7a4fa3","dash":[],"hollow":false,"replay":{"y":[0.99324,0.98749,0.98142,0.97483,0.9681],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]},"diff":{"y":[4.3e-05,-1.7e-05,0.000198,0.000151,0.000111],"sig":[4e-05,7.7e-05,9.9e-05,0.000116,0.000207]}},{"label":"","color":"#1f5fbf","dash":[],"hollow":false,"replay":{"y":[0.95966,0.91167,0.8476,0.77401,0.71276],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]},"diff":{"y":[-6e-06,-0.000403,0.000516,-0.001537,-0.001922],"sig":[0.000299,0.000554,0.001077,0.001353,0.002392]}},{"label":"","color":"#2e8b57","dash":[],"hollow":false,"replay":{"y":[0.67916,0.44931,0.34888,0.29132,0.26954],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]},"diff":{"y":[0.002075,0.007377,0.006276,-0.007934,-0.00711],"sig":[0.002087,0.006503,0.007663,0.011116,0.009699]}},{"label":"","color":"#c4302b","dash":[],"hollow":false,"replay":{"y":[0.30668,0.2235,0.18588,0.16141,0.14223],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]},"diff":{"y":[-0.002578,0.002448,0.005784,0.002641,-0.004835],"sig":[0.006844,0.01263,0.008808,0.012531,0.010277]}}],"x":{"lo":5,"hi":35,"step":5,"label":"q (1/mm)"},"y":{"lo":0,"hi":1.1,"step":0.2,"label":"fractional anisotropy","diff_label":"walked \u2212 exact"},"ylabel_dx":62,"title":"C: anisotropy of six directions","printed":[{"label":"printed","color":"#c4302b","points":[[10,0.259],[15,0.2],[20,0.169],[25,0.152],[30,0.145]]},{"label":"printed","color":"#2e8b57","points":[[10,0.576],[15,0.358],[20,0.299],[25,0.278],[30,0.267]]},{"label":"printed","color":"#1f5fbf","points":[[10,0.957],[15,0.897],[20,0.816],[25,0.743],[30,0.694]]},{"label":"printed","color":"#7a4fa3","points":[[10,0.995],[15,0.993],[20,0.99],[25,0.986],[30,0.967]]},{"label":"printed","color":"#1d1d1b","points":[[10,0.995],[15,0.993],[20,0.99],[25,0.986],[30,0.995]]}]}],"fonts":{"tick":19,"label":22,"ylabel":22,"title":20,"inside":18,"dot":5.5},"note":"Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm\u00b2.","printed_note":"open squares, read from the article's Fig. 5 to about 0.005; where the curves of the two narrowest run into one another both have the one value that can be read."}];</script>
 <script>/* Replaying the field: one renderer for every replayed figure.
  *
  * A figure is a JSON description (built by tools/replay_tools/figure.py) drawn on a canvas laid over the printed
@@ -785,6 +788,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const f = k => 255 * Math.max(0, Math.min(1, 1.5 - Math.abs(4 * t - k)));
     return [f(3), f(2), f(1)];
   }
+  const MAGMA = [[0, 0, 4], [28, 16, 68], [79, 18, 123], [129, 37, 129], [181, 54, 122], [229, 80, 100], [251, 135, 97], [254, 194, 135], [252, 253, 191]];
+  function magma(t) {                                                 // black, violet, orange, pale yellow: p.scale = 'magma'
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
+  }
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -803,7 +812,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
-    const state = {view: 'replay'};
+    const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
     function resolved(p) { return p.by ? Object.assign({}, p, p.data[[].concat(p.by).map(k => state[k]).join('|')]) : p; }   // by: one switch, or several: their options joined by |
@@ -884,12 +893,23 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       });
     }
 
+    function printed(p, A) {                                         // the article's own numbers, read from its figure: a pale band for a curve, open squares for points
+      if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
+      p.printed.forEach(s => {
+        if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
+        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+      });
+    }
+
     function scatter(p) {                                            // single points: series of {points: [[x, y], ...]}, small dots or, with cross, a cross each
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
       cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
-      p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+      printed(p, A);
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
         cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
@@ -931,7 +951,9 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
-      p.series.forEach(s => dots(s.x || p.xs, s[key].y, s[key].sig, A, s, s[key]));
+      printed(p, A);
+      if (v !== 'print') p.series.forEach(s => dots(s.x || p.xs, s[key].y, s[key].sig, A, s, s[key]));
+      (p.vlines || []).forEach(h => { cx.strokeStyle = h.color || '#c00'; cx.lineWidth = 2; cx.setLineDash([8, 5]); cx.beginPath(); cx.moveTo(A.X(h.x), A.y0); cx.lineTo(A.X(h.x), A.y1); cx.stroke(); cx.setLineDash([]); });
       if (v !== 'diff') (p.hlines || []).forEach(h => {
         cx.strokeStyle = '#000'; cx.lineWidth = h.width || 5; cx.beginPath(); cx.moveTo(A.x0, A.Y(h.y)); cx.lineTo(A.x1, A.Y(h.y)); cx.stroke();
         if (h.label) { cx.fillStyle = '#000'; cx.font = `${fs.hline || 17}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'bottom'; cx.fillText(h.label, A.x0 + 6, A.Y(h.y) - 5); }
@@ -968,18 +990,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         for (let px = 0; px < xe - xsPx; px++) {
           if (p.cells) {                                             // each value fills its own cell; a cell without one is grey
             const a = near(xs, xr.lo + (px + 0.5) / (xe - xsPx) * (xr.hi - xr.lo)), b = near(ys, yv), z = a < 0 || b < 0 ? null : Z[b][a];
-            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : jet((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
+            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
             img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; continue;
           }
           const xv = xs[0] + (px + 0.5) / (xe - xsPx) * (xr.hi - xs[0]), [j, fx] = at(xs, xv);
           const z = (Z[i - 1][j - 1] * (1 - fx) + Z[i - 1][j] * fx) * (1 - fy) + (Z[i][j - 1] * (1 - fx) + Z[i][j] * fx) * fy;
-          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : jet((z - zmin) / (zmax - zmin));
+          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin));
           const o = 4 * (py * (xe - xsPx) + px); img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
         }
       }
       const off = document.createElement('canvas'); off.width = xe - xsPx; off.height = y1 - y0; off.getContext('2d').putImageData(img, 0, 0);
       cx.drawImage(off, xsPx, y0);
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
+      (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
@@ -990,7 +1013,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.colorbar) return; // it shares the bar of its row
       const [c0, c1, d0, d1] = p.colorbar, n = d1 - d0;
       for (let k = 0; k < n; k++) {
-        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : jet(t);
+        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)(t);
         cx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; cx.fillRect(c0, d0 + k, c1 - c0, 1.5);
       }
       cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(c0, d0, c1 - c0, n);
@@ -1061,7 +1084,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
-      F.panels.forEach(p0 => { const p = resolved(p0); ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
     }
 
     (F.selectors || []).forEach(s => {
