@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Why does white matter look different when its fibres turn in the scanner? In 2012 the authors gave the answer that stands: a nerve fibre's myelin sheath is a hollow cylinder, and it is magnetic along its radius. Here their model is calculated again, field and signal, and asked one more question: what if the water does not stand still? The printed lines return. If the water moves, the signal depends less on the angle, and without the radial cause hardly any of that dependence is left at long echo times.</p>
+<p class="lede">Why does white matter look different when its fibres turn in the scanner? In 2012 the authors explained it with a model: a nerve fibre's myelin sheath as a hollow cylinder whose magnetism along its radius differs from that across it. Here their model is calculated again, field and signal, and asked one more question: what if the water does not stand still? The printed lines return. If the water moves, the signal depends less on the angle, and without the radial cause hardly any of that dependence is left at long echo times.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Measured.</td></tr><tr><td><a href="#page-1">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> The model's lines, exact; for water that moves, our addition.</td></tr><tr><td>Fig. 3</td><td>The model, drawn.</td></tr><tr><td><a href="#page-2">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Exact, from its formulas; confirmed by a sum over dipoles.</td></tr><tr><td>Fig. 5</td><td>Measured; and a calculation on their own scans, which the article does not give.</td></tr></tbody></table>
 </section>
@@ -162,8 +162,8 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Offsets in ppb for one ppb of each cause; the grey scales end at 0.3, 1 and 0.3, as in print. Below, the field points upwards.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> a nerve fibre cut across; the ring is its myelin sheath, the inner radius 0.8 of the outer one. Grey is the main frequency; lighter and darker is a shift, in ppb for one ppb of each cause. Above, the fibre lies along the main field, below across it.</p>
-  <p><b>Three causes:</b> the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges with the myelin's own molecules, which shifts it wherever it is (middle); the sheath is magnetic along its radius other than across it, since its fats all point outwards (right).</p>
-  <p><b>What to look for:</b> only the third cause shifts the water inside the fibre, and only when the fibre lies across the field.</p>
+  <p><b>Three causes:</b> the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges with the myelin's own molecules, which shifts it wherever it is (middle); the sheath is magnetic along its radius other than across it, most likely because its fats all point outwards (right).</p>
+  <p><b>What to look for:</b> only the third cause shifts the water inside the fibre, and not when the fibre lies along the field.</p>
   <p><b>Check:</b> the maps are the article's formulas (its Table 1). A plain sum over small magnets, without any formula, gives the same at 54 places and angles within 0.00005 ppb.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
