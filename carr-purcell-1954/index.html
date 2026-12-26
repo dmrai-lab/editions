@@ -159,7 +159,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was made</summary>
   <p><b>What you see:</b> the article's invention. Both halves of the page hold the same water, in the same gradient, for the same quarter of a second. Method A turns the spins over once. Method B turns them over five times, and every time they meet again before they have wandered far.</p>
   <p><b>What to look for:</b> the moving water. With one pulse 0.16 of its signal is left, with five 0.93. That is why T2 is still measured with a train of pulses, in the form that Meiboom and Gill gave it in 1958.</p>
-  <p><b>Our choice:</b> five pulses and 250 ms, in the gradient of the article's coil. Relaxation (T2) is left out here.</p>
+  <p><b>The times:</b> one pulse and five, as the article draws them; the 250 ms are our choice, in the gradient of the article's coil. Relaxation (T2) is left out here.</p>
   <p><b>Check:</b> the echoes at the end agree with the article's Eq. 20 within 1.4 standard errors.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -437,6 +437,7 @@ import re
 import sys
 import warnings
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -583,17 +584,43 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
-    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
+
+    def at(ms):
+        &quot;&quot;&quot;The pack&#x27;s own edge, as its exact text, where it is the same moment to a picosecond or a billionth: seen at another size or diffusivity the edges are fractions that a product of floats misses.&quot;&quot;&quot;
+        near = min(edges, key=lambda t: abs(edges[t] - ms / 1e3))
+        return near if abs(edges[near] - ms / 1e3) &lt;= 1e-12 + 1e-9 * edges[near] else round(ms / 1e3, 9)
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=at(echo_ms), intervals_s=[[at(a), at(b)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
     signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
+
+
+def steady_echo(gradients, echo_s, steps=12800):
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
+    from dmipy_analytic.constants import GAMMA
+    from dmipy_replay.sequences import from_btensor_waveform
+    g = np.atleast_2d(np.asarray(gradients, float))
+    seq = from_btensor_waveform(np.ones(steps + 1)[None, :, None] * g[:, None, :], echo_s / steps, echo_idx=steps // 2)
+    b, true = np.ravel(seq.encoding.bvalues), 2 / 3 * GAMMA**2 * (g**2).sum(1) * (echo_s / 2)**3
+    if np.any(np.abs(b - true) &gt; 1e-3 * true):
+        raise ValueError(f&quot;{steps} steps are too few for a steady gradient: b is {float(np.max(b / np.where(true, true, 1))):.4f} times what it should be&quot;)
+    return seq
 
 
 def view(uri, D, length_scale=1.0):
@@ -909,8 +936,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -919,7 +947,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -1431,8 +1462,8 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
-          const mid = y + H * (P.pores ? 0.49 : 0.44); wheel(cx, r, 0, w * 0.75, mid, dial, z, false); wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
-          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * 0.75, up); cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); }
+          const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
+          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
       }
       slide.value = Math.round(u * 1000);
