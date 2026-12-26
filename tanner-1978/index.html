@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">How does water seem to diffuse when walls let only a part of it through? In 1978 Tanner worked it out for a row of layers. All of his calculated figures are done again here, with a look at the question he left open. His figures and his table come back from the equation of diffusion on layers. Strong pulses make the water look too slow even after a long time; he left the reason open. It is the short wave that they paint, not his regular row.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A drawing of the layers.</td></tr><tr><td><a href="#page-1">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td><a href="#page-2">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td><a href="#page-3">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td><a href="#page-4">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Exact; with a longer row beside it.</td></tr><tr><td><a href="#page-5">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Exact; with walls at irregular distances beside it.</td></tr><tr><td><a href="#page-6">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td>Table I</td><td>Typical experiments, by arithmetic.</td></tr><tr><td><a href="#page-7">Table II</a></td><td><span class="ok">Calculated and checked.</span> Exact; the strength of the pulses is our choice.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A drawing of the layers.</td></tr><tr><td><a href="#page-1">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td><a href="#page-2">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td><a href="#page-3">Fig. 4</a></td><td><span class="no">Calculated; differs from print.</span> Exact; the line without walls in b differs at the end.</td></tr><tr><td><a href="#page-4">Fig. 5</a></td><td><span class="no">Calculated; differs from print.</span> Exact, with a longer row beside it; the line without walls differs at the end.</td></tr><tr><td><a href="#page-5">Fig. 6</a></td><td><span class="no">Calculated; differs from print.</span> Exact, with walls at irregular distances beside it; the broken line differs.</td></tr><tr><td><a href="#page-6">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Exact.</td></tr><tr><td>Table I</td><td>Typical experiments, by arithmetic.</td></tr><tr><td><a href="#page-7">Table II</a></td><td><span class="ok">Calculated and checked.</span> Exact; the strength of the pulses is our choice.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -1268,7 +1268,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1333,7 +1333,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
