@@ -75,7 +75,7 @@ header.top p{margin:4px 0;color:#444}
 </section>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">In 1950 Erwin Hahn found that two short radio pulses make the signal of water come back by itself: the spin echo. Much of MRI is built on it. In the same article he saw that the echo fades faster when the water moves, the first step to diffusion MRI. Here his drawings move, and water walks through his two diffusion experiments, beside his own photographs and points. The walked water follows his twelve photographed echoes within 0.02 and his seven measured rates within 0.06 per second. For the echo of two pulses it follows the law as Carr and Purcell corrected it in 1954.</p>
+<p class="lede">In 1950 Erwin Hahn described how two short radio pulses make the signal of water come back by itself: the spin echo. Much of MRI is built on it. In the same article he saw that the echo fades faster when the water moves. Here his drawings move, and water walks through his two diffusion experiments, beside his own photographs and points. The walked water follows his twelve photographed echoes within 0.02 and his seven measured rates within 0.06 per second. For the echo of two pulses it follows the law as Carr and Purcell corrected it in 1954.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>How two pulses make an echo, played: an illustration.</td></tr><tr><td>Fig. 2</td><td>Measured: glycerine.</td></tr><tr><td>Fig. 3</td><td>Measured: water with iron.</td></tr><tr><td>Fig. 4</td><td>Measured: T2 and iron.</td></tr><tr><td>Fig. 5</td><td>Measured: the echoes after three pulses.</td></tr><tr><td>Fig. 6</td><td>The stimulated echo, played: an illustration.</td></tr><tr><td><a href="#page-10">Fig. 7</a></td><td><span class="ok">Replayed and checked.</span> Echoes of water beside the photographs. b is walked, its gradient fitted; a is exact; how fast the photograph falls hangs on its base line.</td></tr><tr><td><a href="#page-10">Fig. 8</a></td><td><span class="ok">Replayed and checked.</span> The first diffusion measurement, all seven points walked; the gradient is fitted, the times of the third pulse our choice.</td></tr><tr><td>Fig. 9</td><td>Measured: fluorine, two and more frequencies.</td></tr><tr><td>Fig. 10</td><td>Measured: ethanol.</td></tr><tr><td>Fig. 11</td><td>Measured: paraffin.</td></tr><tr><td>Figs. 12 to 14</td><td>Circuits.</td></tr></tbody></table>
 </section>
@@ -106,7 +106,7 @@ header.top p{margin:4px 0;color:#444}
   <details class="stage" open><summary>Spins of many frequencies, as arrows. Two pulses of 90 degrees, and beside them the pair of 1954</summary>
   <canvas role="img" aria-label="Spins in and around axons under a pulsed and an oscillating gradient. At the echo the water outside the axons has lost more than 99 percent of its signal under the pulsed sequence and 42 percent under the oscillating one."></canvas></details>
   <details><summary>How this figure was made</summary>
-  <p><b>What you see:</b> the first spin echo. Each arrow is a group of spins with its own frequency. A first pulse of 90&deg; lays them all down in the plane. They run apart, and the signal is gone. A second pulse of 90&deg; turns the whole fan up on its edge. After the same time again the arrows lie on a figure like an eight on a ball, and Hahn called it so: they do not meet, but on the whole they point one way. That is the echo.</p>
+  <p><b>What you see:</b> how a spin echo forms. Each arrow is a group of spins with its own frequency. A first pulse of 90&deg; lays them all down in the plane. They run apart, and the signal is gone. A second pulse of 90&deg; turns the whole fan up on its edge. After the same time again the arrows lie on a figure like an eight on a ball, and Hahn called it so: they do not meet, but on the whole they point one way. That is the echo.</p>
   <p><b>Beside it:</b> what Carr and Purcell did in 1954. Their second pulse is 180&deg;. Then all the arrows meet again, and the echo is twice as large.</p>
   <p><b>Our choice:</b> the spread of the frequencies and the 10 ms between the pulses. Nothing moves and nothing relaxes here.</p>
   <p><b>Check:</b> for many spins the echo is 0.500 of the full signal, the article's Eq. 21 without its decay, and 1.000 for the pair beside it.</p>
@@ -309,7 +309,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Water, 2 × 10⁻⁵ cm²/s, T1 2.3 s. The gradient is fitted to the article's points. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 8 to about 0.01 per second.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on a random walk:</b> the first measurement of diffusion with spin echoes. After three pulses an echo comes back that was stored in between. It fades by relaxation, 1/T1, and faster the longer the first waiting time: the water has moved meanwhile. The seven squares are Hahn's measurements, the dots our water at the same seven waiting times.</p>
+  <p><b>Replayed on a random walk:</b> a measurement of T1 in which the diffusion of water shows. After three pulses an echo comes back that was stored in between. It fades by relaxation, 1/T1, and faster the longer the first waiting time: the water has moved meanwhile. The seven squares are Hahn's measurements, the dots our water at the same seven waiting times.</p>
   <p><b>What to look for:</b> where the line meets the left edge the water has no time to spread it. There stands 1/T1 alone: that is how Hahn measured T1.</p>
   <p><b>Fitted:</b> the gradient, 0.79 gauss/cm, is the slope of the article's own points with its diffusion of 2 &times; 10<sup>&minus;5</sup> cm&sup2;/s. The article gives 0.9 in its text. T1 is the article's 2.3 s.</p>
   <p><b>Our choice:</b> the third pulse comes after 5, 10, 15 and 20 times the first waiting time; the rate is the slope through these four echoes.</p>
@@ -1544,8 +1544,8 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
-          const mid = y + H * (P.pores ? 0.49 : 0.44); wheel(cx, r, 0, w * 0.75, mid, dial, z, false); wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
-          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * 0.75, up); cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); }
+          const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
+          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
       }
       slide.value = Math.round(u * 1000);
