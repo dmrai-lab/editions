@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Why does the signal of water in a cell fade in several steps? In 1979 many looked for special kinds of water. These authors needed only two things: ordinary water that diffuses, and a wall that takes signal away. Much of the research on porous rock and on cells still rests on it. Here their figures and tables are calculated again, and for weak walls real random walks stand beside their law. The article's figures and tables come back from its own equations. The walks lie within half a per cent of its law.</p>
+<p class="lede">Why does the signal of water in a cell fade in several steps? In 1979 some theories called for special kinds of water. These authors needed only two things: ordinary water that diffuses, and a wall that takes signal away. Here their figures and tables are calculated again, and for weak walls real random walks stand beside their law. The article's figures and tables come back from its own equations. The walks lie within half a per cent of its law.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Decay times of the modes, three shapes. Exact.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> How much each mode carries. Exact.</td></tr><tr><td>Fig. 3</td><td>A sketch of a decay.</td></tr><tr><td><a href="#page-3">Table I</a></td><td><span class="ok">Replayed and checked.</span> Its laws, exact, and walked where the wall is weak.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Water in rat muscle, a solid cell. Exact.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> The same for a ring; the article's choice of ratios. Exact.</td></tr><tr><td><a href="#page-6">Table II</a></td><td><span class="ok">Calculated and checked.</span> Six modes of the ring. Exact.</td></tr></tbody></table>
 </section>
@@ -76,10 +76,10 @@ header.top p{margin:4px 0;color:#444}
   <span class="cert">Calculated, no packs</span>
   <span class="note">Calculated, as in the article. <b>Printed</b>: lines, read from the article&#x27;s Fig. 1 to about 3 % of the value.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>The idea of the article:</b> water in a cell loses its signal only at the wall. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
+  <p><b>The idea of the article:</b> here, water in a cell loses its signal only at the wall. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
   <p><b>What you see:</b> how much faster the second (full) and third mode (broken) fade than the first, for water between plates, in a cylinder and in a sphere. Along the axis M a / D, one number for everything: M is how fast the wall takes signal away, a the size, D the diffusivity.</p>
   <p><b>What to look for:</b> for a weak wall (left) the higher modes are gone long before the first. For a strong one (right) the second lasts a ninth as long between plates and a quarter as long in a sphere, and then it can be seen.</p>
-  <p><b>Check:</b> calculated from the article's equations 13 to 15. The weights of the modes add up to one, and every number the article names in its text for these shapes comes back. The article's hand-drawn lines (pale) lie within 6 per cent of ours, at the left edge within 13.</p>
+  <p><b>Check:</b> calculated from the article's equations 13 to 15. The weights of the modes add up to one, and every number the article names in its text for these shapes comes back. The article's lines (pale) lie within 6 per cent of ours, at the left edge within 13.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -156,7 +156,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how much of the signal each mode carries. For a weak wall the first has it all. For a strong one it keeps 81 per cent between plates, 69 in a cylinder and 61 in a sphere (dotted), and the rest goes to the faster ones.</p>
   <p><b>What to look for:</b> the rounder the pore, the more the higher modes carry: more of the water lies near the wall.</p>
-  <p><b>Check:</b> calculated from the article's equations 13 to 15. It names 81, 69 and 61 per cent. The article's hand-drawn lines (pale) lie within 1.2 per cent of the signal.</p>
+  <p><b>Check:</b> calculated from the article's equations 13 to 15. It names 81, 69 and 61 per cent. The article's lines (pale) lie within 1.2 per cent of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -422,7 +422,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same decay for a cell that is a ring between two walls: the inner one takes all signal that touches it, the outer one some. The article tried several ratios of the two radii and judged by eye; it chose 3 and found 3.5 almost as good.</p>
   <p><b>What to look for:</b> with a second wall the signal falls faster at the start than in a solid cylinder (Figure 4), as the measured decay does: from three milliseconds on the grey squares lie on the line.</p>
-  <p><b>Check:</b> calculated from the article's equation 36, its weights from their definition. For a ratio of 3 it names M a / D = 4.9; here it is 4.87. The article says that it used six modes for this figure, and its circles (blue squares) follow them, the dotted line, within 0.003. All modes together lie up to 0.009 higher at the start.</p>
+  <p><b>Check:</b> calculated from the article's equation 36, its weights from their definition. For a ratio of 3 it names M a / D = 4.9; here it is 4.87. The article says that it used six modes for this figure, and its circles (blue squares) follow them, the dotted line, within 0.003. All modes together lie 0.02 higher at the start, and 0.01 at the first circle.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -495,7 +495,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the article's table of the first six modes of the ring in Figure 5: how long each lasts, and how much of the signal it carries. Together they hold 97.8 per cent.</p>
   <p><b>What to look for:</b> every other mode is almost empty. That is the mark of two walls of different strength.</p>
-  <p><b>Check:</b> calculated from the article's equation 36. The decay times agree with its table (squares) to the last digit or one unit of it, the shares within 0.04 of a per cent.</p>
+  <p><b>Check:</b> calculated from the article's equation 36, the shares from its equation 11. The decay times agree with its table (squares) to the last digit or one unit of it, the shares within 0.04 of a per cent.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
