@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Most formulas for diffusion MRI assume that the phases of the spins follow a bell curve. When is that true? This article answers for three small models. Here its figures are recomputed, and water between two plates runs again on stored random walks: not only its signal, but the phase of every spin. The figures agree with the printed ones.</p>
+<p class="lede">Many formulas for diffusion MRI assume that the phases of the spins follow a bell curve. When is that true? This article answers for three small models. Here its figures are recomputed, and water between two plates runs again on stored random walks: not only its signal, but the phase of every spin. The figures agree with the printed ones.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-5">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Arithmetic, as in the article.</td></tr><tr><td><a href="#page-7">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Arithmetic, as in the article.</td></tr><tr><td><a href="#page-7">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> a calculated; b: every simulated circle has its walked dot.</td></tr><tr><td><a href="#page-9">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> The line exact, thirteen dots from stored walks.</td></tr><tr><td><a href="#page-10">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> All three distances walked.</td></tr><tr><td><a href="#page-10">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> Every simulated circle has its walked dot.</td></tr></tbody></table>
 </section>
@@ -97,7 +97,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="note">Water that hops between pores.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water that sits in pores and now and then hops to the next. Long black strokes: the exact signal. Green: the bell-curve approximation. Then the approximations that also use the fourth, the sixth and the eighth cumulant, numbers that say how far the phases are from a bell curve.</p>
-  <p><b>What to look for:</b> with many hops (right) the bell curve is right. With few it fails, and adding more numbers does not save it.</p>
+  <p><b>What to look for:</b> with many hops (right) the bell curve is right. With few it fails, and below about a fifth of a hop more numbers do not save it.</p>
   <p><b>Check:</b> at one hop we find 0.551 where the print shows 0.55, and with four hops an excess kurtosis of 0.450, the article's 0.45.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
@@ -331,7 +331,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Dots: from the phases of 40,000 spins each.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how far the phases of water between two plates are from a bell curve, against the distance of the plates. The line is exact. Each red dot comes from the phases of 40,000 spins of a stored walk; the bars are one standard error.</p>
-  <p><b>What to look for:</b> between near plates the phases have short tails (below zero), between wider ones long tails (above zero). Near 2.4 they look like a bell curve by chance.</p>
+  <p><b>What to look for:</b> between near plates the phases have short tails (below zero), between wider ones a high middle (above zero). Near 2.4 the line crosses zero, as for a bell curve.</p>
   <p><b>Check:</b> 'Difference' shows the dots minus the exact line: all thirteen within 1.8 standard errors.</p>
 
   <p>Checked against an exact solution.</p></details>
