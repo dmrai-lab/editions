@@ -123,7 +123,7 @@ header.top p{margin:4px 0;color:#444}
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal of water on the surface of three cylinders up to very strong weighting. Dotted: the article's formula. Long strokes: the exact signal. The formula takes the pulses as very short, with a correction of the time; the exact ones are rectangular.</p>
   <p><b>What to look for:</b> at 1 &micro;m (orange) the formula dips to 0.0011 near b = 89. The exact signal stays at 0.0064: real pulses fill the dip.</p>
-  <p><b>The diffusivity</b> is the one written in the picture, 0.3 &micro;m&sup2;/ms.</p>
+  <p><b>The diffusivity</b> is the one written in the picture, 0.3 &micro;m&sup2;/ms; the caption says 0.8.</p>
   <p><b>Check:</b> with it the formula falls on the printed curves: 0.119, 0.0020 and 0.0172 at b = 100.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
@@ -218,6 +218,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">500 mT/m, 600 T/m/s; timings of Table 1.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal averaged over all directions against the radius of the cylinder, for three diffusivities and six b-values. Long strokes: exact. Dotted: the article's formula. Dashes and dots: its Gaussian approximation. Round dots: our own walk of molecules on the surface. The dots on the article's page are the authors' own walk.</p>
+  <p><b>All directions:</b> the article's walk averages over 92, its formulas and our values over all.</p>
   <p><b>What to look for:</b> formula and exact signal part most between 1 and 3 &micro;m and where water moves fastest.</p>
   <p><b>Check:</b> the authors published their walks. All 900 of their points agree with our exact values within 0.0041; the article's formula is up to 0.020 off. Our own molecules, 62,504 on each of five cylinders that serve every radius and all three diffusivities, give 198 dots; they lie within 2.6 standard errors and 0.004 of the exact lines.</p>
 
@@ -325,6 +326,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> real myelin is wound like a spiral, but formulas are made for closed rings. Does that matter? The black line is a spiral of forty turns, the light blue one forty separate rings. The four colours are single cylinders: exact, by the article's formula, and by its Gaussian approximation. The corner is enlarged, as in the article.</p>
   <p><b>What to look for:</b> spiral and rings cannot be told apart: they differ by less than 0.0002.</p>
   <p><b>How a spiral becomes exact:</b> water that turns back at both ends of a line moves like water that goes round a closed line, out and back. Our solution takes any closed line.</p>
+  <p><b>The pulses:</b> the article has trapezoids; our exact curves have rectangular pulses, the formula its ramps. That moves the signal by at most 0.0008.</p>
   <p><b>Check:</b> the authors walked the spiral. Their twelve points agree with ours within 0.0008.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
@@ -341,11 +343,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from dmipy_analytic.restricted.matrix_method import PeriodicPore
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import myelin as M  # noqa: E402
+import myelin as M  # noqa: E402  (the pinned code first)
+from dmipy_analytic.restricted.matrix_method import PeriodicPore  # noqa: E402
 
 INNER, OUTER, TURN, CORNERS, MODES = 0.7e-6, 1.0e-6, 7.5e-9, 48, 300
 
@@ -448,7 +450,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the radii of axons measured in four regions, and the radii of the myelin layers that follow from them. The upright lines are three averages, and in red the radius of the one cylinder that fits the whole signal.</p>
   <p><b>The switch:</b> first as the article's scripts do it: its formula, on the radii of the axons. Then with the exact signal. Then with the exact signal and the radii of the layers.</p>
-  <p><b>The layers:</b> each axon's layers lie evenly between its inner radius and that radius over 0.7, and every axon weighs the same.</p>
+  <p><b>The layers:</b> each axon's layers lie evenly between its inner radius and that radius over 0.7, and every axon weighs the same. The article's text makes the signals from the radii of the layers, its scripts from those of the axons. And its Eq. 25, for a layer of one radius, counts the axons with inner radii from g times that radius to the radius over g; ours end at the radius itself, as its Eqs. 22 and 23 ask. How far that last point moves the radii we have not calculated.</p>
   <p><b>Check:</b> with the authors' own files the first way gives their twelve radii of Figures 6 and 7 within 0.005.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
