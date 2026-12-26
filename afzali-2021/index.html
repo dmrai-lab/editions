@@ -288,7 +288,8 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>Replayed:</b> part (b). Water in spheres of 1 to 10 &micro;m radius at 3 &micro;m&sup2;/ms, and in cylinders of 1 to 10 &micro;m radius at 2 &micro;m&sup2;/ms that point in every direction, read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial). Along a cylinder the water
   moves freely and that part is exact; the average over directions is a weighted sum of 10 to 60 reads.</p>
-  <p><b>The waveforms:</b> linear encoding by the article's numbers; planar and spherical read off Figure 2(a), their strength set by the b-value.</p>
+  <p><b>The waveforms:</b> linear encoding with the article's times and with ramps of 8 ms, read off Figure 2(a); planar and spherical read off Figure 2(a), their strength set by the b-value.</p>
+  <p><b>Radius 0,</b> which the article draws too, is not among our curves: a sphere without size keeps its signal, and a cylinder without width is a stick.</p>
   <p><b>Check:</b> at 213 points the exact solution was computed as well. The replay is within 0.01 of it, and never more than 2.6 error bars away. The difference shown is the replay minus the exact solution, at the b-values where it was computed.</p>
   <p><b>Outside the certificate:</b> the planar and spherical waveforms are not of the shapes the packs were certified with. For these figures the exact solution is the check.</p>
 
@@ -632,6 +633,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Replayed:</b> as Figure 4 at a signal-to-noise ratio of 200, with cylinders of 4 &micro;m radius in every direction in place of the stick, and both radii free. Blue: spheres and cylinders read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial). Grey: the same with a signal made by the
   article's own formulas.</p>
   <p><b>Many experiments for one:</b> each point is the middle of 100 noisy experiments, and the bar holds 95 % of them.</p>
+  <p><b>Our choices,</b> since the article states none of them: radii between 0.1 and 12 &micro;m, diffusivities between 0.05 and 3 &micro;m&sup2;/ms, the best of three starts.</p>
   <p><b>The switches:</b> the article's model leaves the cylinder's radius free in the fit; it can also be held at its true value, 4 &micro;m. The same noisy signals are fitted both times. The second row shows the fitted radius of the cylinder, or the fitted share of the spheres: the part of all water that the fit gives to them. Its true value stands above each column. The bars hold the noise of the experiments only. The walks' own small error is the same in all of them: at the twelve sizes looked at it moves the share by up to 0.03 with the cylinder's radius held and 0.04 with it free, most for spheres of 6, 8 and 9 &micro;m.</p>
   <p><b>Third row:</b> the same in every position of the switches: the sphere's radius held, everything else fitted; the noise of an averaged signal is taken as &sigma; over the root of its number of directions; the middle of 20.</p>
   <p><b>Check:</b> without noise, and with the formula in the signal, the fit returns every value it was given. The difference shown is fitted minus true.</p>
@@ -782,7 +784,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Ball and stick 2 μm²/ms, b 6 to 10.5 ms/μm².</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed:</b> the sphere is read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial) at b = 6, 7.5, 9 and 10.5 ms/&micro;m&sup2;; stick and ball are exact expressions. The ball has 2 &micro;m&sup2;/ms here; with this value all curves cross at one radius, as in the printed figure. The exponent is the slope of a straight line through the logarithms.</p>
+  <p><b>Replayed:</b> the sphere is read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial) at b = 6, 7.5, 9 and 10.5 ms/&micro;m&sup2;; stick and ball are exact expressions. The article gives the ball 1 &micro;m&sup2;/ms; it has 2 here, for with this value all curves cross at one radius, as in the printed figure. The exponent is the slope of a straight line through the logarithms.</p>
   <p><b>Check:</b> against the exact solution at every point, at most half an error bar away. The difference shown is the replay minus the exact solution.</p>
 
   <p>Checked against an exact solution.</p></details>
@@ -1757,6 +1759,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const f = k => 255 * Math.max(0, Math.min(1, 1.5 - Math.abs(4 * t - k)));
     return [f(3), f(2), f(1)];
   }
+  const MAGMA = [[0, 0, 4], [28, 16, 68], [79, 18, 123], [129, 37, 129], [181, 54, 122], [229, 80, 100], [251, 135, 97], [254, 194, 135], [252, 253, 191]];
+  function magma(t) {                                                 // black, violet, orange, pale yellow: p.scale = 'magma'
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
+  }
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1775,7 +1783,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
-    const state = {view: 'replay'};
+    const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
     function resolved(p) { return p.by ? Object.assign({}, p, p.data[[].concat(p.by).map(k => state[k]).join('|')]) : p; }   // by: one switch, or several: their options joined by |
@@ -1795,7 +1803,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       const tick = fs.tick || 16, lab = fs.label || 18;
       cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
-      ticks(xr).forEach(v => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(fmt(v, xr.step), A.X(v), A.y1 + 3); });
+      (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
       (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
@@ -1820,7 +1828,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
-      if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash([7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
+      if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
       cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
@@ -1847,7 +1855,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
@@ -1856,12 +1864,23 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       });
     }
 
+    function printed(p, A) {                                         // the article's own numbers, read from its figure: a pale band for a curve, open squares for points
+      if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
+      p.printed.forEach(s => {
+        if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
+        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+      });
+    }
+
     function scatter(p) {                                            // single points: series of {points: [[x, y], ...]}, small dots or, with cross, a cross each
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
       cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
-      p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+      printed(p, A);
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
         cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
@@ -1903,7 +1922,9 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
-      p.series.forEach(s => dots(s.x || p.xs, s[key].y, s[key].sig, A, s, s[key]));
+      printed(p, A);
+      if (v !== 'print') p.series.forEach(s => dots(s.x || p.xs, s[key].y, s[key].sig, A, s, s[key]));
+      (p.vlines || []).forEach(h => { cx.strokeStyle = h.color || '#c00'; cx.lineWidth = 2; cx.setLineDash([8, 5]); cx.beginPath(); cx.moveTo(A.X(h.x), A.y0); cx.lineTo(A.X(h.x), A.y1); cx.stroke(); cx.setLineDash([]); });
       if (v !== 'diff') (p.hlines || []).forEach(h => {
         cx.strokeStyle = '#000'; cx.lineWidth = h.width || 5; cx.beginPath(); cx.moveTo(A.x0, A.Y(h.y)); cx.lineTo(A.x1, A.Y(h.y)); cx.stroke();
         if (h.label) { cx.fillStyle = '#000'; cx.font = `${fs.hline || 17}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'bottom'; cx.fillText(h.label, A.x0 + 6, A.Y(h.y) - 5); }
@@ -1940,18 +1961,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         for (let px = 0; px < xe - xsPx; px++) {
           if (p.cells) {                                             // each value fills its own cell; a cell without one is grey
             const a = near(xs, xr.lo + (px + 0.5) / (xe - xsPx) * (xr.hi - xr.lo)), b = near(ys, yv), z = a < 0 || b < 0 ? null : Z[b][a];
-            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : jet((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
+            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
             img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; continue;
           }
           const xv = xs[0] + (px + 0.5) / (xe - xsPx) * (xr.hi - xs[0]), [j, fx] = at(xs, xv);
           const z = (Z[i - 1][j - 1] * (1 - fx) + Z[i - 1][j] * fx) * (1 - fy) + (Z[i][j - 1] * (1 - fx) + Z[i][j] * fx) * fy;
-          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : jet((z - zmin) / (zmax - zmin));
+          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin));
           const o = 4 * (py * (xe - xsPx) + px); img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
         }
       }
       const off = document.createElement('canvas'); off.width = xe - xsPx; off.height = y1 - y0; off.getContext('2d').putImageData(img, 0, 0);
       cx.drawImage(off, xsPx, y0);
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
+      (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
@@ -1962,7 +1984,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.colorbar) return; // it shares the bar of its row
       const [c0, c1, d0, d1] = p.colorbar, n = d1 - d0;
       for (let k = 0; k < n; k++) {
-        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : jet(t);
+        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)(t);
         cx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; cx.fillRect(c0, d0 + k, c1 - c0, 1.5);
       }
       cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(c0, d0, c1 - c0, n);
@@ -2033,7 +2055,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
-      F.panels.forEach(p0 => { const p = resolved(p0); ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
     }
 
     (F.selectors || []).forEach(s => {
@@ -2103,8 +2125,8 @@ document.addEventListener("click", e => {
   function sequence(cx, r, x, y, w, h, u, size, names) {           // one sequence in a box; u in 0..1 is where the clock stands
     const T = r.t_ms[r.t_ms.length - 1], X = t => x + t / T * w, yr = y + h * 0.36, yg = y + h * 0.70, a = h * 0.25;
     cx.font = size + 'px ' + FONT; cx.textBaseline = 'alphabetic'; cx.fillStyle = INK; cx.strokeStyle = INK; cx.lineWidth = 1;
-    cx.beginPath(); if (r.rf.length) { cx.moveTo(x, yr); cx.lineTo(x + w, yr); } cx.moveTo(x, yg); cx.lineTo(x + w, yg); cx.stroke();
-    r.rf.forEach(([t, f]) => { cx.fillRect(X(t) - 2, yr - h * 0.16, 4, h * 0.16); cx.textAlign = t < 1 ? 'left' : 'center'; cx.fillText(Math.round(f) + '°', t < 1 ? x : X(t), yr - h * 0.19); });
+    cx.beginPath(); if (r.rf.length) { cx.moveTo(x, yr); cx.lineTo(x + w, yr); } if (r.g) { cx.moveTo(x, yg); cx.lineTo(x + w, yg); } cx.stroke();
+    r.rf.forEach(([t, f]) => { cx.fillRect(X(t) - 2, yr - h * 0.16, 4, h * 0.16); cx.textAlign = t < 1 ? 'left' : 'center'; const many = r.rf.length > 4, mid = r.rf[Math.ceil((r.rf.length - 1) / 2)][0]; if (many && t >= 1 && t !== mid) return; cx.fillText((many && t >= 1 ? r.rf.length - 1 + ' × ' : '') + Math.round(f) + '°', t < 1 ? x : X(t), yr - h * 0.19); });   // a train of pulses is named once, in its middle
     cx.textAlign = 'right'; if (r.rf.length) cx.fillText('echo', x + w, yr - h * 0.19);
     [r.g, r.g2, r.g3].map((g, i) => [g, (r.inks || ['#cfcac0', '#4a4a4a'])[i]]).forEach(([g, colour]) => {   // g2, g3: more gradients, or the three axes of one
       if (!g) return;
@@ -2134,6 +2156,13 @@ document.addEventListener("click", e => {
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
       (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
+      if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
+        const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
+        cx.fillStyle = SOFT; cx.font = Math.max(10, s / 34) + 'px ' + FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        g.axes.forEach(([a, b, name]) => { cx.beginPath(); cx.setLineDash([3, 4]); cx.moveTo(X0, Y0); cx.lineTo(X(a), Y(b)); cx.stroke(); cx.setLineDash([]); cx.fillText(name, X(a * 1.09), Y(b * 1.09)); });
+        for (let j = 0; j < r.n; j++) { const o = 2 * (i * r.n + j), q = o + 2 * r.n, m = (z, e) => z / 255 * e - e / 2; const a = m(r.p[o], bx) * (1 - w) + m(r.p[q], bx) * w, b = m(r.p[o + 1], by) * (1 - w) + m(r.p[q + 1], by) * w;
+          cx.strokeStyle = HUE[r.f[i * r.n + j]]; cx.globalAlpha = 0.45; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(X0, Y0); cx.lineTo(X(a), Y(b)); cx.stroke(); cx.globalAlpha = 1; }
+      }
       const R = Math.max(2, s / 120);
       for (let j = 0; j < r.n; j++) {
         const o = 2 * (i * r.n + j), q = o + 2 * r.n;
@@ -2165,7 +2194,7 @@ document.addEventListener("click", e => {
     function draw() {
       const wide = big.clientWidth >= 560, shown = P.runs, n = shown.length, gap = wide ? 24 : 10, top = 22,      // side by side: the comparison is the figure; four on a narrow screen stand two by two
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
-      const s = (big.clientWidth - 2 - gap * (cols - 1)) / cols, size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
+      const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
         const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
@@ -2174,7 +2203,7 @@ document.addEventListener("click", e => {
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
@@ -2182,8 +2211,8 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
-          const mid = y + H * (P.pores ? 0.49 : 0.44); wheel(cx, r, 0, w * 0.75, mid, dial, z, false); wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
-          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * 0.75, up); cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); }
+          const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
+          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
       }
       slide.value = Math.round(u * 1000);
