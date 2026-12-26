@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon. It can hardly move across the gap, so it walks on a curved surface. This article gives the exact signal of such water. Its two figures and the errors in its three tables are recomputed here with our own code. The numbers agree with the printed ones, and our own molecules, walked on the surface, with the exact lines.</p>
+<p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon. It can hardly move across the gap, so it walks on a curved surface. This article gives the exact signal of such water. Its two figures and the errors in three of its tables are recomputed here with our own code. The numbers agree with the printed ones, and our own molecules, walked on the surface, with the exact lines.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-12">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Exact signal and Gaussian approximation; the article walks nothing here either.</td></tr><tr><td><a href="#page-13">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> Exact lines, and our own walk beside them as dots. The points on the page are the authors' own walk.</td></tr><tr><td>Table 1</td><td>The settings of the simulation.</td></tr><tr><td><a href="#page-14">Table 2</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer.</td></tr><tr><td><a href="#page-14">Table 3</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer.</td></tr><tr><td><a href="#page-15">Table 4</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer.</td></tr></tbody></table>
 </section>
@@ -308,7 +308,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this table was calculated</summary>
   <p><b>What is compared:</b> the exact signal is a sum over angular modes. The table says how much is lost when only the first few are kept, against 50, averaged over 50 radii, in per cent. The last row is the Gaussian approximation.</p>
   <p><b>Where the numbers part:</b> below about 10<sup>-10</sup> per cent only the rounding of the computer is left, and that differs from one program to the next.</p>
-  <p><b>Check:</b> all errors above that floor return as printed.</p>
+  <p><b>Check:</b> all errors above 10<sup>&minus;9</sup> per cent return as printed.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
@@ -370,7 +370,7 @@ if __name__ == &quot;__main__&quot;:
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Substeps p</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>5</th><td>0.55</td><td><b>0.553</b></td><td>1.01</td><td><b>1.009</b></td><td>2.0</td><td><b>2.01</b></td></tr><tr><th>10</th><td>0.14</td><td><b>0.141</b></td><td>0.26</td><td><b>0.258</b></td><td>0.53</td><td><b>0.527</b></td></tr><tr><th>20</th><td>0.036</td><td><b>0.0355</b></td><td>0.065</td><td><b>0.0652</b></td><td>0.135</td><td><b>0.1348</b></td></tr><tr><th>40</th><td>0.009</td><td><b>0.0089</b></td><td>0.016</td><td><b>0.0164</b></td><td>0.034</td><td><b>0.0342</b></td></tr><tr><th>80</th><td>0.002</td><td><b>0.0022</b></td><td>0.004</td><td><b>0.0041</b></td><td>0.009</td><td><b>0.0086</b></td></tr></tbody></table>
 </div></details>
   <details><summary>How this table was calculated</summary>
-  <p><b>What is compared:</b> a fast way to compute the signal cuts each pulse into p short steps, and in each lets the water first move and then feel the gradient. The table says how much that costs, in per cent, against the exact signal. It is as if each pulse were played as p sharp kicks.</p>
+  <p><b>What is compared:</b> a fast way to compute the signal cuts each pulse into p short steps, and in each lets the water move for half of it, feel the gradient, and move for the other half. The table says how much that costs, in per cent, against the exact signal. It is as if each pulse were played as p sharp kicks.</p>
   <p><b>Check:</b> fourteen of the fifteen errors return as printed; the other is 0.0355 for a printed 0.036. Twice the steps, a quarter of the error.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
 
