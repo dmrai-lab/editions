@@ -220,7 +220,7 @@ if __name__ == &quot;__main__&quot;:
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/ddfd23b43167c9ce82fdad4ba4568bbe64c1be62">dmipy-fit <code>ddfd23b4</code></a>; <a href="https://github.com/dmrai-lab/dmipy-sim/tree/ce0a2ca5dad9022d4c45b5c5a3a1c96f43a44048">dmipy-sim <code>ce0a2ca5</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45 git+https://github.com/dmrai-lab/dmipy-fit@ddfd23b43167c9ce82fdad4ba4568bbe64c1be62 git+https://github.com/dmrai-lab/dmipy-sim@ce0a2ca5dad9022d4c45b5c5a3a1c96f43a44048</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet" style="display:none">
-  <div class="figbox" id="fig1" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
+  <div class="figbox" id="fig1" style="display:none;left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
   </div>
 </section>
 <section class="page" id="page-2">
@@ -533,7 +533,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated by the article's formula, not walked:</b> the averages of Figure 4a, way III, when the pulse ends within a half period, for cylinders of 2 and 10 &micro;m radius.</p>
   <p><b>Beside the printed figure:</b> the printed averages (squares) are mostly higher than ours, as in Figure 4a, by up to 0.012; the shapes are alike, but for the square wave at 10 &micro;m, whose printed average rises again at the end.</p>
-  <p><b>Our choice:</b> a trapezoid that stops within a half period ramps down to zero there, as in Figure 5b.</p>
+  <p><b>Our choice:</b> a trapezoid that stops within a half period ramps down to zero there, as in Figure 5b. The article's Eq. 11 cuts the wave off at that moment.</p>
   <p><b>The switch:</b> the average over both slew rates, as the article states it, or over 200 T/m/s alone.</p>
   <p><b>Check:</b> two time steps, one half the other, give the same signals to 0.00002.</p>
 
@@ -610,7 +610,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Radius 5 μm, pulses of 35 ms, 40 ms apart. The three curves above: 60 mT/m. The three below: 200 mT/m. <b>Printed</b>: pale bands, read from the article&#x27;s Fig. 5b to about 0.002 in the signal; they break off where another curve covers them, and the square wave at 60 mT/m, which shows only as a rim just above the trapezoid, is left out.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated by the article's formula, not walked:</b> the signal under a trapezoid, and under the square and the sine wave that stand in for it, with the same area under their square. The frequency grows continuously, so most pulses end within a half period.</p>
-  <p><b>Our choices:</b> a slew rate of 200 T/m/s, one of the article's two; and a trapezoid that stops within a half period ramps down to zero there, as a scanner must. With these two the curves lie on the printed ones, within about 0.005.</p>
+  <p><b>Our choices:</b> a slew rate of 200 T/m/s, one of the article's two; and a trapezoid that stops within a half period ramps down to zero there, as a scanner must, where the article's Eq. 11 cuts it off. With these two the curves lie on the printed ones, within about 0.005.</p>
   <p><b>What to look for:</b> early in a half period the curve of the sine wave runs close to that of the trapezoid; later it falls away from it, and comes back at the next whole number.</p>
   <p><b>Check:</b> at whole numbers of half periods the values are those behind Figure 4b.</p>
 
@@ -686,7 +686,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated, no water in it:</b> three waves of eight half periods, and at which frequencies each weighs motion: the square of the Fourier transform of the gradient's sum over time.</p>
   <p><b>The three waves:</b> a square wave that starts at 90 degrees; a cosine whose first and last quarter are bent to zero; a trapezoid whose first and last lobe carry half the area of the others. None of them weighs the frequency zero.</p>
-  <p><b>Our choice:</b> the spectra are drawn over the square wave's largest value, and the ramps take 0.5 ms.</p>
+  <p><b>Our choice:</b> the spectra are drawn over the square wave's largest value, and the ramps take 0.5 ms. The pulses start 40 ms apart, as the article has them for Figure 7.</p>
   <p><b>What to look for:</b> all three peak near 710 rad/s, just below their own frequency of 718. The cosine's peak is 0.59 of the square wave's, the trapezoid's 0.96.</p>
   <p><b>Check:</b> every wave gives back what it winds: its sum over a pulse is zero to one part in 10<sup>14</sup>.</p>
 
@@ -771,7 +771,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Filled: square wave that starts at 90°. Hollow: the wave chosen. 0.7 of the water inside, 0.3 between; pulses of 35 ms, 40 ms apart, 0.1 T/m. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 7 to about 0.003 in the signal and in the diffusivity; the trapezoid&#x27;s own marks lie on the square wave&#x27;s, a hair apart, and are not read separately.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on stored walks:</b> 0.7 of the water is inside closed cylinders and is walked, at 1.7 &micro;m&sup2;/ms. The other 0.3 lies between them and diffuses freely at 1.2 &micro;m&sup2;/ms, as the article sets it. The apparent diffusivity is the loss of signal, as a logarithm, over the b-value. The bars are one standard error.</p>
+  <p><b>Replayed on stored walks:</b> 0.7 of the water is inside closed cylinders and is walked, at 1.7 &micro;m&sup2;/ms. The other 0.3 lies between them and diffuses freely at 1.2 &micro;m&sup2;/ms, as the article sets it. It names 1.7 as the diffusivity along the water between them; we take it inside too. The apparent diffusivity is the loss of signal, as a logarithm, over the b-value. The bars are one standard error.</p>
   <p><b>The three waves:</b> a square wave that starts at 90 degrees, and, by the switch, a cosine whose first and last quarter are bent to zero, or a trapezoid whose first and last lobe carry half the area of the others. The trapezoid's ramps of 0.5 ms (200 T/m/s) are our choice.</p>
   <p><b>The article says</b> that the trapezoid falls on the square wave. It does: they differ by at most 0.005 in the signal and 0.0064 in the diffusivity.</p>
   <p><b>What to look for:</b> the faster the gradient swings, the less the water notices the walls: the apparent diffusivity rises with the frequency, first in the wide cylinders.</p>
@@ -2029,8 +2029,8 @@ document.addEventListener("click", e => {
   function sequence(cx, r, x, y, w, h, u, size, names) {           // one sequence in a box; u in 0..1 is where the clock stands
     const T = r.t_ms[r.t_ms.length - 1], X = t => x + t / T * w, yr = y + h * 0.36, yg = y + h * 0.70, a = h * 0.25;
     cx.font = size + 'px ' + FONT; cx.textBaseline = 'alphabetic'; cx.fillStyle = INK; cx.strokeStyle = INK; cx.lineWidth = 1;
-    cx.beginPath(); if (r.rf.length) { cx.moveTo(x, yr); cx.lineTo(x + w, yr); } cx.moveTo(x, yg); cx.lineTo(x + w, yg); cx.stroke();
-    r.rf.forEach(([t, f]) => { cx.fillRect(X(t) - 2, yr - h * 0.16, 4, h * 0.16); cx.textAlign = t < 1 ? 'left' : 'center'; cx.fillText(Math.round(f) + '°', t < 1 ? x : X(t), yr - h * 0.19); });
+    cx.beginPath(); if (r.rf.length) { cx.moveTo(x, yr); cx.lineTo(x + w, yr); } if (r.g) { cx.moveTo(x, yg); cx.lineTo(x + w, yg); } cx.stroke();
+    r.rf.forEach(([t, f]) => { cx.fillRect(X(t) - 2, yr - h * 0.16, 4, h * 0.16); cx.textAlign = t < 1 ? 'left' : 'center'; const many = r.rf.length > 4, mid = r.rf[Math.ceil((r.rf.length - 1) / 2)][0]; if (many && t >= 1 && t !== mid) return; cx.fillText((many && t >= 1 ? r.rf.length - 1 + ' × ' : '') + Math.round(f) + '°', t < 1 ? x : X(t), yr - h * 0.19); });   // a train of pulses is named once, in its middle
     cx.textAlign = 'right'; if (r.rf.length) cx.fillText('echo', x + w, yr - h * 0.19);
     [r.g, r.g2, r.g3].map((g, i) => [g, (r.inks || ['#cfcac0', '#4a4a4a'])[i]]).forEach(([g, colour]) => {   // g2, g3: more gradients, or the three axes of one
       if (!g) return;
@@ -2060,6 +2060,13 @@ document.addEventListener("click", e => {
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
       (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
+      if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
+        const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
+        cx.fillStyle = SOFT; cx.font = Math.max(10, s / 34) + 'px ' + FONT; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        g.axes.forEach(([a, b, name]) => { cx.beginPath(); cx.setLineDash([3, 4]); cx.moveTo(X0, Y0); cx.lineTo(X(a), Y(b)); cx.stroke(); cx.setLineDash([]); cx.fillText(name, X(a * 1.09), Y(b * 1.09)); });
+        for (let j = 0; j < r.n; j++) { const o = 2 * (i * r.n + j), q = o + 2 * r.n, m = (z, e) => z / 255 * e - e / 2; const a = m(r.p[o], bx) * (1 - w) + m(r.p[q], bx) * w, b = m(r.p[o + 1], by) * (1 - w) + m(r.p[q + 1], by) * w;
+          cx.strokeStyle = HUE[r.f[i * r.n + j]]; cx.globalAlpha = 0.45; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(X0, Y0); cx.lineTo(X(a), Y(b)); cx.stroke(); cx.globalAlpha = 1; }
+      }
       const R = Math.max(2, s / 120);
       for (let j = 0; j < r.n; j++) {
         const o = 2 * (i * r.n + j), q = o + 2 * r.n;
@@ -2091,7 +2098,7 @@ document.addEventListener("click", e => {
     function draw() {
       const wide = big.clientWidth >= 560, shown = P.runs, n = shown.length, gap = wide ? 24 : 10, top = 22,      // side by side: the comparison is the figure; four on a narrow screen stand two by two
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
-      const s = (big.clientWidth - 2 - gap * (cols - 1)) / cols, size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
+      const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
         const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
@@ -2100,7 +2107,7 @@ document.addEventListener("click", e => {
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
@@ -2108,8 +2115,8 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
-          const mid = y + H * (P.pores ? 0.49 : 0.44); wheel(cx, r, 0, w * 0.75, mid, dial, z, false); wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
-          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * 0.75, up); cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); }
+          const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
+          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
       }
       slide.value = Math.round(u * 1000);
