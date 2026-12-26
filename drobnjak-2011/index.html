@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">The article extends an exact calculation of the signal in a pore to gradients that change direction while they are on, and tests it against simulated random walks. Here its three tests run again, on random walks and by the exact solution. The exact solution that the lab checks its walks against is the matrix method of Callaghan (1997), which this article extends to gradients that turn.</p>
+<p class="lede">The article extends a calculation of the signal in a pore, the matrix formalism, to gradients that change direction while they are on, and tests it against simulated random walks. Here its three tests run again, on random walks and by the exact solution. The exact solution that the lab checks its walks against is the matrix method of Callaghan (1997), which this article extends to gradients that turn.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Every point walked.</td></tr><tr><td>Fig. 2a</td><td>The turning gradient, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-3">Fig. 2b</a></td><td><span class="ok">Replayed and checked.</span> From the stated settings and a pause of our choice.</td></tr><tr><td><a href="#page-4">Fig. 3</a></td><td><span class="ok">Replayed with fitted settings.</span> Radius, diffusivity and mixing time fitted to the printed curves: no independent test of them.</td></tr></tbody></table>
 </section>
@@ -297,7 +297,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Radius 5 μm. <b>Printed</b>: open squares, the article&#x27;s own simulation, read from the drawing of its Fig. 2 to about 0.001.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Replayed on stored walks:</b> a gradient of one strength that turns while it is on, like a screw: it circles across the cylinder and grows a little along it, for 10 ms; then a second time. Three strengths, against the number of turns. The bars are one standard error.</p>
-  <p><b>The second screw</b> runs backwards with the opposite sign, as the article's drawing shows it, 1.1 ms after the first. That pause is our choice: with it the values lie on the printed ones, within 0.0025.</p>
+  <p><b>The second screw</b> runs backwards with the opposite sign, as the drawing of its gradient vectors shows it, 1.1 ms after the first. That pause is our choice: with it the values lie on the printed ones, within 0.0025.</p>
   <p><b>What to look for:</b> a gradient that turns quickly takes back in half a turn what it did in the last, so the signal comes back.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0018 over 45 points. Along the cylinder the water is free, and that part is exact.</p>
 
@@ -368,7 +368,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Forty-seven directions of one shell. The lines only join the dots. <b>Printed</b>: open squares, read from the drawing of the article&#x27;s Fig. 3 to about 0.001.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on stored walks:</b> a stimulated echo in a cylinder. Its diffusion gradient points in 47 directions, all of one strength. Beside it a scanner plays gradients for the picture, along the cylinder. They weigh the signal too: that is the difference between the two curves.</p>
+  <p><b>Replayed on stored walks:</b> a stimulated echo in a cylinder. We could read 47 directions of its diffusion gradient off the drawing, all of one strength. Beside it a scanner plays gradients for the picture, along the cylinder. They weigh the signal too: that is the difference between the two curves.</p>
   <p><b>What to look for:</b> the eight dots that jump up. There the diffusion gradient and the picture's gradients point opposite ways and partly cancel.</p>
   <p><b>Fitted, not stated:</b> the radius (5.13 &micro;m), the diffusivity (0.838 &micro;m&sup2;/ms) and the mixing time (4.5 ms) were fitted to the printed curves, and the directions read off them. So this figure shows that one set of settings gives all the curves; it is no independent test of them.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0009 over 94 points. Along the cylinder the water is free, and that part is exact.</p>
@@ -1564,8 +1564,8 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
-          const mid = y + H * (P.pores ? 0.49 : 0.44); wheel(cx, r, 0, w * 0.75, mid, dial, z, false); wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
-          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * 0.75, up); cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); }
+          const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
+          cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
       }
       slide.value = Math.round(u * 1000);
