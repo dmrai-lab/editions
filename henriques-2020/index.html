@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water in tissue does not spread evenly, and one number, the kurtosis, says how far from evenly. But why? Because fibres point in many directions, because spaces differ in size, or because walls stop the water? In 2020 the authors showed how two pairs of gradient pulses can tell the three apart. The simulations with which they tested it are done again here. Both simulated figures are done again, and two of the supplement. With weak gradients the three parts are told apart rightly; with strong ones a part of the kurtosis is given to walls that are not there.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The idea, drawn.</td></tr><tr><td>Fig. 2 A</td><td>The two pairs of pulses, played: an illustration.</td></tr><tr><td>Fig. 2 B</td><td>The eight pairs of strengths, listed.</td></tr><tr><td>Figs. 3 to 6</td><td>Scans of mouse and rat brains.</td></tr><tr><td><a href="#page-2">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Two simple waters, exact.</td></tr><tr><td><a href="#page-3">Fig. 8</a></td><td><span class="ok">Replayed and checked.</span> With closed spheres: exact, and walked for three sizes.</td></tr><tr><td><a href="#page-4">Fig. S3</a></td><td><span class="ok">Calculated and checked.</span> The fit under noise, ten thousand times; how many scans have no gradient is our choice.</td></tr><tr><td><a href="#page-5">Fig. S4</a></td><td><span class="ok">Calculated and checked.</span> With a third of free water, exact.</td></tr><tr><td>Figs. S1, S2</td><td>Scans of mouse brains.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The idea, drawn.</td></tr><tr><td>Fig. 2 A</td><td>The two pairs of pulses, played: an illustration.</td></tr><tr><td>Fig. 2 B</td><td>The eight pairs of strengths, listed.</td></tr><tr><td>Figs. 3 to 6</td><td>Scans of mouse and rat brains.</td></tr><tr><td><a href="#page-2">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Two simple waters, exact.</td></tr><tr><td><a href="#page-3">Fig. 8</a></td><td><span class="no">Replayed; differs from print.</span> With closed spheres: exact, and walked for three sizes; the parts lie up to 0.05 from the print.</td></tr><tr><td><a href="#page-4">Fig. S3</a></td><td><span class="ok">Calculated and checked.</span> The fit under noise, ten thousand times; how many scans have no gradient is our choice.</td></tr><tr><td><a href="#page-5">Fig. S4</a></td><td><span class="ok">Calculated and checked.</span> With a third of free water, exact.</td></tr><tr><td>Figs. S1, S2</td><td>Scans of mouse brains.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -1358,7 +1358,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1423,7 +1423,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
