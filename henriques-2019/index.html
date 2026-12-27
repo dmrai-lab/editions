@@ -125,6 +125,7 @@ header.top p{margin:4px 0;color:#444}
   them; here the average is taken over the distribution itself, so the curves have no scatter. One tensor is then fitted to their average signal. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, by plain least squares, diffusivities between 0 and 3 &micro;m&sup2;/ms.</p>
   <p><b>Broken line:</b> the truth.</p>
   <p><b>Check:</b> without spread the fit returns what went in.</p>
+  <p><b>Checked by two methods:</b> the averages are sums over the spread and the directions, and the fit starts from four long tensors; other sums and another search, over a grid and then downhill, give every value within 0.003. <b>Long tensors only:</b> both searches keep to tensors longer than wide, as the printed values are. The article names no such bound. A flat tensor, wider than long, meets these signals closer from a spread of 0.1 on around one mean, and from 0.2 on around two, unless the true anisotropy is high.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -234,7 +235,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Directions and starts:</b> the article's synthetic signals have the 72 directions of its scan; ours are averaged over all. Its fits start at the best point of a grid of 30 values, ours at four points, the best end kept.</p>
   <p><b>Lower row:</b> 30 % of the water outside, one tensor of 1.7 &micro;m&sup2;/ms along and 0.4 across. The article's text takes the truth from a tensor fitted to the signal of parallel axons; the broken lines here are the mean by share and, for the anisotropy, the article's Equation 4 over the waters.</p>
   <p><b>The switches:</b> read the article's sizes as diameters or as radii, a factor of two in every width; and fit from a higher b-value on, up to 9 ms/&micro;m&sup2;. The article fits from 0.5, and Figure 5 comes out that way. With strong weighting alone the water outside has decayed, and the diffusivity along comes out higher still.</p>
-  <p><b>Check:</b> the diffusivity across is within 0.0006 &micro;m&sup2;/ms of the exact one for every width. The difference shown is the fit to the replayed signal minus the same fit to the exact one.</p>
+  <p><b>Checked by two methods:</b> stored random walks and the exact series for a cylinder: the diffusivity across is within 0.0006 &micro;m&sup2;/ms of the exact one for every width. The difference shown is the fit to the replayed signal minus the same fit to the exact one.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -348,6 +349,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Lower row:</b> 30 % of the water outside, one tensor of 1.7 &micro;m&sup2;/ms along and 0.4 across. Broken lines, upper row: the tensor of the same cylinders lying parallel, at low b. Lower row: the article's text takes the truth from a tensor fitted to the signal of parallel axons; the broken lines here are the mean by share and, for the anisotropy, the article's Equation 4 over the waters.</p>
   <p><b>The switches:</b> read the article's sizes as diameters or as radii, a factor of two in every width; and fit from a higher b-value on, up to 9 ms/&micro;m&sup2;. The article fits from 0.5, and Figure 5 comes out that way. With strong weighting alone the water outside has decayed, and the diffusivity along comes out higher still.</p>
   <p><b>Check:</b> every fitted value is within 0.001 of the same fit to the exact signal. The difference shown is that difference.</p>
+  <p><b>Checked by two methods:</b> walked and exact water as above; the same cylinders cut into shells and slices, without any formula, and fitted by another search give every value within 0.0011. Here too both keep to tensors longer than wide; read as radii, a flat one meets the signal of the water inside closer for one of the three sets, at some lengths.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -466,6 +468,7 @@ if __name__ == &quot;__main__&quot;:
   same with 2.3 inside and 1.7 outside. Shown is the error in per cent of what the fit returns: of the share of sticks, of the diffusivity, of the anisotropy. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, the best of twelve starts.</p>
   <p><b>Truth:</b> the anisotropy by the article's Equation 4; in C the diffusivity is the mean of the two by share.</p>
   <p><b>Check:</b> where the ties hold, along the straight line marked 0, share and diffusivity come back without error; the anisotropy by the article's Equation 10 lies up to 3.5 % below that by its Equation 4.</p>
+  <p><b>Checked by two methods:</b> the maps come from fits to exact signals; signals summed in another way and another search give the shown maps within 0.16 of a per cent.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -589,6 +592,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Where a fit stops</b> decides much of this picture. Here it stops when a step lowers the sum of squares by less than one in a million, a common setting: on a flat valley floor it is then still on its way, and the dots lie strung along the valley. Let run to the end, the same starts gather in a handful of points; those are in the
   data too (to_the_end), and so are the ends of the crosses, which stop early as well (grid_to_the_end).</p>
   <p><b>Check:</b> the walked signal is within 0.00001 of the exact one. In A the fit with four parameters, started on the grid, lies within 0.02 of the truth.</p>
+  <p><b>Checked by two methods:</b> for A, B and C other sums and another search end within 0.011 of our crosses. In D the models do not fix the share of the water inside: ends that meet the signals equally well lie far apart, and the two searches stop at different ones.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -897,7 +901,179 @@ def one_error(E, se, first):
         p = fit(E + s * se, first)
         moved.append(np.abs(np.array([*p, anisotropy(*p)]) - best))
     return best, np.max(moved, 0)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/henriques-2019/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent direction integrals, grid-start fits and finite-volume PGSE echoes for Figures 5, 7, 8 and 9.&quot;&quot;&quot;
+import json
+import subprocess
+import sys
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.optimize import minimize
+from scipy.sparse import block_diag, diags, eye, lil_matrix
+from scipy.sparse.linalg import splu
+HERE = Path(__file__).resolve().parent; B, OUT = np.arange(1, 19) / 2, (1.7, .4)
+SIZES = {&quot;CCg&quot;: (1., .5), &quot;CCb&quot;: (1.5, .7), &quot;SC&quot;: (3., .6)}
+PATH = HERE / &quot;second.json&quot;; results = json.loads(PATH.read_text()) if PATH.exists() else {}
+FLAT = []                                                                                             # where a flat tensor, wider than long, meets the signals closer than the long one: along, across of both, and what is left of each
+
+
+def read(fig, file):
+    if file == &quot;figure&quot; and not (HERE / fig / &quot;figure.json&quot;).exists():                             # the drawing comes from the signals: made here where it is not there yet
+        subprocess.run([sys.executable, str(HERE / fig / &quot;figure.py&quot;)], check=True)
+    return json.loads((HERE / fig / (file + &quot;.json&quot;)).read_text())
+def record(fig, curve, x, drawn, pair, order=2, **extra):
+    if (key := f&quot;{fig}, {curve}&quot;) in results: return
+    first, coarse, fine = map(np.asarray, (drawn, *pair)); shift = (fine - coarse) / (2**order - 1)
+    solved = fine + shift; results[key] = dict(x=np.asarray(x).tolist(), drawn=first.tolist(), solved=solved.round(10).tolist(), moved=np.abs(shift).round(10).tolist(), largest=float(np.max(np.abs(solved-first))), **extra, **(dict(flat_meets_closer=len(FLAT), along_across_long_flat_left=max(FLAT, key=lambda q: q[4] - q[5])) if FLAT else {})); FLAT.clear()
+    PATH.write_text(&quot;{\n&quot; + &quot;,\n&quot;.join(f&quot;{json.dumps(k)}: {json.dumps(v, allow_nan=False, separators=(&#x27;,&#x27;, &#x27;:&#x27;))}&quot; for k, v in sorted(results.items())) + &quot;\n}\n&quot;)
+    print(key, len(x), f&quot;{results[key][&#x27;largest&#x27;]:.8g}&quot;, flush=True)
+@cache
+def rule(n):
+    x = np.linspace(0, 1, n+1); return x, np.r_[1, np.tile([4, 2], n//2-1), 4, 1] / (3*n)
+def tensor(a, c, n, b=B):
+    x, w = rule(n)
+    return np.exp(-b[:, None] * (np.asarray(a)[..., None, None] * x**2 + np.asarray(c)[..., None, None] * (1 - x**2))) @ w
+def fa(a, c, w):
+    variance = (2 / 9) * (w @ np.atleast_1d((a - c)**2)); mean = w @ np.atleast_1d(a + 2*c) / 3
+    return np.sqrt(1.5 * variance / (variance + mean**2)) if variance + mean**2 &gt; 0 else 0.
+def unpack(name, p):
+    f, a = p[:2]; e = p[2] if name == &quot;SM4&quot; else a
+    return f, a, e, e * (1-f if name == &quot;SMT2&quot; else p[-1])
+def model(name, p, n, b):
+    f, a, e, c = unpack(name, p); f = np.asarray(f)[..., None]
+    return f*tensor(a, 0., n, b) + (1-f)*tensor(e, c, n, b)
+@cache
+def grid(name, n, b0):
+    b = B[B &gt;= b0]; d, f = np.linspace(0, 3, 30), np.linspace(0, 1, 30)
+    if name == &quot;tensor&quot;:
+        axis = np.linspace(0, 3, 121); p = np.array([(a, c) for a in axis for c in axis]); return p, tensor(*p.T, n, b)
+    if name == &quot;SMT2&quot;:
+        p = np.array([(g, a) for g in f for a in d]); return p, model(name, p.T, n, b)
+    a, e, c = np.array([(a, e, c) for e in d for c in d if c &lt;= e for a in (d if name == &quot;SM4&quot; else [e])]).T
+    y = f[:, None, None]*tensor(a, 0., n, b) + (1-f[:, None, None])*tensor(e, c, n, b)
+    r = np.divide(c, e, out=np.zeros_like(c), where=e &gt; 0); p = np.column_stack((a, e, r)) if name == &quot;SM4&quot; else np.column_stack((a, r))
+    return np.column_stack((np.repeat(f, len(p)), np.tile(p, (len(f), 1)))), y.reshape(-1, len(b))
+def fit(name, y, n, b0=.5, early=False):
+    p, samples = grid(name, n, b0); b = B[B &gt;= b0]
+    cost = np.sum((samples - y)**2, axis=1)
+    if name == &quot;tensor&quot;:
+        valid = p[:, 0] &gt;= p[:, 1]; starts = [p[np.argmin(np.where(mask, cost, np.inf))] for mask in (valid, ~valid, p[:, 0] == 0, p[:, 1] == 0)]
+        signal, highs = lambda v: tensor(*v, n, b), [3, 3]
+    else:
+        bands = ((0, .35), (.35, .7), (.7, 1)) if early is None else ((0, 1),)
+        masks = [(p[:, 0] &gt;= lo) &amp; (p[:, 0] &lt;= hi) for lo, hi in bands]; starts = [p[np.flatnonzero(m &amp; (cost &lt;= cost[m].min()+1e-15))[0]] for m in masks]
+        signal = lambda v: model(name, v, n, b); highs = {&quot;SMT2&quot;: [1, 3], &quot;SM3&quot;: [1, 3, 1], &quot;SM4&quot;: [1, 3, 3, 1]}[name]
+    loss = lambda v: (1 if early else 1e4)*np.sum((signal(v) - y)**2)
+    ends = [minimize(loss, v, method=&quot;L-BFGS-B&quot;, jac=&quot;cs&quot;, bounds=list(zip(np.zeros(len(highs)), highs)), options=dict(ftol=1e-6 if early else 2e-15, gtol=1e-12, maxiter=1200)) for v in starts]
+    best = min(ends, key=lambda r: r.fun)
+    if name == &quot;tensor&quot; and best.x[0] &lt; best.x[1] - 1e-6:                                             # a flat tensor, wider than long, meets the signals closer; the figures, like the article, show the long ones
+        best_long = min((r for r in ends if r.x[0] &gt;= r.x[1] - 1e-6), key=lambda r: r.fun)
+        FLAT.append([round(float(v), 4) for v in (*best_long.x, *best.x, (best_long.fun / 1e4)**.5, (best.fun / 1e4)**.5)])
+        best = best_long
+    return best.x
+def fig5():
+    raw = read(&quot;fig5&quot;, &quot;values&quot;)
+    for q in raw[&quot;curves&quot;]:
+        pair = []
+        for n in (48, 96):
+            z, w = rule(n); modes, sd = np.array(q[&quot;modes&quot;])[:, None], q[&quot;sd&quot;]
+            lo = -np.minimum(modes / sd, 9.) if sd else -9.; t = lo + (9-lo)*z
+            m = (modes + sd*t).ravel(); mass = np.broadcast_to((9-lo)*w*np.exp(-t*t/2) / np.sqrt(2*np.pi) / len(modes), (len(modes), len(z))).ravel()
+            fitted, truth = [], []
+            for u in raw[&quot;anisotropy&quot;]:
+                s = u / np.sqrt(3-2*u*u); a, c = fit(&quot;tensor&quot;, 1 + mass @ (tensor(m*(1+2*s), m*(1-s), n)-1), n)
+                fitted.append([a, c, fa(a, c, np.ones(1))]); truth.append([mass @ m*(1+2*s), mass @ m*(1-s), u])
+            pair.append([fitted, truth])
+        for i, kind in enumerate((&quot;fitted&quot;, &quot;true&quot;)):
+            if kind == &quot;fitted&quot; or q[&quot;sd&quot;] == 0: record(&quot;fig5&quot;, f&quot;{q[&#x27;modes&#x27;]} sd={q[&#x27;sd&#x27;]:g} {kind}&quot;, raw[&quot;anisotropy&quot;], q[kind], [v[i] for v in pair], 4, columns=[&quot;along&quot;, &quot;across&quot;, &quot;muFA&quot;])
+def pore(size, disk, refine):
+    n, m = (12*refine, 5*refine+1) if disk else (max(20, int(np.ceil(size/.24)))*refine, 1)
+    h = size / (2*n if disk else n); r = (np.arange(n)+.5)*h
+    vol = r if disk else np.ones(n)
+    face = 2.5 / h**2 * (r[:-1] + h/2 if disk else np.ones(n-1)); dia = -(np.r_[0., face] + np.r_[face, 0.]) / vol
+    off = face / np.sqrt(vol[:-1]*vol[1:])
+    blocks = [dia - 2.5*(k/r)**2 for k in range(m)]; diffusion = block_diag([diags([off, d, off], [-1, 0, 1]) for d in blocks], format=&quot;csc&quot;)
+    position = lil_matrix((m*n, m*n)) if disk else diags(r - size/2, format=&quot;csc&quot;)
+    for k in range(m-1):
+        a, b = slice(k*n, (k+1)*n), slice((k+1)*n, (k+2)*n); position[a, b] = position[b, a] = diags(r / (np.sqrt(2) if k == 0 else 2))
+    basis = [eigh_tridiagonal(d, off) for d in blocks]; pulse = np.r_[np.sqrt(vol / vol.sum()), np.zeros((m-1)*n)].astype(complex)
+    dt, gamma = .05 / refine, 1 - 1 / np.sqrt(2); x, values = 4.5*(1 - np.cos(np.linspace(0, np.pi, 16 if disk else 57))), [1.]
+    for b in x[1:]:
+        g = np.sqrt(b / (12 - 1.5/3)) / 1.5; solve = splu(eye(m*n, format=&quot;csc&quot;) - dt*gamma*(diffusion + 1j*g*position.tocsc())).solve
+        state = pulse
+        for _ in range(30*refine):
+            stage = solve(state); state = solve(state + ((1-gamma)/gamma)*(stage-state))
+        values.append(sum(np.exp(10.5*np.minimum(rate, 0)) @ np.abs(vec.T @ v)**2 for (rate, vec), v in zip(basis, state.reshape(m, n))))
+    return np.polynomial.Chebyshev.fit(x, values, len(x)-1, domain=[0, 9])
+def sizes(raw, name, reading):
+    width = np.array(raw[&quot;stored_um&quot;])*raw[&quot;view&quot;]; mean, sd = SIZES[name]
+    v = np.log1p((sd/mean)**2); s = width / (2 if reading == &quot;radii&quot; else 1)
+    w = np.exp(-(np.log(s/mean) + v/2)**2 / (2*v)) / s
+    return width, w/w.sum()
+@cache
+def disks(widths, refine):
+    return [pore(d, True, refine) for d in widths]
+def fig7():
+    raw, panel = read(&quot;fig7&quot;, &quot;signals&quot;), read(&quot;fig7&quot;, &quot;figure&quot;)[&quot;panels&quot;][0]
+    for reading, data in panel[&quot;data&quot;].items():
+        for q in data[&quot;series&quot;]:
+            width, w = sizes(raw, q[&quot;label&quot;], reading)
+            record(&quot;fig7&quot;, f&quot;{reading} {q[&#x27;label&#x27;]} size shares&quot;, width, q[&quot;replay&quot;][&quot;y&quot;], [w, w])
+    fits, lengths = [{}, {}], raw[&quot;length_um&quot;]
+    for k, n in enumerate((48, 96)):
+        u, aw = rule(n); d = disks(tuple(np.array(raw[&quot;stored_um&quot;])*raw[&quot;view&quot;]), k+1)
+        radial, low = np.array([p(B[:, None]*(1-u*u)) for p in d]), np.array([p(.05) for p in d])
+        slabs = [pore(L, False, k+1) for L in lengths]; axial, aa = [p(B[:, None]*u*u) for p in slabs], -np.log([p(.05) for p in slabs])/.05
+        for j, q in enumerate(raw[&quot;curves&quot;]):
+            _, w = sizes(raw, q[&quot;cylinders&quot;], q[&quot;sizes_are&quot;]); f, b0 = q[&quot;share_outside&quot;], q[&quot;fitted_from_b&quot;]
+            cb = -np.log(w @ low)/.05; E = (1-f)*np.einsum(&quot;s,sbu,lbu,u-&gt;lb&quot;, w, radial, axial, aw) + f*tensor(*OUT, n)
+            pars = [fit(&quot;tensor&quot;, y[B &gt;= b0], n, b0) for y in E]; truth = [[*(np.array([a, cb])*(1-f) + f*np.array(OUT)), fa(np.array([a, OUT[0]]), np.array([cb, OUT[1]]), np.array([1-f, f]))] for a in aa]
+            fits[k][j] = ([list(p) + [fa(*p, np.ones(1))] for p in pars], truth)
+    for j, q in enumerate(raw[&quot;curves&quot;]):
+        label = &quot;{sizes_are} {cylinders} outside={share_outside:g} b&gt;={fitted_from_b:g}&quot;.format(**q)
+        for kind in (&quot;fitted&quot;, &quot;exact&quot;, &quot;true&quot;):
+            record(&quot;fig7&quot;, f&quot;{label} {kind}&quot;, lengths, q[kind], [v[j][kind == &quot;true&quot;] for v in fits], columns=[&quot;along&quot;, &quot;across&quot;, &quot;muFA&quot;], **({&quot;sigma&quot;: q[&quot;sigma&quot;]} if kind == &quot;fitted&quot; else {}))
+def fig8():
+    raw = read(&quot;fig8&quot;, &quot;values&quot;)
+    for case, a, e in ((&quot;tied&quot;, 2., 2.), (&quot;B&quot;, 2., 2.), (&quot;C&quot;, 2.3, 1.7)):
+        points = [(f, (1-f)*a) for f in raw[&quot;shares&quot;]] if case == &quot;tied&quot; else [(f, c) for f in raw[&quot;shares&quot;] for c in raw[&quot;across&quot;]]; pair = []
+        for n in (48, 96):
+            vals = []
+            for f, c in points:
+                w, aa, cc = np.array([f, 1-f]), np.array([a, e]), np.array([0., c]); truth = fa(aa, cc, w)
+                g, d = fit(&quot;SMT2&quot;, w @ tensor(aa, cc, n), n, early=None); uf = fa(np.ones(2), np.array([0., 1-g]), np.array([g, 1-g]))
+                outside = 1-g; printed = uf * np.sqrt((3+2*outside**3+4*outside**4) / (3+2*outside**2+4*outside**4))
+                vals.append([printed, truth, uf] if case == &quot;tied&quot; else 100*(np.array([g/f, d/(w @ aa), printed/truth, uf/truth])-1))
+            pair.append(np.array(vals).T)
+        keys = (&quot;anisotropy&quot;, &quot;true&quot;) if case == &quot;tied&quot; else (&quot;share&quot;, &quot;diffusivity&quot;, &quot;anisotropy&quot;)
+        for i, key in enumerate(keys):
+            y = [q[key] for q in raw[&quot;tied&quot;]] if case == &quot;tied&quot; else np.ravel(raw[&quot;maps&quot;][case][key])
+            record(&quot;fig8&quot;, f&quot;{case} {key}&quot;, raw[&quot;shares&quot;] if case == &quot;tied&quot; else points, y, [v[i] for v in pair], 4)
+            if key == &quot;anisotropy&quot;: record(&quot;fig8&quot;, f&quot;{case} {key} Eq. 4&quot;, raw[&quot;shares&quot;] if case == &quot;tied&quot; else points, y, [v[-1] for v in pair], 4)
+def fig9():
+    raw = read(&quot;fig9&quot;, &quot;signals&quot;); width, w = sizes(raw, &quot;CCb&quot;, &quot;diameters&quot;)
+    pair = [{}, {}]
+    for k, n in enumerate((48, 96)):
+        u, aw = rule(n); pores = disks(tuple(width), k+1)
+        c = -np.log([p(1.) for p in pores])
+        cyl = np.einsum(&quot;s,sbu,bu,u-&gt;b&quot;, w, [p(B[:, None]*(1-u*u)) for p in pores], np.exp(-B[:, None]*2.3*u*u), aw)
+        for case, sig in zip(&quot;ABCD&quot;, [tensor(2.3, 0., n), w @ tensor(2.3, c, n), cyl, cyl]):
+            f, free, axc = (.56, .24, c) if case == &quot;D&quot; else (.7, .3, np.zeros_like(c) if case == &quot;A&quot; else c); y = f*sig + free*tensor(*OUT, n) + (.2 if case == &quot;D&quot; else 0.)
+            pair[k][case, &quot;true&quot;, &quot;&quot;] = [f, fa(np.r_[np.full(len(c), 2.3), OUT[0], 0.], np.r_[axc, OUT[1], 0.], np.r_[f*w, free, 1-f-free])]
+            for key, early in ((&quot;grid&quot;, True), (&quot;grid_to_the_end&quot;, False)):
+                for name in raw[&quot;cases&quot;][case][key]:
+                    g, a, e, t = unpack(name, fit(name, y, n, early=early))
+                    pair[k][case, key, name] = [g, fa(np.array([a, e]), np.array([0., t]), np.array([g, 1-g]))]
+    for (case, key, name), a in pair[0].items():
+        q = raw[&quot;cases&quot;][case]; y = q[key][name] if name else q[key]
+        record(&quot;fig9&quot;, f&quot;{case} {key} {name}&quot;.rstrip(), [case], [y], [[a], [pair[1][case, key, name]]], columns=[&quot;share&quot;, &quot;muFA&quot;])
+if __name__ == &quot;__main__&quot;:
+    for fig, count in ((fig5, 10), (fig7, 114), (fig8, 11), (fig9, 28)):
+        if sum(key.startswith(fig.__name__ + &quot;,&quot;) for key in results) == count: continue
+        t = perf_counter(); fig(); print(f&quot;{fig.__name__}: {(perf_counter()-t)/60:.3f} minutes&quot;, flush=True)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1234,7 +1410,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1320,7 +1496,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1404,7 +1580,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1602,7 +1778,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
