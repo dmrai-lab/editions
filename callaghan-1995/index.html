@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water in a small pore gives an echo with dips, as light behind a slit, and the first dip tells how large the pore is. But what if the wall takes signal away? In 1995 Callaghan gave formulas for plates, cylinders and spheres. Here his figures are calculated again from them, and in two of the pores real random walks stand beside. Plates and cylinder come back, and the sphere for weaker walls. For the sphere with the strongest wall the printed lines and those calculated here differ; Figures 2 and 3 show both.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Exact; cylinder and sphere also walked.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formulas. Plates and cylinder agree with print, the sphere does not.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formula. At the strongest wall print and calculation differ.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formulas; the sizes differ by up to 0.006.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Exact; cylinder and sphere also walked.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formulas. Plates and cylinder agree with print, the sphere does not.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formula. At the strongest wall print and calculation differ.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="no">Calculated; differs from print.</span> Exact, from the article's formulas; the sizes differ from the printed ones by up to 0.007.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -77,7 +77,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="note">Walls that take nothing. T = D Δ / a². Lines: exact. Dots: walked, in the cylinder and the sphere. <b>Printed</b>: open squares, one for a marker of the article&#x27;s Fig. 1 (at most 60 a curve), read to about 0.01 in log10 of the echo and 0.004 in q a, and to about 0.02 where two curves lie on each other; close to q a = 0 the markers cannot be told apart, and the black line of the limit is read only where no marker covers it.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water in a closed pore, asked with two short gradient pulses how far it has come. The stronger the pulses (to the right), the finer the pattern they lay over the pore. After a while the echo has dips, like light behind a slit: the first one tells the size. Plates, a cylinder and a sphere; four waiting times, T = D&Delta;/a&sup2;.</p>
-  <p><b>What to look for:</b> at T = 0.2 there are no dips yet: the water has not met both walls. At T = 1 they stand nearly where they stay.</p>
+  <p><b>What to look for:</b> at T = 0.2 there are no dips yet: in that time the water moves only about a third of the pore's width along the gradient. At T = 1 they stand nearly where they stay.</p>
   <p><b>Walked:</b> in the cylinder and the sphere 550,000 spins each, stored at five moments and nowhere else. Dots are drawn where the echo is five times its error. The plates cannot be walked for such short pulses yet.</p>
   <p><b>Check:</b> the lines are the article's Eqs. 9, 13 and 17; for the cylinder and the sphere the walks lie within 0.0016 of them, 2.3 standard errors.</p>
 
@@ -151,7 +151,7 @@ d.three_shapes(HERE, &quot;fig1&quot;, &quot;Walls that take nothing. T = D Δ /
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/callaghan-1995/figures/fig2/replay.py</code> then <code>papers/callaghan-1995/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/callaghan-1995/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: a relaxing wall, M a / D = 2: the same, each curve over its value at q = 0; the line for ever is that of Fig. 1. Plates, cylinder, sphere. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/callaghan-1995/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: a relaxing wall, M a / D = 2: the same, each curve over its value at q = 0; the line for ever is that of Fig. 1. Plates, cylinder, sphere. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/callaghan-1995/figures/fig2/replay.py
 &quot;&quot;&quot;
@@ -210,7 +210,7 @@ d.three_shapes(HERE, &quot;fig2&quot;, &quot;Relaxing walls, M a / D = 2, each l
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/callaghan-1995/figures/fig3/replay.py</code> then <code>papers/callaghan-1995/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/callaghan-1995/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: a relaxing sphere without the division: a) four times at M a / D = 2; b) one time, T = 1, and four strengths of the wall. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/callaghan-1995/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: a relaxing sphere without the division: a) four times at M a / D = 2; b) one time, T = 1, and four strengths of the wall. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/callaghan-1995/figures/fig3/replay.py
 &quot;&quot;&quot;
@@ -269,13 +269,13 @@ d.write_figure(HERE, &quot;fig3&quot;, [1560, 640], [
   <span class="note">At T = D Δ / a² = 2. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 4 to about 0.001 in the size and 0.01 in log10 of the signal left, except the markers half hidden by others near M a / D = 0.1 and 0.2, read to about twice that.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the size one reads from the first dip, over the true size, against the strength of the wall; and beside it what the wall leaves of the signal. At T = 2.</p>
-  <p><b>What to look for:</b> the plates mislead most, by 14 per cent at M a / D = 2, and keep most signal. The sphere misleads least and keeps almost nothing.</p>
+  <p><b>What to look for:</b> the plates mislead most, by 14 per cent at M a / D = 2, and keep more signal than the other two, about a tenth. The sphere misleads least and keeps almost nothing.</p>
   <p><b>Check:</b> the printed points lie within 0.007 of our sizes, and within 0.013 of our logarithms but for one: the sphere's last, printed at about 3.1 &times; 10<sup>&minus;4</sup>, here 2.5 &times; 10<sup>&minus;4</sup>.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/callaghan-1995/figures/fig4/replay.py</code> then <code>papers/callaghan-1995/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/callaghan-1995/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: what a relaxing wall does to the size that one reads from the first minimum (at T = 2), and how much signal it leaves at q = 0. The size is the place of the minimum behind a wall that takes nothing,
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/callaghan-1995/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: what a relaxing wall does to the size that one reads from the first minimum (at T = 2), and how much signal it leaves at q = 0. The size is the place of the minimum behind a wall that takes nothing,
 for ever (qa = 0.5, 0.61, 0.715), over the place found. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/callaghan-1995/figures/fig4/replay.py
@@ -474,6 +474,7 @@ import re
 import sys
 import warnings
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -620,17 +621,43 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
-    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
+
+    def at(ms):
+        &quot;&quot;&quot;The pack&#x27;s own edge, as its exact text, where it is the same moment to a picosecond or a billionth: seen at another size or diffusivity the edges are fractions that a product of floats misses.&quot;&quot;&quot;
+        near = min(edges, key=lambda t: abs(edges[t] - ms / 1e3))
+        return near if abs(edges[near] - ms / 1e3) &lt;= 1e-12 + 1e-9 * edges[near] else round(ms / 1e3, 9)
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=at(echo_ms), intervals_s=[[at(a), at(b)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
     signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
+
+
+def steady_echo(gradients, echo_s, steps=12800):
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
+    from dmipy_analytic.constants import GAMMA
+    from dmipy_replay.sequences import from_btensor_waveform
+    g = np.atleast_2d(np.asarray(gradients, float))
+    seq = from_btensor_waveform(np.ones(steps + 1)[None, :, None] * g[:, None, :], echo_s / steps, echo_idx=steps // 2)
+    b, true = np.ravel(seq.encoding.bvalues), 2 / 3 * GAMMA**2 * (g**2).sum(1) * (echo_s / 2)**3
+    if np.any(np.abs(b - true) &gt; 1e-3 * true):
+        raise ValueError(f&quot;{steps} steps are too few for a steady gradient: b is {float(np.max(b / np.where(true, true, 1))):.4f} times what it should be&quot;)
+    return seq
 
 
 def view(uri, D, length_scale=1.0):
@@ -946,8 +973,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -956,7 +984,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -982,6 +1013,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1082,6 +1123,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1112,7 +1158,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
