@@ -57,11 +57,11 @@ header.top p{margin:4px 0;color:#444}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition: Extra-axonal contribution to double diffusion encoding-based pore size estimates in the corticospinal tract</h1>
-<p>The article's own pages, as published under CC BY 4.0. Fig. 5 (page 9), Fig. 8 (page 17), Fig. 10 (page 19), Fig. 11 (page 20), Fig. 12 (page 21), Fig. 13 (page 21) are live: switch between the original, the replay and the difference. Fig. 1 (page 3) is played: press Play. Table 1 (page 9) has its replayed values beside the printed ones.</p>
+<p>The article's own pages, as published under CC BY 4.0. Fig. 5 (page 9), Fig. 8 (page 17), Fig. 10 (page 19), Fig. 11 (page 20), Fig. 12 (page 21), Fig. 13 (page 21) are live: switch between the original and the replay. Fig. 1 (page 3) is played: press Play. Table 1 (page 9) has its replayed values beside the printed ones.</p>
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Two pairs of gradient pulses, one after the other, can tell how wide a pore is: the water of a narrow one cannot get far between them. The article asks what such a size means in a nerve bundle, where there is water beside the fibres too. Its simulated bundles are calculated again here, exactly. The simulated signals of the bundles come back within 0.003 with a tilt of 24.5 degrees and 10 ms from the second to the third pulse; the text gives 25 degrees and 10.9 ms, and switches show both. A cylinder of 10 &micro;m reads as less than 2 with the pulses of the scans.</p>
+<p class="lede">Two pairs of gradient pulses, one after the other, can tell how wide a pore is: the water of a narrow one cannot get far between them. The article asks what such a size means in a nerve bundle, where there is water beside the fibres too. Its simulated bundles are calculated again here, exactly. The simulated signals of the bundles come back within 0.003 with a tilt of 24.5 degrees, which is the article's 25 in whole degrees. From the second to the third pulse its appendices give 10 ms, and with that Figure 5 comes back too, for which the text gives 10.9; switches show both. A cylinder of 10 &micro;m reads as less than 2 with the pulses of the scans.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The two pairs of pulses, played: an illustration.</td></tr><tr><td>Figs. 2 to 4</td><td>Drawings of the bundle and of the directions.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Tilted cylinders with a tensor beside them.</td></tr><tr><td><a href="#page-9">Table 1</a></td><td><span class="ok">Calculated and checked.</span> The sizes read from them.</td></tr><tr><td><a href="#page-17">Fig. 8</a></td><td><span class="ok">Calculated and checked.</span> Narrow tilted cylinders alone, one direction and two.</td></tr><tr><td><a href="#page-19">Fig. 10</a></td><td><span class="ok">Calculated and checked.</span> Three times between the pairs.</td></tr><tr><td><a href="#page-20">Fig. 11</a></td><td><span class="ok">Calculated and checked.</span> The same with short pulses.</td></tr><tr><td><a href="#page-21">Fig. 12</a></td><td><span class="ok">Calculated and checked.</span> A wide cylinder beside the narrow ones.</td></tr><tr><td><a href="#page-21">Fig. 13</a></td><td><span class="ok">Calculated and checked.</span> The same with short pulses.</td></tr><tr><td>Figs. 6, 7, 9</td><td>Scans of people.</td></tr></tbody></table>
 </section>
@@ -242,7 +242,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/table1/replay.py</code> then <code>papers/ulloa-2023/figures/table1/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the sizes read from the signals of Fig. 5, for the settings of the text and for those that return the print; fig5/replay.py runs first. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the sizes read from the signals of Fig. 5, for the settings of the text and for those that return the print; fig5/replay.py runs first. Output: values.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/table1/replay.py
 &quot;&quot;&quot;
 import json
@@ -290,7 +290,7 @@ head = &quot;&quot;.join(f&#x27;&lt;th colspan=&quot;3&quot;&gt;inside: {s}&lt;/
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig5/replay.py</code> then <code>papers/ulloa-2023/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5 and Table 1, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. With 10.9 ms between the starts of the second and third pulse, as the text says, and with 10 ms. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5 and Table 1, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. With 10.9 ms between the starts of the second and third pulse, as the text says, and with 10 ms. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig5/replay.py
 &quot;&quot;&quot;
 import json
@@ -393,7 +393,7 @@ d.write_figure(HERE, &quot;fig5&quot;, [1700, 1188], panels, dict(tick=21, label
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig8/replay.py</code> then <code>papers/ulloa-2023/figures/fig8/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8 D to G, part 1 of 2: one cylinder, tilted by 30 degrees (D, E), and two that lie 13 degrees apart (F, G), for three directions of the first gradient and every angle between the two. D and F: each direction; E
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8 D to G, part 1 of 2: one cylinder, tilted by 30 degrees (D, E), and two that lie 13 degrees apart (F, G), for three directions of the first gradient and every angle between the two. D and F: each direction; E
 and G: the mean of two directions at a right angle; the level: the mean of psi = 0 and 180 degrees, taken the same way. The second pair turns clockwise: so the printed curves run. For the width the text names and for twice that. Exact; the article uses a published series. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig8/replay.py
 &quot;&quot;&quot;
@@ -486,7 +486,7 @@ d.write_figure(HERE, &quot;fig8&quot;, [1500, 1090], panels, dict(tick=23, label
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig10/replay.py</code> then <code>papers/ulloa-2023/figures/fig10/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig10/replay.py</span><button type="button" data-copy="code-fig10-0">Copy</button></div><pre id="code-fig10-0"><code>&quot;&quot;&quot;Fig. 10, part 1 of 2. A cylinder of 10 um with the diffusion tensor beside it, for three times between the pairs (10, 20 and 100 ms). Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig10/replay.py</span><button type="button" data-copy="code-fig10-0">Copy</button></div><pre id="code-fig10-0"><code>&quot;&quot;&quot;Fig. 10, part 1 of 2. A cylinder of 10 um with the diffusion tensor beside it, for three times between the pairs (10, 20 and 100 ms). Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig10/replay.py
 &quot;&quot;&quot;
 import json
@@ -551,7 +551,7 @@ d.write_figure(HERE, &quot;fig10&quot;, [1700, 588], panels, dict(tick=21, label
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig11/replay.py</code> then <code>papers/ulloa-2023/figures/fig11/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig11/replay.py</span><button type="button" data-copy="code-fig11-0">Copy</button></div><pre id="code-fig11-0"><code>&quot;&quot;&quot;Fig. 11, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig11/replay.py</span><button type="button" data-copy="code-fig11-0">Copy</button></div><pre id="code-fig11-0"><code>&quot;&quot;&quot;Fig. 11, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig11/replay.py
 &quot;&quot;&quot;
 import json
@@ -604,7 +604,7 @@ d.sizes(HERE, &quot;fig11&quot;, {&quot;1&quot;: (0.968, 0.972, 0.001), &quot;0.
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig12/replay.py</code> then <code>papers/ulloa-2023/figures/fig12/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig12/replay.py</span><button type="button" data-copy="code-fig12-0">Copy</button></div><pre id="code-fig12-0"><code>&quot;&quot;&quot;Fig. 12, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig12/replay.py</span><button type="button" data-copy="code-fig12-0">Copy</button></div><pre id="code-fig12-0"><code>&quot;&quot;&quot;Fig. 12, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig12/replay.py
 &quot;&quot;&quot;
 import json
@@ -651,7 +651,7 @@ d.sizes(HERE, &quot;fig12&quot;, {&quot;1&quot;: (0.60, 0.66, 0.01), &quot;0.7&q
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig13/replay.py</code> then <code>papers/ulloa-2023/figures/fig13/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig13/replay.py</span><button type="button" data-copy="code-fig13-0">Copy</button></div><pre id="code-fig13-0"><code>&quot;&quot;&quot;Fig. 13, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig13/replay.py</span><button type="button" data-copy="code-fig13-0">Copy</button></div><pre id="code-fig13-0"><code>&quot;&quot;&quot;Fig. 13, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig13/replay.py
 &quot;&quot;&quot;
 import json
@@ -1059,7 +1059,7 @@ def has_stretches(pk):
 
 def steady_echo(gradients, echo_s, steps=12800):
     &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
-    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
     be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
@@ -1426,6 +1426,16 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 
 
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1463,7 +1473,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1524,11 +1534,17 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
@@ -1553,7 +1569,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
