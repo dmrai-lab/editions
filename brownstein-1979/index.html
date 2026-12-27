@@ -80,6 +80,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> how much faster the second (full) and third mode (broken) fade than the first, for water between plates, in a cylinder and in a sphere. Along the axis M a / D, one number for everything: M is how fast the wall takes signal away, a the size, D the diffusivity.</p>
   <p><b>What to look for:</b> for a weak wall (left) the higher modes are gone long before the first. For a strong one (right) the second lasts a ninth as long between plates and a quarter as long in a sphere, and then it can be seen.</p>
   <p><b>Check:</b> calculated from the article's equations 13 to 15. The weights of the modes add up to one, and every number the article names in its text for these shapes comes back. The article's lines (pale) lie within 6 per cent of ours, at the left edge within 13.</p>
+  <p><b>Checked by two methods:</b> the lines come from the article's equations; the same water divided into thin shells, with nothing but diffusion and a loss at the wall, gives every line within 0.000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -157,6 +158,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> how much of the signal each mode carries. For a weak wall the first has it all. For a strong one it keeps 81 per cent between plates, 69 in a cylinder and 61 in a sphere (dotted), and the rest goes to the faster ones.</p>
   <p><b>What to look for:</b> the rounder the pore, the more the higher modes carry: more of the water lies near the wall.</p>
   <p><b>Check:</b> calculated from the article's equations 13 to 15. It names 81, 69 and 61 per cent. The article's lines (pale) lie within 1.2 per cent of the signal.</p>
+  <p><b>Checked by two methods:</b> the lines come from the article's equations; the same water divided into thin shells gives every share within 0.0003 of a per cent.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -236,6 +238,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>The black dots are walked:</b> stored water between two plates 20 &micro;m apart, with walls that take a little signal at every touch. The article has no walks; this is its law, seen from the molecules. Our stored walks are certified for weak walls only, so the dots stop there; walks for strong walls are asked for. The four dots share their molecules.</p>
   <p><b>What to look for:</b> the first mode lasts ever longer as the wall weakens. The others hardly care: how long water needs to cross the pore does not depend on the wall.</p>
   <p><b>Check:</b> 'Difference' shows the walked decay time against the exact one: 0.5 per cent above, with an error of 0.3. The laws are within 3 per cent of exact for M a / D below 0.1 and within 2 per cent above 100.</p>
+  <p><b>Checked by two methods:</b> the lines come from the article's equations; the same water divided into thin shells gives them within 0.001. The four walked times lie 0.5 per cent higher, 1.6 of their standard errors; all four come from the same molecules.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -350,6 +353,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>No number is free:</b> two numbers read from a measured decay, how slowly it fades in the end (45 ms) and where that late part begins, set the strength of the wall: M a / D = 4.45 for the cylinder, 8.24 for plates, 3.96 for a sphere.</p>
   <p><b>What to look for:</b> the full line starts above the broken one and comes down towards it: what lies between them is the signal of the higher modes, and it goes first. The grey squares are a decay measured by Hazelwood and co-workers, as the article shows it. It fades faster at the start than any of these three; the plates come nearest.</p>
   <p><b>Check:</b> calculated from the article's equations; it names 4.44, 8.2 and 4.0. The article's own circles (blue squares) lie within 0.004 of our line.</p>
+  <p><b>Checked by two methods:</b> the lines come from the article's equations; the same water divided into thin shells gives them within 0.00005 in the logarithm of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -423,6 +427,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the same decay for a cell that is a ring between two walls: the inner one takes all signal that touches it, the outer one some. The article tried several ratios of the two radii and judged by eye; it chose 3 and found 3.5 almost as good.</p>
   <p><b>What to look for:</b> with a second wall the signal falls faster at the start than in a solid cylinder (Figure 4), as the measured decay does: from three milliseconds on the grey squares lie on the line.</p>
   <p><b>Check:</b> calculated from the article's equation 36, its weights from their definition. For a ratio of 3 it names M a / D = 4.9; here it is 4.87. The article says that it used six modes for this figure, and its circles (blue squares) follow them, the dotted line, within 0.003. All modes together lie 0.02 higher at the start, and 0.01 at the first circle.</p>
+  <p><b>Checked by two methods:</b> the lines come from the article's equation; the same water divided into thin shells gives them within 0.00005 in the logarithm of the signal. Only at time nought are they 0.0016 apart: our line is a sum of sixty modes.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -496,6 +501,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the article's table of the first six modes of the ring in Figure 5: how long each lasts, and how much of the signal it carries. Together they hold 97.8 per cent.</p>
   <p><b>What to look for:</b> every other mode is almost empty. That is the mark of two walls of different strength.</p>
   <p><b>Check:</b> calculated from the article's equation 36, the shares from its equation 11. The decay times agree with its table (squares) to the last digit or one unit of it, the shares within 0.04 of a per cent.</p>
+  <p><b>Checked by two methods:</b> the values come from the article's equation; the same water divided into thin shells gives every decay time and share, to within 0.003.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -553,7 +559,163 @@ if __name__ == &quot;__main__&quot;:
   <div class="figbox" id="table2" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brownstein-1979/figures/walls.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Water that relaxes at the walls of its pore, by Brownstein and Tarr 1979 (10.1103/PhysRevA.19.2446): a decay that is a sum of modes, exp(-t / T_n) with weights I_n. One number rules it: M a / D, with M how fast the
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brownstein-1979/figures/second.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Check the plotted wall-relaxation results using radial finite volumes.
+
+Run with OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python second.py.
+The grid is cell-centered, with exact shell volumes and a Robin wall flux.
+Time evolution uses the discrete matrix exponential, with no time step to refine.
+&quot;&quot;&quot;
+import argparse
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.optimize import toms748
+
+HERE = Path(__file__).resolve().parent
+GRIDS = (512, 1024)
+DIMENSIONS = {&quot;planar&quot;: 1, &quot;cylindrical&quot;: 2, &quot;spherical&quot;: 3}
+OUTSIDE, OUTSIDE_MS, INSIDE_MS, LATE_INTERCEPT = 0.1, 155.0, 45.0, -0.11
+SLOW_INSIDE = np.exp(LATE_INTERCEPT) - OUTSIDE
+
+
+@cache
+def spectrum(n, dimension, inner, outer, strength, count):
+    &quot;&quot;&quot;Return decay rates and uniform-state projections with both wall fluxes.&quot;&quot;&quot;
+    faces, h = np.linspace(inner, outer, n + 1, retstep=True)
+    volume = np.diff(faces**dimension) / dimension
+    area = faces**(dimension - 1)
+    flow = area[1:-1] / h
+    loss = np.zeros(n)
+    if inner &gt; 0:
+        loss[0] = 2 * area[0] / h
+    if strength &gt; 0:
+        loss[-1] = area[-1] / (1 / strength + h / 2)
+    diagonal = (np.r_[flow, 0] + np.r_[0, flow] + loss) / volume
+    off = -flow / np.sqrt(volume[:-1] * volume[1:])
+    selection = {} if count == n else dict(select=&quot;i&quot;, select_range=(0, count - 1))
+    _, vectors = eigh_tridiagonal(diagonal, off, **selection)
+    # The flux energy avoids cancellation in the smallest rate at very weak walls.
+    profile = vectors / np.sqrt(volume[:, None])
+    rates = flow @ np.diff(profile, axis=0)**2 + loss @ profile**2
+    shares = (np.sqrt(volume / volume.sum()) @ vectors)**2
+    return rates, shares
+
+
+@cache
+def muscle_cell(n, dimension, ratio):
+    inner, outer = (0, 1) if ratio is None else (1, ratio)
+
+    def mismatch(strength):
+        _, shares = spectrum(n, dimension, inner, outer, strength, 1)
+        return (1 - OUTSIDE) * shares[0] - SLOW_INSIDE
+
+    strength = toms748(mismatch, 0.1, 100, xtol=1e-8)
+    return strength, *spectrum(n, dimension, inner, outer, strength, n)
+
+
+def decay(t, rates, inside_shares):
+    return np.log(OUTSIDE * np.exp(-t / OUTSIDE_MS) + inside_shares @ np.exp(-np.outer(rates, t)))
+
+
+def echo_time(n, strength):
+    # The plates have a 10 µm half-gap and D = 2 × 10⁻⁹ m²/s; the zero-gradient echo is at 90 ms.
+    duration = 0.09 * 2e-9 / (10e-6)**2
+    rates, shares = spectrum(n, 1, 0, 1, strength, n)
+    return -duration / np.log(shares @ np.exp(-duration * rates))
+
+
+def curves(fig, q):
+    if fig in (&quot;fig1&quot;, &quot;fig2&quot;):
+        strengths = q[&quot;strength&quot;]
+        for shape, dimension in DIMENSIONS.items():
+            mode_data = q[&quot;shapes&quot;][shape]
+            key, offset = (&quot;times&quot;, 1) if fig == &quot;fig1&quot; else (&quot;weights&quot;, 0)
+            for k, drawn in enumerate(mode_data[key], offset):
+                def solve(n, dimension=dimension, k=k):
+                    rates, shares = np.transpose([spectrum(n, dimension, 0, 1, m, 3) for m in strengths], (1, 0, 2))
+                    return rates[:, 0] / rates[:, k] if fig == &quot;fig1&quot; else 100 * shares[:, k]
+
+                yield f&quot;{shape} mode {k + 1}&quot;, strengths, drawn, solve, None
+            if fig == &quot;fig2&quot;:
+                yield f&quot;{shape} strong-wall limit&quot;, strengths, [mode_data[&quot;limit&quot;]] * len(strengths), lambda n, d=dimension: np.full(len(strengths), 100 * spectrum(n, d, 0, 1, 1e7, 1)[1][0]), None
+    elif fig in (&quot;fig4&quot;, &quot;fig5&quot;):
+        t = np.array(q[&quot;t_ms&quot;])
+        for shape, data in q[&quot;cells&quot;].items():
+            dimension, ratio = (DIMENSIONS[shape], None) if fig == &quot;fig4&quot; else (2, float(shape.split()[1]))
+            yield f&quot;{shape} fitted strength&quot;, [&quot;fit&quot;], [data[&quot;strength&quot;]], lambda n, d=dimension, r=ratio: [muscle_cell(n, d, r)[0]], None
+            for key, label, count in ((&quot;decay&quot;, &quot;all modes&quot;, None), (&quot;decay_six_modes&quot;, &quot;six modes&quot;, 6)):
+                if key in data:
+                    def solve(n, dimension=dimension, ratio=ratio, count=count):
+                        _, rates, shares = muscle_cell(n, dimension, ratio)
+                        return decay(t, rates[:count] / (INSIDE_MS * rates[0]), (1 - OUTSIDE) * shares[:count])
+
+                    yield f&quot;{shape} {label}&quot;, t, data[key], solve, None
+        yield &quot;late (all panels)&quot;, t, q[&quot;late&quot;], lambda n: decay(t, np.array([1 / INSIDE_MS]), np.array([SLOW_INSIDE])), None
+    elif fig == &quot;table1&quot;:
+        for key in (&quot;times&quot;, &quot;weak&quot;, &quot;strong&quot;):
+            indices = [i for i, m in enumerate(q[&quot;strength&quot;]) if key == &quot;times&quot; or (key == &quot;weak&quot; and m &lt;= 1) or (key == &quot;strong&quot; and np.log10(m) &gt;= 0.6)]
+            x = [q[&quot;strength&quot;][i] for i in indices]
+            for k, drawn in enumerate(q[key]):
+                def solve(n, key=key, k=k, x=x):
+                    if key == &quot;times&quot;:
+                        return [1 / spectrum(n, 1, 0, 1, m, 3)[0][k] for m in x]
+                    if key == &quot;weak&quot; and k == 0:
+                        # First-order loss of the uniform mode, per volume, at the unit-area wall.
+                        return 1 / np.array(x)
+                    boundary = 0 if key == &quot;weak&quot; else np.inf
+                    return np.full(len(x), 1 / spectrum(n, 1, 0, 1, boundary, 3)[0][k])
+
+                yield f&quot;{key} mode {k + 1}&quot;, x, [drawn[i] for i in indices], solve, None
+        x, walked, error, exact = (np.array(q[key]) for key in (&quot;walked_at&quot;, &quot;walked&quot;, &quot;walked_error&quot;, &quot;walked_exact&quot;))
+        by_modes = lambda n: np.array([1 / spectrum(n, 1, 0, 1, m, 1)[0][0] for m in x])
+        yield &quot;exact at walked strengths&quot;, x, exact, by_modes, None
+        yield &quot;walked mode 1&quot;, x, walked, lambda n: [echo_time(n, m) for m in x], error
+        yield &quot;walked minus exact (%)&quot;, x, np.round(100 * (walked / exact - 1), 3), lambda n: 100 * (walked / by_modes(n) - 1), 100 * error / exact
+    elif fig == &quot;table2&quot;:
+        def solve(n):
+            strength, rates, shares = muscle_cell(n, 2, 3)
+            return dict(strength=[strength], root=np.sqrt(rates[:6]), decay_ms=INSIDE_MS * rates[0] / rates[:6], weight_percent=100 * shares[:6], together_percent=[100 * shares[:6].sum()])
+
+        for key in (&quot;decay_ms&quot;, &quot;weight_percent&quot;, &quot;root&quot;, &quot;strength&quot;, &quot;together_percent&quot;):
+            drawn = np.atleast_1d(q[key])
+            x = list(range(1, 7)) if len(drawn) == 6 else [key]
+            yield key, x, drawn, lambda n, key=key: solve(n)[key], None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;--output&quot;, type=Path, default=HERE / &quot;second.json&quot;)
+    path = parser.parse_args().output
+    pending = path.with_suffix(&quot;.tmp&quot;)
+    out = json.loads(path.read_text()) if path.exists() else {}
+    for fig in (&quot;fig1&quot;, &quot;fig2&quot;, &quot;table1&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;table2&quot;):
+        q = json.loads((HERE / fig / &quot;values.json&quot;).read_text())
+        for name, x, drawn, solve, error in curves(fig, q):
+            key = f&quot;{fig}, {name}&quot;
+            if key not in out:
+                start = perf_counter()
+                coarse, fine = (np.asarray(solve(n)) for n in GRIDS)
+                correction = (fine - coarse) / 3
+                solved = fine + correction
+                difference = np.abs(solved - drawn)
+                worst = int(difference.argmax())
+                row = dict(x=np.asarray(x).tolist(), drawn=np.asarray(drawn).tolist(), coarse=coarse.tolist(), fine=fine.tolist(), solved=solved.tolist(), moved=np.abs(correction).tolist())
+                row.update(largest=float(difference[worst]), largest_index=worst, minutes=(perf_counter() - start) / 60)
+                if error is not None:
+                    row[&quot;first_standard_error&quot;] = error.tolist()
+                out[key] = row
+                pending.write_text(json.dumps(out, indent=0, allow_nan=False) + &quot;\n&quot;)
+                pending.replace(path)
+            print(f&quot;{key}: {len(out[key][&#x27;x&#x27;])} points, largest difference {out[key][&#x27;largest&#x27;]:.6g}&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brownstein-1979/figures/walls.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Water that relaxes at the walls of its pore, by Brownstein and Tarr 1979 (10.1103/PhysRevA.19.2446): a decay that is a sum of modes, exp(-t / T_n) with weights I_n. One number rules it: M a / D, with M how fast the
 wall takes signal away (the surface relaxivity), a the pore&#x27;s size, D the diffusivity.
 
     planar        0 &lt; z &lt; a, the wall at z = a takes, the one at 0 does not: half of the water between two such walls 2 a apart
@@ -621,7 +783,7 @@ def muscle(roots, weights, t):
 def late(t):
     &quot;&quot;&quot;What is left of it when only the lowest mode and the water outside speak: the dashed line of Figs. 4 and 5.&quot;&quot;&quot;
     return np.log(OUTSIDE * np.exp(-t / T_OUTSIDE) + (1 - OUTSIDE) * LOWEST * np.exp(-t / T_LAST))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -958,7 +1120,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1044,7 +1206,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1128,7 +1290,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1326,7 +1488,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
