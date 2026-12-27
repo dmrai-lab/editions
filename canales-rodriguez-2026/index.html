@@ -134,6 +134,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> the signal of water that walks on the surface of a cylinder, averaged over all directions, for three radii. Long strokes: exact. Dotted: the Gaussian approximation, which assumes that the spins' phases follow a bell curve. Nothing is walked here, in the article or by us.</p>
   <p><b>What to look for:</b> at 2 &micro;m (orange) the signal falls to 0.014 near b = 22 and rises again. The approximation cannot follow: it goes on falling.</p>
   <p><b>Check:</b> our Gaussian line is not the article's formula but the limit of the exact signal at weak gradients. The two agree to a few parts in a hundred million.</p>
+  <p><b>Checked by two methods:</b> the circle in angular modes, stepped through the pulses, and the circle cut into 64 and 128 cells: within 0.0000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -217,6 +218,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the signal averaged over all directions against the radius of the cylinder, for six b-values. Long strokes: exact. Dotted: the Gaussian approximation. Dots: our own walk of molecules on the surface. The circles on the article's page are the authors' own walk.</p>
   <p><b>What to look for:</b> every exact curve is nearly flat below half a micrometre and above four. Outside that range the signal, with these pulses, says little about the radius.</p>
   <p><b>Check:</b> the authors published their walks. Averaged over the 92 directions, all 300 of their points agree with our exact values within 0.0033. Our own molecules, 62,504 on each of five cylinders that serve every radius, give 66 dots; they lie within 2.5 standard errors and 0.005 of the lines. The lines stand for rectangular pulses, as in the article; the dots for pulses that rise and fall in 1 ms.</p>
+  <p><b>Checked by two methods:</b> the solved lines and stored walks, 0.005 apart at most.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -310,6 +312,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Where the numbers part:</b> below about 10<sup>-10</sup> per cent only the rounding of the computer is left, and that differs from one program to the next.</p>
   <p><b>Check:</b> all errors above 10<sup>&minus;9</sup> per cent return as printed.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -373,6 +376,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What is compared:</b> a fast way to compute the signal cuts each pulse into p short steps, and in each lets the water move for half of it, feel the gradient, and move for the other half. The table says how much that costs, in per cent, against the exact signal. It is as if each pulse were played as p sharp kicks.</p>
   <p><b>Check:</b> fourteen of the fifteen errors return as printed; the other is 0.0355 for a printed 0.036. Twice the steps, a quarter of the error.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -463,6 +467,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Where the numbers part:</b> in the last row only the rounding of the computer is left, and that differs from one program to the next.</p>
   <p><b>Check:</b> eleven of the twelve errors in the first four rows return as printed; the smallest is 1.83 for 1.81, already near the floor.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -553,7 +558,167 @@ if __name__ == &quot;__main__&quot;:
   <div class="sheet"><img src="pages/p-22.avif" alt="Page 22 of the original article" loading="lazy">
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/surface.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Water on the surface of a straight cylinder: what the figures of Canales-Rodriguez et al. 2026 share.
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/second.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Surface Bloch–Torrey integration and phase covariance in µm and ms.
+The full circle uses sixth-order angular differences. Table rows with fixed mode counts use cosine projection.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy.integrate import cubature
+from scipy.spatial import SphericalVoronoi
+from scipy.special import erf
+
+HERE = Path(__file__).resolve().parent
+PATH = HERE / &quot;second.json&quot;
+D, TABLE_PULSE = 0.8, (4.61, 9.45)
+GRIDS = ((64, 48), (128, 96))
+# (R(x) - 1) / x for the seventh-order, L-stable [3/4] Padé step.
+DEN = np.array([1, -4/7, 1/7, -2/105, 1/840])
+POLES = np.polynomial.polynomial.polyroots(DEN)
+WEIGHTS = -np.polynomial.polynomial.polyval(POLES, [1, -1/14, 1/42, -1/840]) / np.polynomial.polynomial.polyval(POLES, np.polynomial.polynomial.polyder(DEN))
+
+def read(figure):
+    return json.loads((HERE / figure / &quot;values.json&quot;).read_text())
+
+def angular(cells, modes):
+    m = np.arange(cells if modes is None else modes + 1)
+    theta = (np.arange(cells) + 0.5) * np.pi / cells
+    basis = np.cos(m[:, None] * theta) * np.sqrt((1 + (m &gt; 0))[:, None])
+    coupling = np.mean(basis[:-1] * np.cos(theta) * basis[1:], axis=1)
+    s = np.sin(np.pi * m / (2 * cells))
+    decay = (2 * cells / np.pi * s)**2 * (1 + s**2 / 3 + 8 * s**4 / 45)
+    return (decay if modes is None else m**2), coupling
+
+def lobe(rate, kick, steps):
+    diag, side = -rate[..., None] / steps, 1j * kick[..., None] / steps
+    inv = 1 / (POLES - diag)
+    upper = np.empty_like(inv)
+    upper[-1] = 0
+    for j in range(len(rate) - 1):
+        upper[j] = side[j] * inv[j]
+        inv[j+1] = 1 / (POLES - diag[j+1] - side[j] * upper[j])
+    state = np.zeros_like(inv[..., 0])
+    state[0] = 1
+    work = np.empty_like(inv)
+    for _ in range(steps):
+        work[0] = state[0, ..., None] * inv[0]
+        for j in range(1, len(rate)):
+            work[j] = (state[j, ..., None] + side[j-1] * work[j-1]) * inv[j]
+        for j in range(len(rate) - 2, -1, -1):
+            work[j] += upper[j] * work[j+1]
+        delta = work @ WEIGHTS
+        change = diag[..., 0] * delta
+        change[:-1] += side[..., 0] * delta[1:]
+        change[1:] += side[..., 0] * delta[:-1]
+        state += change
+    return state
+
+def signal(b, r, z, pulse, grid, modes=None, split=None):
+    cells, steps = grid
+    d, apart = pulse
+    decay, coupling = angular(cells, modes)
+    phase = r * np.sqrt(b * (1 - z**2) / (apart - d/3))
+    rate = decay[:, None, None] * D / r**2 + np.zeros_like(phase)
+    if split is None:
+        state = lobe(rate * d, coupling[:, None, None] * phase, steps)
+    else:
+        pos, vec = np.linalg.eigh(np.diag(coupling, 1) + np.diag(coupling, -1))
+        half = np.moveaxis(np.exp(-rate * d / (2 * split)), 0, -1)
+        turn = np.exp(1j * phase[..., None] * pos / split)
+        state = np.zeros_like(turn)
+        state[..., 0] = 1
+        for _ in range(split):
+            state = (((state * half) @ vec) * turn) @ vec.T * half
+        state = np.moveaxis(state, -1, 0)
+    # Opposite lobes are adjoints, so only the state after the first is needed.
+    return np.sum(abs(state)**2 * np.exp(-rate * (apart - d)), axis=0) * np.exp(-b * D * z**2)
+
+def mean(b, r, pulse, grid, modes=None, angles=None):
+    if angles is None:
+        integral = cubature(lambda z: signal(b, r, z[:, 0], pulse, grid, modes).T, [0.], [1.], atol=2e-14, rtol=2e-13)
+        if integral.status != &quot;converged&quot;:
+            raise RuntimeError(&quot;angular quadrature did not converge&quot;)
+        return integral.estimate
+    z, w = angles
+    return signal(b, r, z, pulse, grid, modes) @ w
+
+def gaussian(b, r, pulse):
+    d, apart = pulse
+    tau = r**2 / D
+    # Integrate the autocovariance (r²/2) exp(-|lag|/tau) within and across the lobes.
+    decay = -np.expm1(-d / tau)
+    radial = r**2 * (2 * tau * (d - tau * decay) - tau**2 * decay**2 * np.exp(-(apart - d) / tau)) / (2 * d**2 * (apart - d / 3))
+    x = np.sqrt(b * (D - radial))
+    factor = np.divide(erf(x) * np.sqrt(np.pi) / 2, x, out=np.ones_like(x), where=x != 0)
+    return np.exp(-b * radial) * factor
+
+def refine(levels, order):
+    coarse, fine = levels
+    return fine + (fine - coarse) / (2**order - 1)
+
+def record(out, figure, curve, x, drawn, coarse, fine, second, seconds):
+    if curve in out.get(figure, {}):
+        return
+    largest = float(np.max(abs(second - drawn)))
+    out.setdefault(figure, {})[curve] = dict(x=list(x), drawn=list(drawn), coarse=coarse.tolist(), fine=fine.tolist(),
+                                            second=second.tolist(), moved=abs(second-fine).tolist(), largest=largest, seconds=seconds)
+    PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;{figure} {curve}: {len(x)} points, largest {largest:.8g}&quot;, flush=True)
+
+def fig1(out):
+    raw = read(&quot;fig1&quot;)
+    x = np.array(raw[&quot;b_ms_um2&quot;])
+    for radius, drawn in raw[&quot;exact&quot;].items():
+        args, curve = (x[:, None], float(radius), (3., 11.)), f&quot;exact {radius} um&quot;
+        if curve not in out.get(&quot;fig1&quot;, {}):
+            start = perf_counter()
+            levels = [mean(*args, grid) for grid in GRIDS]
+            record(out, &quot;fig1&quot;, curve, x, drawn, *levels, refine(levels, 6), perf_counter() - start)
+        start = perf_counter()
+        g = gaussian(*args).ravel()
+        record(out, &quot;fig1&quot;, f&quot;Gaussian {radius} um&quot;, x, raw[&quot;gaussian&quot;][radius], g, g, g, perf_counter() - start)
+
+def tables(out):
+    u = np.loadtxt(HERE / &quot;directions.txt&quot;)
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    area = SphericalVoronoi(np.concatenate((u, -u))).calculate_areas().reshape(2, -1).sum(axis=0)
+    angles = abs(u[:, 2]), area / (4 * np.pi)
+    r = np.linspace(0.1, 5., 50)[:, None]
+    for figure in (&quot;table2&quot;, &quot;table3&quot;, &quot;table4&quot;):
+        start = perf_counter()
+        raw = read(figure)
+        x, rows = list(raw), list(next(iter(raw.values())))
+        if set(rows) == out.get(figure, {}).keys():
+            continue
+        levels = np.empty((len(GRIDS), len(x), len(rows) + 1, len(r)))
+        for i, grid in enumerate(GRIDS):
+            for j, b in enumerate(x):
+                args = float(b), r, TABLE_PULSE, grid
+                mode = None if figure == &quot;table2&quot; else 10
+                levels[i, j, -1] = mean(*args, mode, angles if figure != &quot;table4&quot; else None)
+                for k, row in enumerate(rows):
+                    if row == &quot;gaussian&quot;:
+                        prediction = gaussian(*args[:3]).ravel()
+                    elif figure == &quot;table2&quot;:
+                        prediction = mean(*args, int(row), angles)
+                    elif figure == &quot;table3&quot;:
+                        prediction = signal(*args[:2], angles[0], *args[2:], mode, int(row)) @ angles[1]
+                    else:
+                        z, w = np.polynomial.legendre.leggauss(int(row))
+                        prediction = mean(*args, mode, ((1 + z) / 2, w / 2))
+                    levels[i, j, k] = prediction
+        order = np.full((len(rows) + 1, 1), 7)
+        if figure == &quot;table2&quot;:
+            order[-1] = 6
+        errors = [100 * np.mean(abs(a[:, :-1] / a[:, -1:] - 1), axis=-1) for a in (*levels, refine(levels, order))]
+        seconds = (perf_counter() - start) / len(rows)
+        for k, row in enumerate(rows):
+            record(out, figure, row, [int(b) for b in x], [raw[b][row] for b in x], *[a[:, k] for a in errors], seconds)
+if __name__ == &quot;__main__&quot;:
+    results = json.loads(PATH.read_text()) if PATH.exists() else {}
+    fig1(results)
+    tables(results)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/surface.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Water on the surface of a straight cylinder: what the figures of Canales-Rodriguez et al. 2026 share.
 
 The exact signal is dmipy_analytic.restricted.surface.circle_signal; nothing is modelled here. A signal averaged over all directions is a Gauss-Legendre mean over the cosine between the gradient and the
 axis; along the axis the water is free, across it the circle&#x27;s exact signal. The Gaussian curve is the exact signal&#x27;s own limit for weak gradients, carried to the strength asked.
@@ -693,7 +858,7 @@ def walked(b, radius):
         m = float(w @ each / w.sum())
         return m, float(np.sqrt((w**2 * (each - m)**2).sum()) / w.sum())
     raise ValueError(f&quot;no walk serves {radius} um : {why}&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1030,7 +1195,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1116,7 +1281,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1200,7 +1365,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1398,7 +1563,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
