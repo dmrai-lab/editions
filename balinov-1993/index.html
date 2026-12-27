@@ -81,6 +81,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> the first pulse winds the colours, the second unwinds them. A spin that has moved in between is not unwound fully. In the small droplets no spin can move far, so nearly all the signal comes back.</p>
   <p><b>An illustration, not a measurement:</b> three large droplets with 40 spins each and five small ones with 16 are drawn. The arrows and numbers are sums over all the spins of a stored walk, spread over the view. The paths are stored walks (canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
   <p><b>Check:</b> the exact solution gives 0.154 and 0.224 for the large droplets, 0.875 and 0.966 for the small ones. The picture ends within two error bars of each.</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of a random walk of the molecules drawn here and the exact solution, within 0.003.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/balinov-1993/figures/fig1/replay.py</code> then <code>papers/balinov-1993/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -226,6 +227,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> free water under two gradient pulses 100 ms apart, against their length. Dots: a random walk of 22,000 spins, with one standard error. Broken line: the exact signal.</p>
   <p><b>All dots are read from the same spins,</b> so they may lie a little low or high together.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.0071 or 2.5 standard errors.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact formula for free water, within 0.0071, 2.5 standard errors.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -300,6 +302,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Broken lines:</b> the article's formulas. The Gaussian phase formula assumes that the spins' phases follow a bell curve. The short-pulse formula (Eq. 3, here with a plus before its sum, where the print has a minus; with it the signal without any time is one, as it must be) assumes that no spin moves during a pulse; its limit for long times assumes besides that the water has forgotten where it began.</p>
   <p><b>What to look for:</b> in the small droplet, up to 8 ms, the circles lie between the two formulas: the short-pulse one is too low, the Gaussian one too high, both most so around 5 ms.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0049 over twenty points, never more than 1.3 standard errors.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0049, 1.3 standard errors.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -364,6 +367,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Broken lines:</b> the article's formulas. The Gaussian phase formula assumes that the spins' phases follow a bell curve. The short-pulse formula assumes that no spin moves during a pulse.</p>
   <p><b>What to look for:</b> with long pulses the short-pulse formula fails, and the more the smaller the droplet. The Gaussian formula is nearly exact in (a) and (c), and furthest off in (b).</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0032 over thirty points.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0032.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -428,6 +432,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Broken lines:</b> the article's formulas. The Gaussian phase formula assumes that the spins' phases follow a bell curve. The short-pulse formula assumes that no spin moves during a pulse; its limit for long times assumes besides that the water has forgotten where it began.</p>
   <p><b>What to look for:</b> the echo falls to about 3 per cent at 6 ms, climbs again to about 6 at 8 ms, and falls once more. Two walls make waves cancel, as a slit does with light. The Gaussian formula cannot show it.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0065 over ten points.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0065.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -491,6 +496,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Replayed on stored walks:</b> the same with long pulses, for walls far apart (a), nearer (b) and near (c). The bars are one standard error.</p>
   <p><b>Broken lines:</b> the article's formulas. The Gaussian phase formula assumes that the spins' phases follow a bell curve. The short-pulse formula assumes that no spin moves during a pulse.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0084 over thirty points.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0084.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -555,6 +561,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>The switch:</b> by the definition in the table's note, the mean of the deviations, our numbers are 1.7 to 3.2 times larger than the printed ones. With the root of the sum of their squares, over their number, they return: from the walks 65 of 72 within 0.001 and all within 0.0023, from the exact signal 70 of 72 within 0.001.</p>
   <p><b>What to look for:</b> the Gaussian formula (blue) stays low everywhere. The short-pulse formula (red) comes closer than the Gaussian one with short pulses between flat walls, but not in the smallest droplets, and never with long pulses.</p>
   <p><b>Check:</b> 'Difference' shows the deviation from the walk minus that from the exact signal.</p>
+  <p><b>Checked by two methods:</b> every experiment once with a random walk and once with the exact solution in its place: the numbers of the table agree within 0.0037.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1475,7 +1482,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
