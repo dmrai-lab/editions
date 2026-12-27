@@ -85,6 +85,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> water that lives on circles, as in a nerve branch with a steady bend, under two pairs of gradient pulses of the same area: very short, or as long as the time between them. Each dot is a spin, its colour is its phase; the arrow adds up all of them. The gradients are drawn each to its own height; the short one is fifty times stronger.</p>
   <p><b>What to look for:</b> press play. After the short pair less signal is left (0.17) than after the long one (0.25): while a long pulse lasts, a molecule wanders round the bend and its phase averages out.</p>
   <p><b>Check:</b> 30,000 molecules, the gradient in the plane of the circles, q times the radius 3: 0.167 &plusmn; 0.004 and 0.254 &plusmn; 0.004; exact 0.162 and 0.248. (One standard error each.)</p>
+  <p><b>Checked by two methods:</b> 30,000 stored paths on the circles, and the exact signal of the circle: within 0.0064 (1.6 standard errors).</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ozarslan-2018/figures/fig1/replay.py</code> then <code>papers/ozarslan-2018/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -221,6 +222,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the signal of water on circles that lie in every direction, against the strength of the gradient times the radius. From line to line the two gradient pulses last longer.</p>
   <p><b>What to look for:</b> with short pulses the signal ends on a straight line, falling as one over the strength: the mark of thin, straight fibres, though every branch here is bent. With long pulses that line is gone: while a pulse lasts, a molecule rounds the bend.</p>
   <p><b>Check:</b> every line is exact. With ever shorter pulses it runs into the article's own formula, a sum of Bessel functions (its Eq. 10): 0.0035 apart at the most for the shortest pulse here, 0.00035 for one ten times shorter. The faint ripple of the shortest pulse at the right is real: the formula has it too, a circle interferes with itself.</p>
+  <p><b>Checked by two methods:</b> the circle's modes, and the circle cut into small cells and stepped through the pulses: within 0.000003.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -294,6 +296,7 @@ d.draw(HERE, &quot;fig3&quot;, series, dict(lo=0, hi=1.9031, step=1, ticks=[[0, 
   <p><b>What you see:</b> the same with the pulses of a clinical scanner, 50 ms long, for nerve branches with bends of 8 to 27 &micro;m radius.</p>
   <p><b>What to look for:</b> between the grey lines (b from 1 to 10 ms/&micro;m&sup2;, roughly the range of a brain study the article discusses), the two wider bends stay within a tenth of straight fibres; at the low end the 12 &micro;m bend lies a quarter above them, the 8 &micro;m bend more than half, and a little further on four fifths. Further to the right every one leaves the straight line, the tightest first.</p>
   <p><b>Check:</b> every line is exact; the mean over all directions is within 0.000001 of solving for each direction by itself.</p>
+  <p><b>Checked by two methods:</b> the circle's modes, and the circle cut into small cells and stepped through the pulses: within 0.000002.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -437,7 +440,140 @@ def draw(here, fid, series, x, note, legend):
     p = dict(type=&quot;curves&quot;, rect=[98, 722, 20, 430], xs=series[0][&quot;x&quot;], series=series, x=x, y=dict(lo=-2, hi=0.05, step=1, ticks=[[-2, &quot;0.01&quot;], [-1, &quot;0.10&quot;], [0, &quot;1.00&quot;]], label=&quot;mean signal, all directions&quot;),
              ylabel_dx=60, title=&quot;&quot;, legend=dict(row=22, cols=1, font=17, border=False, **legend))
     write_figure(here, fid, [738, 500], [p], dict(tick=19, label=20, ylabel=19, title=18, inside=16, dot=4), note, difference=False)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/ozarslan-2018/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent finite-volume circle echoes for Figures 3 and 4.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.fft import dct, idct
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+CELLS = 128
+DIRECTIONS = 64
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def echo(qr, pulse, separation, refinement):
+    &quot;&quot;&quot;Use R²/D as the time unit and qR as the gradient area.&quot;&quot;&quot;
+    cells = CELLS * refinement
+    # Reflecting cell faces at 0 and pi fold together the two halves of the circle.
+    width = np.pi / cells
+    position = np.cos((np.arange(cells) + 0.5) * width)
+    decay = 4 * (np.sin(np.arange(cells) * width / 2) / width)**2
+    steps = max(128, int(np.ceil(128 * pulse)), int(np.ceil(2 * qr.max()))) * refinement
+    dt = pulse / steps
+    heat = np.exp(-dt * decay)
+
+    # Integrate sin(theta) dtheta over the angle to the plane normal.
+    nodes, weights = np.polynomial.legendre.leggauss(DIRECTIONS)
+    angle = (nodes + 1) * (np.pi / 4)
+    projection = np.sin(angle)
+    weights *= (np.pi / 4) * projection
+
+    half_phase = np.exp((0.5j / steps) * qr[:, None, None] * projection[:, None] * position)
+    phase = half_phase**2
+    state = half_phase.copy()
+    for _ in range(steps - 1):
+        coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
+        coefficients *= heat
+        state = idct(coefficients, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
+        state *= phase
+    coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
+    coefficients *= heat
+    state = idct(coefficients, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
+    state *= half_phase
+
+    # The negative pulse is the adjoint of the positive pulse.
+    # The echo is the squared norm after one pulse and half the free interval.
+    coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
+    power = np.abs(coefficients)**2
+    power *= np.exp(-(separation - pulse) * decay) / cells
+    return (power.sum(axis=-1) * weights).sum(axis=-1)
+
+
+def report(fig, curve, row):
+    print(f&quot;{fig} {curve}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+
+
+def record(out, fig, curve, x, drawn, coarse, fine, start):
+    second = fine + (fine - coarse) / 3
+    difference = np.abs(second - drawn)
+    index = int(np.argmax(difference))
+    row = dict(x=x.tolist(), drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(),
+               second=second.tolist(), moved=np.abs(second - fine).tolist(), largest=float(difference[index]),
+               largest_index=index, seconds=perf_counter() - start)
+    out[fig][curve] = row
+    RESULT.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+    report(fig, curve, row)
+
+
+def curves(out, fig, raw, x_key, settings):
+    x = np.asarray(raw[x_key])
+    for name, drawn in raw[&quot;exact&quot;].items():
+        if name in out[fig]:
+            report(fig, name, out[fig][name])
+            continue
+        start = perf_counter()
+        qr, pulse, separation = settings(x, float(name))
+        coarse, fine = (echo(qr, pulse, separation, level) for level in (1, 2))
+        record(out, fig, name, x, np.asarray(drawn), coarse, fine, start)
+    return x
+
+
+def guide(out, fig, x, selected, anchor_curve, anchor_x, scale):
+    name = &quot;one over q&quot;
+    if name in out[fig]:
+        report(fig, name, out[fig][name])
+        return
+    start = perf_counter()
+    anchor = int(np.argmin(abs(x - anchor_x)))
+    factor = scale * x[anchor] / x[selected]
+    row = out[fig][anchor_curve]
+    record(out, fig, name, x[selected], *(row[key][anchor] * factor for key in (&quot;drawn&quot;, &quot;coarse&quot;, &quot;fine&quot;)), start)
+
+
+def fig3_settings(qr, pulse):
+    return qr, pulse, 1.0
+
+
+def fig4_settings(q, radius):
+    unit_ms = radius**2 / 3.0
+    return q * radius, 50 / unit_ms, 60 / unit_ms
+
+
+def b_markers(out, drawn):
+    name = &quot;b markers&quot;
+    if name in out[&quot;fig4&quot;]:
+        report(&quot;fig4&quot;, name, out[&quot;fig4&quot;][name])
+        return
+    start = perf_counter()
+    b = np.array([1.0, 10.0])
+    q = np.sqrt(b / (60 - 50 / 3))
+    record(out, &quot;fig4&quot;, name, b, np.asarray(drawn), q, q, start)
+
+
+def main():
+    out = read(RESULT) if RESULT.exists() else {}
+    for fig in (&quot;fig3&quot;, &quot;fig4&quot;):
+        out.setdefault(fig, {})
+    raw = read(HERE / &quot;fig3&quot; / &quot;signals.json&quot;)
+    qr = curves(out, &quot;fig3&quot;, raw, &quot;qR&quot;, fig3_settings)
+    guide(out, &quot;fig3&quot;, qr, qr &gt;= 12, &quot;0.02&quot;, 40, 1.12)
+
+    raw = read(HERE / &quot;fig4&quot; / &quot;signals.json&quot;)
+    q = curves(out, &quot;fig4&quot;, raw, &quot;q&quot;, fig4_settings)
+    guide(out, &quot;fig4&quot;, q, (q &gt;= 0.12) &amp; (q &lt;= 0.65), &quot;27&quot;, 0.3, 0.85)
+    b_markers(out, raw[&quot;b_1_and_10&quot;])
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -774,7 +910,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -860,7 +996,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -944,7 +1080,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1142,7 +1278,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
