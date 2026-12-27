@@ -91,6 +91,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>The switch</b> makes the pores smaller or larger. In small ones the lines for short times soon fail.</p>
   <p><b>Our choice:</b> The marks stand at times of our choice.</p>
   <p><b>Check:</b> our sums over the decay times of slab, cylinder and sphere agree with the library's own formulas to one part in 10,000.</p>
+  <p><b>Checked by two methods:</b> the sums over the decay times, and the pore as a line of small finite elements stepped through the pulses: within 0.00008 &micro;m&sup2;/ms.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -173,6 +174,7 @@ write_figure(HERE, &quot;fig1&quot;, [1098, 2619], panels, dict(tick=28, label=3
   <p><b>The switch</b> sets how much water the middle wall of the last pore lets through. Shut, that pore is two single slabs, and nothing is left at short times.</p>
   <p><b>Our choice:</b> Only whole numbers of oscillations are calculated, and straight lines join them; in 50 ms there are few of them at the right.</p>
   <p><b>Check:</b> with the leak of the article, 50 &micro;m/s, the red lines stand at 15 ms at 0.014, -0.054, -0.108 and 0.072 &micro;m&sup2;/ms, where the print has them.</p>
+  <p><b>Checked by two methods:</b> the sums over the decay times, and the pore as a line of small finite elements stepped through the pulses: within 0.00004 &micro;m&sup2;/ms.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -314,7 +316,165 @@ def walls(shape, size=10.0, leak=50.0):
     M1 = -4 * S_V / (3 * d * math.sqrt(math.pi)) * D0**1.5
     inner = (1 / size) * leak * 1e-3 * D0 if shape == &quot;bi-slab&quot; else 0.0                                # only the leaky wall&#x27;s faces: 2 faces over 2 widths
     return M1, inner - S_V * curve * D0**2 / 12, inner - S_V * curve * D0**2 / (4 * d)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/laun-2017/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Linear finite elements for the diffusion and harmonic-response equations, in µm and ms.&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import solve_banded
+from scipy.linalg.lapack import zgttrf, zgttrs
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+DIMENSION = dict(slab=1, cylinder=2, sphere=3, **{&quot;bi-slab&quot;: 1})
+COSINE_ROOT = 3 * np.sqrt(np.pi) / (4 * np.sqrt(2) * np.sqrt(2 * np.pi))
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def bands(local, first):
+    diagonal = np.r_[local[0, 0, 0], local[:-1, 1, 1] + local[1:, 0, 0], local[-1, 1, 1]][first:]
+    off = local[first:, 0, 1]
+    return np.array([np.r_[0, off], diagonal, np.r_[off, 0]])
+
+
+def apply(matrix, values):
+    upper, diagonal, lower = matrix
+    result = diagonal[:, None] * values
+    result[:-1] += upper[1:, None] * values[1:]
+    result[1:] += lower[:-1, None] * values[:-1]
+    return result
+
+
+@cache
+def assemble(shape, size, leak, cells):
+    dim = DIMENSION[shape]
+    extent = size if shape == &quot;bi-slab&quot; else size / 2
+    nodes = np.linspace(0, extent, cells + 1)
+    h = extent / cells
+    q, weights = np.polynomial.legendre.leggauss(4)
+    basis = np.array([1 - q, 1 + q]).T / 2
+    r = nodes[:-1, None] + h * basis[:, 1]
+    radial = r**(dim - 1) * (h / 2 * weights)
+    mass = np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial, basis, basis)
+    stiffness = radial.sum(1)[:, None, None] * np.array([[1, -1], [-1, 1]]) / h**2
+    if dim &gt; 1:
+        stiffness += (dim - 1) * np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial / r**2, basis, basis)
+    first = int(shape != &quot;bi-slab&quot;)
+    if shape == &quot;bi-slab&quot;:
+        stiffness[0, 0, 0] += 2 * leak
+    # The angular mean of the squared directional cosine is 1/dim.
+    return bands(mass, first), bands(stiffness, first), nodes[first:, None], extent**dim
+
+
+def diffuse(mass, stiffness, values, duration, steps):
+    # L-stable [1/2] Padé step, factored into conjugate tridiagonal solves.
+    root = np.sqrt(2)
+    upper, diagonal, lower = mass + (2 + 1j * root) * duration / (6 * steps) * stiffness
+    sub, diag, sup, sup2, pivots, info = zgttrf(lower[:-1], diagonal, upper[1:])
+    if info != 0:
+        raise ArithmeticError(f&quot;diffusion factorization failed ({info})&quot;)
+    for _ in range(steps):
+        solved, info = zgttrs(sub, diag, sup, sup2, pivots, apply(mass, values).astype(complex))
+        if info != 0:
+            raise ArithmeticError(f&quot;diffusion step failed ({info})&quot;)
+        values = 2 * ((0.5 - 1j * root) * solved).real
+    return values
+
+
+@cache
+def diffusion(shape, size, leak, duration, times, cells, steps):
+    mass, stiffness, x, volume = assemble(shape, size, leak, cells)
+    projected = apply(mass, x).ravel() / volume
+    if duration is None:
+        return np.array([projected @ (x - diffuse(mass, stiffness, x, t, steps)).ravel() / t for t in times])
+    # Solve the forced diffusion equation at each frequency. Subtract the
+    # transient from starting the cosine with zero accumulated phase.
+    omega = 2 * np.pi * np.rint(duration / np.array(times)) / duration
+    forcing = apply(stiffness, x).ravel()
+    response = np.column_stack([-solve_banded((1, 1), stiffness + 1j * w * mass, forcing).imag for w in omega])
+    transient = response - diffuse(mass, stiffness, response, duration, steps)
+    return (projected @ response) * omega - 2 / (volume * duration) * (response * apply(mass, transient)).sum(0)
+
+
+def expansion(shape, size, leak):
+    &quot;&quot;&quot;Boundary-layer coefficients from wall area, radial drift and membrane flux.&quot;&quot;&quot;
+    dim = DIMENSION[shape]
+    wall = 2 / size
+    drift = (dim - 1) * wall
+    return -4 * wall / (3 * np.sqrt(np.pi)), leak / size - wall * drift / 4
+
+
+def curves(fig, raw):
+    rows = raw[&quot;sizes&quot;] if fig == &quot;fig1&quot; else raw[&quot;leaks&quot;]
+    for row in rows:
+        shape = row[&quot;shape&quot;]
+        label = row[&quot;size&quot;] if fig == &quot;fig1&quot; else row[&quot;leak&quot;]
+        size = float(label.split()[0]) if fig == &quot;fig1&quot; else 10.0
+        leak = (0.05 if fig == &quot;fig1&quot; else float(label.split()[0]) / 1000) if shape == &quot;bi-slab&quot; else 0
+        root, linear = expansion(shape, size, leak)
+        t = np.array(raw[&quot;t_ms&quot;])
+        for pulse, scale in ((&quot;bipolar&quot;, 1.0), (&quot;oscillating&quot;, COSINE_ROOT)):
+            prefix = f&quot;{shape} {label} {pulse}&quot;
+            leading = 1 + root * scale * np.sqrt(t)
+            term = linear * scale**2 * t
+            if fig == &quot;fig1&quot;:
+                yield prefix + &quot;_root&quot;, t, row[pulse + &quot;_root&quot;], leading, None
+                if shape != &quot;slab&quot;:
+                    yield prefix + &quot;_t&quot;, t, row[pulse + &quot;_t&quot;], leading + term, None
+            else:
+                yield prefix + &quot;_t&quot;, t, row[pulse + &quot;_t&quot;], term, None
+            if pulse == &quot;bipolar&quot;:
+                waveforms = [(None, raw[&quot;at_ms&quot;] if fig == &quot;fig1&quot; else raw[&quot;t_ms&quot;], row[pulse])]
+            elif fig == &quot;fig1&quot;:
+                waveforms = [(500.0, raw[&quot;tau_ms&quot;], row[pulse])]
+            else:
+                waveforms = [(c[&quot;T_ms&quot;], c[&quot;tau_ms&quot;], c[pulse]) for c in row[&quot;cosines&quot;]]
+            for duration, times, drawn in waveforms:
+                period = np.array(times) if duration is None else duration / np.rint(duration / np.array(times))
+                baseline = 1 + root * scale * np.sqrt(period) if fig == &quot;fig2&quot; else np.zeros_like(period)
+                name = prefix if duration is None else f&quot;{prefix} {duration:g} ms&quot;
+                yield name, times, drawn, baseline, (shape, size, leak, duration, tuple(times))
+
+
+def write(output):
+    figures = []
+    for fig, results in output.items():
+        curves = []
+        for name, row in results.items():
+            fields = &quot;,\n&quot;.join(f&quot;      {json.dumps(key)}: {json.dumps(value, allow_nan=False)}&quot; for key, value in row.items())
+            curves.append(f&quot;    {json.dumps(name, ensure_ascii=False)}: {{\n{fields}\n    }}&quot;)
+        figures.append(f&quot;  {json.dumps(fig)}: {{\n&quot; + &quot;,\n&quot;.join(curves) + &quot;\n  }&quot;)
+    RESULT.write_text(&quot;{\n&quot; + &quot;,\n&quot;.join(figures) + &quot;\n}\n&quot;)
+
+
+def main():
+    output = read(RESULT) if RESULT.exists() else {}
+    for fig in (&quot;fig1&quot;, &quot;fig2&quot;):
+        results = output.setdefault(fig, {})
+        for name, times, drawn, baseline, inputs in curves(fig, read(HERE / fig / &quot;signals.json&quot;)):
+            if name in results:
+                continue
+            start = perf_counter()
+            if inputs is None:
+                coarse = fine = second = baseline
+            else:
+                coarse, fine = (diffusion(*inputs, n, steps) - baseline for n, steps in ((400, 32), (800, 64)))
+                second = fine + (fine - coarse) / 3
+            largest = float(np.max(np.abs(second - drawn)))
+            results[name] = dict(x=list(times), drawn=drawn, coarse=coarse.tolist(), fine=fine.tolist(),
+                                 second=second.tolist(), moved=np.abs(second - fine).tolist(), largest=largest, seconds=perf_counter() - start)
+            write(output)
+            print(f&quot;{fig} {name}: {len(times)} points, largest {largest:.7g}&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -651,7 +811,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -737,7 +897,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -821,7 +981,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -983,6 +1143,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1013,8 +1178,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
