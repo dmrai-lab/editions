@@ -80,6 +80,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> without a mixing time the signal remembers the angle: pairs that point the same way cost the most signal, opposite pairs the least. After 20 ms the water has forgotten where it was, and the line is flat.</p>
   <p><b>Three walks:</b> the wide cylinder of (c), and in (b) and (d) the curves that need more strength or more time than the lab's stored cylinder holds, stand on two walks made for this article. All dots of a curve are read from the same spins, so a whole curve may lie a little low or high together.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution, for 250 points: at most 0.0106, and never more than 2.5 standard errors.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution at 250 points, within 0.0106 at every one, and never more than 2.5 standard errors apart.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -154,6 +155,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> under the slow turn the wide cylinders end at 0.73, under the fast one at 0.96. The faster the gradient turns, the less far it can wind the phases apart before it takes the winding back.</p>
   <p><b>An illustration, not a measurement:</b> three wide cylinders with 40 spins each and five narrow ones with 16 are drawn. The arrows and numbers are sums over all the spins of a stored walk, spread over the view. The article's gradient also grows a little along the cylinder; that part is left out. The paths are stored walks (canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
   <p><b>Check:</b> the exact solution gives 0.724 and 0.961 for the wide cylinders, 0.961 and 0.981 for the narrow ones. The picture ends within three error bars of each.</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the exact solution, within 0.003.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2011/figures/fig2a/replay.py</code> then <code>papers/drobnjak-2011/figures/fig2a/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -300,6 +302,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>The second screw</b> runs backwards with the opposite sign, as the drawing of its gradient vectors shows it, 1.1 ms after the first. The article gives 2.7 ms for that pause; 1.1 is our choice: with it the values lie on the printed ones, within 0.0025.</p>
   <p><b>What to look for:</b> a gradient that turns quickly takes back in half a turn what it did in the last, so the signal comes back.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0018 over 45 points. Along the cylinder the water is free, and that part is exact.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0018.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -372,6 +375,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the eight dots that jump up. There the part of the diffusion gradient along the cylinder points against the picture's gradients, and the two partly cancel.</p>
   <p><b>Fitted, not stated:</b> the radius (5.13 &micro;m), the diffusivity (0.838 &micro;m&sup2;/ms) and the mixing time (4.5 ms) were fitted to the printed curves, and the directions read off them. So this figure shows that one set of settings gives all the curves; it is no independent test of them.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0009 over 94 points. Along the cylinder the water is free, and that part is exact.</p>
+  <p><b>Checked by two methods:</b> a random walk and the exact solution, within 0.0009.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1255,7 +1259,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
