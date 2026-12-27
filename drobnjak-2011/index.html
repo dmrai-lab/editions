@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">The article extends a calculation of the signal in a pore, the matrix formalism, to gradients that change direction while they are on, and tests it against simulated random walks. Here its three tests run again, on random walks and by the exact solution. The exact solution that the lab checks its walks against is the matrix method of Callaghan (1997), which this article extends to gradients that turn.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Every point walked.</td></tr><tr><td>Fig. 2a</td><td>The turning gradient, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-3">Fig. 2b</a></td><td><span class="ok">Replayed and checked.</span> From the stated settings and a pause of our choice.</td></tr><tr><td><a href="#page-4">Fig. 3</a></td><td><span class="ok">Replayed with fitted settings.</span> Radius, diffusivity and mixing time fitted to the printed curves: no independent test of them.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Every point walked.</td></tr><tr><td>Fig. 2a</td><td>The turning gradient, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-3">Fig. 2b</a></td><td><span class="ok">Replayed and checked.</span> From the stated settings, but for two things: the second screw runs as the vectors are drawn, and the pause is 1.1 ms, where the article gives 2.7.</td></tr><tr><td><a href="#page-4">Fig. 3</a></td><td><span class="ok">Replayed with fitted settings.</span> Radius, diffusivity and mixing time fitted to the printed curves: no independent test of them.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -150,7 +150,7 @@ if __name__ == &quot;__main__&quot;:
   <details class="stage" open><summary>The same water under a gradient that turns slowly, and one that turns fast. Each dot is a spin, its colour is its phase</summary>
   <canvas role="img" aria-label="Spins in cylinders under a turning gradient. Under the slow turn the wide cylinders lose a quarter of their signal, under the fast one almost nothing."></canvas></details>
   <details><summary>How this figure was made</summary>
-  <p><b>What you see:</b> a gradient of 150 mT/m that turns, 0.4 and 2 times in 10 ms, and then runs backwards with the opposite sign. The small arrows show which way it points. The same water both times, inside closed cylinders 10 and 5 &micro;m wide, seen along their axis. Each dot is a spin; its colour is its phase. The red line is the moment shown.</p>
+  <p><b>What you see:</b> a gradient of 150 mT/m that turns, 0.4 and 2 times in 10 ms, and then runs backwards with the opposite sign. The small arrows show which way it points. The same water both times, inside closed cylinders 10 and 5 &micro;m wide, seen along their axis. The pause between the forward and the backward run is 1.1 ms, as in our Figure 2b, where the article gives 2.7; the narrow cylinders are ours, for this gradient the article has only the wide ones. Each dot is a spin; its colour is its phase. The red line is the moment shown.</p>
   <p><b>What to look for:</b> under the slow turn the wide cylinders end at 0.73, under the fast one at 0.96. The faster the gradient turns, the less far it can wind the phases apart before it takes the winding back.</p>
   <p><b>An illustration, not a measurement:</b> three wide cylinders with 40 spins each and five narrow ones with 16 are drawn. The arrows and numbers are sums over all the spins of a stored walk, spread over the view. The article's gradient also grows a little along the cylinder; that part is left out. The paths are stored walks (canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
   <p><b>Check:</b> the exact solution gives 0.724 and 0.961 for the wide cylinders, 0.961 and 0.981 for the narrow ones. The picture ends within three error bars of each.</p>
@@ -296,8 +296,8 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Radius 5 μm. <b>Printed</b>: open squares, the article&#x27;s own simulation, read from the drawing of its Fig. 2 to about 0.001.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on stored walks:</b> a gradient of one strength that turns while it is on, like a screw: it circles across the cylinder and grows a little along it, for 10 ms; then a second time. Three strengths, against the number of turns. The bars are one standard error.</p>
-  <p><b>The second screw</b> runs backwards with the opposite sign, as the drawing of its gradient vectors shows it, 1.1 ms after the first. That pause is our choice: with it the values lie on the printed ones, within 0.0025.</p>
+  <p><b>Replayed on stored walks: a gradient that turns while it is on, like a screw: across the cylinder it circles with one strength, along it it grows from zero to a fifth of that, in 10 ms; then a second time. Three strengths, against the number of turns. The bars are one standard error.</p>
+  <p><b>The second screw</b> runs backwards with the opposite sign, as the drawing of its gradient vectors shows it, 1.1 ms after the first. The article gives 2.7 ms for that pause; 1.1 is our choice: with it the values lie on the printed ones, within 0.0025.</p>
   <p><b>What to look for:</b> a gradient that turns quickly takes back in half a turn what it did in the last, so the signal comes back.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0018 over 45 points. Along the cylinder the water is free, and that part is exact.</p>
 
@@ -368,8 +368,8 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Forty-seven directions of one shell. The lines only join the dots. <b>Printed</b>: open squares, read from the drawing of the article&#x27;s Fig. 3 to about 0.001.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on stored walks:</b> a stimulated echo in a cylinder. We could read 47 directions of its diffusion gradient off the drawing, all of one strength. Beside it a scanner plays gradients for the picture, along the cylinder. They weigh the signal too: that is the difference between the two curves.</p>
-  <p><b>What to look for:</b> the eight dots that jump up. There the diffusion gradient and the picture's gradients point opposite ways and partly cancel.</p>
+  <p><b>Replayed on stored walks:</b> a stimulated echo in a cylinder. Of the fifty settings of its diffusion gradient, all of one strength, we could read 47 off the drawing: how far each leans along the cylinder. Beside it a scanner plays gradients for the picture, along the cylinder. They weigh the signal too: that is the difference between the two curves.</p>
+  <p><b>What to look for:</b> the eight dots that jump up. There the part of the diffusion gradient along the cylinder points against the picture's gradients, and the two partly cancel.</p>
   <p><b>Fitted, not stated:</b> the radius (5.13 &micro;m), the diffusivity (0.838 &micro;m&sup2;/ms) and the mixing time (4.5 ms) were fitted to the printed curves, and the directions read off them. So this figure shows that one set of settings gives all the curves; it is no independent test of them.</p>
   <p><b>Check:</b> 'Difference' shows replay minus the exact solution: at most 0.0009 over 94 points. Along the cylinder the water is free, and that part is exact.</p>
 
@@ -570,6 +570,7 @@ import re
 import sys
 import warnings
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -716,17 +717,43 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
-    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
+
+    def at(ms):
+        &quot;&quot;&quot;The pack&#x27;s own edge, as its exact text, where it is the same moment to a picosecond or a billionth: seen at another size or diffusivity the edges are fractions that a product of floats misses.&quot;&quot;&quot;
+        near = min(edges, key=lambda t: abs(edges[t] - ms / 1e3))
+        return near if abs(edges[near] - ms / 1e3) &lt;= 1e-12 + 1e-9 * edges[near] else round(ms / 1e3, 9)
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=at(echo_ms), intervals_s=[[at(a), at(b)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
     signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
+
+
+def steady_echo(gradients, echo_s, steps=12800):
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
+    from dmipy_analytic.constants import GAMMA
+    from dmipy_replay.sequences import from_btensor_waveform
+    g = np.atleast_2d(np.asarray(gradients, float))
+    seq = from_btensor_waveform(np.ones(steps + 1)[None, :, None] * g[:, None, :], echo_s / steps, echo_idx=steps // 2)
+    b, true = np.ravel(seq.encoding.bvalues), 2 / 3 * GAMMA**2 * (g**2).sum(1) * (echo_s / 2)**3
+    if np.any(np.abs(b - true) &gt; 1e-3 * true):
+        raise ValueError(f&quot;{steps} steps are too few for a steady gradient: b is {float(np.max(b / np.where(true, true, 1))):.4f} times what it should be&quot;)
+    return seq
 
 
 def view(uri, D, length_scale=1.0):
@@ -1042,8 +1069,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -1052,7 +1080,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -1078,6 +1109,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1117,7 +1158,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1178,11 +1219,17 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
@@ -1207,7 +1254,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
