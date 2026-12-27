@@ -99,6 +99,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> water that sits in pores and now and then hops to the next. Long black strokes: the exact signal. Green: the bell-curve approximation. Then the approximations that also use the fourth, the sixth and the eighth cumulant, numbers that say how far the phases are from a bell curve.</p>
   <p><b>What to look for:</b> with many hops (right) the bell curve is right. With few it fails, and below about a fifth of a hop the numbers drawn here, up to the eighth cumulant, do not save it.</p>
   <p><b>Check:</b> at one hop we find 0.551 where the print shows 0.55, and with four hops an excess kurtosis of 0.450, the article's 0.45.</p>
+  <p><b>Checked by two methods:</b> the article's sums, and the same model followed in time by a program of its own: within 0.000002.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -179,6 +180,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water that is held still and let go at a random moment. The excess kurtosis is zero for a bell curve. It is large when most of the water is let go late.</p>
   <p><b>Check:</b> 9.6 at 0.45 and 0.018 at 10, as in print.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 1: within 0.000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -240,6 +242,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the signal does not fall along a straight line below. Water that was never let go keeps its signal.</p>
   <p><b>The walk</b> is one of free water, 22,000 spins, made for this article. A spin that is let go late is a free spin that starts late, so the late release is put in when the walk is read: at 21 moments, weighed as the article states. All dots of both curves are read from the same spins, so they may lie a little low or high together.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.0032 or 1.0 standard errors over 120 points.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 1: every line within 0.0000001; the walked dots lie 0.0032 from them at most.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -333,6 +336,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> how far the phases of water between two plates are from a bell curve, against the distance of the plates. The line is exact. Each red dot comes from the phases of 40,000 spins of a stored walk; the bars are one standard error.</p>
   <p><b>What to look for:</b> between near plates the phases have short tails (below zero), between wider ones a high middle (above zero). Near 2.4 the line crosses zero, as for a bell curve.</p>
   <p><b>Check:</b> 'Difference' shows the dots minus the exact line: all thirteen within 1.8 standard errors.</p>
+  <p><b>Checked by two methods:</b> stored walks and the exact solution, 1.8 standard errors apart at most.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -425,6 +429,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>How the exact line is made:</b> the signal at every strength of the gradient holds the whole spread of the phases, and a cosine transform gives it back.</p>
   <p><b>The walks:</b> 40,000 spins of stored plates for the first two distances, 22,000 spins of a walk made for this article for the widest. As in the article the gradient is on from the first to the last instant; the stated error of that walk covers this for one refocusing pulse.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: about one standard error on average, at most 3.3 over 183 dots.</p>
+  <p><b>Checked by two methods:</b> stored walks and the exact solution: of 183 dots the farthest lies 3.3 standard errors away.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -531,6 +536,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> at 4.4 (blue) the bell curve is far too low at strong gradients. At 1.8 (green) it is a little too high.</p>
   <p><b>The walk:</b> plates 4.4 lengths apart, made for this article; the narrower ones are the same walk seen smaller. All dots of a colour are read from the same spins, so they may lie a little low or high together.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.0055 or 0.8 standard errors over 120 points.</p>
+  <p><b>Checked by two methods:</b> stored walks and the exact solution, 0.0055 apart at most.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -846,7 +852,158 @@ def release_walked(pack, alpha, g):
     w, still = release_weights(alpha), math.exp(-alpha)
     each = still + release_spins(pack, g) @ w
     return float(each.mean()), float(each.std() / math.sqrt(len(each))), still + float(w @ np.exp(-_variance(GRID) * g * g / 2))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/cai-2026/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Cross-check Figs. 1–3 with Fourier-space lattice master equations and two resolutions.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+T, D, GAMMA = .010, 2e-9, 267.513e6
+ORDERS = (2, 4, 6, 8)
+CIRCLE = np.exp(2j * np.pi * np.arange(64) / 64)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def wave_numbers(steps):
+    dt = T / steps
+    pulse = np.ones(steps)
+    pulse[steps // 2:] = -1
+    return GAMMA * dt * (np.cumsum(pulse) - pulse / 2)
+
+
+def hopping(rate, gradient, wave):
+    dx = np.sqrt(2 * D * T / rate)
+    echo = np.ones_like(gradient + rate)
+    for q in wave:
+        jump = -2 * rate / len(wave) * np.sin(q * dx * gradient / 2)**2
+        echo *= 1 + jump * (1 + jump / 2)
+    return echo
+
+
+def release(alpha, gradient, wave, dx):
+    half_step = -np.expm1(-alpha / (2 * len(wave)))
+    held = np.ones_like(alpha)
+    mobile = np.zeros_like(gradient + alpha)
+    for q in wave:
+        transfer = held * half_step
+        held -= transfer
+        diffusion = -4 * D * T / (dx**2 * len(wave)) * np.sin(q * dx * gradient / 2)**2
+        mobile = (mobile + transfer) * np.exp(diffusion)
+        transfer = held * half_step
+        held -= transfer
+        mobile += transfer
+    return held + mobile
+
+
+def log_coefficients(solve, radius, orders):
+    # Recover Taylor coefficients of the computed log echo by Cauchy sampling.
+    log_echo = np.log(solve(radius * CIRCLE))
+    return np.fft.fft(log_echo, axis=-1).real[..., list(orders)] / len(CIRCLE) / radius**np.array(orders)
+
+
+def signals(coefficients, gradient, orders, cap=None):
+    log_signal = np.cumsum(coefficients * gradient**np.array(orders), axis=-1)
+    if cap is not None:
+        log_signal = np.minimum(log_signal, np.log(cap))
+    return dict(zip((f&quot;S{k}&quot; for k in orders), np.exp(log_signal).T))
+
+
+def hop_curves(x, panel, wave):
+    rate = x if panel == &quot;a&quot; else np.full_like(x, 4)
+    gradient = np.full_like(x, .25) if panel == &quot;a&quot; else np.sqrt(x)
+
+    def solve(g):
+        return hopping(rate[:, None], g, wave)
+
+    radius = np.minimum(.25, 2.5 / (GAMMA * T / 2 * np.sqrt(2 * D * T / rate[:, None])))
+    coefficients = log_coefficients(solve, radius, ORDERS)
+    return dict(exact=solve(gradient[:, None]).ravel(),
+                **signals(coefficients, gradient[:, None], ORDERS, cap=9 if panel == &quot;a&quot; else None))
+
+
+def release_curves(alpha, gradient, wave, dx, kurtosis=False, exact=False):
+    a = np.broadcast_to(alpha, gradient.shape)[:, None]
+
+    def solve(g):
+        return release(a, g, wave, dx)
+
+    coefficients = log_coefficients(solve, .25, ORDERS[:2])
+    if kurtosis:
+        c2, c4 = coefficients.T
+        return dict(kurtosis=6 * c4 / c2**2)
+    curves = signals(coefficients, gradient[:, None], ORDERS[:2])
+    if exact:
+        curves[&quot;exact&quot;] = solve(gradient[:, None]).ravel()
+    return curves
+
+
+def compare(out, fig, prefix, axis, x, drawn, calculate, drawn_error=None):
+    entries = out.setdefault(fig, {})
+    pending = [name for name in drawn if prefix + name not in entries]
+    if not pending:
+        return
+    start = perf_counter()
+    coarse, fine = [calculate(wave_numbers(steps), np.sqrt(2 * D * T) / cells)
+                    for steps, cells in ((512, 64), (1024, 128))]
+    seconds = (perf_counter() - start) / len(pending)
+    for name in pending:
+        first = np.asarray(drawn[name])
+        a, b = coarse[name], fine[name]
+        second = b + (b - a) / 3
+        differences = np.abs(second - first)
+        worst = int(np.argmax(differences))
+        row = dict(axis=axis, x=x.tolist(), drawn=first.tolist(), coarse=a.tolist(), fine=b.tolist(), second=second.tolist(),
+                   moved=np.abs(second - b).tolist(), largest=float(differences[worst]), largest_index=worst, seconds=seconds)
+        if drawn_error is not None:
+            row[&quot;drawn_error&quot;] = drawn_error
+        entries[prefix + name] = row
+        RESULT.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+
+
+def main():
+    out = read(RESULT) if RESULT.exists() else {}
+    hopping_data = read(HERE / &quot;fig1/values.json&quot;)
+    for panel, axis in ((&quot;a&quot;, &quot;hops&quot;), (&quot;b&quot;, &quot;g2&quot;)):
+        row = hopping_data[panel]
+        x = np.array(row[axis])
+        compare(out, &quot;fig1&quot;, f&quot;{panel} &quot;, axis, x, {k: v for k, v in row.items() if k != axis},
+                lambda wave, dx: hop_curves(x, panel, wave))
+
+    data = read(HERE / &quot;fig2/values.json&quot;)
+    x = np.array(data[&quot;alpha&quot;])
+    compare(out, &quot;fig2&quot;, &quot;&quot;, &quot;alpha&quot;, x, {&quot;kurtosis&quot;: data[&quot;kurtosis&quot;]},
+            lambda wave, dx: release_curves(x, np.ones_like(x), wave, dx, kurtosis=True))
+
+    release_data = read(HERE / &quot;fig3/signals.json&quot;)
+    top, bottom = release_data[&quot;a&quot;], release_data[&quot;b&quot;]
+    x = np.array(top[&quot;alpha&quot;])
+    for g, drawn in top[&quot;curves&quot;].items():
+        gradient = np.full_like(x, float(g))
+        compare(out, &quot;fig3&quot;, f&quot;a {g} T/m &quot;, &quot;alpha&quot;, x, drawn,
+                lambda wave, dx: release_curves(x, gradient, wave, dx))
+    x = np.array(bottom[&quot;g2&quot;])
+    for alpha, row in bottom[&quot;curves&quot;].items():
+        compare(out, &quot;fig3&quot;, f&quot;b alpha {alpha} &quot;, &quot;g2&quot;, x, {k: row[k] for k in (&quot;exact&quot;, &quot;S2&quot;, &quot;S4&quot;)},
+                lambda wave, dx: release_curves(float(alpha), np.sqrt(x), wave, dx, exact=True))
+        walked = row[&quot;walked&quot;]
+        g = np.array(walked[&quot;g&quot;])
+        compare(out, &quot;fig3&quot;, f&quot;b alpha {alpha} &quot;, &quot;g&quot;, g, {&quot;walked&quot;: walked[&quot;signal&quot;]},
+                lambda wave, dx: {&quot;walked&quot;: release(float(alpha), g, wave, dx)}, drawn_error=walked[&quot;error&quot;])
+
+    for fig, curves in out.items():
+        for curve, row in curves.items():
+            print(f&quot;{fig} {curve}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1183,7 +1340,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1269,7 +1426,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1353,7 +1510,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1551,7 +1708,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
