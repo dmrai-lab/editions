@@ -104,6 +104,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> twice the wait costs far more than twice the loss: the echo of the moving water falls from 0.89 to 0.39.</p>
   <p><b>Our choice:</b> the two waiting times. The gradient is that of the article's coil, 0.28 gauss/cm. Its own relaxation (T2) is left out here.</p>
   <p><b>Check:</b> the echoes at the end agree with the article's Eq. 20 within 1.4 standard errors.</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the article’s exact formula, within 1.4 standard errors.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig3/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig3/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -161,6 +162,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the moving water. With one pulse 0.16 of its signal is left, with five 0.93.</p>
   <p><b>The times:</b> one pulse and five, as the article draws them; the 250 ms are our choice, in the gradient of the article's coil. Relaxation (T2) is left out here.</p>
   <p><b>Check:</b> the echoes at the end agree with the article's Eq. 20 within 1.4 standard errors.</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the article’s exact formula, within 1.4 standard errors.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig6/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig6/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -214,6 +216,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Our choice:</b> the gradient of B. The photograph alone fits both the coil's gradient and the magnet's own, each with its own spacing. The article's decay time of about 2.0 s decides: with 0.28 gauss/cm it would be 0.8 s, with the magnet's own, for which the article gives about 0.03, it is 2.05.</p>
   <p><b>What to look for:</b> the thirteen heights of A lie within 0.05 of the first echo's, those of B within 0.05 but for the last two, where the base line of the photograph climbs.</p>
   <p><b>Check:</b> 'Difference' shows walked minus the article's Eq. 21.</p>
+  <p><b>Checked by two methods:</b> a random walk and the article’s exact formula, within 0.0011.</p>
 
   <p>Walked, and calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1122,7 +1125,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
