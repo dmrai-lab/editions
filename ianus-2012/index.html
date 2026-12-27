@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">For gradients that swing back and forth, the article gives a simple formula for the signal of water inside a cylinder, and tests it against a simulation. Here the same test runs on stored random walks, with an exact solution beside both. The article finds the formula within 0.035 of the simulation in every case it considered; in the cases drawn here the largest difference from the exact signal is 0.033.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The three waves, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> On stored walks up to 0.5 T/m; above it only the formula.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> On stored walks up to 0.5 T/m; above it only the formula. The spacing in b is our choice.</td></tr><tr><td><a href="#page-4">Fig. 4a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as it states: ours come out mostly lower than the printed ones. The order of the four ways is the same.</td></tr><tr><td><a href="#page-5">Fig. 4b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula, from the stated settings.</td></tr><tr><td><a href="#page-6">Fig. 5a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as Fig. 4a: ours come out mostly lower than the printed ones. How a stopped wave ends is our choice.</td></tr><tr><td><a href="#page-7">Fig. 5b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula; the slew rate and the end of a stopped wave are our choice.</td></tr><tr><td><a href="#page-8">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> The waves from the stated settings; the scale of the spectra is our choice.</td></tr><tr><td><a href="#page-9">Fig. 7</a></td><td><span class="no">Replayed; differs from print.</span> At radius 5 and 10 &micro;m our curves end higher; at 1 and 2 &micro;m they agree. The trapezoid's ramps are our choice.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The three waves, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> On stored walks up to 0.5 T/m; above it only the formula.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> On stored walks up to 0.5 T/m; above it only the formula. The spacing in b is our choice.</td></tr><tr><td><a href="#page-4">Fig. 4a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as it states: all eight of ours come out lower than the printed ones. The order of the four ways is the same.</td></tr><tr><td><a href="#page-5">Fig. 4b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula, from the stated settings.</td></tr><tr><td><a href="#page-6">Fig. 5a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as Fig. 4a: ours come out mostly lower than the printed ones. How a stopped wave ends is our choice.</td></tr><tr><td><a href="#page-7">Fig. 5b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula; the slew rate and the end of a stopped wave are our choice.</td></tr><tr><td><a href="#page-8">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> The waves from the stated settings; the scale of the spectra is our choice.</td></tr><tr><td><a href="#page-9">Fig. 7</a></td><td><span class="no">Replayed; differs from print.</span> At radius 5 and 10 &micro;m our curves end higher; at 1 and 2 &micro;m they agree. The trapezoid's ramps are our choice.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -385,7 +385,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2012/figures/fig4a/replay.py</code> then <code>papers/ianus-2012/figures/fig4a/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ianus-2012/figures/fig4a/replay.py</span><button type="button" data-copy="code-fig4a-0">Copy</button></div><pre id="code-fig4a-0"><code>&quot;&quot;&quot;Fig. 4a, part 1 of 2: how far a square or a sine wave lies from a trapezoid on average, for four ways to choose its strength: I the same amplitude, II the same area, III the same area of the square, IV the same b-value, each over a half period.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2012/figures/fig4a/replay.py</span><button type="button" data-copy="code-fig4a-0">Copy</button></div><pre id="code-fig4a-0"><code>&quot;&quot;&quot;Fig. 4a, part 1 of 2: how far a square or a sine wave lies from a trapezoid on average, for four ways to choose its strength: I the same amplitude, II the same area, III the same area of the square, IV the same b-value, each over a half period.
 Averaged as the article states it, over all combinations: strengths 0.02 to 0.4 T/m, every number of half periods the ramps allow, slew rates 200 and 1000 T/m/s; and for 200 alone. Radius 5 um. By the Gaussian phase approximation; no walk in it.
 Output: values.json beside this script.
 
@@ -463,7 +463,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2012/figures/fig4b/replay.py</code> then <code>papers/ianus-2012/figures/fig4b/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ianus-2012/figures/fig4b/replay.py</span><button type="button" data-copy="code-fig4b-0">Copy</button></div><pre id="code-fig4b-0"><code>&quot;&quot;&quot;Fig. 4b, part 1 of 2: how far a square or a sine wave lies from a trapezoid, for every strength and number of half periods at 200 T/m/s, radius 5 um. By the Gaussian phase approximation, as in the article; no walk in it.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2012/figures/fig4b/replay.py</span><button type="button" data-copy="code-fig4b-0">Copy</button></div><pre id="code-fig4b-0"><code>&quot;&quot;&quot;Fig. 4b, part 1 of 2: how far a square or a sine wave lies from a trapezoid, for every strength and number of half periods at 200 T/m/s, radius 5 um. By the Gaussian phase approximation, as in the article; no walk in it.
 The stand-in has the same area under its square as the trapezoid. n is the number of half periods over the largest number the ramps allow. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/ianus-2012/figures/fig4b/replay.py
@@ -532,7 +532,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">The stand-ins have the same area of the square as the trapezoid (III). <b>Printed</b>: open squares, read from the article&#x27;s Fig. 5a to about 0.00005 in the average difference.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated by the article's formula, not walked:</b> the averages of Figure 4a, way III, when the pulse ends within a half period, for cylinders of 2 and 10 &micro;m radius.</p>
-  <p><b>Beside the printed figure:</b> the printed averages (squares) are mostly higher than ours, as in Figure 4a, by up to 0.012; the shapes are alike, but for the square wave at 10 &micro;m, whose printed average rises again at the end.</p>
+  <p><b>Beside the printed figure: the printed averages (squares) are mostly higher than ours, as in Figure 4a, by up to 0.012; the shapes are alike, but for the square wave at 10 &micro;m, whose printed average rises a second time, between 0.6 and 0.9, before it falls.</p>
   <p><b>Our choice:</b> a trapezoid that stops within a half period ramps down to zero there, as in Figure 5b. The article's Eq. 11 cuts the wave off at that moment.</p>
   <p><b>The switch:</b> the average over both slew rates, as the article states it, or over 200 T/m/s alone.</p>
   <p><b>Check:</b> two time steps, one half the other, give the same signals to 0.00002.</p>
@@ -540,7 +540,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2012/figures/fig5a/replay.py</code> then <code>papers/ianus-2012/figures/fig5a/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ianus-2012/figures/fig5a/replay.py</span><button type="button" data-copy="code-fig5a-0">Copy</button></div><pre id="code-fig5a-0"><code>&quot;&quot;&quot;Fig. 5a, part 1 of 2: the average difference of Fig. 4a, way III, for pulses that end within a half period: alpha is the share of the last half period that is played. Radius 2 and 10 um. Averaged as Fig. 4a. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2012/figures/fig5a/replay.py</span><button type="button" data-copy="code-fig5a-0">Copy</button></div><pre id="code-fig5a-0"><code>&quot;&quot;&quot;Fig. 5a, part 1 of 2: the average difference of Fig. 4a, way III, for pulses that end within a half period: alpha is the share of the last half period that is played. Radius 2 and 10 um. Averaged as Fig. 4a. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/ianus-2012/figures/fig5a/replay.py
 &quot;&quot;&quot;
@@ -617,7 +617,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2012/figures/fig5b/replay.py</code> then <code>papers/ianus-2012/figures/fig5b/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ianus-2012/figures/fig5b/replay.py</span><button type="button" data-copy="code-fig5b-0">Copy</button></div><pre id="code-fig5b-0"><code>&quot;&quot;&quot;Fig. 5b, part 1 of 2: the signal under a trapezoid, and under the square and the sine wave that stand in for it, against the frequency, also where the pulse ends within a half period. By the Gaussian phase approximation, as in the article.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2012/figures/fig5b/replay.py</span><button type="button" data-copy="code-fig5b-0">Copy</button></div><pre id="code-fig5b-0"><code>&quot;&quot;&quot;Fig. 5b, part 1 of 2: the signal under a trapezoid, and under the square and the sine wave that stand in for it, against the frequency, also where the pulse ends within a half period. By the Gaussian phase approximation, as in the article.
 The slew rate is 200 T/m/s, one of the article&#x27;s two; a trapezoid that is stopped within a half period ramps down to zero there. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/ianus-2012/figures/fig5b/replay.py
@@ -685,7 +685,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Pulses of 35 ms with eight half periods, 40 ms apart. <b>Printed</b>: pale bands, read from the article&#x27;s Fig. 6 to about 0.1 ms, 0.01 of the square wave&#x27;s height, 2 rad/s and 0.005 of its largest power; the time axis is set by the marked 35 and 40 ms, and below about 0.8 the square wave and the trapezoid are one line in the spectra.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated, no water in it:</b> three waves of eight half periods, and at which frequencies each weighs motion: the square of the Fourier transform of the gradient's sum over time.</p>
-  <p><b>The three waves:</b> a square wave that starts at 90 degrees; a cosine whose first and last quarter are bent to zero; a trapezoid whose first and last lobe carry half the area of the others. None of them weighs the frequency zero.</p>
+  <p><b>The three waves: a square wave that starts at 90 degrees; a cosine whose first and last quarter period are bent to zero; a trapezoid whose first and last lobe carry half the area of the others. None of them weighs the frequency zero.</p>
   <p><b>Our choice:</b> the spectra are drawn over the square wave's largest value, and the ramps take 0.5 ms. The pulses start 40 ms apart, as the article has them for Figure 7.</p>
   <p><b>What to look for:</b> all three peak near 710 rad/s, just below their own frequency of 718. The cosine's peak is 0.59 of the square wave's, the trapezoid's 0.96.</p>
   <p><b>Check:</b> every wave gives back what it winds: its sum over a pulse is zero to one part in 10<sup>14</sup>.</p>
@@ -693,7 +693,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2012/figures/fig6/replay.py</code> then <code>papers/ianus-2012/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ianus-2012/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: three waves of eight half periods, and at which frequencies each weighs motion: the square of the Fourier transform of the gradient&#x27;s sum over time. Calculated, no water in it.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2012/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: three waves of eight half periods, and at which frequencies each weighs motion: the square of the Fourier transform of the gradient&#x27;s sum over time. Calculated, no water in it.
 
 A square wave that starts at 90 degrees; a cosine whose first and last quarter period are a sine of twice the frequency; and a trapezoid whose first and last lobe last half a lobe plus half a ramp, so that they carry half the area of a whole one
 (section 4.3 of the article). Pulses of 35 ms, 40 ms apart, ramps of 200 T/m/s at 100 mT/m. The spectra are given over the square wave&#x27;s largest value. Output: values.json beside this script.
@@ -1123,6 +1123,7 @@ import re
 import sys
 import warnings
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -1142,11 +1143,6 @@ warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
 from dmipy_analytic import relaxation  # noqa: E402
-from dmipy_fit.core.acquisition_scheme import AcquisitionScheme  # noqa: E402
-from dmipy_fit.phantom import ModelSubstrate  # noqa: E402
-from dmipy_fit.signal_models.cylinder_models import C4CylinderGaussianPhaseApproximation, C5CylinderMatrixMethod  # noqa: E402
-from dmipy_fit.signal_models.cylinder_models import C1Stick  # noqa: E402
-from dmipy_fit.signal_models.gaussian_models import G2Zeppelin  # noqa: E402
 from dmipy_replay.phantom import Phantom  # noqa: E402
 from dmipy_replay.phantom.grid import Grid  # noqa: E402
 from dmipy_replay.phantom.orientation import Peaks, Watson  # noqa: E402
@@ -1182,6 +1178,13 @@ def echo_time(seq):
 REVISIONS = {}   # dataset -&gt; pinned revision, a full commit hash (from the paper&#x27;s spec: conventions.sources.revision)
 WHOLE_PACK_ONLY = set()   # datasets whose files state their accuracy for the whole pack and not per voxel; today&#x27;s reader opens those only when told so, and the page says it
 SHA256 = {}      # uri -&gt; the sha256 the paper&#x27;s spec states for it, where it states one
+
+
+def _fit(name):
+    &quot;&quot;&quot;A part of dmipy_fit, brought in when a figure uses it: a page that does not runs without that library and what it needs.&quot;&quot;&quot;
+    import importlib
+    where = dict(AcquisitionScheme=&quot;core.acquisition_scheme&quot;, ModelSubstrate=&quot;phantom&quot;, G2Zeppelin=&quot;signal_models.gaussian_models&quot;).get(name, &quot;signal_models.cylinder_models&quot;)
+    return getattr(importlib.import_module(&quot;dmipy_fit.&quot; + where), name)
 
 
 def pack_uri(dataset, geometry, diameter_um):
@@ -1267,17 +1270,43 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
-    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
+
+    def at(ms):
+        &quot;&quot;&quot;The pack&#x27;s own edge, as its exact text, where it is the same moment to a picosecond or a billionth: seen at another size or diffusivity the edges are fractions that a product of floats misses.&quot;&quot;&quot;
+        near = min(edges, key=lambda t: abs(edges[t] - ms / 1e3))
+        return near if abs(edges[near] - ms / 1e3) &lt;= 1e-12 + 1e-9 * edges[near] else round(ms / 1e3, 9)
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=at(echo_ms), intervals_s=[[at(a), at(b)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
     signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
+
+
+def steady_echo(gradients, echo_s, steps=12800):
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
+    from dmipy_analytic.constants import GAMMA
+    from dmipy_replay.sequences import from_btensor_waveform
+    g = np.atleast_2d(np.asarray(gradients, float))
+    seq = from_btensor_waveform(np.ones(steps + 1)[None, :, None] * g[:, None, :], echo_s / steps, echo_idx=steps // 2)
+    b, true = np.ravel(seq.encoding.bvalues), 2 / 3 * GAMMA**2 * (g**2).sum(1) * (echo_s / 2)**3
+    if np.any(np.abs(b - true) &gt; 1e-3 * true):
+        raise ValueError(f&quot;{steps} steps are too few for a steady gradient: b is {float(np.max(b / np.where(true, true, 1))):.4f} times what it should be&quot;)
+    return seq
 
 
 def view(uri, D, length_scale=1.0):
@@ -1332,7 +1361,7 @@ def model_watson(model, seq, axis, kappa, lmax=16, **params):
     for L in sorted({lmax, 24, 32}):
         if L &lt; lmax:
             continue
-        ms = ModelSubstrate(model, m0=1.0, name=&quot;m&quot;, **params)
+        ms = _fit(&quot;ModelSubstrate&quot;)(model, m0=1.0, name=&quot;m&quot;, **params)
         ph = Phantom.compose(Grid(shape=(1, 1, 1), voxel_size_m=(2e-3,) * 3), fractions={ms: one},
                              orientation={ms: Watson(mu=mu, kappa=kappa, lmax=L)})
         try:
@@ -1351,17 +1380,17 @@ class NotComposable(RuntimeError):
 
 
 def zeppelin_watson(seq, D_par, D_perp, axis, kappa, lmax=16):
-    return model_watson(G2Zeppelin(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
+    return model_watson(_fit(&quot;G2Zeppelin&quot;)(), seq, axis, kappa, lmax=lmax, lambda_par=D_par, lambda_perp=D_perp)
 
 
 def stick(sch, D, axis):
     &quot;&quot;&quot;The a -&gt; 0 limit of the restricted compartment: free diffusion along the axis only (C1 stick).&quot;&quot;&quot;
-    return np.asarray(C1Stick()(sch, mu=_mu(axis), lambda_par=D), float)
+    return np.asarray(_fit(&quot;C1Stick&quot;)()(sch, mu=_mu(axis), lambda_par=D), float)
 
 
 def stick_watson(seq, D, axis, kappa, lmax=16):
     &quot;&quot;&quot;The C1 stick under Watson, by the same Phantom composition that was checked for the zeppelin.&quot;&quot;&quot;
-    return model_watson(C1Stick(), seq, axis, kappa, lmax=lmax, lambda_par=D)
+    return model_watson(_fit(&quot;C1Stick&quot;)(), seq, axis, kappa, lmax=lmax, lambda_par=D)
 
 
 def two_compartment_mc(uri, seq, *, D, f_intra, D_perp_extra, T2, axis, watson_kappa=None, lmax=16, lobes=None):
@@ -1385,22 +1414,22 @@ def _mu(axis):
 
 
 def scheme(seq):
-    return AcquisitionScheme(seq, require_b0=False)
+    return _fit(&quot;AcquisitionScheme&quot;)(seq, require_b0=False)
 
 
 def cylinder_gpd(sch, diameter, D, axis):
     &quot;&quot;&quot;The paper&#x27;s restricted model: Gaussian-phase cylinder (C4), with free diffusion along the axis. The model holds
     the diffusivity across the axis as its own setting (default 1.7e-9 m^2/s), so ``D`` is given to both.&quot;&quot;&quot;
-    return np.asarray(C4CylinderGaussianPhaseApproximation(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    return np.asarray(_fit(&quot;C4CylinderGaussianPhaseApproximation&quot;)(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def cylinder_exact(sch, diameter, D, axis):
     &quot;&quot;&quot;The exact restricted signal: the matrix method (C5). About 0.5 s per measurement: for checks.&quot;&quot;&quot;
-    return np.asarray(C5CylinderMatrixMethod(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
+    return np.asarray(_fit(&quot;C5CylinderMatrixMethod&quot;)(diffusion_perpendicular=D)(sch, mu=_mu(axis), diameter=diameter, lambda_par=D), float)
 
 
 def zeppelin(sch, D_par, D_perp, axis):
-    return np.asarray(G2Zeppelin()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
+    return np.asarray(_fit(&quot;G2Zeppelin&quot;)()(sch, mu=_mu(axis), lambda_par=D_par, lambda_perp=D_perp), float)
 
 
 def t2_decay(TE, T2):
@@ -1593,8 +1622,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -1603,7 +1633,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -1629,6 +1662,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1668,7 +1711,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1729,11 +1772,17 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
@@ -1758,7 +1807,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
