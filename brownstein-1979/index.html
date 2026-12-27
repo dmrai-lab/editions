@@ -76,7 +76,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="cert">Calculated, no packs</span>
   <span class="note">Calculated, as in the article. <b>Printed</b>: lines, read from the article&#x27;s Fig. 1 to about 3 % of the value.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>The idea of the article:</b> here, water in a cell loses its signal only at the wall. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
+  <p><b>The idea of the article: water diffuses in its cell and loses its signal where it meets a sink; in this figure the wall is the only sink. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
   <p><b>What you see:</b> how much faster the second (full) and third mode (broken) fade than the first, for water between plates, in a cylinder and in a sphere. Along the axis M a / D, one number for everything: M is how fast the wall takes signal away, a the size, D the diffusivity.</p>
   <p><b>What to look for:</b> for a weak wall (left) the higher modes are gone long before the first. For a strong one (right) the second lasts a ninth as long between plates and a quarter as long in a sphere, and then it can be seen.</p>
   <p><b>Check:</b> calculated from the article's equations 13 to 15. The weights of the modes add up to one, and every number the article names in its text for these shapes comes back. The article's lines (pale) lie within 6 per cent of ours, at the left edge within 13.</p>
@@ -84,7 +84,7 @@ header.top p{margin:4px 0;color:#444}
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig1/replay.py</code> then <code>papers/brownstein-1979/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the decay times of the second and third mode over that of the first, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own equations, as there. Output:
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the decay times of the second and third mode over that of the first, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own equations, as there. Output:
 values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig1/replay.py
@@ -161,7 +161,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig2/replay.py</code> then <code>papers/brownstein-1979/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: how much of the signal the first three modes carry, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: how much of the signal the first three modes carry, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own
 equations, as there. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig2/replay.py
@@ -240,7 +240,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table1/replay.py</code> then <code>papers/brownstein-1979/figures/table1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table I, drawn, part 1 of 2: the decay times of the first three modes between plates against M a / D, exact, beside the article&#x27;s laws for a weak and a strong wall. Times in units of a^2 / D.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table I, drawn, part 1 of 2: the decay times of the first three modes between plates against M a / D, exact, beside the article&#x27;s laws for a weak and a strong wall. Times in units of a^2 / D.
 Where the wall is weak the first mode is also walked: stored water between plates 20 um apart (half of it is the article&#x27;s plate, a = 10 um), the walls&#x27; relaxivity turned up to what the walk is certified for. Output:
 values.json beside this script.
 
@@ -354,7 +354,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig4/replay.py</code> then <code>papers/brownstein-1979/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a solid cylinder (the figure), a pair of plates or a sphere (its text). The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a solid cylinder (the figure), a pair of plates or a sphere (its text). The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig4/replay.py
 &quot;&quot;&quot;
@@ -427,7 +427,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig5/replay.py</code> then <code>papers/brownstein-1979/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a ring between two walls, the inner one taking everything. The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a ring between two walls, the inner one taking everything. The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig5/replay.py
 &quot;&quot;&quot;
@@ -500,7 +500,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table2/replay.py</code> then <code>papers/brownstein-1979/figures/table2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, drawn, part 1 of 2: the first six modes of the ring-shaped cell, outer over inner radius 3: how long each lasts and how much of the signal it carries. Calculated from the article&#x27;s own equations. Output:
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, drawn, part 1 of 2: the first six modes of the ring-shaped cell, outer over inner radius 3: how long each lasts and how much of the signal it carries. Calculated from the article&#x27;s own equations. Output:
 values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/table2/replay.py
@@ -641,6 +641,7 @@ import re
 import sys
 import warnings
 from functools import lru_cache
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -787,17 +788,43 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
-    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=round(echo_ms / 1e3, 9), intervals_s=[[round(a / 1e3, 9), round(b / 1e3, 9)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
+    edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
+
+    def at(ms):
+        &quot;&quot;&quot;The pack&#x27;s own edge, as its exact text, where it is the same moment to a picosecond or a billionth: seen at another size or diffusivity the edges are fractions that a product of floats misses.&quot;&quot;&quot;
+        near = min(edges, key=lambda t: abs(edges[t] - ms / 1e3))
+        return near if abs(edges[near] - ms / 1e3) &lt;= 1e-12 + 1e-9 * edges[near] else round(ms / 1e3, 9)
+    wave = dict(pulse_shape=&quot;square&quot;, notice=stretches.NOTICE, echo_s=at(echo_ms), intervals_s=[[at(a), at(b)] for a, b, _ in lobes], gradients_t_per_m=[[float(x) for x in g] for *_, g in lobes])
     signal = float(np.real(np.asarray(pk.replay(wave, tol=None, complex_signal=True))).ravel()[0])
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
+
+
+def steady_echo(gradients, echo_s, steps=12800):
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
+    from dmipy_analytic.constants import GAMMA
+    from dmipy_replay.sequences import from_btensor_waveform
+    g = np.atleast_2d(np.asarray(gradients, float))
+    seq = from_btensor_waveform(np.ones(steps + 1)[None, :, None] * g[:, None, :], echo_s / steps, echo_idx=steps // 2)
+    b, true = np.ravel(seq.encoding.bvalues), 2 / 3 * GAMMA**2 * (g**2).sum(1) * (echo_s / 2)**3
+    if np.any(np.abs(b - true) &gt; 1e-3 * true):
+        raise ValueError(f&quot;{steps} steps are too few for a steady gradient: b is {float(np.max(b / np.where(true, true, 1))):.4f} times what it should be&quot;)
+    return seq
 
 
 def view(uri, D, length_scale=1.0):
@@ -1113,8 +1140,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -1123,7 +1151,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -1149,6 +1180,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1188,7 +1229,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1249,11 +1290,17 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
@@ -1278,7 +1325,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
