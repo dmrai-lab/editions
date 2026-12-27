@@ -86,6 +86,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> in the spin echo all arrows fan out and close again once. In the steady state they never close: every pulse mixes arrows with many different pasts, and the signal just before each pulse is the sum of them all.</p>
   <p><b>Our choice:</b> pulses of 60&deg;, 61 arrows over two windings of the gradient, no diffusion. In the steady state the plane is drawn eight times larger, its signal too, or nothing would be seen.</p>
   <p><b>Check:</b> with 4,000 arrows the signal just before a pulse is 0.0044499 of the full one; the library's solved steady state gives the same seven digits.</p>
+  <p><b>Checked by two methods:</b> 4,000 arrows turned pulse by pulse, and the steady state solved: the same number in seven decimals.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py</code> then <code>papers/tendler-2020/figures/fig1a/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -212,6 +213,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p><b>What to look for:</b> on the left only the flip angle changes, yet the lines part as they do on the right, where b changes. That is the article's idea in one picture.</p>
   <p><b>The switch:</b> b can be set by the strength of the gradient or by the time between its two pulses. For water between walls that is not the same. By the caption the strength sets b, the pulses 100 ms apart; the printed lines come back when the time between the pulses sets it.</p>
   <p><b>Check:</b> exact between two plates for short pulses. On the left our lines end within 0.004 of the printed ones; on the right they do so when the time sets b.</p>
+  <p><b>Checked by two methods:</b> on the left the article's own sum, its Eq. 1, which counts echoes over two periods only, as its caption says; beside it the same scan with every echo, the water between the walls cut into thin layers. With every echo the lines lie up to 0.013 lower: so much does the sum leave out. On the right the two agree within 0.000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -296,6 +298,7 @@ d.write_figure(HERE, &quot;fig1c&quot;, [1500, 700], [d.panel((110, 710, 50, 590
   <p><b>What to look for:</b> at small flip angles the longer times count more. That is why a small flip angle feels walls that lie further away.</p>
   <p><b>How:</b> a line for every time in place of the article's surfaces.</p>
   <p><b>Check:</b> the article's Eq. 1, term by term; the tallest term reaches 0.96, the largest ratio 1.34, as high as the printed surfaces.</p>
+  <p><b>Checked by two methods:</b> Eq. 1 term by term, and the same echoes counted one by one from the turning arrows: within 0.000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -373,6 +376,7 @@ d.write_figure(HERE, &quot;fig1e&quot;, [900, 1272], [d.panel((130, 860, 50, 530
   <p><b>What you see:</b> three tissues in which water moves at many speeds, with the same mean. A: the speeds. B: the one speed a steady-state scan would report, against the flip angle. C: the same from a spin echo, against b. D: which b belongs to which flip angle.</p>
   <p><b>What to look for:</b> the wider the spread, the more the answer depends on the flip angle, though the mean never changes.</p>
   <p><b>Check:</b> the full lines are the article's formulas. The broken lines in B are the exact steady state with all its echo pathways, read by the same formula: at most 0.07 &middot; 10&#8315;&#8308; mm&sup2;/s away.</p>
+  <p><b>Checked by two methods:</b> the exact lines of B with every echo pathway, and the same scan followed along the gradient until it repeats itself: within 0.00001 &middot; 10&#8315;&#8308; mm&sup2;/s.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -457,6 +461,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 1494], [
   <p><b>What to look for:</b> one single speed (red) cannot follow the dots, a distribution of speeds (orange) does. At the bottom right the two kinds of scan fall on one line.</p>
   <p><b>How:</b> where the article moved half a million molecules, one step a period, we solve the steady state exactly for each speed and sum over the speeds.</p>
   <p><b>Check:</b> the distribution fitted to our exact dots has mean and spread 1.47 and 2.00 &middot; 10&#8315;&#8308; mm&sup2;/s; the article found 1.48 and 2.04 from its walk; 1.50 and 2.10 went in.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 2: every dot within 0.000001 of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -558,6 +563,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1500, 2250], [
   <p><b>What you see:</b> two formulas for the steady state beside the exact signal, for four values of T2.</p>
   <p><b>What to look for:</b> with a short T2 all agree. With a long one the signal lives through many periods: two periods (red) are then not enough, and Buxton's formula (green) misses at small flip angles.</p>
   <p><b>Check:</b> the dots are exact, every pathway counted; the mean over the speeds is taken over equal shares of the water, and twice as fine a division changes it by less than 0.0001. At 10&deg; they give 0.492, 0.487, 0.468 and 0.437 for the four T2.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 2: every dot within 0.000001 of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -659,7 +665,219 @@ def panel(rect, series, x, y, title=&quot;&quot;, legend=None, ylabel_dx=70, **m
     if legend:
         p[&quot;legend&quot;] = dict(cols=1, border=False, **legend)
     return p
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2020/figures/ssfp.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Diffusion-weighted steady-state free precession, by the settings of Tendler et al. 2020: one pulse and one gradient of 52 mT/m for 13.56 ms (300 windings per cm) every 28.2 ms, water of one diffusivity or of a gamma
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2020/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Reflecting finite volumes for Fig. 1C–D and RF pathway enumeration for Fig. 1E–F.
+
+Periodic finite volumes for the free-diffusion steady state in Figs. 2B, 3 and 5.
+Run with OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1 and Python with NumPy and SciPy.
+&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import circulant, eigh_tridiagonal, solve
+from scipy.optimize import brentq
+from scipy.special import roots_legendre
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+D, TR, TAU, Q = 0.35, 28.2, 13.56, 2 * np.pi * 0.03  # µm²/ms, ms, ms, rad/µm
+E1, E2 = np.exp(-TR / 600), np.exp(-TR / 20)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+@cache
+def mesh(cells):
+    diagonal = np.full(cells, -2.0)
+    diagonal[[0, -1]] = -1  # zero flux through the outer faces
+    rates, modes = eigh_tridiagonal(diagonal, np.ones(cells - 1))
+    rates[-1] = 0
+    return (np.arange(cells) + 0.5) / cells - 0.5, rates, modes
+
+
+@cache
+def heat(gap, time, cells, steps):
+    centres, rates, modes = mesh(cells)
+    step = (modes * np.exp(rates * (D * time / steps) / (gap / cells)**2)) @ modes.T
+    return gap * centres, np.linalg.matrix_power(step, steps)
+
+
+def rf(x, y, z, c, s):
+    return x, c * y + s * z, c * z - s * y
+
+
+def steady(position, diffusion, flip, phases):
+    # Uniform phase offsets select the refocused echo across plate centres.
+    phase = Q * position[:, None] + np.arange(phases) * (2 * np.pi / phases)
+    real, imag = np.cos(phase), np.sin(phase)
+    c, s = np.cos(np.deg2rad(flip)), np.sin(np.deg2rad(flip))
+    x, y, z = np.zeros_like(phase), np.zeros_like(phase), np.ones_like(phase)
+    for period in range(768):
+        u, v, w = rf(x, y, z, c, s)
+        after = diffusion @ np.concatenate((E2 * (real * u - imag * v), E2 * (imag * u + real * v), E1 * w), axis=1)
+        u, v, w = np.split(after, 3, axis=1)
+        w += 1 - E1
+        if period % 16 == 15 and max(np.max(abs(u - x)), np.max(abs(v - y)), np.max(abs(w - z))) &lt; 1e-14:
+            return np.hypot(u.mean(), v.mean())
+        x, y, z = u, v, w
+    raise RuntimeError(f&quot;Steady state did not converge at {flip:g} degrees&quot;)
+
+
+def restricted(kind, key, gaps, cells, steps):
+    if kind == &quot;steady&quot;:
+        phases = 16 * steps
+        flip = float(key)
+        still = steady(np.zeros(1), np.ones((1, 1)), flip, phases)
+        return [steady(*heat(gap, TR, cells, steps), flip, phases) / still for gap in gaps]
+    b = float(key) / 1000  # s/mm² to ms/µm²
+    time, q = (100, np.sqrt(b / (100 - TAU / 3))) if kind == &quot;echo&quot; else (b / Q**2 + TAU / 3, Q)
+    signal = []
+    for gap in gaps:
+        position, diffusion = heat(gap, time, cells, steps)
+        kick = np.exp(1j * q * position)
+        signal.append(np.vdot(kick, diffusion @ kick).real / cells)
+    return signal
+
+
+def pathways(flips, longest, phases):
+    c, s = np.cos(np.deg2rad(flips))[:, None], np.sin(np.deg2rad(flips))[:, None]
+    kick = np.exp(2j * np.pi * np.arange(phases) / phases)
+    decay = np.exp(-D * Q**2 * TR)  # order-one grating over a free interval
+    pool = (1 - E1) / (1 - E1 * c)
+    first = 1j * (s * pool) * kick * (E2 * decay)
+
+    def echo(x, y):
+        return -(E2 * ((x + 1j * y) * kick).mean(axis=-1)).imag
+
+    x, y, storage = rf(first.real, first.imag, 0, c, s)
+    weights = [echo(x, y)]
+    for _ in range(1, longest):
+        storage *= E1 * decay
+        x, y, storage = rf(0, 0, storage, c, s)
+        weights.append(echo(x, y))
+    return np.array(weights)
+
+
+def record(out, fig, curve, x, drawn, coarse, fine, start, order, quadrature=None):
+    coarse, fine = np.asarray(coarse), np.asarray(fine)
+    second = fine if order is None else fine + (fine - coarse) / (2**order - 1)
+    largest = float(np.max(abs(second - drawn)))
+    out.setdefault(fig, {})[curve] = dict(x=x, drawn=drawn, coarse=coarse.tolist(), fine=fine.tolist(), second=second.tolist(),
+                                         moved=abs(second - fine).tolist(), largest=largest, seconds=perf_counter() - start)
+    if quadrature is not None:
+        out[fig][curve][&quot;quadrature_moved&quot;] = abs(fine - quadrature).tolist()
+    RESULT.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;{fig} {curve}: {len(x)} points, largest {largest:.7g}&quot;, flush=True)
+
+
+def main():
+    out = read(RESULT) if RESULT.exists() else {}
+    gaps = read(HERE / &quot;fig1c&quot; / &quot;signals.json&quot;)
+    for kind in (&quot;steady&quot;, &quot;echo&quot;, &quot;timed&quot;):
+        for key, drawn in gaps[kind].items():
+            curve = f&quot;{kind} {key}&quot;
+            if curve in out.get(&quot;fig1c&quot;, {}):
+                continue
+            start = perf_counter()
+            # Instantaneous kicks and exact heat evolution between them.
+            coarse = restricted(kind, key, gaps[&quot;gap&quot;], 40, 1)
+            fine = restricted(kind, key, gaps[&quot;gap&quot;], 80, 2)
+            record(out, &quot;fig1c&quot;, curve, gaps[&quot;gap&quot;], drawn, coarse, fine, start, 2)
+    terms = read(HERE / &quot;fig1e&quot; / &quot;signals.json&quot;)
+    flips = np.asarray(terms[&quot;flip&quot;])
+    longest = max(map(int, terms[&quot;pathway&quot;]))
+    for kind in (&quot;pathway&quot;, &quot;share&quot;):
+        for key, drawn in terms[kind].items():
+            curve = f&quot;{kind} {key}&quot;
+            if curve in out.get(&quot;fig1e&quot;, {}):
+                continue
+            start = perf_counter()
+            # The phase sum is exact at both orders for at most two gradient kicks.
+            a, b = [pathways(flips, longest, phases) for phases in (8, 16)]
+            index = int(key) - 1
+            coarse, fine = (1e3 * a[index], 1e3 * b[index]) if kind == &quot;pathway&quot; else (a[index] / a[0], b[index] / b[0])
+            record(out, &quot;fig1e&quot;, curve, terms[&quot;flip&quot;], drawn, coarse, fine, start, None)
+
+
+@cache
+def periodic_heat(speed, cells, steps):
+    phase = 2 * np.pi * np.arange(cells) / cells
+    rate = -4 * np.sin(phase / 2)**2 / (2 * np.pi / (Q * cells))**2
+    gain = np.exp(speed * (TR / steps) * rate)
+    heat = circulant(np.fft.ifft(gain**steps).real)
+    return heat, heat * np.cos(phase), heat * np.sin(phase)
+
+
+def free_echo(flip, speed, t1, t2, cells, steps):
+    e1, e2 = np.exp(-TR / np.array([t1, t2]))
+    c, s = np.cos(np.deg2rad(flip)), np.sin(np.deg2rad(flip))
+    heat, real, imag = periodic_heat(speed, cells, steps)
+    cycle = np.block([[e2 * real, -e2 * c * imag, -e2 * s * imag],
+                      [e2 * imag, e2 * c * real, e2 * s * real],
+                      [np.zeros_like(heat), -e1 * s * heat, e1 * c * heat]])
+    recovery = np.repeat([0., 0., 1 - e1], cells)
+    state = solve(np.eye(3 * cells) - cycle, recovery).reshape(3, cells)
+    return np.hypot(*state[:2].mean(axis=1))
+
+
+def population(flips, t1, t2, mean, sd, cells, steps, nodes):
+    # Integrate the gamma density with D = 48 scale u**8, 0 &lt;= u &lt;= 1.
+    u, weights = roots_legendre(nodes)
+    u = (u + 1) / 2
+    scaled = 48 * u**8
+    weights *= u**(8 * (mean / sd)**2 - 1) * np.exp(-scaled)
+    speeds = scaled * sd**2 / mean
+    return np.array([np.average([free_echo(a, d, t1, t2, cells, steps) for d in speeds], weights=weights)
+                     / free_echo(a, 0., t1, t2, cells, steps) for a in flips])
+
+
+def buxton_calibration(flip, speed, t1, t2):
+    &quot;&quot;&quot;Relative-signal calibration from Eq. 2, up to a speed-independent factor.&quot;&quot;&quot;
+    e1, e2 = np.exp(-TR / np.array([t1, t2]))
+    c = np.cos(np.deg2rad(flip))
+    a, g = np.exp(-Q**2 * speed * np.array([TR, TAU / 3]))
+    l = 1 - e1 * c
+    h = e2 * a / g
+    k = (1 - e1 * a * c - h**2 * (e1 * a - c)) / (h / g**3 * (1 + c) * (1 - e1 * a))
+    f = g**6 / (k + np.sqrt((k - g**3) * (k + g**3)))
+    return abs((f - e2 * a * g**2) / (l + e2**2 * a * g * (c - e1) - f * (h * l / g**3 + e2 / g * (c - e1)))) / g**2
+
+
+def free_curves(out, fig, flips, t1, t2, mean, sd, curves):
+    remaining = [(kind, name, drawn) for kind, (name, drawn) in curves.items() if name not in out.get(fig, {})]
+    if not remaining:
+        return
+    start = perf_counter()
+    coarse, fine, fewer_nodes = [population(flips, t1, t2, mean, sd, *grid) for grid in ((64, 1, 96), (128, 2, 96), (128, 2, 48))]
+    periodic_heat.cache_clear()
+    for kind, name, drawn in remaining:
+        if kind == &quot;signal&quot;:
+            record(out, fig, name, flips, drawn, coarse, fine, start, 2, fewer_nodes)
+            continue
+        adc = [[brentq(lambda d: buxton_calibration(a, d, t1, t2) / buxton_calibration(a, 0., t1, t2) - y, 0., 30.)
+                for a, y in zip(flips, shares)] for shares in (coarse, fine, fewer_nodes)]
+        if kind == &quot;b&quot;:
+            adc = [[brentq(lambda b: (mean / sd)**2 * np.log1p(b * sd**2 / mean) / b - d, 1e-4, 400.) for d in row] for row in adc]
+        record(out, fig, name, flips, drawn, *adc[:2], start, 2, adc[2])
+
+
+def free_figures(out):
+    fig2, fig3, fig5 = [read(HERE / fig / &quot;values.json&quot;) for fig in (&quot;fig2&quot;, &quot;fig3&quot;, &quot;fig5&quot;)]
+    for sd, row in fig2[&quot;rows&quot;].items():
+        free_curves(out, &quot;fig2&quot;, fig2[&quot;alpha&quot;], 600., 20., .3, float(sd), {&quot;adc&quot;: (f&quot;B spread {sd}&quot;, row[&quot;adc&quot;][&quot;exact&quot;])})
+    free_curves(out, &quot;fig3&quot;, fig3[&quot;alpha&quot;], 568., 19.8, .15, .21, {kind: (kind, fig3[&quot;exact&quot;][kind]) for kind in (&quot;signal&quot;, &quot;adc&quot;, &quot;b&quot;)})
+    for t2, row in fig5[&quot;rows&quot;].items():
+        free_curves(out, &quot;fig5&quot;, fig5[&quot;alpha&quot;], 568., float(t2), .15, .21, {&quot;signal&quot;: (f&quot;T2 {t2} ms&quot;, row[&quot;exact&quot;])})
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+    free_figures(read(RESULT))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2020/figures/ssfp.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Diffusion-weighted steady-state free precession, by the settings of Tendler et al. 2020: one pulse and one gradient of 52 mT/m for 13.56 ms (300 windings per cm) every 28.2 ms, water of one diffusivity or of a gamma
 distribution of them.
 
 exact: every echo pathway there is, from the library&#x27;s configuration states, the steady state solved (dmipy_analytic.epg.steady_state). buxton and two_periods: the article&#x27;s Eqs. 2 and 1. A distribution of diffusivities is a mean
@@ -751,7 +969,7 @@ def adc(alpha, T1, T2, share):
 def b_of(value, mean, sd):
     &quot;&quot;&quot;The b (ms/um2) at which a spin echo of the same distribution shows this ADC.&quot;&quot;&quot;
     return brentq(lambda b: -np.log(spin_echo(b, mean, sd)) / b - value, 1e-4, 400)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1088,7 +1306,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1174,7 +1392,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1258,7 +1476,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1456,7 +1674,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
