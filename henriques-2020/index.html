@@ -63,7 +63,7 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water in tissue does not spread evenly, and one number, the kurtosis, says how far from evenly. But why? Because fibres point in many directions, because spaces differ in size, or because walls stop the water? In 2020 the authors showed how two pairs of gradient pulses can tell the three apart. The simulations with which they tested it are done again here. Both simulated figures are done again, and two of the supplement. With weak gradients the three parts are told apart rightly; with strong ones a part of the kurtosis is given to walls that are not there.</p>
 <ol class="finds"></ol>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The idea, drawn.</td></tr><tr><td>Fig. 2 A</td><td>The two pairs of pulses, played: an illustration.</td></tr><tr><td>Fig. 2 B</td><td>The eight pairs of strengths, listed.</td></tr><tr><td>Figs. 3 to 6</td><td>Scans of mouse and rat brains.</td></tr><tr><td><a href="#page-2">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Two simple waters, exact.</td></tr><tr><td><a href="#page-3">Fig. 8</a></td><td><span class="no">Replayed; differs from print.</span> With closed spheres: exact, and walked for three sizes; the parts lie up to 0.05 from the print.</td></tr><tr><td><a href="#page-4">Fig. S3</a></td><td><span class="ok">Calculated and checked.</span> The fit under noise, ten thousand times; how many scans have no gradient is our choice.</td></tr><tr><td><a href="#page-5">Fig. S4</a></td><td><span class="ok">Calculated and checked.</span> With a third of free water, exact.</td></tr><tr><td>Figs. S1, S2</td><td>Scans of mouse brains.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The idea, drawn.</td></tr><tr><td>Fig. 2 A</td><td>The two pairs of pulses, played: an illustration.</td></tr><tr><td>Fig. 2 B</td><td>The eight pairs of strengths, listed.</td></tr><tr><td>Figs. 3 to 6</td><td>Scans of mouse and rat brains.</td></tr><tr><td><a href="#page-2">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Two simple waters, exact.</td></tr><tr><td><a href="#page-3">Fig. 8</a></td><td><span class="no">Replayed; differs from print.</span> With closed spheres: exact, and walked for three sizes.</td></tr><tr><td><a href="#page-4">Fig. S3</a></td><td><span class="ok">Calculated and checked.</span> The fit under noise, ten thousand times; how many scans have no gradient is our choice.</td></tr><tr><td><a href="#page-5">Fig. S4</a></td><td><span class="ok">Calculated and checked.</span> With a third of free water, exact.</td></tr><tr><td>Figs. S1, S2</td><td>Scans of mouse brains.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -223,7 +223,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2020/figures/fig7/replay.py</code> then <code>papers/henriques-2020/figures/fig7/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2020/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the four kurtosis numbers a correlation tensor fit reads from two Gaussian waters (a stick, 2 and 0 um2/ms, and a tensor, 1.5 and 0.5), against the largest b; all along one axis (A), or spread about it
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2020/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the four kurtosis numbers a correlation tensor fit reads from two Gaussian waters (a stick, 2 and 0 um2/ms, and a tensor, 1.5 and 0.5), against the largest b; all along one axis (A), or spread about it
 by 10 and 20 degrees or over every direction (B). Output: signals.json beside this script.
     PYTHONPATH=tools python papers/henriques-2020/figures/fig7/replay.py
 &quot;&quot;&quot;
@@ -287,7 +287,7 @@ d.draw(HERE, &quot;fig7&quot;, [(&quot;A&quot;, A, None, &quot;Exact only.&quot;
   <span class="note">Lines: exact. Dots: with walked spheres. Broken lines: what went in, by our calculation. Squares: the article's own values. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 8 by the colour of its lines, to about half a line&#x27;s width.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same split with a third of the water shut in small spheres. Now there are walls. Above three sizes of sphere, below the 10 &micro;m one with fibres that spread.</p>
-  <p><b>What to look for:</b> at weak gradients the part from walls is a little below zero, as it should be. At strong ones it turns positive, though nothing in the water has changed.</p>
+  <p><b>At the weakest gradients the part from walls is a little below zero, as it should be, but not where the fibres point in every direction: there it is above zero from the first point on. At strong ones it turns positive, though nothing in the water has changed.</p>
   <p><b>Dots:</b> the spheres' water walked, molecule by molecule, in place of the exact signal. The bar is one standard error, from leaving out each fortieth of the molecules in turn.</p>
   <p><b>Squares:</b> the article's own values. In A1 the printed total equals the parts of A2 and A3 together; ours adds the part of A4 as well (the article's Eq. 14), so the two part where the walls count. At strong gradients the parts lie up to 0.05 from the printed ones; our set of directions, which the article does not list, accounts for some of it, not all.</p>
   <p><b>Check:</b> dots and lines agree: 120 numbers, never more than 2.2 standard errors apart, 1.0 in the mean. For weaker and weaker gradients the lines run into the broken ones.</p>
@@ -384,7 +384,7 @@ d.draw(HERE, &quot;fig8&quot;, [(&quot;A&quot;, A, 0, &quot;&quot;), (&quot;B&qu
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2020/figures/figS3/replay.py</code> then <code>papers/henriques-2020/figures/figS3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2020/figures/figS3/replay.py</span><button type="button" data-copy="code-figS3-0">Copy</button></div><pre id="code-figS3-0"><code>&quot;&quot;&quot;Fig. S3, part 1 of 2: the fit of Fig. 7 under noise. Two Gaussian waters spread by 10 degrees (A) or over every direction (B); every signal a magnitude with noise of 1/40 of the full signal, ten thousand times; the middle
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2020/figures/figS3/replay.py</span><button type="button" data-copy="code-figS3-0">Copy</button></div><pre id="code-figS3-0"><code>&quot;&quot;&quot;Fig. S3, part 1 of 2: the fit of Fig. 7 under noise. Two Gaussian waters spread by 10 degrees (A) or over every direction (B); every signal a magnitude with noise of 1/40 of the full signal, ten thousand times; the middle
 value and the quarters. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/henriques-2020/figures/figS3/replay.py
 &quot;&quot;&quot;
@@ -457,7 +457,7 @@ d.draw(HERE, &quot;figS3&quot;, rows, &quot;Noise of 1/40 of the full signal, te
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2020/figures/figS4/replay.py</code> then <code>papers/henriques-2020/figures/figS4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2020/figures/figS4/replay.py</span><button type="button" data-copy="code-figS4-0">Copy</button></div><pre id="code-figS4-0"><code>&quot;&quot;&quot;Fig. S4, part 1 of 2: as Fig. 7, with a third of free water (3 um2/ms) beside the two Gaussian waters, spread by 10 and 20 degrees or over every direction. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2020/figures/figS4/replay.py</span><button type="button" data-copy="code-figS4-0">Copy</button></div><pre id="code-figS4-0"><code>&quot;&quot;&quot;Fig. S4, part 1 of 2: as Fig. 7, with a third of free water (3 um2/ms) beside the two Gaussian waters, spread by 10 and 20 degrees or over every direction. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/henriques-2020/figures/figS4/replay.py
 &quot;&quot;&quot;
 import json
@@ -954,7 +954,7 @@ def has_stretches(pk):
 
 def steady_echo(gradients, echo_s, steps=12800):
     &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
-    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
     be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
@@ -1321,6 +1321,16 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 
 
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1419,6 +1429,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1449,7 +1464,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
