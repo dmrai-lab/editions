@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">How thin can a nerve fibre be before a scan can no longer tell it from a line? The article calls this the resolution limit, and gives a formula for it that takes any shape of the gradient, as long as it does not switch too fast. Its figures and its table are calculated again here. Where the article let water walk, stored random walks are read, and beside its formulas stands the exact signal of a cylinder. Most of the article's numbers come back; the notes say where one does not. Switches change the noise, the gradient, and whether the formula or the exact signal is used.</p>
+<p class="lede">How thin can a nerve fibre be before a scan can no longer tell it from a line? The article calls this the resolution limit, and gives a formula for it that takes any shape of the gradient, as long as it does not switch too fast. Its figures and its table are calculated again here. Where the article let water walk, stored random walks are read, in Fig. 6 at six diameters only: its cloud of points is made from the exact signal. That signal of a cylinder also stands beside the article's formulas. Most of the article's numbers come back; the notes say where one does not. Switches change the noise, the gradient, and whether the formula or the exact signal is used.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-4">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> The article's own formulas.</td></tr><tr><td><a href="#page-8">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> Every simulated circle has its walked dot.</td></tr><tr><td><a href="#page-8">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> By the formula and exactly.</td></tr><tr><td><a href="#page-9">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> The formula and the full calculation next to each other, as in the article.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Every number of half periods was tried.</td></tr><tr><td><a href="#page-9">Table 1</a></td><td><span class="ok">Calculated and checked.</span> By the formula and exactly.</td></tr><tr><td><a href="#page-9">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> The noise drawn again; dots walked.</td></tr></tbody></table>
 </section>
@@ -281,7 +281,7 @@ write_figure(HERE, &quot;fig2&quot;, [1095, 2463], panels, dict(tick=26, label=2
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how much signal a cylinder of 3.6 &micro;m loses against an endlessly thin one, for gradients that switch slowly (left) or fast (right). Full line: cylinders side by side, across the gradient. Broken: cylinders in every direction.</p>
   <p><b>What to look for:</b> side by side, slow is best. In every direction, slow gradients lose: they wipe out the water that runs along them. A frequency in between shows most.</p>
-  <p><b>The switches:</b> the printed curve lies where our line for 76.6 mT/m lies, and the waves in its small pictures stand a little below their marks at 80. The article names no gradient beside this figure; its methods name 80 for the clinical scanner. The choice 'exactly' replaces the formula for low frequencies by the full signal: at high frequencies much less is left.</p>
+  <p><b>The switches:</b> the printed curve lies where our line for 76.6 mT/m lies, and the waves in its small pictures stand a little below their marks at 80. The caption names no gradient; the small pictures show one just under 80, and the methods name 80 for the clinical scanner. The choice 'exactly' replaces the formula for low frequencies by the full signal: at high frequencies much less is left.</p>
   <p><b>Our choice:</b> the wave is smoothed by a running mean of 0.8 ms. While the lobes are long that gives ramps of 200 T/m/s; above 600 Hz it lowers the peaks, and so the printed curve runs.</p>
   <p><b>Check:</b> read from the print, the curve for cylinders side by side lies within 0.03 per cent of ours, the other within 0.05; its top is at 1.01 per cent there and at 1.00 here.</p>
 
@@ -1582,6 +1582,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1612,7 +1617,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
