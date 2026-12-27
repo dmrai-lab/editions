@@ -97,6 +97,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> how strongly a wave leans away from its own axis, as a mean along the line: the article's microscopic orientation dispersion &mu;OD (its Eq. 8). Fifteen plain waves, three amplitudes by five wavelengths. The amplitude is counted from the middle line to a crest.</p>
   <p><b>What to look for:</b> it depends only on amplitude over wavelength: a wave of 1 by 10 &micro;m leans as much as one of 2 by 20 and one of 3 by 30.</p>
   <p><b>Check:</b> all fifteen printed values come back.</p>
+  <p><b>Checked by two methods:</b> the exact curves of the waves, and the water followed along each wave cut into short pieces: within 0.00001.</p>
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -178,6 +179,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the steeper the wave, the higher the curve ends: highest below left, lowest above right. The longer the wave (left to right), the earlier its curve rises.</p>
   <p><b>How:</b> for each time the article adds up all steps along the line, each weighted by a bell curve, and lets a million particles walk as a check. Here the path is split into plain waves along its length; each adds one simple curve, and their sum is exact.</p>
   <p><b>Check:</b> read off the graph at 72 places, the printed black lines lie within 0.011 &micro;m&sup2;/ms of ours, on an axis that goes to 1. The lowest curves lie too close to the axis to be read well.</p>
+  <p><b>Checked by two methods:</b> as in Table 1: every one of the nine curves within 0.000001 &micro;m&sup2;/ms.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -239,6 +241,7 @@ write_figure(HERE, &quot;fig2&quot;, [1003, 968], panels, dict(tick=25, label=28
   <p><b>The switch</b> sets the cylinder's diameter: 20 &micro;m gives the printed curve; the text and the caption name 10.</p>
   <p><b>Our choices:</b> the mixture is drawn anew, with the distribution in the authors' public program. The random fibre is theirs, point by point.</p>
   <p><b>Check:</b> how far the signals of the two curves lie apart is Table 4 of the article: ours is 3.1 &times; 10<sup>-4</sup> for the cylinder of 20 &micro;m, as printed.</p>
+  <p><b>Checked by two methods:</b> as in Table 1: within 0.000004 &micro;m&sup2;/ms for the plain wave, the cylinders and the random fibre. The curve of the mixture is added up, as in the article, from one simple curve for each wave; with the exact curve of every wave it lies up to 0.0026 higher.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -327,6 +330,7 @@ write_figure(HERE, &quot;fig3&quot;, [2012, 826], panels, dict(tick=26, label=28
   <p><b>What to look for:</b> every printed value, and ours with the same settings, lies below that: with such noise these four pairs of pulses cannot tell the simple curve from the real one. Fitted over all frequencies, the simple curve no longer serves for a cylinder.</p>
   <p><b>Our choices:</b> the printed values ask for different settings, which we took from the authors&rsquo; public program: the random fibre is fitted over all frequencies, the others from 0 to 150 Hz, and the mixture is a wider one than in Fig. 3, drawn anew. The article's text (3.5.2) and the caption of Fig. 3 give a cylinder of 10 &micro;m; the printed value belongs to 20.</p>
   <p><b>Check:</b> with those settings ours are 3.1, 1.3 and 2.4 &times; 10<sup>-4</sup> for the cylinder, the mixture and the random fibre; printed are 3.1, 1.3 and 2.3. The plain wave gives next to nothing in both: 3 &times; 10<sup>-10</sup> here, 1.8 &times; 10<sup>-8</sup> in print.</p>
+  <p><b>Checked by two methods:</b> as in Table 1: within 0.00001 for the cylinders, the plain wave and the random fibre; the mixture, from the exact curve of every wave, within 0.00005.</p>
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -400,6 +404,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> plain waves (1-harmonic) lie near the broken line. The mixtures (n-harmonic) lie on it in height, and up to a fifth below it in width. The seven random fibres (stochastic) scatter around it.</p>
   <p><b>Our choices:</b> forty mixtures, drawn anew by the recipe in the article's appendix. As in the article, their curves are built from the prediction itself, one simple curve for each wave.</p>
   <p><b>Check:</b> for the random fibres prediction and curve go together with a correlation of 0.89 (height) and 0.91 (width); the article gives 0.9 and 0.92.</p>
+  <p><b>Checked by two methods:</b> as in Table 1: within 0.0001 for the plain waves and the random fibres. For the mixtures the exact curve of every wave moves the width, 5 to 67 Hz, by between &minus;1.7 and +3.1 Hz and the height by 0.0051 at most.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -489,6 +494,7 @@ write_figure(HERE, &quot;fig4&quot;, [1003, 770], panels, dict(tick=24, label=25
   <p><b>The switch:</b> the authors&rsquo; public program lets water in the tubes run at 2.0 &micro;m&sup2;/ms, while the thin wave beside them has 1.7. The second position gives both 1.7. The straight cylinder has the same water as the tube.</p>
   <p><b>How:</b> each dot is a gradient that swings at one frequency for 0.4 s, played on a stored walk of 22,000 molecules; the authors&rsquo; program gets its dots from the mean square displacement. Bars: one standard error. At 5 Hz the reading itself is up to 4 per cent off, from 10 Hz on within 1 per cent. The article does not say how its tubes end; for the method it points to an earlier study (Nilsson 2012). Ours are closed at both ends, at crests of the wave, where the ends of a thin line change nothing; the round caps hold less than 2 per cent of the water.</p>
   <p><b>Check:</b> with the water at 2.0 the dots lie within 1.4 standard errors of the spectra we calculate from the authors&rsquo; own walks in the same tubes, which are public, at seven frequencies from 5 to 50 Hz.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the same tubes meshed under a gradient that swings at one frequency: all 110 dots within one standard error, 0.012 &micro;m&sup2;/ms at most.</p>
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -567,6 +573,7 @@ write_figure(HERE, &quot;fig5&quot;, [2012, 468], panels, dict(tick=25, label=28
   <p><b>The switch</b> sets the water in the tubes and in the straight cylinders, as in Fig. 5.</p>
   <p><b>Our choice:</b> the walked signals are read from the pulses themselves, with ramps of 43 T/m/s and the same area; the article builds them from its spectra (Eq. 4). Each b is calculated from its own pulses: 2.63, 2.45, 0.50 and 0.68 ms/&micro;m&sup2; for the four rows of Table 3.</p>
   <p><b>Check:</b> with the water at 2.0 the walked signals lie within 0.002 of the printed ones, those of the straight cylinders and of the thin wave within 0.0005.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the same tubes meshed and stepped through the pulses: within 0.0012, less than one standard error.</p>
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -656,6 +663,7 @@ write_figure(HERE, &quot;fig6&quot;, [2012, 893], panels, dict(tick=26, label=29
   <p><b>How:</b> the article walks a million particles. Here the water's state along the line is carried through both pulses as a whole, without steps in time, so there is no noise.</p>
   <p><b>The wave:</b> the article does not name it; the authors&rsquo; public program does: amplitude 3 &micro;m, wavelength 50 &micro;m, pulses of 13 ms, 20 ms apart. No other of the fifteen waves and four pairs of pulses has the slope of the printed line.</p>
   <p><b>Check:</b> at b = 10, 20, 30 and 40 the full signal is 0.478, 0.288, 0.219 and 0.189; read off the printed curve: 0.477, 0.286, 0.217 and 0.187.</p>
+  <p><b>Checked by two methods:</b> as in Table 1, with the echo itself stepped along the fibre: within 0.000001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -737,6 +745,7 @@ write_figure(HERE, &quot;fig7&quot;, [710, 670], panels, dict(tick=25, label=27,
   <p><b>What to look for:</b> towards low frequency the plain waves and the mixture go as f&sup2;, as a cylinder does. The random fibre does not get there: at 1 Hz its exponent is 1.5. Fitted up to 20 Hz the exponent is smaller for most fibres; for six of the seven random ones it is near 1.</p>
   <p><b>Our choices:</b> the mixtures are drawn anew; fitted from the same lowest frequency as in the authors' program they have the same median, 1.7. The mixture above is that of Fig. 3, which rises earlier than the printed one.</p>
   <p><b>Check:</b> the seven random fibres lie within 0.01 of the printed dots, and twelve of the fifteen plain waves within 0.003. Three waves of 3 &micro;m differ by up to 0.1: the authors&rsquo; numerical curves have one more frequency below half of the height there.</p>
+  <p><b>Checked by two methods:</b> as in Table 1: within 0.0001 for the plain waves and the random fibres. For the mixtures the exact curve of every wave moves the fitted exponent by 0.024 at most, and the exponent at a single frequency by 0.042.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -834,6 +843,7 @@ write_figure(HERE, &quot;fig8&quot;, [1302, 1231], [A, B, C, D], dict(tick=26, l
   <p><b>What to look for:</b> the lines have no thickness at all, and the model says 4 to 10 &micro;m. The higher the wave, the thicker it seems.</p>
   <p><b>Our choice:</b> the diameter is the one whose four signals lie nearest to those of the wave, without noise.</p>
   <p><b>Check:</b> all fifteen diameters lie within 0.05 &micro;m of the printed dots.</p>
+  <p><b>Checked by two methods:</b> the exact curves, and the water followed along the fibre: every diameter within 0.00005 &micro;m.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1135,7 +1145,317 @@ def fitted(f, D):
     top = D.max()
     r = least_squares(lambda q: lorentzian(f, q[0] * top, q[1] * 10) / top - D / top, (1.0, 1.0), bounds=(0, np.inf), xtol=1e-14, ftol=1e-14, gtol=1e-14)
     return r.x[0] * top, r.x[1] * 10
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brabec-2019/figures/tubes.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The wavy tubes with a thickness (Figs. 5 and 6): stored random walks, one for each diameter; the wave has an amplitude of 1 um and is 50 um long. A tube seen in slower water is the same walk read over a shorter time.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brabec-2019/figures/second.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Finite-volume diffusion resolvents and real-space Bloch–Torrey echoes. Lengths in µm and times in ms. Run with OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1.&quot;&quot;&quot;
+import json
+from functools import cache
+from hashlib import sha256
+from pathlib import Path
+from urllib.request import urlopen
+from time import perf_counter
+import numpy as np
+from scipy.interpolate import CubicSpline, RectBivariateSpline
+from scipy.io import loadmat
+from scipy.linalg import solve_banded
+from scipy.optimize import brentq, minimize_scalar
+from scipy.sparse import coo_matrix, diags, eye
+from scipy.sparse.linalg import factorized
+from scipy.spatial import Delaunay
+from scipy.special import ellipe, ellipk
+FIBRES = &quot;https://raw.githubusercontent.com/jan-brabec/undulating_structures/945705f0fd60ff93cbe3cbeaebb67f2d0e396a25/Spectral%20Analysis/res/&quot;
+HERE = Path(__file__).resolve().parent; PATH = HERE / &quot;second.json&quot;
+D0, GAMMA, LATE = 1.7, 267.513e-6, np.linspace(900, 1000, 20)
+PULSES = np.array([(58, 12, 80), (46, 15, 77), (57, 5, 87), (60, 13, 20)])
+EXAMPLE, WIDE = (9.6624, .18962, 6.002, 6.7396), (1.5527, 1.4827, 1.3574, 36.232)
+def read(name): return json.loads((HERE / name).read_text())
+OUT = read(PATH.name) if PATH.exists() else {}
+def compare(fig, name, x, drawn, method, se=None, order=2, compact=False, se_counts=False):
+    if name in OUT.get(fig, {}): return
+    start = perf_counter(); a, b = (np.asarray(method(r)) for r in (1, 2))
+    v = b if order is None else b + (b-a)/(2**order-1)
+    row = dict(x=list(x), drawn=list(drawn), coarse=a.tolist(), fine=b.tolist(), second=v.tolist(), moved=abs(v-b).tolist(), largest=float(np.max(abs(v-drawn))), seconds=perf_counter()-start, drawn_se=se)
+    if compact:
+        k = int(np.argmax(abs(v-drawn)))
+        row = dict(count=len(x), largest=row[&quot;largest&quot;], seconds=row[&quot;seconds&quot;], at={key: row[key][k] for key in (&quot;x&quot;, &quot;drawn&quot;, &quot;coarse&quot;, &quot;fine&quot;, &quot;second&quot;, &quot;moved&quot;)})
+    if se_counts:
+        errors = abs(v - drawn) / np.asarray(se)
+        row[&quot;beyond_1_se&quot;] = int(np.count_nonzero(errors &gt; 1))
+        row[&quot;beyond_2_se&quot;] = int(np.count_nonzero(errors &gt; 2))
+    OUT.setdefault(fig, {})[name] = row; PATH.write_text(json.dumps(OUT, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;{fig} {name}: {len(x)} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+def tilt(a,w): return 1-ellipk(m := -(2*np.pi*a/w)**2)/ellipe(m)
+def arc(a, w, n, fraction):
+    t = np.linspace(0, fraction*2*np.pi, 16*n+1); h = np.hypot(w/(2*np.pi), a*np.cos(t))
+    s = np.r_[0, np.cumsum((h[:-1]+h[1:])*np.diff(t)/2)]; return a*np.sin(np.interp((np.arange(n)+.5)*s[-1]/n, s, t)), s[-1]/n
+def resolve(f, diag, edge, source):
+    z = 2*np.pi*np.asarray(f)/1000; pivot, rhs, energy = diag[0]+1j*z, source[0], np.zeros_like(z)
+    for i, e in enumerate(edge):
+        energy += (rhs**2/pivot).real; rhs, pivot = source[i+1]-e*rhs/pivot, diag[i+1]+1j*z-e*e/pivot
+    return z*z*(energy+(rhs**2/pivot).real)
+@cache
+def response(r, disk):
+    n, x = 24*r, np.arange(-8.,21.,1/(16*r))
+    if disk:
+        edges = np.linspace(0, 1, n+1); mass = np.diff(edges**4)/4
+        flux = np.r_[0, n*edges[1:-1]**3, 1/(1+1/(2*n))]
+        v = resolve(np.exp(x), (flux[:-1]+flux[1:])/mass, -flux[1:-1]/np.sqrt(mass[:-1]*mass[1:]), np.sqrt(mass))
+        return RectBivariateSpline([0, 1], x, np.log([v, v]), kx=1)
+    # Odd symmetry at the crossing and reflection at the crest reduce the line to a quarter period.
+    ratios, values = np.linspace(.02,.3,40*r+1), []
+    for a in ratios:
+        y,h = arc(a,1,n,.25); values.append(resolve(np.exp(x), np.r_[3,np.full(n-2,2),1]/h**2, np.full(n-1,-1/h**2),y/(a*np.sqrt(n))))
+    return RectBivariateSpline(ratios, x, np.log(values))
+def spectrum(r, f, a, w, D=D0, disk=False):
+    f, a, w = np.atleast_1d(f)[:, None], np.atleast_1d(a), np.atleast_1d(w)
+    scaled = f*w*w/D; x = np.log(np.maximum(scaled,np.exp(-8))); v = np.exp(response(r,disk).ev(np.broadcast_to(a if disk else a/w,x.shape),x))
+    return (v*np.minimum(scaled/np.exp(-8), 1)**2*(D if disk else D*(a/w)**2)).mean(1)
+def mix(rng, params):
+    draws = []
+    for shape, scale, lo, hi in zip(params[::2], params[1::2], (1, 10), (3, 50)):
+        x = rng.gamma(shape, scale, 100000)+lo; x = x[(x &gt; lo) &amp; (x &lt; hi)][:1000]
+        if len(x) &lt; 1000: return None
+        draws.append(x)
+    return tuple(draws)
+def fit(f, v):
+    def residual(logw, full=False):
+        w = np.exp(logw); u = f*f/(w*w+f*f); h = (u@v)/(u@u); return (h,w) if full else np.linalg.norm(h*u-v)
+    return residual(minimize_scalar(residual, bounds=(-7, 10), method=&quot;bounded&quot;).x, True)
+def weight(f, pulses=PULSES):
+    g,delta,apart = np.asarray(pulses).T[:,:,None]; z = 2j*np.pi*np.atleast_1d(f)/1000
+    diff = np.expm1(z*delta)*np.expm1(z*apart); return abs(GAMMA*g*np.divide(diff,z*z,out=np.broadcast_to(delta*apart,diff.shape).astype(complex),where=z!=0))**2
+@cache
+def kernel(r, pulses=tuple(map(tuple, PULSES))):
+    f = (np.arange(6000*r)+.5)/r; return f, 2/(1000*r)*weight(f, pulses)
+def loss(r, model, pulses=tuple(map(tuple, PULSES))):
+    f, q = kernel(r, pulses); return q@model(f)
+def shown(f, h, w): return h*np.asarray(f)**2/(w*w+np.asarray(f)**2)
+def slope(model, step):
+    f = np.arange(max(1, step) if step &gt; .01 else step, 20+step/2, step)
+    v = model(f); on = v &lt;= model(LATE).mean()/2; return np.polyfit(np.log(f[on]), np.log(v[on]), 1)[0]
+def half(model, top): return brentq(lambda f: model([f])[0]-top/2, 0, 2000)
+def echo(matrix, mass, y, dt, phase):
+    rate = (dt/2)*matrix.tocsc(); ident = eye(len(y),format=&quot;csc&quot;); solve,advance = factorized((ident+rate).astype(complex)),ident-rate
+    unit = np.sqrt(mass/mass.sum()); state = np.broadcast_to(unit[:,None], (len(y),phase.shape[1])).astype(complex)
+    for p in phase: kick = np.exp(-.5j*y[:, None]*p); state = kick*solve(advance@(kick*state))
+    return unit@state.real
+def full(r, a, w, delta, apart, peak):
+    n, dt = 64*r, .25/r; y, h = arc(a, w, n, 1)
+    m = diags([-np.ones(n-1), np.full(n, 2), -np.ones(n-1), [-1], [-1]], [-1, 0, 1, 1-n, n-1])*D0/h**2
+    t = (np.arange(round((apart+delta)/dt))+.5)*dt; return echo(m,np.ones(n),y,dt,dt*GAMMA*np.outer((t&lt;delta).astype(float)-(t&gt;=apart),peak))
+def tube_mesh(r, d, D):
+    half = {1: 100, 2: 100, 3: 100, 5: 200, 10: 200}[d]; cz = np.arange(-half, half+1.); cy = np.round(np.cos(2*np.pi*cz/50), 6)      # the walked tube&#x27;s own centre line: a wave of 1 um, 50 um long
+    cap = np.linspace(0,np.pi/2,3*r+1)[1:-1]; z = np.linspace(0,cz[-1],round(cz[-1]*r/2)+1)
+    y, dy = np.interp(z, cz, cy), np.interp(z, cz, np.gradient(cy, cz))
+    angle,radii = np.linspace(0,np.pi,8*r+1),np.arange(1,2*r+1)/(2*r); disk = np.vstack(([0,0],(radii[:,None,None]*np.c_[np.sin(angle),np.cos(angle)]).reshape(-1,2)))
+    tri = np.sort(Delaunay(disk).simplices, axis=1); u,v = (d/2*disk.T)[:,None,:]
+    scale = np.r_[np.ones(len(z))/np.hypot(1, dy), np.cos(cap)][:, None]
+    xyz = np.stack((u*np.r_[np.ones(len(z)), np.cos(cap)][:, None], np.r_[y, y[-1]+0*cap][:, None]+scale*v,
+                    np.r_[z, z[-1]+d/2*np.sin(cap)][:, None]-np.r_[dy, 0*cap][:, None]*scale*v), axis=-1).reshape(-1, 3)
+    span, count = len(disk), len(z)+len(cap); lo = (tri[None]+span*np.arange(count-1)[:, None, None]).reshape(-1, 3)
+    a, b, c = lo.T; tetra = np.vstack((np.c_[a,b,c,c+span], np.c_[a,b,b+span,c+span], np.c_[a,a+span,b+span,c+span], np.c_[tri+(count-1)*span, np.full(len(tri), len(xyz))]))
+    xyz = np.vstack((xyz,[0,y[-1],z[-1]+d/2])); edges = xyz[tetra[:,1:]]-xyz[tetra[:,:1]]; inv,vol = np.linalg.inv(edges),abs(np.linalg.det(edges))/6
+    grad = np.concatenate((-inv.sum(2, keepdims=True), inv), axis=2); mass = np.bincount(tetra.ravel(), weights=np.repeat(vol/4,4))
+    stiff = vol[:, None, None]*D*(grad.transpose(0,2,1)@grad)/np.sqrt(mass[tetra][:, :, None]*mass[tetra][:, None, :])
+    m = coo_matrix((stiff.ravel(), (np.repeat(tetra, 4, axis=1).ravel(), np.tile(tetra, (1, 4)).ravel())), shape=(len(xyz),)*2)
+    return m, mass, xyz[:, 1]
+
+def tube(r, d, D):
+    m, mass, y = tube_mesh(r, d, D)
+    dt = .5/r; t = np.arange(round(100/dt)+1)[:,None]; peak,delta,apart = PULSES.T; corners = np.array([0*peak,peak/43,delta,delta+peak/43])
+    def area(t): return (np.maximum(t[:,None,:]-corners, 0)**2*np.array([1,-1,-1,1])[None,:,None]).sum(1)*43/2
+    return echo(m, mass, y, dt, GAMMA*np.diff(area(t*dt)-area(t*dt-apart), axis=0))
+def models(r, a, w): return lambda f: spectrum(r, f, a, w)
+def cylinder(r, d, D=D0): return lambda f: spectrum(r, f, 0, d/2, D, True)
+def fitted_signal(r,model,f):
+    h,w = fit(f,model(f)); return np.exp(-loss(r,lambda x: shown(x,h,w)))
+def compare_figures():
+    waves = [(a, w) for a in (1, 2, 3) for w in (10, 20, 30, 40, 50)]
+    cases = {&quot;plain&quot;: lambda r: models(r, 2, 30), &quot;mixture&quot;: lambda r: models(r, *mix(np.random.default_rng(1), EXAMPLE))}
+    cases.update({f&quot;cylinder {d}&quot;: lambda r, d=d: cylinder(r, d) for d in (10, 20)})
+    raw = read(&quot;table1/values.json&quot;)[&quot;tilt&quot;]; compare(&quot;table1&quot;,&quot;tilt&quot;,list(raw),list(raw.values()),lambda r: [tilt(a,w) for a,w in waves],order=None)
+    raw = read(&quot;fig3/signals.json&quot;); f = np.array(raw[&quot;f&quot;])
+    for name, make in cases.items():
+        q = raw[&quot;cases&quot;][name]; compare(&quot;fig3&quot;,name,f,q[&quot;D&quot;],lambda r: make(r)(f))
+        compare(&quot;fig3&quot;, name+&quot; fit&quot;, f, q[&quot;fit&quot;], lambda r: shown(f, *fit(f, make(r)(f))))
+    cases[&quot;mixture&quot;] = lambda r: models(r, *mix(np.random.default_rng(1), WIDE))
+    for name,vals in ((k,v) for k,v in read(&quot;table4/values.json&quot;)[&quot;mean_square&quot;].items() if k != &quot;random&quot;):
+        make = cases[name.replace(&quot; of &quot;, &quot; &quot;).removesuffix(&quot; um&quot;).removesuffix(&quot; wave&quot;)]
+        def mse(r):
+            model = make(r); s = np.exp(-loss(r,model)); return [np.mean((s-fitted_signal(r,model,np.arange(0,end+step/2,step)))**2) for end,step in ((150,.5),(5000,2))]
+        compare(&quot;table4&quot;, name, list(vals), list(vals.values()), mse)
+    raw4, raw8 = read(&quot;fig4/signals.json&quot;), read(&quot;fig8/signals.json&quot;); mixtures, rng = [], np.random.default_rng(2)
+    while len(mixtures) &lt; len(raw4[&quot;mixtures&quot;]):
+        if (pair := mix(rng,rng.uniform(0,(10,3,10,50)))) is not None: mixtures.append(pair)
+    @cache
+    def heights(r,key): return [(top := (m := models(r,a,w))(LATE).mean(), half(m,top)) for a,w in (waves if key == &quot;plain&quot; else mixtures)]
+    def predicted(a,w): return D0*(t := tilt(a,w)).mean(), (t*t*(.34*D0*1000/a**2)).sum()/t.sum()
+    for key, pairs, step in ((&quot;plain&quot;,waves,1), (&quot;mixtures&quot;,mixtures,.005)):
+        pts = [f&quot;{a}|{w}&quot; for a,w in waves] if key == &quot;plain&quot; else list(range(1, len(pairs)+1))
+        for i, label in enumerate((&quot;height&quot;,&quot;width&quot;)):
+            compare(&quot;fig4&quot;, key+&quot; &quot;+label, pts, [v[-3+2*i] for v in raw4[key]], lambda r: np.array(heights(r,key))[:,i])
+            compare(&quot;fig4&quot;, key+&quot; predicted &quot;+label, pts, [v[-4+2*i] for v in raw4[key]], lambda r: [predicted(a,w)[i] for a,w in pairs], order=None)
+        compare(&quot;fig8&quot;, key+&quot; fitted exponent&quot;, pts, raw8[key], lambda r: [slope(models(r,a,w),step) for a,w in pairs])
+    for name, pair in zip((&quot;1 μm, 10 μm&quot;,&quot;3 μm, 50 μm&quot;,&quot;mixture&quot;), ((1,10),(3,50),mix(np.random.default_rng(1),EXAMPLE))):
+        q, near, f = raw8[&quot;shapes&quot;][name], np.array(raw8[&quot;near&quot;]), raw8[&quot;f&quot;]
+        compare(&quot;fig8&quot;, name+&quot; normalized spectrum&quot;, f, q[&quot;D&quot;], lambda r: (m := models(r,*pair))(f)/m(LATE).mean())
+        compare(&quot;fig8&quot;, name+&quot; local exponent&quot;, near, q[&quot;p&quot;], lambda r: (np.log((m := models(r,*pair))(near*1.001))-np.log(m(near/1.001)))/(2*np.log(1.001)))
+    raw = read(&quot;fig7/signals.json&quot;); a,w = raw[&quot;fibre&quot;]; delta,apart = raw[&quot;pulses&quot;]; peak = np.sqrt(np.array(raw[&quot;b&quot;])/(GAMMA**2*delta**2*(apart-delta/3)))
+    compare(&quot;fig7&quot;, &quot;full echo&quot;, raw[&quot;b&quot;], raw[&quot;exact&quot;], lambda r: full(r,a,w,delta,apart,peak))
+    compare(&quot;fig7&quot;, &quot;Gaussian phase&quot;, raw[&quot;b&quot;], raw[&quot;first&quot;], lambda r: np.exp(-peak**2*loss(r,models(r,a,w),((1,delta,apart),))[0]))
+    raw = read(&quot;fig6/signals.json&quot;); g, delta, apart = PULSES.T; b = (GAMMA*g*delta)**2*(apart-delta/3)
+    for i, name in enumerate(&quot;abcd&quot;): compare(&quot;fig6&quot;, &quot;pulse &quot;+name, raw[&quot;f&quot;], raw[&quot;asked&quot;][name], lambda r: weight(raw[&quot;f&quot;])[i]/b[i]/1000, order=None)
+    compare(&quot;fig6&quot;, &quot;thin wave&quot;, raw[&quot;b&quot;], raw[&quot;thin&quot;], lambda r: np.exp(-loss(r,models(r,1,50))))
+    for key, row in raw[&quot;tubes&quot;].items():
+        D, d = map(float,key.split(&quot;|&quot;))
+        compare(&quot;fig6&quot;, key+&quot; straight&quot;, raw[&quot;b&quot;], row[&quot;straight&quot;], lambda r: np.exp(-loss(r,cylinder(r,d,D))))
+        compare(&quot;fig6&quot;, key+&quot; wavy&quot;, raw[&quot;b&quot;], row[&quot;walked&quot;], lambda r: tube(r,int(d),D), se=row[&quot;error&quot;])
+    def diameter(r,a,w):
+        target = np.exp(-loss(r,models(r,a,w)))
+        return minimize_scalar(lambda d: np.linalg.norm(np.exp(-loss(r,cylinder(r,d)))-target),bounds=(.5,25),method=&quot;bounded&quot;,options={&quot;xatol&quot;:1e-7}).x
+    raw = read(&quot;fig9/signals.json&quot;); pts, f, kc = [f&quot;{a}|{w}&quot; for a,w in waves], np.array(raw[&quot;f&quot;]), np.sqrt(1536/7)/(2*np.pi)
+    compare(&quot;fig9&quot;, &quot;fitted diameter&quot;, pts, [row[2] for row in raw[&quot;fibres&quot;]], lambda r: [diameter(r,a,w) for a,w in waves])
+    compare(&quot;fig9&quot;, &quot;predicted diameter&quot;, pts, [row[3] for row in raw[&quot;fibres&quot;]], lambda r: [np.sqrt(kc/.34)*a/tilt(a,w)**.25 for a,w in waves], order=None)
+    compare(&quot;fig9&quot;, &quot;pulse power&quot;, f, raw[&quot;asked&quot;], lambda r: (p := weight(f).sum(0))/p.max(), order=None)
+    for key,q in raw[&quot;examples&quot;].items():
+        a,w = map(int,key.split(&quot;|&quot;)); d = q[&quot;d&quot;]
+        for name,make in ((&quot;fibre&quot;,lambda r: models(r,a,w)),(&quot;cylinder&quot;,lambda r: cylinder(r,d))): compare(&quot;fig9&quot;,key+&quot; &quot;+name,f,q[name],lambda r: make(r)(f))
+        compare(&quot;fig9&quot;, key+&quot; fibre start&quot;, f,q[&quot;fibre_start&quot;],lambda r: D0*tilt(a,w)*(f/(.34*D0*1000/a**2*tilt(a,w)))**2, order=None)
+        compare(&quot;fig9&quot;, key+&quot; cylinder start&quot;, f,q[&quot;cylinder_start&quot;],lambda r: cylinder(r,d)([.001])[0]*(f/.001)**2)
+
+RANDOM_FILES = {
+    &quot;2&quot;: &quot;c176b3680c24350e6af12cce5c3c04863603ccc79eaebbf351b5106ad8a42ec7&quot;,
+    &quot;3&quot;: &quot;8048f18c8ef933582a1cd8c7313801925e1324171f717dce1c4d3e1a13c88807&quot;,
+    &quot;4&quot;: &quot;49ff3ea2339e73647fd445b0d35f79426272793fe1cc15f6a3c48cd9d4fbb8f5&quot;,
+    &quot;b1&quot;: &quot;ca5527e8d62a92788f572b815f4a834b1eb87ac37aab3a1be04aa63824cd4ae9&quot;,
+    &quot;b2&quot;: &quot;9046629a5848d961a526e49a3b8cb23f15ae1ed600c48aed3f30ba8ee334bff1&quot;,
+    &quot;b3&quot;: &quot;d77fd7ab31d9c6b27517ad9b7e60cabdd2f6fa50bfbfd8a43c344a4382f1d23d&quot;,
+    &quot;b4&quot;: &quot;80dfa6351217d12439b0351fa7faaddd54021808c6cb385629dbceb7de4a5e38&quot;,
+}
+
+@cache
+def random_path(name):
+    suffix = &quot;_longer_time_lower_dt_until_10s&quot; if name.isdecimal() else &quot;&quot;
+    path = HERE / &quot;authors-fibres&quot; / f&quot;res_stoch_{name}{suffix}.mat&quot;
+    if not path.exists():                                                                             # the authors&#x27; own fibres, from their public repository
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(urlopen(FIBRES + path.name, timeout=300).read())
+    if sha256(path.read_bytes()).hexdigest() != RANDOM_FILES[name]:
+        raise ValueError(f&quot;{path.name}: unexpected SHA-256&quot;)
+    mat = loadmat(path, variable_names=[&quot;G_xy&quot;, &quot;dl&quot;, &quot;cind&quot;])
+    start = mat[&quot;cind&quot;].ravel().astype(int) - 1
+    return mat[&quot;G_xy&quot;] * 1e6, float(mat[&quot;dl&quot;].item()) * 1e6, int(start[0]), int(start[-1]) + 1
+
+@cache
+def random_model(name, r):
+    xy, ds, first, stop = random_path(name)
+    nodes = np.arange(len(xy))
+    y = CubicSpline(nodes, xy[:, 1])(np.clip((np.arange(len(xy)*r)+.5)/r-.5, 0, nodes[-1]))
+    first, stop = first*r, stop*r
+    y -= y[first:stop].mean()
+    rate = D0 / (ds/r)**2
+
+    @cache
+    def at(f):
+        if f == 0:
+            return 0.
+        omega = 2*np.pi*f/1000
+        # The resolvent decays exponentially outside the initial interval.
+        pad = int(np.ceil(32*np.sqrt(2*rate/omega)))
+        lo, hi = max(0, first-pad), min(len(y), stop+pad)
+        p = y[lo:hi]
+        fields = np.column_stack((p, p*p))
+        flux = rate*np.diff(fields, axis=0)
+        source = np.vstack((np.zeros((1, 2)), flux)) - np.vstack((flux, np.zeros((1, 2))))
+        bands = np.full((3, len(p)), -rate, dtype=complex)
+        bands[1] = 2*rate+1j*omega
+        bands[1, [0, -1]] -= rate
+        # Evaluate the transform of the displacement variance for the given initial cells.
+        u, v = solve_banded((1, 1), bands, source, check_finite=False).imag[first-lo:stop-lo].T
+        return -omega*np.mean(p[first-lo:stop-lo]*u - .5*v)
+
+    return lambda f: np.array([at(x) for x in np.atleast_1d(f)])
+
+def random_shape(name):
+    xy, _, _, _ = random_path(name)
+    dx, dy = np.diff(xy, axis=0).T
+    tilt = np.sin(np.arctan2(dy, dx))**2
+    return D0*tilt.mean(), .13*D0*1000*np.mean(tilt**2)/tilt.mean()/np.max(abs(xy[:, 1]))**2
+
+def random_height_width(name, r):
+    model = random_model(name, r)
+    top = model(LATE).mean()
+    def residual(f): return model(f)[0] - top/2
+    upper = next(f for f in np.arange(.5, 2000, .5) if residual(f) &gt; 0)
+    return top, brentq(residual, upper-.5, upper)
+
+def compare_random():
+    raw = read(&quot;fig3/signals.json&quot;)
+    f, row = np.array(raw[&quot;f&quot;]), raw[&quot;cases&quot;][&quot;random&quot;]
+    def model(r): return random_model(&quot;b1&quot;, r)
+    compare(&quot;fig3&quot;, &quot;random&quot;, f, row[&quot;D&quot;], lambda r: model(r)(f), compact=len(f)&gt;600)
+    compare(&quot;fig3&quot;, &quot;random fit&quot;, f, row[&quot;fit&quot;], lambda r: shown(f, *fit(f, model(r)(f))), compact=len(f)&gt;600)
+
+    table = read(&quot;table4/values.json&quot;)[&quot;mean_square&quot;][&quot;random&quot;]
+    def mse(r):
+        s = np.exp(-loss(r, model(r)))
+        return [np.mean((s-fitted_signal(r, model(r), np.arange(0, end+step/2, step)))**2) for end, step in ((150,.5),(5000,2))]
+    compare(&quot;table4&quot;, &quot;random&quot;, list(table), list(table.values()), mse)
+
+    raw4, raw8 = read(&quot;fig4/signals.json&quot;), read(&quot;fig8/signals.json&quot;)
+    names = list(RANDOM_FILES)
+    @cache
+    def features(r): return np.array([random_height_width(name, r) for name in names])
+    for i, label in enumerate((&quot;height&quot;, &quot;width&quot;)):
+        compare(&quot;fig4&quot;, &quot;random &quot;+label, names, [row[2*i+1] for row in raw4[&quot;random&quot;]], lambda r: features(r)[:, i])
+        compare(&quot;fig4&quot;, &quot;random predicted &quot;+label, names, [row[2*i] for row in raw4[&quot;random&quot;]], lambda r: [random_shape(name)[i] for name in names], order=None)
+    compare(&quot;fig8&quot;, &quot;random fitted exponent&quot;, names, raw8[&quot;random&quot;], lambda r: [slope(random_model(name, r), .1) for name in names])
+    row, near = raw8[&quot;shapes&quot;][&quot;random&quot;], np.array(raw8[&quot;near&quot;])
+    compare(&quot;fig8&quot;, &quot;random normalized spectrum&quot;, raw8[&quot;f&quot;], row[&quot;D&quot;], lambda r: model(r)(raw8[&quot;f&quot;])/model(r)(LATE).mean())
+    compare(&quot;fig8&quot;, &quot;random local exponent&quot;, near, row[&quot;p&quot;], lambda r: (np.log(model(r)(near*1.001))-np.log(model(r)(near/1.001)))/(2*np.log(1.001)))
+
+def wave_spectrum(r, f, a, wavelength):
+    n = 24 * r
+    y, ds = arc(a, wavelength, n, .25)
+    rate = D0 / ds**2
+    return resolve(f, rate * np.r_[3, np.full(n-2, 2), 1], np.full(n-1, -rate), y/np.sqrt(n))
+
+def swinging_phase(f, diameter, D):
+    duration, sample = 400., .05  # ms
+    t = (np.arange(round(duration/sample)) + .5) * sample
+    moment = np.sin(np.pi*t[:, None]/duration) * np.sin(2*np.pi*t[:, None]*f/1000)
+    gradient = np.gradient(moment, sample, axis=0)
+    gradient -= gradient.mean(axis=0)
+    b = sample * np.sum(np.cumsum(GAMMA*sample*gradient, axis=0)**2, axis=0)
+    # Set the pulse strength using an independently solved straight-cylinder reference.
+    reference = np.maximum(.0133*f**2/(f**2+4.24**2), cylinder(8, diameter, D)(f))
+    scale = np.minimum(np.sqrt(.1/(reference*b)), 100/np.max(abs(gradient), axis=0))
+    return GAMMA*sample*gradient*scale, b*scale**2
+
+def swinging_spectrum(r, diameter, D, phase, b):
+    dt = .5/r
+    stride = round(dt/.05)
+    integrated = phase.reshape(-1, stride, len(b)).sum(axis=1)
+    return -np.log(echo(*tube_mesh(r, diameter, D), dt, integrated))/b
+
+def compare_waves_and_tubes():
+    raw = read(&quot;fig2/signals.json&quot;)
+    f = np.array(raw[&quot;f&quot;])
+    for key, drawn in raw[&quot;waves&quot;].items():
+        a, wavelength = map(int, key.split(&quot;|&quot;))
+        compare(&quot;fig2&quot;, key, f, drawn, lambda r: wave_spectrum(r, f, a, wavelength))
+    raw = read(&quot;fig5/signals.json&quot;)
+    f = np.array(raw[&quot;at&quot;])
+    for key, row in raw[&quot;tubes&quot;].items():
+        D, diameter = map(float, key.split(&quot;|&quot;))
+        if key in OUT.get(&quot;fig5&quot;, {}):
+            continue
+        phase, b = swinging_phase(f, diameter, D)
+        compare(&quot;fig5&quot;, key, f, row[&quot;walked&quot;], lambda r: swinging_spectrum(r, int(diameter), D, phase, b), se=row[&quot;error&quot;], se_counts=True)
+
+if __name__ == &quot;__main__&quot;:
+    compare_figures()
+    compare_random()
+    compare_waves_and_tubes()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/brabec-2019/figures/tubes.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The wavy tubes with a thickness (Figs. 5 and 6): stored random walks, one for each diameter; the wave has an amplitude of 1 um and is 50 um long. A tube seen in slower water is the same walk read over a shorter time.
 The spectrum is read the way a scan would: a gradient that swings at one frequency, swelling and fading once over 0.4 s, asks for the movement at that frequency alone (-ln S / b).&quot;&quot;&quot;
 import json
 from pathlib import Path
@@ -1184,7 +1504,7 @@ def pair(G, delta, Delta):
     one = lambda a: np.clip(np.minimum((t - a) * SLEW, (a + d + ramp - t) * SLEW), 0, peak)           # noqa: E731
     g = one(0) - one(D)
     return g - g.sum() / len(g)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1521,7 +1841,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1607,7 +1927,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1691,7 +2011,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1889,7 +2209,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
