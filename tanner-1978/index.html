@@ -79,11 +79,12 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> a thin slab of marked water in the middle of layer 0, and where that water is later. T is the time counted in D t / a&sup2;: at T = 1 free water has come a little further than one layer. Four strengths of the walls, P = a p / D: none (&infin;), leaking (2 and 0.5) and nearly closed (0.001).</p>
   <p><b>What to look for:</b> a wall that leaks makes a step. The water first evens out inside a layer and then trickles on.</p>
   <p><b>Check:</b> without walls the curves are the bell of the article's Eq. 10 within 0.0005 of the density. The article's lines (pale) lie within 0.03 of ours at T = 0.1 and later, away from the steps.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0009.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig2/replay.py</code> then <code>papers/tanner-1978/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: where the water of a thin slab in the middle of a layer is after a time T, for four strengths of the walls. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: where the water of a thin slab in the middle of a layer is after a time T, for four strengths of the walls. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig2/replay.py
 &quot;&quot;&quot;
@@ -140,11 +141,12 @@ d.write(HERE, &quot;fig2&quot;, [1560, 1170], panels, &quot;From a thin slab in 
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same as Figure 2, walls of P = 2, for marked water a quarter layer beside the middle. The right wall is nearer, so more water has passed it at T = 0.1.</p>
   <p><b>Check:</b> the same equation as in Figure 2. The article's lines (pale) lie within 0.01 of ours at T = 1 and within 0.005 at T = 10, away from the steps.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig3/replay.py</code> then <code>papers/tanner-1978/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the same as Fig. 2 for a slab a quarter layer to the right of the middle, as the article draws it, walls of P = 2. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the same as Fig. 2 for a slab a quarter layer to the right of the middle, as the article draws it, walls of P = 2. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig3/replay.py
 &quot;&quot;&quot;
@@ -197,11 +199,12 @@ d.write(HERE, &quot;fig3&quot;, [1100, 660], [d.panel([110, 1060, 40, 560], [d.l
   <p><b>What to look for:</b> behind leaking walls the line bends at first and then falls straight again, more slowly: slow diffusion through the walls.</p>
   <p><b>Beside the print:</b> in b, without walls, our line leaves 1 at a time of 2, when the echo is down to a millionth and the ends of the nineteen layers count. The article draws a level line.</p>
   <p><b>Check:</b> behind closed walls the echo ends at 2(1 &minus; cos &theta;)/&theta;&sup2; = 0.576, as in the article; ours within 0.001.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0014.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig4/replay.py</code> then <code>papers/tanner-1978/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the echo (a) and the diffusion coefficient it seems to give (b) against time, theta = 2.5, four strengths of the walls. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the echo (a) and the diffusion coefficient it seems to give (b) against time, theta = 2.5, four strengths of the walls. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig4/replay.py
 &quot;&quot;&quot;
@@ -261,11 +264,12 @@ d.write(HERE, &quot;fig4&quot;, [1560, 660], [
   <p><b>What to look for:</b> the ends of the upper two lines. The article's row has nineteen layers, and at the longest times the water falls off its ends. Dotted: a row of 101 layers, which stays level.</p>
   <p><b>Beside the print:</b> without walls the article's line leaves 1 at a time of 2, ours of nineteen layers at 4. The other lines agree within 0.02 up to T = 8.</p>
   <p><b>Check:</b> in a row of 61 layers the long-time values are those of Eq. 11: 0.8334, 0.6671 and 0.3351 for 0.8333, 0.6667 and 0.3333.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0012, in the short row and in the long one.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig5/replay.py</code> then <code>papers/tanner-1978/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the diffusion coefficient against the logarithm of time, theta = 0.9, four strengths of the walls; with the article&#x27;s nineteen layers, whose outer faces are felt at the longest times, and with 101,
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the diffusion coefficient against the logarithm of time, theta = 0.9, four strengths of the walls; with the article&#x27;s nineteen layers, whose outer faces are felt at the longest times, and with 101,
 where they are not. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig5/replay.py
@@ -328,11 +332,12 @@ d.write(HERE, &quot;fig5&quot;, [1100, 700], [d.panel([120, 1060, 40, 600], [d.l
   <p><b>The ends of the row:</b> as in the article, the outermost wall is as strong as the others and what passes it is gone, and the echo is the ratio with and without the pulses. Only the end of the line for &theta; = 2.5 depends on it: there the print lies between such a wall and one three times as open. Beyond a time of 8 our echo changes its sign, and the line stops.</p>
   <p><b>The dashed line</b> is what one would do in the laboratory: change the pulses at each time, and take the mean slope until the echo has lost a factor of ten.</p>
   <p><b>Check:</b> the decay in a row of 61 layers agrees with this rule within 0.02 per cent for P = 0.5, in all four lines. For the irregular rows of 41 layers at a time of 2 we get 0.253 and 0.047, for a regular one by the same road 0.254 and 0.043.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0034, the irregular rows too.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig6/replay.py</code> then <code>papers/tanner-1978/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: the diffusion coefficient against the logarithm of time at one strength of the walls, P = 0.5, for four windings theta; the dashed curve, the mean slope over the first factor of ten of the echo when
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: the diffusion coefficient against the logarithm of time at one strength of the walls, P = 0.5, for four windings theta; the dashed curve, the mean slope over the first factor of ten of the echo when
 theta grows; and where each curve ends in an endless row (leaking.long_time), which the article does not have; and, at T = 2, the same walls at irregular distances (leaking.irregular). Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig6/replay.py
@@ -403,11 +408,12 @@ d.write(HERE, &quot;fig6&quot;, [1100, 700], [d.panel([120, 1060, 40, 600], [d.l
   <p><b>What you see:</b> the time at which the drop of the diffusion coefficient is half done, against the strength of the walls. The more the walls leak, the sooner it comes, for weak pulses. For strong pulses (&theta; = 8) it comes later.</p>
   <p><b>What to look for:</b> the red line that rises. It is the open question of Figure 6 once more. Take for each line the end that its own pulses give (full lines), and it lies on the article's; take Eq. 11 for all (dotted), and it falls.</p>
   <p><b>Check:</b> at P = 5 we get 0.0084, 0.0128 and 0.196.</p>
+  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0007.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/fig7/replay.py</code> then <code>papers/tanner-1978/figures/fig7/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the time at which the diffusion coefficient stands half-way between its start and its end, against the strength of the walls, for three windings theta. The end is the one that each winding has in
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the time at which the diffusion coefficient stands half-way between its start and its end, against the strength of the walls, for three windings theta. The end is the one that each winding has in
 an endless row (leaking.long_time), which lies on the article&#x27;s lines; and, beside it, Eq. 11 for all. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/fig7/replay.py
@@ -477,11 +483,12 @@ d.write(HERE, &quot;fig7&quot;, [1100, 700], [d.panel([130, 1060, 40, 600], [d.l
   <p><b>What to look for:</b> the share outside. Unless the walls are nearly closed it is 5 to 10 per cent, whatever the time. That is the article's best rule: the walls are felt when some water has passed them.</p>
   <p><b>Our choice:</b> pulses that wind 0.1 radian over a layer.</p>
   <p><b>Check:</b> the times at the arithmetic mean are within 2 per cent of the article's, those at the geometric mean within 4, but for P = 5: 0.0094 against 0.0105.</p>
+  <p><b>Checked by two methods:</b> the times come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0048. At P = 5 they give 0.0094 too, not the printed 0.0105.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tanner-1978/figures/table2/replay.py</code> then <code>papers/tanner-1978/figures/table2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tanner-1978/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, part 1 of 2: for a small winding, the times at which the diffusion coefficient reaches the arithmetic and the geometric mean of its start and its end (Eq. 11), and the share of the water that is outside its
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tanner-1978/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, part 1 of 2: for a small winding, the times at which the diffusion coefficient reaches the arithmetic and the geometric mean of its start and its end (Eq. 11), and the share of the water that is outside its
 layer at the second. The winding, 0.1, is our choice. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/tanner-1978/figures/table2/replay.py
@@ -670,7 +677,167 @@ def long_time(theta, strength):
     v = f(g)
     i = np.flatnonzero(v[1:] * v[:-1] &lt; 0)[0]
     return float(brentq(f, g[i], g[i + 1], xtol=1e-13)**2 / theta**2)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tanner-1978/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent linear finite elements for the Tanner diffusion and pulse-pair observables.&quot;&quot;&quot;
+import json
+import sys
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy.linalg import eigh
+from scipy.linalg.lapack import zgttrf, zgttrs
+from scipy.optimize import brentq
+HERE = Path(__file__).resolve().parent
+FIGURES = (&quot;fig2&quot;, &quot;fig3&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;fig6&quot;, &quot;fig7&quot;, &quot;table2&quot;)
+RESOLUTIONS = ((120, 48), (240, 96))
+def mesh(edges, p, cells, sink):
+    x = np.concatenate([np.linspace(a, b, cells + 1) for a, b in zip(edges, edges[1:])])
+    if np.isinf(p):
+        x = np.unique(x)
+    h = np.diff(x)
+    conductance = np.full(h.shape, p)
+    np.divide(1, h, out=conductance, where=h &gt; 0)
+    diag = np.r_[conductance, 0] + np.r_[0, conductance]
+    diag[[0, -1]] += sink
+    return x, (np.r_[h, 0] / 3 + np.r_[0, h] / 3, h / 6), diag, conductance
+def multiply(mass, u):
+    diag, side = mass
+    v = diag[:, None] * u
+    v[:-1] += side[:, None] * u[1:]
+    v[1:] += side[:, None] * u[:-1]
+    return v
+def evolve(domain, t, steps, load):
+    _, mass, diag, conductance = domain
+    # R(z) = 1 / (1 - z + z²/2).
+    shift = (1 + 1j) * t / (2 * steps)
+    side = mass[1] - shift * conductance
+    *factors, info = zgttrf(side, mass[0] + shift * diag, side)
+    assert info == 0, f&quot;Tridiagonal factorization failed: {info}&quot;
+    for _ in range(steps):
+        v, info = zgttrs(*factors, load.astype(complex, order=&quot;F&quot;), overwrite_b=1)
+        assert info == 0, f&quot;Tridiagonal solve failed: {info}&quot;
+        u = v.real + v.imag
+        load = multiply(mass, u)
+    return u
+def weights(x, left, right):
+    a, b = x[:-1, None], x[1:, None]
+    h, lo, hi = b - a, np.clip(left, a, b), np.clip(right, a, b)
+    area = hi - lo
+    upper = np.divide(area * ((hi + lo) / 2 - a), h, out=np.zeros_like(area), where=h &gt; 0)
+    return np.pad(area - upper, ((0, 1), (0, 0))) + np.pad(upper, ((1, 0), (0, 0)))
+def row(t, p, cells, n):
+    n = min(n, 2 * int(np.ceil(9 * np.sqrt(2 * t))) + 3)
+    return mesh(np.arange(n + 1) - n / 2, p, cells, min(p, 1000))
+def echo(domain, t, steps, theta, *, uniform):
+    x, mass, _, _ = domain
+    phase = x[:, None] * np.atleast_1d(theta)
+    pulse = np.column_stack((np.ones(x.size), np.cos(phase), np.sin(phase)))
+    initial = observed = pulse[:, :1]
+    if not uniform:
+        # Each pulse lies half a waveform step from its outer endpoint.
+        load = np.column_stack((weights(x, -0.5, 0.5), multiply(mass, observed)))
+        initial, observed = evolve(domain, t / 78, steps // 6, load).T[:, :, None]
+    readout = multiply(mass, observed * pulse)
+    overlap = np.sum(readout * evolve(domain, t, steps, multiply(mass, initial * pulse)), axis=0)
+    cosine, sine = np.split(overlap[1:], 2)
+    return (cosine + sine) / overlap[0]
+def endpoint(theta, p, cells):
+    _, (diag, side), stiffness, conductance = mesh([0, 1], p, cells, 0)
+    mass = np.diag(diag) + np.diag(side, 1) + np.diag(side, -1)
+    k = (np.diag(stiffness) - np.diag(conductance, 1) - np.diag(conductance, -1)).astype(complex)
+    k[[0, -1], [0, -1]] += p
+    k[-1, 0] = -p * np.exp(1j * theta)  # eigh reads the lower triangle.
+    return eigh(k, mass, subset_by_index=[0, 0], eigvals_only=True)[0] / theta**2
+def calculate(figure, q, cells, steps):
+    if figure in (&quot;fig2&quot;, &quot;fig3&quot;):
+        at = 0 if figure == &quot;fig2&quot; else 0.25
+        edges = np.sort(np.r_[np.linspace(-9.5, 9.5, 381), at - 0.01, at + 0.01])
+        for c in q[&quot;curves&quot;]:
+            p = float(c[&quot;P&quot;].replace(&quot;∞&quot;, &quot;inf&quot;))
+            indices = np.searchsorted(edges, c[&quot;x&quot;]) - 1
+            domain = mesh(np.arange(20) - 9.5, p, cells, min(p, 1000))
+            load = weights(domain[0], at - 0.01, at + 0.01) / 0.02
+            bins = weights(domain[0], edges[indices], edges[indices + 1]) / np.diff(edges)[indices]
+            for t, first in c[&quot;density&quot;].items():
+                u = evolve(domain, float(t), steps, load)[:, 0]
+                yield f&quot;P={c[&#x27;P&#x27;]}, T={t}&quot;, c[&quot;x&quot;], first, u @ bins
+    elif figure in (&quot;fig4&quot;, &quot;fig5&quot;):
+        theta, times = q[&quot;theta&quot;], np.array(q[&quot;T&quot;])
+        for key, c in q[&quot;curves&quot;].items():
+            for n in ((19,) if figure == &quot;fig4&quot; else (19, 101)):
+                r = np.array([echo(row(t, float(key.replace(&quot;∞&quot;, &quot;inf&quot;)), cells, n), t, steps, theta, uniform=False)[0] for t in times])
+                if figure == &quot;fig4&quot;:
+                    yield f&quot;P={key}, echo&quot;, [0] + q[&quot;T&quot;], [1] + c[&quot;echo&quot;], np.r_[1, r]
+                kind = &quot;slowed&quot; if n == 19 else &quot;slowed_long_row&quot;
+                yield f&quot;P={key}, {kind}&quot;, q[&quot;T&quot;], c[kind], -np.log(r) / (theta**2 * times)
+    else:
+        yield from windings(q, cells, steps) if figure == &quot;fig6&quot; else halfway(figure, q, cells, steps)
+
+def windings(q, cells, steps):
+    p, times, keys = q[&quot;P&quot;], np.array(q[&quot;T&quot;]), list(q[&quot;curves&quot;])
+    regular, dashed = [], []
+    for t in times:
+        domain = row(t, p, cells, 19)
+        regular.append(echo(domain, t, steps, np.array(keys, float), uniform=False))
+        grid = np.linspace(0.2, 9.0, 89) if t &gt; 0.06 else np.linspace(1, 2, 21) / np.sqrt(t)
+        hits = np.flatnonzero(echo(domain, t, steps, grid, uniform=False) &lt; 0.1)
+        w = brentq(lambda w: echo(domain, t, steps, w, uniform=False)[0] - 0.1, grid[hits[0] - 1], grid[hits[0]]) if hits.size else np.nan
+        dashed.append(np.log(10) / (w*w*t))
+    for k, w, signal in zip(keys, map(float, keys), np.array(regular).T):
+        yield f&quot;theta={k}&quot;, q[&quot;T&quot;], q[&quot;curves&quot;][k], -np.log(np.where(signal &gt; 0, signal, np.nan)) / (w*w*times)
+        yield f&quot;theta={k}, endless rate&quot;, [k], [q[&quot;long_time&quot;][k]], [endpoint(w, p, cells)]
+    yield &quot;mean slope&quot;, q[&quot;T&quot;], q[&quot;dashed&quot;], dashed
+    for s in q[&quot;irregular&quot;][&quot;2.5&quot;]:
+        rng, sample = np.random.default_rng(1978), []
+        for _ in range(8 if float(s) else 1):
+            widths = 1 + float(s) * np.sqrt(3) * rng.uniform(-1, 1, 41)
+            domain = mesh(np.r_[0, np.cumsum(widths / widths.mean())], p, cells, 0)
+            sample.append(-np.log(echo(domain, 2, steps, [2.5, 8], uniform=True)) / (2 * np.array([2.5, 8])**2))
+        stats = zip(np.mean(sample, axis=0), np.std(sample, axis=0) / np.sqrt(len(sample)))
+        for (k, series), pair in zip(q[&quot;irregular&quot;].items(), stats):
+            yield f&quot;theta={k}, irregular spread={s}&quot;, [&quot;mean&quot;, &quot;standard error&quot;], series[s], pair
+
+def halfway(figure, q, cells, steps):
+    def when(w, p, level, upper):
+        return brentq(lambda t: echo(row(t, p, cells, 19), t, steps, w, uniform=False)[0] - np.exp(-w*w*t*level), 0.004, upper, xtol=1e-11)
+    for kind in (&quot;by_eq11&quot;, &quot;by_own_end&quot;) if figure == &quot;fig7&quot; else ():
+        for k, first in q[kind].items():
+            w = float(k)
+            ends = [p / (1 + p) if kind == &quot;by_eq11&quot; else endpoint(w, p, cells) for p in q[&quot;P&quot;]]
+            yield f&quot;{kind}, theta={k}&quot;, q[&quot;P&quot;], first, [when(w, p, (1 + end)/2, 0.6) for p, end in zip(q[&quot;P&quot;], ends)]
+    for r in q[&quot;rows&quot;] if figure == &quot;table2&quot; else ():
+        p = r[&quot;P&quot;]
+        end = p / (1 + p)
+        a, g = [when(0.1, p, level, 1 if p &gt; 0.1 else 8) for level in ((1 + end)/2, np.sqrt(end))]
+        domain = mesh(np.arange(20) - 9.5, p, cells, p)
+        start = weights(domain[0], -0.5, 0.5)
+        share = 1 - np.sum(start * evolve(domain, g, steps, start))
+        keys = [&quot;T_arithmetic&quot;, &quot;T_geometric&quot;, &quot;outside&quot;]
+        yield f&quot;P={p}&quot;, keys, [r[k] for k in keys], [a, g, share]
+
+def main():
+    path = HERE / &quot;second.json&quot;
+    result = json.loads(path.read_text()) if path.exists() and &quot;--fresh&quot; not in sys.argv else {}
+    for figure in FIGURES:
+        if figure in result:
+            continue
+        start = perf_counter()
+        q = json.loads((HERE / figure / &quot;values.json&quot;).read_text())
+        levels = (calculate(figure, q, *resolution) for resolution in RESOLUTIONS)
+        result[figure] = {}
+        for (name, points, first, a), (other, _, _, b) in zip(*levels, strict=True):
+            assert name == other
+            moved = (np.asarray(b) - a) / 3
+            second = b + moved
+            largest = max(abs(x - y) for x, y in zip(first, second) if x is not None and np.isfinite(y))
+            arrays = {k: [round(float(v), 12) if np.isfinite(v) else None for v in data]
+                      for k, data in zip((&quot;coarse&quot;, &quot;fine&quot;, &quot;second&quot;, &quot;moved&quot;), (a, b, second, moved))}
+            result[figure][name] = dict(points=points, first=first, largest=round(largest, 12), **arrays)
+            print(f&quot;{figure} {name}: {len(points)} points, largest {largest:.6g}&quot;, flush=True)
+        path.write_text(json.dumps(result, indent=1, ensure_ascii=False, allow_nan=False) + &quot;\n&quot;)
+        print(f&quot;{figure}: {(perf_counter() - start) / 60:.3f} minutes&quot;, flush=True)
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -864,7 +1031,7 @@ def has_stretches(pk):
 
 def steady_echo(gradients, echo_s, steps=12800):
     &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
-    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
     be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
@@ -1007,7 +1174,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1093,7 +1260,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1177,7 +1344,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1229,6 +1396,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1329,6 +1506,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1359,8 +1541,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
