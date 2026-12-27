@@ -82,6 +82,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>How the two numbers are taken:</b> a parabola through the logarithm of the signal. For the cylinders it is laid in each of fifteen directions and the numbers are averaged. The article averages over fifteen directions too, before or after the fit, it can be read both ways; before the fit, D of the longer cylinders falls from 0.61 to 0.50 at &alpha; = 1, where the print has 0.30. The spins start evenly through the duct; the article says 'randomly'.</p>
   <p><b>Beside the print:</b> D of the spheres agrees within 0.18, mostly 0.06; the longer cylinders are printed lower at small &alpha;. K agrees in the smallest ducts only, not in the cylinders four radii long, and only with the first choice of b. In wide ducts it is printed below zero and calculated above.</p>
   <p><b>Check:</b> the lines are an exact solution for a pore under the same pulses; the walks lie on it in all 42 ducts.</p>
+  <p><b>Checked by two methods:</b> the water walked in each duct, and the exact signal of the same pulses in the same duct: D and K lie within 2.7 standard errors for all 42 ducts.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -189,6 +190,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Our choice:</b> the article does not say which shape it used here. We show all three. It draws one line for D and one for K.</p>
   <p><b>Beside the print:</b> D falls in the same way, between our two cylinders or above them. K is printed zero in healthy tissue and falling from score 5; calculated, it is above zero until score 7, and falls below zero at 8 in spheres and at 10 in cylinders.</p>
   <p><b>Check:</b> the lines are exact, the dots walked.</p>
+  <p><b>Checked by two methods:</b> the water walked in each duct, and the exact signal of the same pulses in the same duct: within 2.0 standard errors in all fifteen.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -291,6 +293,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> in the small duct (&alpha; = 1) the signal falls below the straight line. For &alpha; = 10 the calculated line stays close to it.</p>
   <p><b>Beside the print:</b> &alpha; = 1 agrees within 0.03. For &alpha; = 10 the printed line lies lower, by 0.22 at b D = 2. The printed lines follow the article's formula with the D and K of its Figure 1 within 0.004, so they seem to be the fit and not signals: this is the distance in K of Figure 1 once more.</p>
   <p><b>Check:</b> the lines are exact, the dots walked.</p>
+  <p><b>Checked by two methods:</b> the water walked in the duct, and the exact signal of the same pulses in the same duct: within 2.8 standard errors on both lines.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -376,6 +379,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>How:</b> r/(3&kappa;) + r&sup2;/(15 D), the mean time until a spin that may start anywhere leaves a sphere.</p>
   <p><b>Beside the print:</b> the printed times are 4 to 21 per cent shorter. They come back at 600 &mu;m/s: 2115, 128, 69, 36 and 20 ms beside the printed 2100, 130, 70, 35 and 21. The article's rule for crossing, Eq. 1, belongs to steps along the axes; its walk takes steps of a fixed length in any direction, and with such steps the same rule lets water through 1.5 times as fast as the number it is given.</p>
   <p><b>Check:</b> the formula is exact for a sphere; it needs no walk.</p>
+  <p><b>Checked by two methods:</b> the formula, and the sphere cut into thin shells with a leaking wall and followed in time: within 0.05 ms in all five rows, which is the rounding of the table.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -615,7 +619,56 @@ def replayed(shape, r, h, TD, b):
             error[j] += (away @ weights).var() / len(q)
         mean_error += (away.reshape(len(q), n, -1) * other / n).sum(1).var(0) / len(q)
     return value, np.sqrt(error), S.mean(0), np.sqrt(mean_error)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/gilani-2016/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Check Table 1 with radial finite volumes and a Robin wall.&quot;&quot;&quot;
+
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.linalg import solve_banded
+
+HERE = Path(__file__).resolve().parent
+DIFFUSIVITY_UM2_MS = 3.08
+WALL_SPEED_UM_MS = 0.4
+COARSE_CELLS = 64
+
+
+def mean_stay_ms(radius_um, cells):
+    &quot;&quot;&quot;Solve -D ∇²T = 1 with a Robin wall and average T over the sphere.&quot;&quot;&quot;
+    faces = np.linspace(0.0, radius_um, cells + 1)
+    step = radius_um / cells
+    volumes = np.diff(faces**3) / 3
+    conductance = DIFFUSIVITY_UM2_MS * faces**2 / step
+    # The outer half-cell and wall contribute resistances in series.
+    conductance[-1] = radius_um**2 / (step / (2 * DIFFUSIVITY_UM2_MS) + 1 / WALL_SPEED_UM_MS)
+    bands = np.zeros((3, cells))
+    bands[0, 1:] = bands[2, :-1] = -conductance[1:-1]
+    bands[1] = conductance[:-1] + conductance[1:]
+    stay = solve_banded((1, 1), bands, volumes)
+    return float(np.average(stay, weights=volumes))
+
+
+def main():
+    rows = json.loads((HERE / &quot;table1&quot; / &quot;values.json&quot;).read_text())[&quot;rows&quot;]
+    radii = [row[&quot;radius_um&quot;] for row in rows]
+    drawn = np.array([row[&quot;stay_ms&quot;] for row in rows])
+    cells = [COARSE_CELLS, 2 * COARSE_CELLS]
+    coarse, fine = np.array([[mean_stay_ms(radius, count) for radius in radii] for count in cells])
+    second = fine + (fine - coarse) / 3
+    largest = float(np.max(abs(drawn - second)))
+    curve = dict(
+        x=radii, duct=[row[&quot;duct&quot;] for row in rows], x_unit=&quot;um&quot;, y_unit=&quot;ms&quot;, cells=cells,
+        drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(),
+        second=second.tolist(), moved=abs(second - fine).tolist(), largest=largest,
+    )
+    result = {&quot;table1&quot;: {&quot;calculated&quot;: curve}}
+    (HERE / &quot;second.json&quot;).write_text(json.dumps(result, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;table1 calculated: {len(radii)} points, largest {largest:.7g} ms&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -952,7 +1005,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1038,7 +1091,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1122,7 +1175,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1320,7 +1373,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
