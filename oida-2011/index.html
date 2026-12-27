@@ -81,6 +81,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>The walks:</b> the narrow capillaries are the lab's stored cylinders, seen larger. Those of 50 and 100 &micro;m are two walks made for this article. Along the capillary the signal is exact, that of two plates 2 mm apart.</p>
   <p><b>Beside the print:</b> at 6 and 10 &micro;m and along the capillary the values agree. At 20, 50 and 100 &micro;m the printed curves lie lower than ours, by up to 0.09 in the signal (50 &micro;m, q = 10); we have not found out why.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.0079, and never more than 2.0 standard errors.</p>
+  <p><b>Checked by two methods:</b> across the capillary, walked water and the matrix method: within 0.0079, never more than 2.0 standard errors. Along it, the exact signal of the plates and the plates cut into slices and stepped through the pulses: within 0.000002.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -228,7 +229,76 @@ def left_out(f, *samples):
     part = np.arange(len(samples[0])) % PARTS
     v = np.array([f(*(s[part != i].mean() for s in samples)) for i in range(PARTS)])
     return f(*(s.mean() for s in samples)), float(np.sqrt((PARTS - 1) * ((v - v.mean())**2).mean()))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/oida-2011/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Figure 5B axial echo from reflecting BlochTorrey1D slices at two resolutions.&quot;&quot;&quot;
+
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.fft import dct, idct
+
+from dmipy_analytic.bloch_torrey import BlochTorrey1D
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+CURVE = &quot;B along (all widths)&quot;
+LENGTH_M = 2e-3
+DIFFUSIVITY = 2.27e-9
+GRADIENT = 42.73e-3
+GAMMA = 267.513e6
+PULSES_MS = {10: (5.49, 255.14), 15: (8.24, 115.67), 20: (10.99, 67.00), 25: (13.74, 45.11), 30: (16.48, 33.64)}
+COARSE = (1024, 128)
+FINE = (2048, 256)
+
+
+def echo(slices, duration, separation, steps_per_pulse):
+    &quot;&quot;&quot;Use a DCT-II for the uniform reflecting grid&#x27;s diffusion eigenbasis.&quot;&quot;&quot;
+    rates = slices.lam[0, ::-1]
+    initial = slices.mass0 / slices.sqrt_w
+    state = dct(initial, norm=&quot;ortho&quot;)
+    initial_mode = state[0]
+    step = duration / steps_per_pulse
+    half_diffusion = np.exp(rates * step / 2)
+    phase = np.exp(-1j * slices.gamma * GRADIENT * step * slices.x_state)
+    for kick, gap in ((phase, separation - duration), (phase.conj(), 0.0)):
+        for _ in range(steps_per_pulse):
+            spatial = idct(half_diffusion * state, norm=&quot;ortho&quot;)
+            state = half_diffusion * dct(kick * spatial, norm=&quot;ortho&quot;)
+        state *= np.exp(rates * gap)
+    return float((state[0] / initial_mode).real)
+
+
+def solve(points, n_cells, steps_per_pulse):
+    slices = BlochTorrey1D([-LENGTH_M / 2, LENGTH_M / 2], DIFFUSIVITY, n_cells=n_cells,
+                          wall_relaxivity=0.0, R2=0.0, omega=0.0, background_gradient=0.0, density=1.0, gamma=GAMMA)
+    times = np.array([PULSES_MS[q] for q in points]) * 1e-3
+    return np.array([echo(slices, duration, separation, steps_per_pulse) for duration, separation in times])
+
+
+def main():
+    raw = json.loads((HERE / &quot;fig5&quot; / &quot;signals.json&quot;).read_text())
+    points, drawn = raw[&quot;q&quot;], raw[&quot;along&quot;]
+    results = json.loads(RESULT.read_text()) if RESULT.exists() else {}
+    curves = results.setdefault(&quot;fig5&quot;, {})
+    previous = curves.get(CURVE)
+    resolutions = dict(cells=[COARSE[0], FINE[0]], steps_per_pulse=[COARSE[1], FINE[1]])
+    if previous is None or (previous[&quot;x&quot;], previous[&quot;drawn&quot;], previous.get(&quot;resolutions&quot;)) != (points, drawn, resolutions):
+        start = perf_counter()
+        coarse = solve(points, *COARSE)
+        fine = solve(points, *FINE)
+        second = fine + (fine - coarse) / 3
+        difference = second - np.asarray(drawn)
+        curves[CURVE] = dict(x=points, drawn=drawn, resolutions=resolutions, coarse=coarse.tolist(), fine=fine.tolist(),
+                             second=second.tolist(), moved=np.abs(second - fine).tolist(),
+                             largest=float(np.max(np.abs(difference))), seconds=perf_counter() - start)
+        RESULT.write_text(json.dumps(results, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;fig5 {CURVE}: {len(points)} points, largest {curves[CURVE][&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -565,7 +635,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -651,7 +721,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -735,7 +805,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -933,7 +1003,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
