@@ -95,6 +95,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> two plain pulses (A) ask only for slow motion, where walls hold the water. A swinging gradient (C) asks for 150 Hz, where the water already moves a little.</p>
   <p><b>Our choice:</b> the article gives no scale for the blue shapes. Each is drawn as high as in the print. The swinging gradients have eleven periods, as in its small pictures.</p>
   <p><b>Check:</b> the strengths b come out at 0.534, 0.0563 and 0.0185 ms/&micro;m&sup2;; printed are 0.54, 0.055 and 0.017.</p>
+  <p><b>Checked by two methods:</b> the article's sums over frequencies, and a cylinder cut into rings of finite volume: within 0.00001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -194,6 +195,7 @@ write_figure(HERE, &quot;fig1&quot;, [1107, 2500], panels, dict(tick=26, label=2
   <p><b>What to look for:</b> the formula holds for thin cylinders. It fails first where the gradient swings fastest, in C.</p>
   <p><b>The switch</b> sets the noise. The two grey lines hold 95 of 100 estimates, the broken line is their mean, and an estimate below nought counts as nought. With noise of 1 in 1,000 on both signals the grey lines of A lie about where they are printed. In B and C the printed band starts about twice as high as ours, but closes round the curve much as ours does.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: all 23 dots lie within two standard errors. For the thinnest cylinders the printed circles lie somewhat higher than our dots.</p>
+  <p><b>Checked by two methods:</b> exact lines and stored walks, two standard errors apart at most.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -284,6 +286,7 @@ write_figure(HERE, &quot;fig2&quot;, [1095, 2463], panels, dict(tick=26, label=2
   <p><b>The switches:</b> the printed curve lies where our line for 76.6 mT/m lies, and the waves in its small pictures stand a little below their marks at 80. The caption names no gradient; the small pictures show one just under 80, and the methods name 80 for the clinical scanner. The choice 'exactly' replaces the formula for low frequencies by the full signal: at high frequencies much less is left.</p>
   <p><b>Our choice:</b> the wave is smoothed by a running mean of 0.8 ms. While the lobes are long that gives ramps of 200 T/m/s; above 600 Hz it lowers the peaks, and so the printed curve runs.</p>
   <p><b>Check:</b> read from the print, the curve for cylinders side by side lies within 0.03 per cent of ours, the other within 0.05; its top is at 1.01 per cent there and at 1.00 here.</p>
+  <p><b>Checked by two methods:</b> the exact signal, and rings of finite volume with a bell curve of phases: within 0.0004 of a per cent.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -364,6 +367,7 @@ write_figure(HERE, &quot;fig3&quot;, [1112, 675], [panel, *small], dict(tick=25,
   <p><b>What to look for:</b> for cylinders side by side our limits agree with the printed ones to a tenth of a micrometre. For cylinders in every direction the exact signal asks for thicker ones than the formula. Near the limit the formula takes the loss along the cylinders to be the same for every diameter, as the article says under its Eq. 38; the exact signal does not. The strength b belongs to the best wave by the formula.</p>
   <p><b>Check:</b> the strength b of the two long pulses at 300 mT/m comes out at 259 ms/&micro;m&sup2;; printed is 260.</p>
   <p><b>Our choices:</b> ramps of 200 T/m/s, and a square wave with the best number of half periods. At 300 mT/m the print has a triangle wave, and a higher limit. The noise is one per cent at 3 T; at 7 T the printed limits side by side come back when it is lower by the ratio of the fields, 3 to 7, so that is what we use. The caption says one per cent for the whole table, and the text only that there is less noise at 7 T.</p>
+  <p><b>Checked by two methods:</b> the exact signal, and rings of finite volume with a bell curve of phases: the limits agree within 0.002 &micro;m.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -418,6 +422,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Where a circle is missing</b> no diameter can be found at all: even an endlessly thin cylinder gives less signal than the noise. The article's marks are missing in the same four places.</p>
   <p><b>Our choice:</b> the gradients last 80 ms, as in Figs. 3, 5 and 6, and the limit is where the loss equals the noise. The article adds a factor for certainty and for repeats, but does not give the repeats here. So its black lines come back.</p>
   <p><b>Check:</b> for cylinders in every direction the printed lines lie about 5 per cent higher than ours; its marks lie within half a micrometre of our circles.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 3; the diameters agree within 0.17 &micro;m, the most where the noise is one in ten and the limit 11.5 &micro;m.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -498,6 +503,7 @@ write_figure(HERE, &quot;fig4&quot;, [1800, 682], panels, dict(tick=20, label=25
   <p><b>Our choice:</b> the article lets a program build the gradient from cosine waves, and finds that they tend to square waves. We tried every number of half periods of a square wave with ramps of 200 T/m/s. By the formula the best in every direction at 80 mT/m has seven and a half periods, as the printed one; by the exact signal four and a half. At 300 mT/m the printed one is a triangle wave of about five periods.</p>
   <p><b>Check:</b> at 80 mT/m the formula finds 3.32 and 3.45 &micro;m; printed in Table 1 are 3.3 and 3.4. At 300 mT/m it finds 1.73 and 2.18; printed are 1.7 and, for the triangles, 2.6.</p>
   <p><b>The switch</b> takes the best wave by the article's formula or by the exact signal.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 3; both choose the same number of half periods everywhere, and the limits agree within 0.002 &micro;m.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -556,6 +562,7 @@ write_figure(HERE, &quot;fig5&quot;, [1110, 870], panels, dict(tick=24, label=26
   <p><b>What to look for:</b> right of the blue line the answer soon gets good. Left of it every cylinder looks alike, however thin it is.</p>
   <p><b>The switch</b> sets the noise; the article has a signal 200 times as strong as the noise. The noise is drawn anew, so single points differ from the print. Where noise made the signal grow, no diameter can be found and no point is drawn. Red dots: walked, without noise.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: all six dots lie within two standard errors.</p>
+  <p><b>Checked by two methods:</b> exact line and stored walks, two standard errors apart at most.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -849,7 +856,167 @@ def limit(g, dt, noise, everywhere, exact=True):
     if exact:
         d = thinnest(lambda x: stick - (every_direction if everywhere else across)(g, dt, x), noise, d or 14e-6, near=.02)
     return None if d is None else round(d * 1e6, 3)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/nilsson-2017/figures/waves.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The article&#x27;s gradient waveforms, T/m, sampled in the middle of each step; and the stored walks behind its Monte Carlo dots.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/nilsson-2017/figures/second.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Independent disk finite volumes and time-domain Gaussian phase. Run with NumPy and SciPy.&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.ndimage import gaussian_filter1d, uniform_filter1d
+from scipy.optimize import brentq
+from scipy.signal import correlate
+HERE = Path(__file__).resolve().parent
+PATH = HERE / &quot;second.json&quot;
+D, GAMMA, DT, SLEW = 2., .267513, .020, .200  # micrometres, milliseconds, T/m
+FORMULA, EXACT = &quot;the article&#x27;s formula&quot;, &quot;the exact signal&quot;
+X, W = np.polynomial.legendre.leggauss(40)
+def read(path):
+    return json.loads((HERE / path).read_text())
+OUT = read(PATH.name) if PATH.exists() else {}
+def record(fig, curve, x, drawn, coarse, fine, start, order=2, discrete=None):
+    if curve in OUT.get(fig, {}):
+        return
+    a, b = np.array(coarse, float), np.array(fine, float)
+    second = np.where(np.isfinite(a), b + (b-a)/(2**order-1), b) if order else b
+    second = np.asarray(discrete) if discrete is not None else second
+    delta = abs(np.array(drawn, float) - second)
+    clean = lambda v: [float(i) if np.isfinite(i) else None for i in v]
+    row = dict(x=list(x), drawn=list(drawn), coarse=clean(a), fine=clean(b), second=clean(second), moved=clean(abs(second-b)),
+               largest=float(np.nanmax(delta)) if np.isfinite(delta).any() else None, seconds=perf_counter()-start)
+    OUT.setdefault(fig, {})[curve] = row
+    PATH.write_text(json.dumps(OUT, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;{fig} {curve}: {len(x)} points, largest {row[&#x27;largest&#x27;]}&quot;, flush=True)
+@cache
+def disk(n):
+    # For the cos(theta) component write the field as r*u(r), with zero flux at the axis and u&#x27;=-u at the unit wall.
+    edge = np.linspace(0, 1, n+1)
+    mass = np.diff(edge**4)/4
+    flux = np.r_[0., n*edge[1:-1]**3, 1/(1+.5/n)]
+    rate, modes = eigh_tridiagonal((flux[:-1]+flux[1:])/mass, -flux[1:-1]/np.sqrt(mass[:-1]*mass[1:]))
+    return rate, (modes.T @ np.sqrt(mass))**2
+def modes(n, diameter):
+    rate, weight = disk(n)
+    r = diameter/2
+    return rate*D/r**2, weight*r**2
+def train(t, periods, duration, peak):
+    phase = (t*periods/duration + (.25 if periods &gt; 1 else 0)) % 1
+    distance = (.25-abs((phase+.25) % 1-.5))*duration/periods
+    edge = np.minimum(np.minimum(t, duration-t)*SLEW, peak)
+    return np.clip(distance*SLEW, -edge, edge)
+def steps(duration, dt=DT):
+    return (np.arange(round(duration/dt))+.5)*dt
+def pulse(t, g, dt, refine):
+    g = np.repeat(g, refine)
+    h = dt/refine
+    q = np.r_[0., np.cumsum(GAMMA*h*g)]
+    middle = (q[:-1]+q[1:])/2
+    b = h*np.sum(middle**2 + np.diff(q)**2/12)
+    return (t[0]-dt/2)+steps(len(g)*h,h), middle, b, GAMMA**2*h*(g@g), h, correlate(g, g, method=&quot;fft&quot;)[len(g)-1:]
+def exponent(p, n, diameter):
+    rate, weight = modes(n, diameter)
+    h, corr = p[-2:]
+    z = rate*h
+    cross = np.exp(-z[:, None]*np.arange(len(corr)-1)) @ corr[1:]
+    return GAMMA**2 * (weight/rate**2) @ ((z+np.expm1(-z))*corr[0] + np.expm1(-z)**2*cross)
+def powder(b, e):
+    top = min(1., 9/np.sqrt(b)) if b &gt; 0 else 1.
+    u = (X+1)*top/2
+    return top/2*(W @ np.exp(-b*u*u-e*(1-u*u)))
+def limit(p, n, noise, dispersed, formula):
+    b, power = p[2:4]
+    stick = powder(D*b, 0.) if dispersed else 1.
+    if formula:
+        rate, weight = modes(n, 1.)
+        return (noise/(stick*power*(weight @ (1/rate))))**.25
+    def loss(d):
+        e = exponent(p, n, d)
+        return stick - (powder(D*b, e) if dispersed else np.exp(-e))
+    return brentq(lambda d: loss(d)-noise, .1, 16., xtol=1e-7) if stick &gt; noise and loss(16.) &gt;= noise else None
+def waveform(fig, name, row, t, g, dt, start):
+    times, drawn = row[&quot;t_ms&quot;], row[&quot;g_mT_m&quot;]
+    gradient = np.interp(times, t, g)*1000
+    record(fig, name+&quot; gradient (mT/m)&quot;, times, drawn, gradient, gradient, start, None)
+    if &quot;b_ms_um2&quot; in row:
+        v = [pulse(t, g, dt, j)[2] for j in (1, 2)]
+        record(fig, name+&quot; b (ms/um^2)&quot;, [name], [row[&quot;b_ms_um2&quot;]], [v[0]], [v[1]], start)
+def fig1(raw):
+    for key, f in ((&quot;whole&quot;, raw[&quot;f&quot;]), (&quot;low&quot;, raw[&quot;low_f&quot;])):
+        start = perf_counter()
+        def spectrum(n):
+            rate, weight = modes(n, 3.)
+            w2 = (2*np.pi*np.array(f)[:, None]/1000)**2
+            return (w2/(rate**2+w2 if key == &quot;whole&quot; else rate**2)) @ (rate*weight)/D
+        record(&quot;fig1&quot;, key+&quot; diffusivity / free diffusivity&quot;, f, raw[key], spectrum(16), spectrum(32), start)
+    t = steps(80., .010)
+    active = (t &gt; 4) &amp; (t &lt; 4+11000/150)
+    for name, g in zip(&quot;ABC&quot;, (.08*(((t&gt;2.5)&amp;(t&lt;12.5)).astype(int)-((t&gt;17.5)&amp;(t&lt;27.5))), .08*active*np.sin(.3*np.pi*(t-4)), .08*active*np.cos(.3*np.pi*(t-4)))):
+        start = perf_counter()
+        g = gaussian_filter1d(g, 16., mode=&quot;constant&quot;, radius=81)
+        waveform(&quot;fig1&quot;, name, raw[&quot;waves&quot;][name], t, g, .010, start)
+        powers = []
+        for j in (1, 2):
+            s, q, *_ = pulse(t, g, .010, j)
+            v = np.array([abs(q @ np.exp(-.002j*np.pi*f*s))**2 for f in raw[&quot;f&quot;]])
+            powers.append(v/v.max())
+        record(&quot;fig1&quot;, name+&quot; normalized phase power&quot;, raw[&quot;f&quot;], raw[&quot;waves&quot;][name][&quot;asked&quot;], *powers, start)
+def fig3(raw):
+    t = steps(80.)
+    for name, periods in ((&quot;one_pair&quot;, 1), (&quot;many&quot;, 5.5)):
+        g = train(t, periods, 80., .08)
+        waveform(&quot;fig3&quot;, name, dict(t_ms=raw[&quot;waves&quot;][&quot;t_ms&quot;], g_mT_m=raw[&quot;waves&quot;][name]), t, g-g.mean(), DT, perf_counter())
+    for peak, row in raw[&quot;peaks&quot;].items():
+        start = perf_counter()
+        results = []
+        for j, n in ((1, 16), (2, 32)):
+            values = []
+            for f in raw[&quot;f&quot;]:
+                g = uniform_filter1d(np.sign(np.sin(2*np.pi*f*steps(.080, 2e-5))), 40, mode=&quot;constant&quot;)*float(peak)/1000
+                p = pulse(t, g-g.mean(), DT, j)
+                rate, weight = modes(n, 3.6)
+                b, low, full = p[2]*D, p[3]*(weight @ (1/rate)), exponent(p, n, 3.6)
+                values.append((p[2], -100*np.expm1(-low), -100*np.expm1(-low)*powder(b, 0.), -100*np.expm1(-full), 100*(powder(b, 0.)-powder(b, full))))
+            results.append(np.array(values).T)
+        for key, a, b in zip((&quot;b_ms_um2&quot;, &quot;parallel&quot;, &quot;dispersed&quot;, &quot;parallel_exact&quot;, &quot;dispersed_exact&quot;), *results):
+            record(&quot;fig3&quot;, peak+&quot; mT/m &quot;+key, raw[&quot;f&quot;], row[key], a, b, start)
+def fig4(raw):
+    t = steps(80.)
+    for snr, panel in raw[&quot;panels&quot;].items():
+        for key in (&quot;parallel&quot;, &quot;dispersed&quot;, &quot;parallel_solved&quot;, &quot;dispersed_solved&quot;):
+            dispersed, formula = key.startswith(&quot;dispersed&quot;), not key.endswith(&quot;solved&quot;)
+            peaks = np.geomspace(.045, .36, 25).tolist() if formula else raw[&quot;peaks&quot;]
+            curves = {&quot;1&quot;: panel[key]} if key == &quot;parallel&quot; else panel[key]
+            for periods, drawn in curves.items():
+                start = perf_counter()
+                waves = [peak*np.where((t*int(periods)/40).astype(int)%2, -1, 1) for peak in peaks]
+                values = [[limit(pulse(t, g, DT, j), n, 1/int(snr), dispersed, formula) for g in waves] for j, n in ((1, 16), (2, 32))]
+                record(&quot;fig4&quot;, f&quot;SNR {snr} {key} {periods} pair(s) (um)&quot;, peaks, drawn, *values, start)
+def best(fig, raw):
+    for case, row in raw[&quot;cases&quot;].items():
+        peak, field = map(float, (case.split()[i] for i in (0, 2)))
+        t = steps({3.: 80., 7.: 50.}[field])
+        duration, peak = len(t)*DT, peak/1000
+        periods = np.arange(2, np.ceil(duration*SLEW/(2*peak)))/2
+        waves = [train(t, k, duration, peak) for k in periods]
+        waves = [g-g.mean() for g in waves]
+        pulses = [[pulse(t, g, DT, j) for g in waves] for j in (1, 2)]
+        for way in (FORMULA, EXACT):
+            for orientation in (&quot;parallel&quot;, &quot;dispersed&quot;):
+                start = perf_counter()
+                ref = row[&quot;best&quot;][way][orientation]
+                label = f&quot;{case} {orientation} {&#x27;formula&#x27; if way == FORMULA else &#x27;Gaussian&#x27;}&quot;
+                if label+&quot; b (ms/um^2)&quot; in OUT.get(fig, {}): continue
+                idx = periods.tolist().index(ref[&quot;periods&quot;])
+                values = [[limit(p, n, .03/field, orientation == &quot;dispersed&quot;, way == FORMULA) for p in ps] for n, ps in zip((16, 32), pulses)]
+                drawn = [ref[&quot;limit_um&quot;] if i == idx else None for i in range(len(periods))]
+                record(fig, label+&quot; limit by periods (um)&quot;, periods.tolist(), drawn, *values, start)
+                derived = [periods[np.nanargmin(np.array(OUT[fig][label+&quot; limit by periods (um)&quot;][k], float))] for k in (&quot;coarse&quot;, &quot;fine&quot;, &quot;second&quot;)]
+                record(fig, label+&quot; best period count&quot;, [case], [ref[&quot;periods&quot;]], [derived[0]], [derived[1]], perf_counter(), None, [derived[2]])
+                waveform(fig, label, dict(t_ms=row[&quot;t_ms&quot;], **ref), t, waves[idx], DT, perf_counter())
+if __name__ == &quot;__main__&quot;:
+    for fig, solve in ((&quot;fig1&quot;, fig1), (&quot;fig3&quot;, fig3), (&quot;fig4&quot;, fig4), (&quot;fig5&quot;, lambda raw: best(&quot;fig5&quot;, raw)), (&quot;table1&quot;, lambda raw: best(&quot;table1&quot;, raw))):
+        solve(read(f&quot;{fig}/&quot;+(&quot;values.json&quot; if fig == &quot;table1&quot; else &quot;signals.json&quot;)))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/nilsson-2017/figures/waves.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The article&#x27;s gradient waveforms, T/m, sampled in the middle of each step; and the stored walks behind its Monte Carlo dots.&quot;&quot;&quot;
 import numpy as np
 from dmipy_replay.sequences import from_waveform
 from replay_tools import physics as P
@@ -913,7 +1080,7 @@ def walked(g, diameter_um):
     G[0, :-1, 0] = g
     s, e = P.replay_with_error(pack, from_waveform(G, DT, np.array([[1.0, 0, 0]])), (0, 0, 1))
     return float(s[0]), float(e[0])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1250,7 +1417,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1336,7 +1503,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1420,7 +1587,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1618,7 +1785,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
