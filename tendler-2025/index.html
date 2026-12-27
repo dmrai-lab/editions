@@ -312,7 +312,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 598], [
   <p><b>What you see:</b> three of the many ways in which an echo can come about. Left, the gradient that such an echo feels: up and down while its spins lie across the field, nothing while they wait along it. Right, the b it has collected; every length of the waits is an echo of its own, and echoes with the same b share a bar.</p>
   <p><b>What to look for:</b> in a one wait makes a simple series. With two or three, many combinations end at the same b, and the shortest waits no longer give the highest bar: it moves to 42 and 233 ms/&mu;m&sup2;.</p>
   <p><b>How:</b> each repetition of waiting costs the square of the gradients wound by then, times 1.0 ms/&mu;m&sup2;, and leaves 0.87 of the amplitude. The waits begin at one repetition.</p>
-  <p><b>Check:</b> the b of each kind is the library's own for an echo with these signs, tried with waits of one, two, three and four repetitions.</p>
+  <p><b>Check, of the counting only:</b> the simple rule above gives the b that the same library finds step by step for an echo with these signs, for waits of one to four repetitions. A calculation of its own beside it is still to come.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -419,7 +419,7 @@ d.write_figure(HERE, &quot;fig4&quot;, [1500, 1919], panels, dict(tick=24, label
   <p><b>What you see:</b> one signal of this scan, taken apart. Every echo in it has its own history, and so its own weighting by diffusion, b. Each stroke is the share of the signal with that b.</p>
   <p><b>What to look for:</b> at 20&deg; the signal is a mixture of b from below 1 to more than 100: old echoes count. At 160&deg; nearly three quarters of it has the b of an ordinary spin echo (red).</p>
   <p><b>Below the line:</b> echoes that take away from the signal.</p>
-  <p><b>Check:</b> the strokes together, each weakened by exp(&minus;bD), give the signal of the solved steady state to seven digits, for three diffusivities.</p>
+  <p><b>Check, of the taking apart only:</b> the strokes together, each weakened by exp(&minus;bD), give back the whole signal to seven digits, for three diffusivities: nothing is lost. The whole signal comes from the same library; a calculation of its own beside it is still to come.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -576,7 +576,7 @@ d.write_figure(HERE, &quot;fig6&quot;, [1500, 602], [
   <p><b>What you see:</b> the same scan with an oscillating gradient. a: one repetition of it. b: the signal taken apart by b. c and d: at which frequencies a spin echo and the steady state watch the water.</p>
   <p><b>What to look for:</b> each repetition across the field costs the same b, 0.35 ms/&mu;m&sup2;, whatever came before; and an echo needs an even number of them. So b has only a few bars. And both scans now look at about 150 Hz, not at zero.</p>
   <p><b>Beside the print:</b> the bars stand at 0.70, 1.40, 2.10 as printed. The spin echo's highest point is 12.8 at 141.5 Hz, in print about 13.2 at the same place.</p>
-  <p><b>Check:</b> the bars, each weakened by exp(&minus;bD), give the signal of the solved steady state at the same flip angle, 24°, to five digits, for three diffusivities.</p>
+  <p><b>Check, of the taking apart only:</b> the bars, each weakened by exp(&minus;bD), give back the whole signal at the same flip angle, 24°, to five digits, for three diffusivities: nothing is lost. The whole signal comes from the same library; a calculation of its own beside it is still to come.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1796,7 +1796,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
