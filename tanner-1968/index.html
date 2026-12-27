@@ -79,7 +79,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> the echo against the time between two short gradient pulses. Free liquid fades to nothing. Held liquid stops fading: walls 15 &mu;m apart, a mixture of three distances (half the molecules at 15 &mu;m, a quarter at 0.61 times and a quarter at 1/0.61 times that), and a molecule pulled back by a spring.</p>
   <p><b>What to look for:</b> the plateau tells the size, the knee before it how fast the liquid moves.</p>
   <p><b>How:</b> the article's Eqs. 2, 5 and 9.</p>
-  <p><b>Check:</b> the walls: the article's Eq. 5, typed in as printed, gives the same to the last digit, and diffusion solved on thin layers, without any formula, to 0.00001. The spring and the free liquid are closed formulas.</p>
+  <p><b>Checked by two methods:</b> the lines for walls and for the spring come from formulas; diffusion solved on thin layers, and on thin slices of the spring's potential, knows none of them and gives the same within 0.00001, at nine points of every line. Free liquid is a closed formula.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -138,7 +138,7 @@ d.one(HERE, &quot;fig1&quot;, series, dict(lo=0, hi=80, step=10, label=&quot;tim
   <p><b>What you see:</b> the same models, now with stronger and stronger pulses, at three times.</p>
   <p><b>What to look for:</b> for ever between walls the echo passes through nothing and comes back: a dip that belongs to one sharp distance. Three distances wash it out.</p>
   <p><b>How:</b> the article's Eqs. 5 and 9.</p>
-  <p><b>Check:</b> the lines for walls agree with diffusion solved on thin layers, without any formula, to 0.00001.</p>
+  <p><b>Checked by two methods:</b> the lines for walls and for the spring come from formulas; diffusion solved on thin layers, and on thin slices of the spring's potential, knows none of them and gives the same within 0.00001, at nine points of every line.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -200,7 +200,7 @@ d.one(HERE, &quot;fig2&quot;, series, dict(lo=0, hi=2.8, step=0.5, label=&quot;(
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water in a stack of 99 mica leaves kept apart by foil. Open squares: the article's measurements. Line: its own fit, calculated again.</p>
   <p><b>How:</b> Eq. 5 with the values of the caption.</p>
-  <p><b>Check:</b> the lines for walls agree with diffusion solved on thin layers, without any formula, to 0.00001.</p>
+  <p><b>Checked by two methods:</b> the lines for walls come from the formula; diffusion solved on thin layers, which knows no formula, gives the same within 0.00001, at nine points of every line.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -255,7 +255,7 @@ d.one(HERE, &quot;fig3&quot;, [d.line(&quot;walls at three distances&quot;, d.BL
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same stack with growing pulses, at three times. Open squares: the article's measurements; lines: its fit, calculated again.</p>
   <p><b>Good to know:</b> this fit gives 13.9 &mu;m, the one of Figure 3 gives 16.1; the foil measured 12.7.</p>
-  <p><b>Check:</b> the lines for walls agree with diffusion solved on thin layers, without any formula, to 0.00001.</p>
+  <p><b>Checked by two methods:</b> the lines for walls come from the formula; diffusion solved on thin layers, which knows no formula, gives the same within 0.00001, at nine points of every line.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -313,7 +313,7 @@ d.one(HERE, &quot;fig4&quot;, [d.line(k, inks[k], v) for k, v in q[&quot;lines&q
   <p><b>What you see:</b> yeast from a baker's cake. Along a full line the pulse stays and the time grows; along a broken line the time stays and the pulse grows. Open squares: the article's measurements.</p>
   <p><b>The switch:</b> the cells are round, but the expression for a sphere was, in the authors' words, "exceedingly complex"; they fitted flat walls instead, and found them 4.1 &micro;m apart. By their own rule that equals a sphere 5.3 &mu;m wide. Turn the switch to see that sphere, exact and walked.</p>
   <p><b>Do round cells fit better?</b> No. The article mixes three distances of its walls; the three sizes of spheres are ours, the same rule carried over. With the article's numbers both typically lie 0.034 from the 29 measurements (root mean square). Fitted again both come to 0.017, with a wider spread, k 0.5 for 0.70. The echo at these pulses cannot tell a round cell from a flat space. It gives a size only once the shape is chosen: 5.4 &mu;m for spheres, 4.2 for flat walls; the microscope saw 6 from outside.</p>
-  <p><b>Check:</b> the walked spheres lie on the exact ones. The walk is one of a sphere 10 &mu;m wide, seen smaller.</p>
+  <p><b>Checked by two methods:</b> the lines for spheres of one size come from a formula; the dots are a stored random walk. They agree within 0.0007, at most 1.4 standard errors, at 42 points. The walk is one of a sphere 10 &mu;m wide, seen smaller. The lines for walls were solved on thin layers as well, at two times and two pulses: the same within 0.00001.</p>
 
   <p>Calculated from the article&#x27;s equations; the spheres also walked.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -394,7 +394,7 @@ d.one(HERE, &quot;fig5&quot;, first, dict(lo=0, hi=7, step=1, label=&quot;(δg)�
   <p><b>What you see:</b> water in the flesh of an apple. When the time grows, the echo levels off: walls. When the pulse grows at a short time, it follows the pressed juice for longer. Open squares: the article's measurements.</p>
   <p><b>How:</b> Eq. 5, and Eq. 2 for the juice, with the values of the caption.</p>
   <p><b>Beside the print:</b> the curves of the cells agree. The line of the juice, and the four points on it, are printed higher than the caption's 1.84 &mu;m&sup2;/ms gives: they follow 1.70.</p>
-  <p><b>Check:</b> the lines for walls agree with diffusion solved on thin layers, without any formula, to 0.00001.</p>
+  <p><b>Checked by two methods:</b> the lines for walls come from the formula; diffusion solved on thin layers, which knows no formula, gives the same within 0.00001, at nine points of every line.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -452,7 +452,7 @@ d.one(HERE, &quot;fig6&quot;, [d.line(&quot;cells, the time grows&quot;, d.BLUE,
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water in the pith of a tobacco plant, with 5 ms and with 0.8 s between the two gradient pulses. Without walls the two lines would be one. Open squares: the article's measurements.</p>
   <p><b>How:</b> Eq. 5 with the values of the caption.</p>
-  <p><b>Check:</b> the lines for walls agree with diffusion solved on thin layers, without any formula, to 0.00001.</p>
+  <p><b>Checked by two methods:</b> the lines for walls come from the formula; diffusion solved on thin layers, which knows no formula, gives the same within 0.00003, at nine points of every line.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -509,7 +509,7 @@ d.one(HERE, &quot;fig7&quot;, [d.line(&quot;0.8 s&quot;, d.BLUE, v[&quot;0.8 s&q
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how far octanol seems to move inside its drops in water. Open squares: the article's measurements.</p>
   <p><b>Beside it:</b> the article described the drops by a molecule on a spring. We add spheres: 14.3 &mu;m wide, the size the authors derive from that spring, and 10 &mu;m, the middle of the 5 to 15 &mu;m they give for most of the drops.</p>
-  <p><b>Check:</b> the walked spheres lie on the exact ones.</p>
+  <p><b>Checked by two methods:</b> the lines come from formulas. The spring was solved on thin slices of its potential as well, at nine points, and the spheres are a stored random walk at six: both agree with the lines within 0.0012 &mu;m.</p>
 
   <p>Calculated from the article&#x27;s equations; the spheres also walked.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -676,7 +676,85 @@ def ball_walked(w, there):
     &quot;&quot;&quot;(echo, its standard error) for w (rad/m): each molecule counts once, with its mean over the three axes.&quot;&quot;&quot;
     c = np.cos(w * there).mean(1)
     return float(c.mean()), float(c.std() / np.sqrt(len(c)))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tanner-1968/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;A second method for the lines between walls (Figs. 1 to 4, 6, 7) and for the molecule on a spring (Figs. 1, 2, 8), at the ends of each line and at points along it, against the numbers the figures draw. The walls: diffusion solved on 1600 thin
+slices of every layer. The spring: diffusion in its potential solved on 1600 slices. Neither knows the article&#x27;s formulas.
+    PYTHONPATH=tools python papers/tanner-1968/figures/second.py        # writes second.json beside this script; goes on where it stopped&quot;&quot;&quot;
+import json
+from pathlib import Path
+
+import numpy as np
+
+import layers as M
+from dmipy_analytic.bloch_torrey import BlochTorrey1D
+from scipy.linalg import eigh_tridiagonal
+
+HERE, STEPS = Path(__file__).resolve().parent, 60
+
+
+def one(w, t, a, D):
+    &quot;&quot;&quot;The echo between walls a (m) apart, from the slices; the gradient acts in the first and the last of STEPS moments.&quot;&quot;&quot;
+    if w == 0 or t == 0:
+        return 1.0
+    dt = t / (STEPS - 1)
+    g = np.zeros((1, STEPS))
+    g[0, 0], g[0, -1] = w / (M.GAMMA * dt), -w / (M.GAMMA * dt)
+    return float(np.abs(BlochTorrey1D([0, a], D, n_cells=1600).signal(g, dt))[0])
+
+
+def three(w, t, a_cm, k, D_cm2):
+    a = a_cm * 1e-2
+    if k == 1:
+        return one(w, t, a, D_cm2 * 1e-4)
+    return .5 * one(w, t, a, D_cm2 * 1e-4) + .25 * one(w, t, k * a, D_cm2 * 1e-4) + .25 * one(w, t, a / k, D_cm2 * 1e-4)
+
+
+LINES = {(&quot;fig3&quot;, &quot;walls&quot;): (lambda x: (M.TO_W * .0660, x * 1e-3), (1.61e-3, .70, 1.99e-5)), (&quot;fig6&quot;, &quot;time grows&quot;): (lambda x: (M.TO_W * 8.94e-4**.5, x * 1e-4 / 8.94e-4), (4.3e-3, .70, 1.81e-5)),
+         (&quot;fig6&quot;, &quot;pulses grow&quot;): (lambda x: (M.TO_W * np.sqrt(x * 1e-4 / 9.33e-3), 9.33e-3), (4.3e-3, .70, 1.81e-5))}
+LINES |= {(&quot;fig4&quot;, f&quot;{t:g} ms&quot;): (lambda x, t=t: (M.TO_W * np.sqrt(x * 1e-2), t * 1e-3), (1.39e-3, .70, 2.04e-5)) for t in (5.0, 12.0, 39.8)}
+LINES |= {(&quot;fig7&quot;, name): (lambda x, t=t: (M.TO_W * np.sqrt(x * 1e-4 / t), t), (1.11e-2, .65, 2.37e-5)) for name, t in ((&quot;5 ms&quot;, 5e-3), (&quot;0.8 s&quot;, .8))}
+
+
+def spring(w, t, beta, D_cm2):
+    &quot;&quot;&quot;The echo of a molecule in the potential of a spring: the density between slices moves by diffusion and by the pull, solved by the matrix&#x27;s own vectors, on two grids.&quot;&quot;&quot;
+    if w == 0 or t == 0:
+        return 1.0
+    v, size = [], np.sqrt(D_cm2 * 1e-4 / beta)
+    for n in (800, 1600):
+        x, h = np.linspace(-7, 7, n, retstep=True)                                                    # in units of the spring&#x27;s own size
+        p = np.exp(-x**2 / 2)
+        over = np.exp(-(x[1:] + x[:-1])**2 / 8) / h**2                                                # the flow between two slices at rest
+        out = np.r_[over / p[:-1], 0] + np.r_[0, over / p[1:]]
+        rate, vec = eigh_tridiagonal(-out, over / np.sqrt(p[1:] * p[:-1]))
+        wave = np.exp(1j * w * size * x) * np.sqrt(p / p.sum())
+        v.append(float((np.abs(vec.T @ wave)**2 * np.exp(rate * beta * t)).sum()))
+    return v[1] + (v[1] - v[0]) / 3
+
+
+W1, D1 = 600 * np.pi * 100, 2.2e-5
+EVER = .5                                                                                             # s: &#x27;for ever&#x27; between walls 15 to 25 um apart
+three_ = lambda k: (lambda x: (W1, x * 1e-3), (1.5e-3, k, D1))                                        # noqa: E731
+LINES |= {(&quot;fig1&quot;, &quot;walls&quot;): three_(1), (&quot;fig1&quot;, &quot;three distances&quot;): three_(.61), (&quot;fig1&quot;, &quot;spring&quot;): (lambda x: (W1, x * 1e-3), (117, D1))}
+for name, t in ((&quot;3.11 ms&quot;, 3.11e-3), (&quot;9.32 ms&quot;, 9.32e-3), (&quot;for ever&quot;, EVER)):
+    at = lambda x, t=t: (np.sqrt(x * 1e7) * 100, t)                                                   # noqa: E731
+    LINES |= {(&quot;fig2&quot;, f&quot;{name}/walls&quot;): (at, (1.5e-3, 1, D1)), (&quot;fig2&quot;, f&quot;{name}/three distances&quot;): (at, (1.5e-3, .61, D1)), (&quot;fig2&quot;, f&quot;{name}/spring&quot;): (at, (117, D1))}
+LINES[(&quot;fig8&quot;, &quot;spring&quot;)] = (lambda x: (2e3, x * 1e-3), (13.3, 1.36e-6))                              # drawn as a displacement in um: read from a weak pulse
+PATH = HERE / &quot;second.json&quot;
+out = json.load(open(PATH)) if PATH.exists() else {}
+for (fig, name), (setting, layer) in sorted(LINES.items()):
+    if f&quot;{fig}, {name}&quot; in out:
+        continue
+    drawn = json.load(open(HERE / fig / (&quot;signals.json&quot; if fig == &quot;fig8&quot; else &quot;values.json&quot;)))[&quot;lines&quot;]
+    for key in name.split(&quot;/&quot;):
+        drawn = drawn[key]
+    x, y = (np.array(v) for v in drawn)
+    at = sorted(set(np.linspace(0, len(x) - 1, 9).round().astype(int)))
+    solved = np.array([(spring if &quot;spring&quot; in name else three)(*setting(x[i]), *layer) for i in at])
+    if fig == &quot;fig8&quot;:
+        solved = np.sqrt(-2 * np.log(solved)) / 2e3 * 1e6
+    out[f&quot;{fig}, {name}&quot;] = dict(x=x[at].tolist(), drawn=y[at].tolist(), solved=np.round(solved, 7).tolist(), largest=round(float(np.abs(y[at] - solved).max()), 7))
+    PATH.write_text(json.dumps(out, indent=0) + &quot;\n&quot;)
+    print(fig, name, &quot;largest difference&quot;, out[f&quot;{fig}, {name}&quot;][&quot;largest&quot;], flush=True)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1013,7 +1091,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1099,7 +1177,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1183,7 +1261,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1381,7 +1459,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
