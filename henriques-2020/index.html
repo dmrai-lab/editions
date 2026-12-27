@@ -81,6 +81,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> the spheres do not care: their signal is 0.50 both times. The fibres do: 0.51 when both pairs point the same way, 0.13 when they cross. A single pair of pulses cannot tell the two waters apart; this is how the article does.</p>
   <p><b>The paths:</b> each molecule walks on its own recorded path, the same under both. In a fibre it can only go along it.</p>
   <p><b>Check:</b> from 30,000 molecules 0.502 and 0.504 for the spheres (exact 0.508 and 0.506), 0.508 and 0.134 for the fibres (exact 0.509 and 0.135); errors 0.002 to 0.003.</p>
+  <p><b>Checked by two methods:</b> stored molecules and the exact signals, 0.006 apart at most.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2020/figures/fig2a/replay.py</code> then <code>papers/henriques-2020/figures/fig2a/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -219,6 +220,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p><b>How:</b> plain least squares on the logarithm of 936 signals; for its scans the article weights them. It does not list its directions, nor say how many scans without a gradient enter the fit of the simulations. We take the sixty turns of an icosahedron and eight such scans; with these the upper row falls on the printed lines.</p>
   <p><b>Squares:</b> the article's own values.</p>
   <p><b>Check:</b> the true values, 1.222, 1.185, 0.037 and 0, lie where the article draws them. With ever weaker gradients the fit runs into them.</p>
+  <p><b>Checked by two methods:</b> signals and fit in closed form, and other sums over the directions with another way to solve the fit: within 0.0008.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -291,6 +293,7 @@ d.draw(HERE, &quot;fig7&quot;, [(&quot;A&quot;, A, None, &quot;Exact only.&quot;
   <p><b>Dots:</b> the spheres' water walked, molecule by molecule, in place of the exact signal. The bar is one standard error, from leaving out each fortieth of the molecules in turn.</p>
   <p><b>Squares:</b> the article's own values. In A1 the printed total equals the parts of A2 and A3 together; ours adds the part of A4 as well (the article's Eq. 14), so the two part where the walls count. At strong gradients the parts lie up to 0.05 from the printed ones; our set of directions, which the article does not list, accounts for some of it, not all.</p>
   <p><b>Check:</b> dots and lines agree: 120 numbers, never more than 2.2 standard errors apart, 1.0 in the mean. For weaker and weaker gradients the lines run into the broken ones.</p>
+  <p><b>Checked by two methods:</b> the exact sphere with stored walks as above, and new walks of 262,144 molecules in each sphere: within 0.0053 on every line and dot.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -380,6 +383,7 @@ d.draw(HERE, &quot;fig8&quot;, [(&quot;A&quot;, A, 0, &quot;&quot;), (&quot;B&qu
   <p><b>What to look for:</b> weak gradients are right but noisy, strong ones quiet but wrong. In the upper row noise adds an error of its own at strong gradients: along the fibres hardly any signal is left, and a magnitude never falls below its noise.</p>
   <p><b>Our choice:</b> eight scans without a gradient, with noise as well.</p>
   <p><b>Check:</b> without noise the same scripts give Figure 7. The floor of the magnitude alone, without any scatter, gives the shift of the upper row to the third digit; scatter alone leaves it where it was. The article shows this figure in its supplement, which we have not read; its caption describes the simulation.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 7, with 40,000 other draws of the noise: within 0.021, which is what the draws leave open.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -453,6 +457,7 @@ d.draw(HERE, &quot;figS3&quot;, rows, &quot;Noise of 1/40 of the full signal, te
   <p><b>What you see:</b> Figure 7 with a third kind of water, free and fast, as in the fluid spaces of the brain.</p>
   <p><b>What to look for:</b> now most of the kurtosis comes from differences in size, but only weak gradients see it: the free water is the first to fade, and with it the difference it made.</p>
   <p><b>Check:</b> exact signals. The true values are 1.70 in all, 0.20 from direction, 1.51 from size, none from walls. The article shows this figure in its supplement, which we have not read; its caption describes the simulation.</p>
+  <p><b>Checked by two methods:</b> as in Fig. 7: within 0.0026.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -760,7 +765,167 @@ def draw(here, fid, rows, note, low=True):
                 p[&quot;diff_note&quot;] = only
             panels.append(p)
     write_figure(here, fid, SIZE[len(rows)], panels, FONT, note, difference=not all(q[3] for q in rows))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/henriques-2020/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;CTI by Gaussian-phase quadrature, reflected walks and QR. Set OMP_NUM_THREADS=1 and OPENBLAS_NUM_THREADS=1.&quot;&quot;&quot;
+import json
+from functools import lru_cache
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy import linalg, special
+HERE = Path(__file__).resolve().parent
+KEYS = (&quot;total&quot;, &quot;aniso&quot;, &quot;iso&quot;, &quot;intra&quot;)
+GROUPS, WALKERS, NOISE_RUNS = 32, 8192, 40000
+GOLDEN = (1 + np.sqrt(5)) / 2
+def acquisition():
+    v = np.array([p for a in (1, -1) for c in (GOLDEN, -GOLDEN) for p in ((0, a, c), (a, c, 0), (c, 0, a))])
+    i, j = np.where(np.isclose(v @ v.T, GOLDEN)); v /= np.sqrt(1+GOLDEN**2)
+    normal = np.cross(v[i], v[j]) * np.sqrt(5/4)
+    frames = np.stack([v[i], np.cross(normal, v[i]), normal], axis=-1)
+    across = np.eye(3)[1] - v[0, 1] * (v[0] + np.eye(3)[0])
+    z = 1 - (np.arange(45) + .5) / 45
+    azimuth = np.sqrt(1-z*z)*np.exp(1j*(1-z)*90*np.pi/GOLDEN**2)
+    extra = np.c_[azimuth.real, azimuth.imag, z]
+    x, y = np.vstack((v, v[i], extra)), np.vstack((v, frames @ (frames[0].T @ across), extra))
+    x, y = np.vstack((x, x, x, 0*x)), np.vstack((y, -y, 0*y, y))
+    return np.vstack((x/np.sqrt(2), x)), np.vstack((y/np.sqrt(2), y)), v
+X, Y, VERTICES = acquisition()
+TRACE, UPPER = np.array([1., 1., 1., 0., 0., 0.]), np.triu_indices(6)
+def mandel(v):
+    x, y, z = v.T
+    return np.array([x*x, y*y, z*z, np.sqrt(2)*y*z, np.sqrt(2)*z*x, np.sqrt(2)*x*y]).T
+def quartic(v):
+    return np.column_stack([v[:, 0]**i * v[:, 1]**j * v[:, 2]**(4-i-j) for i in range(5) for j in range(5-i)])
+A, B = mandel(X), mandel(Y)
+T = A[:, :, None] * B[:, None, :]
+DESIGN = np.column_stack((np.ones(len(X)), -A-B, quartic(X)+quartic(Y), ((T+T.transpose(0, 2, 1))/(1+np.eye(6)))[:, UPPER[0], UPPER[1]]))
+Q, R = np.linalg.qr(np.vstack((DESIGN, np.tile(np.eye(1, DESIGN.shape[1]), (8, 1)))))
+SOLVE = linalg.solve_triangular(R, Q.T)
+ANGULAR = 6 * quartic(VERTICES).mean(0)
+def fit(signal, baseline):
+    p = SOLVE @ np.log(np.concatenate((signal, baseline), axis=0)); d = p[1:7]
+    covariance = np.zeros((6, 6, *p.shape[1:]))
+    covariance[UPPER] = covariance[(UPPER[1], UPPER[0])] = p[22:]
+    mean = TRACE @ d / 3
+    iso = np.einsum(&quot;i,ij...,j-&gt;...&quot;, TRACE, covariance, TRACE) / (3*mean**2)
+    d_aniso = .4*((d*d).sum(0)/mean**2-3)
+    total, aniso = ANGULAR @ p[7:22]/mean**2+d_aniso, d_aniso+.4*(np.trace(covariance)/mean**2-iso)
+    return np.array([total, aniso, iso, total-aniso-iso])
+SIZE = (X*X+Y*Y).sum(1)
+@lru_cache(None)
+def gaussian(b, spread, level):
+    n = 64 * level
+    z, phi = (np.arange(n)+.5)/n, np.arange(n//2)*(4*np.pi/n)
+    ring = np.sqrt(1-z*z)[:, None]*np.exp(1j*phi)
+    axes = np.c_[ring.real.ravel(), ring.imag.ravel(), np.repeat(z, len(phi))]
+    kappa = 0 if spread in (&quot;none&quot;, &quot;every direction&quot;) else .5 / np.sin(np.deg2rad(float(spread)))**2
+    weights = np.repeat(np.exp(kappa*(z*z-1)), len(phi))
+    if spread == &quot;none&quot;: axes, weights = np.array([[0., 0., 1.]]), np.ones(1)
+    grid = np.linspace(0, 20, 4000*level+1)
+    nodes, mass = special.roots_hermitenorm(24); echo = np.cos(np.sqrt(grid[:, None])*nodes) @ (mass/np.sqrt(2*np.pi))
+    directional = b*((X @ axes.T)**2 + (Y @ axes.T)**2)
+    waters = sum(np.interp(var, grid, echo) @ weights for var in (4*directional, 2*directional+b*SIZE[:, None]))
+    return waters/weights.sum(), np.interp(6*b*SIZE, grid, echo)
+def walk(width):
+    rng = np.random.default_rng(202012 + int(2*width))
+    radius, dt = width/2, .0625
+    for _ in range(GROUPS):
+        u = rng.normal(size=(WALKERS, 3))
+        start = u * (radius*rng.random((WALKERS, 1))**(1/3)/np.linalg.norm(u, axis=1, keepdims=True))
+        coarse, fine, phase = start.copy(), start.copy(), np.zeros((2, WALKERS, 2, 3))
+        for t in range(0, 648, 2):
+            steps = rng.normal(0, np.sqrt(4*dt), (2, WALKERS, 3))
+            for level, position, increments in ((0, coarse, [steps.sum(0)]), (1, fine, steps)):
+                for inc in increments:
+                    end = position + inc
+                    length = np.linalg.norm(end, axis=1); outside = length &gt; radius
+                    end[outside] *= (2*radius/length[outside]-1)[:, None]
+                    if t % 208 &lt; 24:
+                        phase[level, :, t//416] += (-1)**(t//208) * (position+end)*(dt/(1.5*np.sqrt(12.5)*len(increments)))
+                    position[:] = end
+        yield phase
+def sphere_echo(b, phase, single_only=False):
+    first, second = np.moveaxis(np.sqrt(b)*phase, -2, 0)
+    a, c = np.cos(first), np.cos(second)
+    single = ((a+c)/2).mean(axis=(-2, -1))
+    if single_only: return single
+    across = sum((a*np.roll(c, shift, axis=-1)).mean(axis=(-2, -1)) for shift in (-1, 1))/2
+    parallel = [np.cos(first + sign*second).mean(axis=(-2, -1)) for sign in (1, -1)]
+    return [np.repeat(np.stack((p, across, p), axis=-1), (12, 60, 45), axis=-1) for p in parallel] + [np.repeat(single[..., None], 117, axis=-1)]*2
+def kurtosis(parts):
+    d, anisotropy, fourth = np.array(parts).T
+    values = np.array([anisotropy.mean(), 3*d.var(), fourth.mean()])/d.mean()**2
+    return np.r_[values.sum(), values]
+def noisy(clean, seed):
+    p = np.array([.25, .5, .75])
+    delta = np.sqrt(p*(1-p)/NOISE_RUNS)
+    rng, samples = np.random.default_rng(seed), []
+    for _ in range(NOISE_RUNS//2000):
+        a, b = rng.normal(0, .025, (2, 944, 2000))
+        magnitude = [np.hypot(np.r_[s, np.ones(8)][:, None]+a, b) for s in clean]
+        samples.append([fit(m[:936], m[936:]) for m in magnitude])
+    values = np.concatenate(samples, axis=-1)
+    bounds = np.quantile(values[1], np.r_[p-delta, p+delta], axis=1)
+    return np.quantile(values, p, axis=-1).transpose(1, 2, 0), ((bounds[3:]-bounds[:3])/2).T
+def leave_one(group):
+    mean = group.mean(0)
+    return np.concatenate((mean[None], (GROUPS*mean-group)/(GROUPS-1)))
+@lru_cache(None)
+def sphere_data(width, grid):
+    weak = np.arange(1, 41)/40 * (2*np.pi*.1/width)**2 * 12.5
+    def sample(phase):
+        return [np.concatenate(sphere_echo(b/2, phase)+sphere_echo(b, phase), axis=-1) for b in grid], [sphere_echo(b, phase, True) for b in weak]
+    echoes, moments = map(np.asarray, zip(*(sample(phase) for phase in walk(width))))
+    coef = np.linalg.pinv(np.c_[-weak, weak**2/6]) @ np.log(leave_one(moments))
+    return leave_one(echoes).transpose(1, 2, 3, 0), coef.transpose(2, 1, 0)
+def record(x, first, levels, order, errors=None, noisy_se=None):
+    coarse, fine = np.moveaxis(np.asarray(levels), 1, 0)
+    second = fine+(fine-coarse)/(2**order-1)
+    take = lambda v: v if v.ndim == 1 else v[:, 0]
+    row = dict(x=x, first=first, **{k: take(v).tolist() for k, v in zip((&quot;coarse&quot;, &quot;fine&quot;, &quot;second&quot;, &quot;moved&quot;), (coarse, fine, second, abs(second-fine)))})
+    row[&quot;largest&quot;] = float(max(abs(np.asarray(first)-take(second))))
+    if second.ndim == 2: row[&quot;second_se&quot;] = np.sqrt((GROUPS-1)*second[:, 1:].var(1)).tolist()
+    elif noisy_se is not None: row[&quot;second_se&quot;] = noisy_se.tolist()
+    if errors is not None: row[&quot;first_se&quot;] = errors
+    return row
+def run_case(fig, grid, reference, dots, width, spread, truth):
+    parts = [(2/3, 16/15, 0), (2.5/3, 4/15, 0)]
+    sphere, wt = sphere_data(width, tuple(grid)) if width else (None, None)
+    if fig == &quot;figS4&quot;: parts.append((3, 0, 0))
+    truth_levels = np.asarray([kurtosis(parts)]*2 if wt is None else [
+        np.stack([kurtosis(parts + [(d, 0, q)]) for d, q in level.T], axis=-1) for level in wt])
+    results = []
+    for i, b in enumerate(grid):
+        signal = []
+        for l in range(2):
+            g, free = gaussian(b, spread, l+1)
+            signal.append((g[:, None]+sphere[i, l])/3 if width else (g+free)/3 if fig == &quot;figS4&quot; else g/2)
+        results.append(noisy(signal, 7633+i+100*(spread == &quot;10&quot;)) if fig == &quot;figS3&quot; else ([fit(s, np.ones((8, *s.shape[1:]))) for s in signal], None))
+    fitted, se = map(np.asarray, zip(*results))
+    for k, key in enumerate(KEYS):
+        if fig == &quot;figS3&quot;:
+            for j, quantile in enumerate((&quot;low&quot;, &quot;middle&quot;, &quot;high&quot;)):
+                yield f&quot;{key}/{quantile}&quot;, record(grid, reference[key][quantile], fitted[:, :, k, j], 2, noisy_se=se[:, k, j])
+        else:
+            yield key, record(grid, reference[key], fitted[:, :, k], 1 if width else 2)
+        if dots is not None: yield f&quot;{key}/walked&quot;, record(grid, dots[&quot;walked&quot;][key], fitted[:, :, k], 1, errors=dots[&quot;error&quot;][key])
+        yield f&quot;{key}/truth&quot;, record([0, 2.6], [truth[key]]*2, [truth_levels[:, k]]*2, 1)
+def compare():
+    path, checkpoint = HERE / &quot;second.json&quot;, HERE.parents[2] / &quot;.agent&quot; / f&quot;{HERE.parent.name}-second.json&quot;
+    checkpoint.parent.mkdir(exist_ok=True)
+    out = json.loads(path.read_text()) if path.exists() else {}
+    for fig in (&quot;fig7&quot;, &quot;fig8&quot;, &quot;figS3&quot;, &quot;figS4&quot;):
+        source = json.loads((HERE / fig / &quot;signals.json&quot;).read_text())
+        cases = [(name, 10 if fig == &quot;fig8&quot; else 0, c, None) for name, c in source[&quot;spread&quot;].items()]
+        if fig == &quot;fig8&quot;: cases += [(f&quot;{name} µm&quot;, float(name), c[&quot;exact&quot;], c) for name, c in source[&quot;size&quot;].items()]
+        target = out.setdefault(fig, {})
+        for name, width, reference, dots in (case for case in cases if case[0] not in target):
+            started = perf_counter()
+            model = (dots or source[&quot;size&quot;][&quot;10&quot;]) if width else source
+            target[name] = dict(run_case(fig, source[&quot;b_max&quot;], reference, dots, width, &quot;none&quot; if dots else name, model[&quot;truth&quot;]))
+            checkpoint.write_text(json.dumps(out, indent=1, allow_nan=False)+&quot;\n&quot;); checkpoint.replace(path)
+            for key, row in target[name].items(): print(fig, name, key, len(row[&quot;x&quot;]), f&#x27;{row[&quot;largest&quot;]:.8g}&#x27;, f&#x27;{(perf_counter()-started)/60:.3f}&#x27;, flush=True)
+if __name__ == &quot;__main__&quot;: compare()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1097,7 +1262,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1183,7 +1348,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1267,7 +1432,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1465,7 +1630,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
