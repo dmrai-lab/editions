@@ -126,6 +126,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> in the small spheres the waveform of three frequencies leaves less signal than that of one, 0.66 against 0.74, in the large ones more, 0.11 against 0.07. This is one half of the preprint's subject: three frequencies in place of one make water in small pores seem to spread faster and water in large pores slower. The other half, in Fig. 3, is how widely that speed differs from pore to pore.</p>
   <p><b>An illustration, not a measurement:</b> two large spheres with 60 spins each and eight small ones with 14 are drawn. The numbers are means over 40,000 stored paths for each size; for the arrows these spheres are spread evenly over the view. The preprint lets its water move at 1 &micro;m&sup2;/ms, as here; the two sizes are ours.</p>
   <p><b>Check:</b> the exact signals are 0.738 and 0.656 in the small spheres, 0.069 and 0.110 in the large ones; the 40,000 paths give 0.737, 0.657, 0.066 and 0.108, each uncertain by 0.002 to 0.004.</p>
+  <p><b>Checked by two methods:</b> exact signals and stored random walks in the same spheres; they agree within 0.003.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/hamilton-2026/figures/fig1a/replay.py</code> then <code>papers/hamilton-2026/figures/fig1a/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -254,6 +255,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p><b>What to look for:</b> left, all three axes encode around 48 Hz, each in its own pattern. Right, each axis covers a band of its own, with means near 9, 48 and 99 Hz; the bands overlap a little. On the left the colours of the lower curves follow the waveforms above them, as we read those; in the preprint's drawing the same three curves have their colours in another order.</p>
   <p><b>How:</b> the preprint gives the times and strengths only as a drawing; we read them off its drawing.</p>
   <p><b>Check:</b> the mean frequencies come out at 47.7, 47.6 and 47.5 Hz for the three axes on the left, the three values printed, and at 8.6, 47.8 and 98.6 on the right, where 9.2, 47.9 and 98.8 are printed.</p>
+  <p><b>Checked by two methods:</b> the spectra are summed in small steps; the transform of the same waveforms in closed form, piece by piece, gives the same mean frequencies within 0.0015 Hz.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -336,6 +338,7 @@ write_figure(HERE, &quot;fig1&quot;, [1500, 1110], panels, dict(tick=21, label=2
   <p><b>What to look for:</b> where the curve above bends upwards the mix finds more, where it bends clearly downwards less. The second set is nearly straight and still gives more. The preprint gives the likely reason: the three frequencies of the mix have a mean of 52 Hz, the one frequency is 48, and D rises with frequency. By our own calculation this raises the difference in all six sets, not only in the second; the bending of the curve then adds to it or takes from it, and in the two sets with the largest pores it takes more than the shift gave. The preprint names the unequal mean frequencies among its limitations, as a possible source of slight biases.</p>
   <p><b>How:</b> the preprint lets a million particles walk, five times over; here every signal is exact at nine radii (eight for spheres), with a smooth curve between them. The sizes of the pores are read off its Fig. S2; each pore counts by its volume. D comes from a fit over ten b-values, as in the preprint; that they rise in equal steps is our assumption.</p>
   <p><b>Check:</b> the six differences lie within 0.001 &micro;m&sup2;/ms of the printed ones, read off the graph, and those of the formula too. Five of the six are off by more than the printed error bars, 0.0001 to 0.0002. D in the upper row lies within 0.004, and d&#8322; within 0.03.</p>
+  <p><b>Checked by two methods:</b> the signals come from an exact solution in modes; the same water solved on thin shells along the radius, and fitted in the same way, gives every D and every difference within 0.0002 &micro;m&sup2;/ms, and d&#8322; within 0.005.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -395,6 +398,7 @@ write_figure(HERE, &quot;fig2&quot;, [W, 850], panels, dict(tick=22, label=24, y
   <p><b>What to look for:</b> in four of the six sets the green and the orange part pull in opposite directions, and in two of these almost nothing is left. In the two sets with the largest pores both pull V down.</p>
   <p><b>How:</b> the green part is the mean of V at the three frequencies less V at the one. The orange part is there because D rises with frequency more in some pores than in others; it can only lower V. The blue part is there because a cylinder gives another D when the waveform of three frequencies is turned; a sphere does not. D across a cylinder is taken from the signal at a small b; the preprint fits a tensor.</p>
   <p><b>Check:</b> the six differences lie within 0.0002 &micro;m&#8308;/ms&sup2; of the printed ones and the parts of the formula within 0.0003. In the upper row the printed V, read off the graph, is mostly higher than ours, by up to 0.0017; at 9 Hz it is 0.0013 to 0.0021 in all six sets, where ours is 0.0000 to 0.0006. We do not know the cause; in the differences below little of this excess is left. d&#8322; differs by up to 0.13.</p>
+  <p><b>Checked by two methods:</b> the signals come from an exact solution in modes; the same water solved on thin shells along the radius, and fitted in the same way, gives every V and every difference within 0.0002 &micro;m&#8308;/ms&sup2;, and d&#8322; within 0.04. At 9 Hz it gives our values too, not the higher printed ones.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -550,6 +554,7 @@ write_figure(HERE, &quot;fig3&quot;, [W, 850], panels, dict(tick=22, label=24, y
   <p><b>What to look for:</b> the three axes encode alike, so no direction differs from another in frequency; each waveform covers a band around its mean. The formulas behind Figs. 2 and 3 take D and V at the three frequencies from these; the rest comes from the waveforms of Fig. 1.</p>
   <p><b>How:</b> read off the preprint's drawing, which shows each axis at the full b-value; in the calculation each axis gets a third of it.</p>
   <p><b>Check:</b> the mean frequencies come out at 8.9, 47.5 and 98.5 Hz; the printed lines stand at 9.1, 47.6 and 98.6. The three waveforms hold 4.2, 4.5 and 4.5 ms/&micro;m&sup2; on each axis, as drawn.</p>
+  <p><b>Checked by two methods:</b> the spectra are summed in small steps; the transform of the same waveforms in closed form, piece by piece, gives the same mean frequencies within 0.0015 Hz.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -611,6 +616,7 @@ write_figure(HERE, &quot;figS1&quot;, [1480, 690], panels, dict(tick=21, label=2
   <p><b>What to look for:</b> left, the mix of frequencies finds more up to a radius of about 3 &micro;m and less beyond. Right, V differs although all cylinders are alike. Most of it comes from turning the waveform. The green part would be zero if the formula's assumption held; the preprint puts it down to water in wide cylinders, where that assumption fails.</p>
   <p><b>How:</b> the preprint lets particles walk; here every signal is exact.</p>
   <p><b>Check:</b> the differences of D lie within 0.0025 &micro;m&sup2;/ms of the printed ones. Those of V lie within 0.0002 &micro;m&#8308;/ms&sup2; up to 4 &micro;m. At 5 and 6 &micro;m they differ by 0.0006 and 0.0008, where the preprint draws error bars of about 0.0004 and 0.0006; the green part differs there as much.</p>
+  <p><b>Checked by two methods:</b> the signals come from an exact solution in modes; the same water solved on thin shells along the radius gives every value within 0.0001.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -793,7 +799,165 @@ def six():
         out[kind] = {k: low(v) for k, v in parts(*shares(kind)).items()}
         print(kind, out[kind], flush=True)
     return out
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hamilton-2026/figures/shapes.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The article&#x27;s gradient waveforms (Fig. 1 and Fig. S1), corner by corner (waveforms.json: ms and mT/m), rounded to a regular pattern that fits the drawing within 0.1 ms. The times and strengths were read off the pictures before any signal was calculated.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hamilton-2026/figures/second.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;A second method for every calculated figure: the integrals of the waveforms in closed form, and water in closed cylinders and spheres on radial finite volumes, solved on two grids; nothing is shared with the figures but the waveforms and the sizes.
+    PYTHONPATH=tools python papers/hamilton-2026/figures/second.py        # writes second.json beside this script; about seven minutes&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+import numpy as np
+from scipy.optimize import least_squares
+from scipy.sparse import csr_matrix
+from scipy.special import sph_harm_y
+HERE = Path(__file__).resolve().parent
+PATH = HERE / &quot;second.json&quot;
+def read(name): return json.loads((HERE / name).read_text())
+CORNERS, RADII = read(&quot;waveforms.json&quot;)[&quot;corners&quot;], read(&quot;radii.json&quot;)
+B, WAVES = np.linspace(0, 4.5, 10), (&quot;STE_SA&quot;, &quot;STE_SI&quot;, &quot;TDE_9&quot;, &quot;TDE_48&quot;, &quot;TDE_99&quot;)
+X = np.column_stack((-B, B**2 / 2, B**3, np.ones_like(B)))
+GX, GW = np.polynomial.legendre.leggauss(3)
+OUT = read(PATH.name) if PATH.exists() else {}
+@cache
+def pulse(name):
+    corners = [np.array(axis) for axis in CORNERS[name]]
+    t = np.unique(np.concatenate([[0], *[axis[:, 0] for axis in corners]]))
+    g = np.array([np.interp(t, *axis.T, left=0, right=0) for axis in corners]).T
+    h, active = np.diff(t)[:, None], (g[:-1] != 0) | (g[1:] != 0)
+    balanced, slope = g[:-1] - active * (h * (g[:-1] + g[1:])).sum(0) / (2 * (h * active).sum(0)), np.diff(g, axis=0) / h
+    q = np.vstack((np.zeros(g.shape[1]), np.cumsum(h * (balanced + h * slope / 2), axis=0)))
+    local = h * (GX + 1) / 2
+    sample = q[:-1, None] + local[:, :, None] * (balanced[:, None] + local[:, :, None] * slope[:, None] / 2)
+    return t, g, balanced, slope, q, np.einsum(&quot;tqi,tqj,t,q-&gt;ij&quot;, sample, sample, h[:, 0], GW / 2)
+def spectrum(name, f):
+    t, _, g, slope, q, _ = pulse(name)
+    h, s = np.diff(t)[:, None], 2j * np.pi * f[f != 0, None] / 1000
+    jump = np.vstack((g[0], np.diff(g, axis=0) - h[:-1] * slope[:-1], -g[-1] - h[-1] * slope[-1]))
+    e, transform = np.exp(-s * t), np.empty((len(f), g.shape[1]), complex)
+    transform[f != 0] = ((e[:, :-1] - e[:, 1:]) @ slope / s + e @ jump) / s**2
+    transform[f == 0] = (h * (q[:-1] + h * (g / 2 + h * slope / 6))).sum(0)
+    return abs(transform * .267513)**2 / 1e7
+@cache
+def angular(dim):
+    z, weight = np.polynomial.legendre.leggauss(12) if dim == 3 else (np.zeros(1), np.array([2.0]))
+    u, angle, w = np.repeat(z, 32), np.tile(np.arange(32) * np.pi / 16, len(z)), np.repeat(weight / 64, 32)
+    xyz = [np.sqrt(1 - u**2) * np.cos(angle), np.sqrt(1 - u**2) * np.sin(angle), u]
+    modes = [(0, 0)] + [(l, m) for l in range(1, 7) for m in (range(-l, l + 1) if dim == 3 else (-l, l))]
+    degree, m = np.array(modes).T
+    l, m = degree[:, None], m[:, None]
+    harmonics = sph_harm_y(l, abs(m), np.arccos(u), angle) * np.sqrt(4*np.pi) if dim == 3 else np.exp(1j * abs(m) * angle)
+    values = np.where(m &lt; 0, harmonics.imag, harmonics.real) * np.sqrt(1 + (m != 0))
+    transitions = degree[:, None] - degree  # real coefficients after factoring out i**l
+    return degree, [(values * (w * x)) @ values.T * np.where(abs(transitions) == 1, transitions, 0) for x in xyz[:dim]]
+@cache
+def mesh(dim, n):
+    degree, coordinate = angular(dim)
+    edge, power = np.linspace(0, 1, n + 1), (2 * degree + dim)[:, None]  # remove the coordinate singularity by writing each mode as r**l times a radial field
+    mass = np.sqrt(np.diff(edge**power, axis=1) / power)
+    flux = np.pad(edge[1:-1]**(power - 1) * n, ((0, 0), (1, 1)))
+    flux[:, -1] = degree / (1 + degree / (2*n))  # reflecting wall after the r**l substitution
+    diagonal, upper = -flux[:, :-1] - flux[:, 1:], np.eye(n, k=1) * flux[:, None, :-1]
+    laplace = np.eye(n) * diagonal[:, None, :] + upper + upper.transpose(0, 2, 1)
+    rate, vectors = np.linalg.eigh(laplace / (mass[:, :, None] * mass[:, None, :]))
+    power = (degree[:, None] + degree + dim + 1)[:, :, None]
+    radial = np.diff(edge**power, axis=2) / power / (mass[:, None] * mass[None])
+    kick = [csr_matrix((np.where(abs(a) &gt; 1e-12, a, 0)[:, None, :, None] * radial[:, None, :, :] * np.eye(n)[:, None, :]).reshape((len(degree)*n,)*2)) for a in coordinate]
+    return mass, rate, vectors, kick
+@cache
+def echo(dim, radius, name, fine):
+    t, _, g, slope, q, tensor = pulse(name)
+    grid = np.linspace(0, t[-1], int(np.ceil(t[-1]/.2 - 1e-9)) * (2 if fine else 1) + 1)
+    j = np.clip(np.searchsorted(t, grid, side=&quot;right&quot;) - 1, 0, len(t) - 2)
+    h, scale = (grid - t[j])[:, None], (np.diag(tensor) * g.shape[1])**-.5
+    gradient = np.diff(q[j] + h * (g[j] + h * slope[j] / 2), axis=0) * scale
+    b = [.1] if name.startswith(&quot;LTE&quot;) else B[1:]
+    if dim == 2 and len(scale) == 3:
+        j = np.arange(40) + .5
+        z, phi = 1 - j/40, j * np.pi * (1 + np.sqrt(5))
+        axes = np.array([np.sqrt(1-z*z)*np.cos(phi), np.sqrt(1-z*z)*np.sin(phi), z]).T
+        a = np.column_stack((-np.sin(phi), np.cos(phi), np.zeros_like(z)))
+        gradient = np.einsum(&quot;tg,dog-&gt;tdo&quot;, gradient, [a, np.cross(axes, a)])
+        axial = np.einsum(&quot;oi,ij,oj-&gt;o&quot;, axes, tensor * np.outer(scale, scale), axes)
+    else:
+        gradient, axial = np.pad(gradient, ((0, 0), (0, dim - len(scale))))[:, :, None], np.zeros(1)
+    mass, rate, vectors, kick = mesh(dim, 16 if fine else 8)
+    heat = (vectors * np.exp(rate * grid[1] / radius**2)[:, None]) @ vectors.transpose(0, 2, 1)
+    state, unit = np.zeros((*mass.shape, len(b)*len(axial))), mass[0] / np.linalg.norm(mass[0])
+    state[0] = unit[:, None]
+    for phase in (radius * gradient[:, :, None] * np.sqrt(b)[None, None, :, None]).reshape(len(gradient), dim, -1):
+        term = flat = (heat @ state).reshape(-1, state.shape[-1])
+        for order in range(1, 5) if phase.any() else ():
+            term = sum((matrix @ term) * factor for matrix, factor in zip(kick, phase)) / order
+            flat = flat + term
+        state = flat.reshape(state.shape)
+    return (unit @ state[0]).reshape(len(b), -1) * np.exp(-np.outer(b, axial))
+def fit(signal):
+    guess = np.linalg.lstsq(X, np.log(signal), rcond=None)[0]
+    return least_squares(lambda p: np.exp(X @ p) - signal, guess, jac=lambda p: np.exp(X @ p)[:, None] * X, gtol=1e-13).x[:2]
+def mixture(dim, radii, weights, fine):
+    one = np.array([[np.r_[1, echo(dim, r, name, fine).mean(1)] for r in radii] for name in WAVES])
+    (sa, va), (si, vi), *linear = [fit(weights @ waveform) for waveform in one]
+    d, v = np.array(linear).T
+    bend = 2 * (1 - (np.array([d[1]-d[0], v[1]-v[0]]) / [d[2]-d[0], v[2]-v[0]]) / (39/90)) / (51/90)
+    deviations = np.array([[fit(s)[0] for s in wave] for wave in one[2:]])
+    i, j = np.triu_indices(3, 1)
+    centred = deviations - deviations @ weights[:, None]; cd = -np.sum((centred[i] - centred[j])**2 @ weights) / 9
+    rv = 0.0  # a sphere has no orientation variance
+    if dim == 2:
+        across = -10 * np.log([[echo(2, r, f&quot;LTE_{f}&quot;, fine).item() for r in radii] for f in (9, 48, 99)])
+        rv = 2/405 * np.sum((across[i] - across[j])**2 @ weights)
+    return dict(D=d, V=v, d2_D=bend[0], d2_V=bend[1], D_SA=sa, D_SI=si, V_SA=va, V_SI=vi, dD=sa-si,
+                dD_theory=d.mean()-si, dV=va-vi, V_w=v.mean()-vi, V_cd=cd, V_RV=rv, V_total=v.mean()-vi+cd+rv)
+def record(fig, curve, x, drawn, coarse, fine, start, order=2):
+    if curve in OUT.get(fig, {}): return
+    a, b = np.asarray(coarse), np.asarray(fine)
+    solved = b if order is None else b + (b-a)/(2**order-1)
+    largest = float(np.max(abs(np.asarray(drawn) - solved)))
+    OUT.setdefault(fig, {})[curve] = dict(x=list(x), drawn=list(drawn), coarse=a.tolist(), fine=b.tolist(), second=solved.tolist(),
+                                         moved=abs(solved-b).tolist(), largest=largest, seconds=perf_counter()-start)
+    PATH.write_text(json.dumps(OUT, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;{fig} {curve}: {len(x)} points, largest {largest:.7g}&quot;, flush=True)
+def spectra(fig):
+    raw = read(f&quot;{fig}/signals.json&quot;)
+    f = np.array(raw[&quot;f&quot;]); exact = {name: spectrum(name, f).T for name in raw[&quot;waves&quot;] if not name.startswith(&quot;LTE&quot;)}
+    drawn_peak, peak = [max((np.max(p) for name, p in waves.items() if name.startswith(&quot;STE&quot;)), default=None)
+                        for waves in ({name: w[&quot;power&quot;] for name, w in raw[&quot;waves&quot;].items()}, exact)]
+    for name, w in raw[&quot;waves&quot;].items():
+        start, ts = perf_counter(), np.array(w[&quot;t&quot;]); t, g, *_ = pulse(name)
+        at = np.unique(np.r_[np.arange(0, len(ts), 20), len(ts)-1, ts.searchsorted(t).clip(0, len(ts)-1)])
+        for i, trace in enumerate(w[&quot;G_mT_m&quot;]):
+            v = np.interp(ts[at], t, g[:, i])
+            record(fig, f&quot;{name} gradient {&#x27;xyz&#x27;[i]}&quot;, ts[at], np.array(trace)[at], v, v, start, None)
+        centres = []
+        for n in (400, 800):
+            frequencies = ((np.arange(n)[:, None] + (GX + 1)/2) * 1000/n).ravel()
+            energy = spectrum(name, frequencies) * np.tile(GW, n)[:, None]
+            centres.append((frequencies @ energy) / energy.sum(0))
+        for i in range(3) if name.startswith(&quot;STE&quot;) else (2,) if name.startswith(&quot;TDE&quot;) else ():
+            p, v = np.array(w[&quot;power&quot;][i]), exact[name][i]
+            p, v = (p/drawn_peak, v/peak) if fig == &quot;fig1&quot; else (p/p.max(), v/v.max())
+            record(fig, f&quot;{name} {&#x27;xyz&#x27;[i]} spectrum&quot;, f, p, v, v, start, None)
+            record(fig, f&quot;{name} {&#x27;xyz&#x27;[i]} centroid&quot;, [i], [w[&quot;centroid_Hz&quot;][i]], [centres[0][i]], [centres[1][i]], start, 6)
+def pores(fig, raw, entries, line, fields):
+    points, (rows, populations) = list(entries), zip(*entries.values())
+    if set(fields).union(points if line else ()).issubset(OUT.get(fig, {})): return
+    start = perf_counter(); fits = [[mixture(*population, fine) for population in populations] for fine in (False, True)]
+    for name, row, a, b in zip(points, rows, *fits) if line else ():
+        record(fig, name, raw[&quot;Hz&quot;], row[line], a[line], b[line], start)
+    for row in rows: row[&quot;V_total&quot;] = row[&quot;V_w&quot;] + row[&quot;V_cd&quot;] + row[&quot;V_RV&quot;]
+    for field in fields: record(fig, field, points, [r[field] for r in rows], *[[r[field] for r in values] for values in fits], start)
+if __name__ == &quot;__main__&quot;:
+    for fig in (&quot;fig1&quot;, &quot;figS1&quot;): spectra(fig)
+    populations = {}
+    for name, row in RADII[&quot;sets&quot;].items():
+        dim, r = (2 if row[&quot;shape&quot;] == &quot;cylinder&quot; else 3), (np.arange(len(row[&quot;bars&quot;])) + .5) * RADII[&quot;bar_um&quot;]
+        w = np.array(row[&quot;bars&quot;]) * r**dim
+        populations[name] = dim, r[w &gt; 0], w[w &gt; 0]/w.sum()
+    for fig, line, fields in ((&quot;fig2&quot;, &quot;D&quot;, (&quot;d2_D&quot;, &quot;dD&quot;, &quot;dD_theory&quot;)), (&quot;fig3&quot;, &quot;V&quot;, (&quot;d2_V&quot;, &quot;dV&quot;, &quot;V_w&quot;, &quot;V_cd&quot;, &quot;V_RV&quot;, &quot;V_total&quot;))):
+        raw = read(f&quot;{fig}/signals.json&quot;)
+        pores(fig, raw, {k: (raw[&quot;sets&quot;][k], p) for k, p in populations.items()}, line, fields)
+    raw = read(&quot;figS3/signals.json&quot;)
+    pores(&quot;figS3&quot;, raw, {r: (row, (2, [r], np.ones(1))) for r, row in zip(raw[&quot;radii_um&quot;], raw[&quot;rows&quot;])}, None, (*raw[&quot;rows&quot;][0], &quot;V_total&quot;))
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hamilton-2026/figures/shapes.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The article&#x27;s gradient waveforms (Fig. 1 and Fig. S1), corner by corner (waveforms.json: ms and mT/m), rounded to a regular pattern that fits the drawing within 0.1 ms. The times and strengths were read off the pictures before any signal was calculated.
 In the spectrally anisotropic one (SA) the two faster axes repeat their second train with the SAME sign, unlike the linear ones; the picture, the spectra and the b tensor all ask for it.&quot;&quot;&quot;
 import json
 from pathlib import Path
@@ -838,7 +1002,7 @@ def spectra(names, f, dt=.02):
                          b=low(np.diag(b), 4), b_across=round(float(np.abs(b - np.diag(np.diag(b))).max()), 4), left=round(float(np.abs(left).max()), 6))
         print(name, &quot;b on each axis&quot;, low(np.diag(b), 3), &quot;between them&quot;, out[name][&quot;b_across&quot;], &quot;centroids&quot;, out[name][&quot;centroid_Hz&quot;], flush=True)
     return out
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hamilton-2026/figures/table.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The signals behind Figs. 2, 3 and S3, exact: water inside one closed cylinder or sphere, under each waveform, for each radius, b and direction of the cylinder (dmipy-analytic&#x27;s matrix method for three-axis waveforms, steps of 0.1 ms).
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hamilton-2026/figures/table.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The signals behind Figs. 2, 3 and S3, exact: water inside one closed cylinder or sphere, under each waveform, for each radius, b and direction of the cylinder (dmipy-analytic&#x27;s matrix method for three-axis waveforms, steps of 0.1 ms).
     PYTHONPATH=tools python papers/hamilton-2026/figures/table.py        # writes table.json beside this script, and goes on where it stopped&quot;&quot;&quot;
 import json
 import sys
@@ -887,7 +1051,7 @@ if __name__ == &quot;__main__&quot;:
                 out[&quot;signals&quot;][key] = rows
                 path.write_text(json.dumps(out))
                 print(key, [round(float(np.mean(q)), 5) for q in rows], flush=True)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1224,7 +1388,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1310,7 +1474,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1394,7 +1558,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-9">Copy</button></div><pre id="code-shared-9"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1592,7 +1756,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
