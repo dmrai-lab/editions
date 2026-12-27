@@ -81,6 +81,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> in their best model the frequency hardly changes, by at most 0.1 Hz at 33 ms. The signal does: the difference between fibres along and across the field about halves there. Without the radial cause (second switch: isotropic + exchange) hardly any of that difference is left at long echo times.</p>
   <p><b>The authors foresaw it:</b> on their last page they write that diffusion outside the sheath could reduce the dephasing and so change how fast the signal fades, and that the frequency difference would hardly be affected.</p>
   <p><b>Check:</b> the frequencies at 33 ms are &minus;0.11, &minus;0.42, &minus;0.94, &minus;1.43 and &minus;1.72 Hz; read off the printed lines they are &minus;0.15, &minus;0.43, &minus;0.95, &minus;1.45 and &minus;1.75.</p>
+  <p><b>Checked by two methods:</b> the article's field and a sum over the cell, and the field worked out again on a mesh of rings with its own sum over the cell: within 0.000005 in the signal and 0.00005 Hz in the frequency.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -164,7 +165,8 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> a nerve fibre cut across; the ring is its myelin sheath, the inner radius 0.8 of the outer one. Grey is the main frequency; lighter and darker is a shift, in ppb for one ppb of each cause. Above, the fibre lies along the main field, below across it.</p>
   <p><b>Three causes: the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges protons with the myelin's own molecules, which shifts it by the same amount everywhere in the sheath and nowhere else (middle); the sheath is magnetic along its radius other than across it, most likely because the chains of its fats lie along the radius (right).</p>
   <p><b>What to look for:</b> only the third cause shifts the water enclosed by the sheath, and not when the fibre lies along the field.</p>
-  <p><b>Check:</b> the maps are the article's formulas (its Table 1). A plain sum over small magnets, without any formula, gives the same at 54 places and angles within 0.00005 ppb.</p>
+  <p><b>Check:</b> the maps are the article's formulas (its Table 1). A plain sum over small magnets, without any formula, gives the same at 54 places and angles within 0.00006 ppb.</p>
+  <p><b>Checked by two methods:</b> the article's formulas, and a plain sum over small magnets: within 0.00006 ppb at 54 places and angles.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -228,7 +230,130 @@ if __name__ == &quot;__main__&quot;:
   <div class="figbox" id="fig4" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/wharton-2012/figures/sheath.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;The hollow cylinder of Wharton and Bowtell 2012 (10.1073/pnas.1211075109): a myelin sheath, inner radius g times the outer one, turned by theta to the main field. Its Table 1: the frequency offset over the main
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/wharton-2012/figures/second.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Fig. 2 by a radial finite-element magnetostatic solve and midpoint signal integration.
+
+The two grids use 128 and 256 elements per water region and as many angular samples.
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import solveh_banded
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+G, FIBRE_SHARE, B0 = 0.8, 0.5, 7.0
+PROTON_MHZ_T = 42.577478518
+COARSE = 128
+# Table 2: sheath and other T2 (ms), isotropic, exchange and radial offsets (ppb), sheath density.
+MODELS = {
+    &quot;chi_I + E&quot;: (8, 36, -160, 50, 0, 0.8),
+    &quot;chi_I + chi_A&quot;: (8, 38, -60, 0, -140, 0.8),
+    &quot;chi_I + E + chi_A&quot;: (8, 36, -100, 20, -100, 0.7),
+}
+
+
+def field(n, isotropic, radial):
+    &quot;&quot;&quot;Solve div(grad U) = div(M) with U = u(r) cos(phi) for unit transverse excitation.&quot;&quot;&quot;
+    outer = FIBRE_SHARE**-0.5
+    edges = np.r_[np.linspace(0, G, n, endpoint=False), np.linspace(G, 1, n, endpoint=False), np.linspace(1, outer, n + 1)]
+    width = np.diff(edges)
+    radius = (edges[:-1] + edges[1:]) / 2
+    sheath = (G &lt; radius) &amp; (radius &lt; 1)
+    mr = (isotropic + radial) * sheath
+    mt = (isotropic - radial / 2) * sheath  # M_phi = -mt sin(phi)
+
+    # Weak form: ∫ (r u&#x27; v&#x27; + u v/r) dr = ∫ (r mr v&#x27; + mt v) dr.
+    nodes, weights = np.polynomial.legendre.leggauss(3)
+    basis = np.array([(1 - nodes) / 2, (1 + nodes) / 2])
+    sample_r = radius[:, None] + width[:, None] * nodes / 2
+    mass = np.einsum(&quot;iq,jq,cq-&gt;ijc&quot;, basis, basis, width[:, None] * weights / (2 * sample_r))
+    stiffness = radius / width
+    diagonal = mass[1, 1] + stiffness + np.r_[mass[0, 0, 1:] + stiffness[1:], 0]
+    diagonal[-1] += 1  # Match the exterior u proportional to 1/r.
+    below = np.r_[mass[0, 1, 1:] - stiffness[1:], 0]
+    left = -radius * mr + width * mt / 2
+    right = radius * mr + width * mt / 2
+    rhs = right + np.r_[left[1:], 0]
+    potential = np.r_[0, solveh_banded([diagonal, below], rhs, lower=True)]
+    return radius * width, sheath, mr, mt, np.diff(potential) / width, (potential[:-1] + potential[1:]) / (2 * radius)
+
+
+def signals(te, degrees, n, model, grid):
+    ts, tl, _, exchange, _, density = model
+    area, sheath, mr, mt, du, u_over_r = grid
+    phi = (np.arange(n) + 0.5) * 2 * np.pi / n
+    transverse = np.sin(np.deg2rad(degrees))**2
+    # Lorentz-sphere offset = projected (-grad U + M/3) plus exchange.
+    offset = transverse * (np.outer(mr / 3 - du, np.cos(phi)**2) + np.outer(mt / 3 - u_over_r, np.sin(phi)**2))
+    offset += ((1 - transverse) * mt / 3 + exchange * sheath)[:, None]
+    omega = offset * (2 * np.pi * PROTON_MHZ_T * B0 * 1e-6)
+    weight = area * np.where(sheath, density, 1)
+    weight /= weight.sum()
+    decay = np.exp(-te[:, None] / np.where(sheath, ts, tl))
+    still = np.array([w @ np.exp(1j * t * omega).mean(axis=1) for t, w in zip(te, decay * weight, strict=True)])
+    moving = np.zeros(len(te), complex)
+    for region in np.split(np.arange(len(area)), 3):
+        mass = weight[region].sum()
+        mean = weight[region] @ omega[region].mean(axis=1) / mass
+        moving += mass * decay[:, region[0]] * np.exp(1j * te * mean)
+    return still, moving
+
+
+def observables(te, signal):
+    ratio = signal / signal[0]
+    phase = np.unwrap(np.angle(ratio))
+    hz = phase[1:] / (2 * np.pi * (te[1:] - te[0]) * 1e-3)
+    return {&quot;magnitude&quot;: abs(ratio), &quot;hz&quot;: hz - hz[:4].mean()}
+
+
+def record(curves, name, te, drawn, coarse, fine, seconds):
+    second = fine + (fine - coarse) / 3  # Second-order Richardson extrapolation.
+    difference = abs(np.asarray(drawn) - second)
+    curves[name] = {
+        &quot;x&quot;: te.tolist(), &quot;drawn&quot;: drawn, &quot;coarse&quot;: coarse.tolist(), &quot;fine&quot;: fine.tolist(),
+        &quot;second&quot;: second.tolist(), &quot;moved&quot;: abs(second - fine).tolist(), &quot;largest&quot;: float(difference.max()), &quot;seconds&quot;: seconds,
+    }
+    print(f&quot;fig2 {name}: {len(te)} points, largest {difference.max():.7g}&quot;, flush=True)
+
+
+def main():
+    source = json.loads((HERE / &quot;fig2&quot; / &quot;values.json&quot;).read_text())
+    te = np.array(source[&quot;TE_ms&quot;])
+    result = json.loads(RESULT.read_text()) if RESULT.exists() else {&quot;fig2&quot;: {}}
+    curves = result[&quot;fig2&quot;]
+    for name, model in MODELS.items():
+        grids = {}
+        for angle in source[&quot;models&quot;][f&quot;still|{name}&quot;]:
+            pending = [
+                (water, panel, f&quot;{water}|{name}|{angle}|{panel}&quot;)
+                for water in (&quot;still&quot;, &quot;moving&quot;) for panel in (&quot;magnitude&quot;, &quot;hz&quot;)
+                if f&quot;{water}|{name}|{angle}|{panel}&quot; not in curves
+            ]
+            if not pending:
+                continue
+            start = perf_counter()
+            degrees = np.mean([float(edge) for edge in angle.split(&quot; to &quot;)])
+            resolutions = []
+            for n in (COARSE, 2 * COARSE):
+                if n not in grids:
+                    grids[n] = field(n, model[2], model[4])
+                echoes = signals(te, degrees, n, model, grids[n])
+                resolutions.append({water: observables(te, s) for water, s in zip((&quot;still&quot;, &quot;moving&quot;), echoes, strict=True)})
+            seconds = perf_counter() - start
+            for water, panel, key in pending:
+                drawn = source[&quot;models&quot;][f&quot;{water}|{name}&quot;][angle][panel]
+                times = te
+                if panel == &quot;hz&quot;:
+                    times, drawn = te[1:], drawn[1:]
+                record(curves, key, times, drawn, *(run[water][panel] for run in resolutions), seconds)
+            RESULT.write_text(json.dumps(result, indent=1, allow_nan=False) + &quot;\n&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/wharton-2012/figures/sheath.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The hollow cylinder of Wharton and Bowtell 2012 (10.1073/pnas.1211075109): a myelin sheath, inner radius g times the outer one, turned by theta to the main field. Its Table 1: the frequency offset over the main
 frequency for an isotropic susceptibility chi_I of the sheath, an exchange offset E of its water, and a susceptibility chi_A along the radius (-chi_A / 2 across it).&quot;&quot;&quot;
 import numpy as np
 
@@ -284,7 +409,7 @@ def as_measured(TE_ms, S):
     phase = np.unwrap(np.angle(S))
     f = (phase[1:] - phase[0]) / (2 * np.pi * (TE_ms[1:] - TE_ms[0]) * 1e-3)
     return np.abs(S) / np.abs(S[0]), np.r_[np.nan, f - f[:4].mean()]
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -621,7 +746,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -707,7 +832,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -791,7 +916,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -989,7 +1114,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
