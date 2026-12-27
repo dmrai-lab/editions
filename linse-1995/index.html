@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">The simple formulas for the echo of water in a small space assume gradient pulses that last no time at all. Real pulses do. In 1995 Linse and Söderman sent a million molecules through planes, cylinders and spheres to see how wrong the formulas go. Here the same settings are solved exactly, and the planes, and the shortest pulses in the other two, are walked again. Their curves come back; in the dips within twice the error they stated. A long pulse makes a space look smaller than it is: a sphere by a quarter at G = 100.</p>
+<p class="lede">The simple formulas for the echo of water in a small space assume gradient pulses that last no time at all. Real pulses do. In 1995 Linse and Söderman sent a million molecules through planes, cylinders and spheres to see how wrong the formulas go. Here the same settings are solved exactly, and the planes, and the shortest pulses in the other two, are walked again. Their curves come back: in the dips within twice the error they stated, higher up within about 0.01, once the error of our reading is taken off. A long pulse makes a space look smaller than it is: a sphere by a quarter at G = 100.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The pair of pulses, played on the article's pores: an illustration.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> The three spaces, exact walls with recorded paths of molecules in them.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> Pulses without length: exact, cylinder and sphere also walked.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="no">Replayed; differs from print.</span> Planes, pulses that last: exact, and walked but for the strongest gradient. The deepest parts of the echo differ.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="no">Calculated; differs from print.</span> A cylinder, pulses that last; the deepest parts of the echo differ.</td></tr><tr><td><a href="#page-6">Fig. 6</a></td><td><span class="no">Calculated; differs from print.</span> A sphere, pulses that last; the deepest parts of the echo differ.</td></tr><tr><td><a href="#page-7">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Where the dips lie.</td></tr><tr><td><a href="#page-8">Table 1</a></td><td><span class="ok">Calculated and checked.</span> The settings on a machine.</td></tr><tr><td><a href="#page-9">Table 2</a></td><td><span class="ok">Calculated and checked.</span> How the echo begins to fall after a long time.</td></tr><tr><td><a href="#page-10">Table 3</a></td><td><span class="no">Calculated; differs from print.</span> How the echo begins to fall after a short time; one column differs.</td></tr></tbody></table>
 </section>
@@ -216,13 +216,13 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Recorded paths of stored molecules</span>
   <span class="note">The recorded paths of three molecules in each space, over 25 ms. L is 10 μm in all three: the widest way along the gradient.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> the three spaces, each 10 &mu;m wide along the gradient, with the recorded paths of three molecules over 25 ms. Along the planes and along the cylinder they move freely; the view ends at 15 &mu;m.</p>
+  <p><b>What you see:</b> the three spaces, each 10 &mu;m wide along the gradient (the article's example is 20), with the recorded paths of three molecules over 25 ms. Along the planes and along the cylinder they move freely; the view ends at 15 &mu;m.</p>
   <p><b>Check:</b> no path leaves its space; the same walks give the echoes of Figure 1.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/fig2/replay.py</code> then <code>papers/linse-1995/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the three spaces, with the recorded paths of a few molecules in them, 25 ms long (T = 0.5). Planes 10 um apart, a cylinder and a sphere 10 um wide; the gradient points to the right. An illustration. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the three spaces, with the recorded paths of a few molecules in them, 25 ms long (T = 0.5). Planes 10 um apart, a cylinder and a sphere 10 um wide; the gradient points to the right. An illustration. Output: values.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/fig2/replay.py
 &quot;&quot;&quot;
 import json
@@ -438,7 +438,7 @@ d.lasting(HERE, &quot;fig4&quot;, &quot;planes&quot;, &quot;G = L³γg/D, T = D�
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/fig5/replay.py</code> then <code>papers/linse-1995/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: a cylinder, pulses that last, at G = 1000, 200 and 40, against pulses without length; the gradient held, the pulse growing. Lines exact; a walk stands beside them where pores.py names one. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: a cylinder, pulses that last, at G = 1000, 200 and 40, against pulses without length; the gradient held, the pulse growing. Lines exact; a walk stands beside them where pores.py names one. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/fig5/replay.py
 &quot;&quot;&quot;
 import json
@@ -499,7 +499,7 @@ d.lasting(HERE, &quot;fig5&quot;, &quot;cylinder&quot;, &quot;G = L³γg/D, T = 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/fig6/replay.py</code> then <code>papers/linse-1995/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: a sphere, pulses that last, at G = 1000, 200 and 40, against pulses without length; the gradient held, the pulse growing. Lines exact; a walk stands beside them where pores.py names one. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: a sphere, pulses that last, at G = 1000, 200 and 40, against pulses without length; the gradient held, the pulse growing. Lines exact; a walk stands beside them where pores.py names one. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/fig6/replay.py
 &quot;&quot;&quot;
 import json
@@ -554,14 +554,14 @@ d.lasting(HERE, &quot;fig6&quot;, &quot;sphere&quot;, &quot;G = L³γg/D, T = D�
   <span class="note">Where the dips lie: 1 / q is the size one reads with the formulas for pulses without length, over the true size for planes. Exact; straight between the gradients of Table 1. <b>Printed</b>: open squares, the corners and ends of the lines of the article&#x27;s Fig. 7, read to about 0.002 in 1/q, or 0.004 where two lines touch; the corners stand at the gradients of its Table 1.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> where the first and the second dip lie, against one over the gradient. To the right the pulses are weaker and longer.</p>
-  <p><b>What to look for:</b> every line falls: long pulses make a space look smaller, spheres most, planes least. At G = 100 and T = 0.5 the first dip moves out by 9, 18 and 35 per cent, so the size read from it is 8, 15 and 26 per cent too small; the article gives 9, 19 and 37 for the size.</p>
+  <p><b>What to look for:</b> the lines fall: long pulses make a space look smaller, spheres most, planes least. Only the line of the planes at T = 0.2 rises first, by half a per cent. At G = 100 and T = 0.5 the first dip moves out by 9, 18 and 35 per cent, so the size read from it is 8, 15 and 26 per cent too small; the article gives 9, 19 and 37 for the size.</p>
   <p><b>Beside the print:</b> the corners agree within 0.004. The square at 0.5 marks where a printed line leaves its frame. Our lines end at the last gradient of Table 1 that still has a dip.</p>
   <p><b>Check:</b> the places are read off the exact curves of Figures 3 to 6; straight lines join the gradients of Table 1, as in print.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/fig7/replay.py</code> then <code>papers/linse-1995/figures/fig7/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: where the first and the second minimum lie, as 1 / q, against 1 / G. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: where the first and the second minimum lie, as 1 / q, against 1 / G. Output: values.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/fig7/replay.py
 &quot;&quot;&quot;
 import json
@@ -631,7 +631,7 @@ d.write_figure(HERE, &quot;fig7&quot;, [1560, 650], panels, d.FONTS, &quot;Where
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/table1/replay.py</code> then <code>papers/linse-1995/figures/table1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the reduced settings in milliseconds and T/m, for water at 2 um2/ms in a space of 20 um. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the reduced settings in milliseconds and T/m, for water at 2 um2/ms in a space of 20 um. Output: values.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/table1/replay.py
 &quot;&quot;&quot;
 import json
@@ -689,7 +689,7 @@ d.write_figure(HERE, &quot;table1&quot;, [1500, 610], panels, d.FONTS, &quot;Wat
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/table2/replay.py</code> then <code>papers/linse-1995/figures/table2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2, part 1 of 2: how the echo begins to fall, E = exp(-a q^2) at small q, long times (T = 2), against the limit for ever. For pulses without length, and at G = 20 where the pulse grows with q: there the start itself is the same, and the slope of
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2, part 1 of 2: how the echo begins to fall, E = exp(-a q^2) at small q, long times (T = 2), against the limit for ever. For pulses without length, and at G = 20 where the pulse grows with q: there the start itself is the same, and the slope of
     the straight piece up to q falls as q grows. Output: values.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/table2/replay.py
 &quot;&quot;&quot;
@@ -753,7 +753,7 @@ d.write_figure(HERE, &quot;table2&quot;, [1000, 620], [d.panel([130, 960, 30, 54
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/linse-1995/figures/table3/replay.py</code> then <code>papers/linse-1995/figures/table3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/linse-1995/figures/table3/replay.py</span><button type="button" data-copy="code-table3-0">Copy</button></div><pre id="code-table3-0"><code>&quot;&quot;&quot;Table 3, part 1 of 2: how the echo begins to fall, E = exp(-a q^2) at small q, short times (T = 0.05), against the law of Mitra et al. with the surface of the pore (Eq. 8). For pulses without length, and at G = 20 where the pulse grows with q: there the start itself is the same, and the slope of
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/linse-1995/figures/table3/replay.py</span><button type="button" data-copy="code-table3-0">Copy</button></div><pre id="code-table3-0"><code>&quot;&quot;&quot;Table 3, part 1 of 2: how the echo begins to fall, E = exp(-a q^2) at small q, short times (T = 0.05), against the law of Mitra et al. with the surface of the pore (Eq. 8). For pulses without length, and at G = 20 where the pulse grows with q: there the start itself is the same, and the slope of
     the straight piece up to q falls as q grows. Output: values.json beside this script.
     PYTHONPATH=tools python papers/linse-1995/figures/table3/replay.py
 &quot;&quot;&quot;
@@ -1166,9 +1166,10 @@ def pack_meta(uri):
                 seed=wp[&quot;seed&quot;] if isinstance(wp[&quot;seed&quot;], list) else int(wp[&quot;seed&quot;]), reader=reader_record())
 
 
-def pulsed(pk, lobes, echo_ms):
+def pulsed(pk, lobes, echo_ms, each=False):
     &quot;&quot;&quot;(signal, standard error) of square pulses on a pack that stores each spin&#x27;s position summed over stated stretches of time (ordered with cut points) and no path. ``lobes``: (start, end, gradient
-    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.&quot;&quot;&quot;
+    vector) in ms and T/m; every edge must be one of the pack&#x27;s, or the reader refuses it by name. The reader gives no error for such a read (dmipy-replay#129): it is that of the spins&#x27; own signals.
+    ``each``: the signal of every spin instead.&quot;&quot;&quot;
     from dmipy_replay.replay import position_integrals as stretches
     lobes = [q for q in lobes if np.linalg.norm(q[2]) &gt; 1e-12]
     edges = {t: float(Fraction(t)) for pair in stretches.stored_times(pk)[1] for t in pair}
@@ -1182,13 +1183,18 @@ def pulsed(pk, lobes, echo_ms):
     spins = np.real(stretches.walker_signals(pk, wave, orientation=None, compartment=None)[2]).ravel()
     if abs(spins.mean() - signal) &gt; 1e-9:
         raise RuntimeError(f&quot;the spins&#x27; mean {spins.mean()} is not the signal {signal}: weights or compartments are in play, and the plain standard error does not hold&quot;)
-    return signal, float(spins.std() / np.sqrt(len(spins)))
+    return spins if each else (signal, float(spins.std() / np.sqrt(len(spins))))
+
+
+def has_stretches(pk):
+    &quot;&quot;&quot;Whether the pack stores places summed over stretches of time (ordered with cut points): then :func:`pulsed` reads it.&quot;&quot;&quot;
+    return any(&quot;position_integrals&quot; in str(q) for q in pk.meta.get(&quot;requires&quot;) or [])
 
 
 def steady_echo(gradients, echo_s, steps=12800):
-    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. The library&#x27;s sums are exact only to the first power of the
-    time step where a gradient turns at once: its own b lies 3 / steps * 2 too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. b must be 2/3 (gamma G)^2 (TE/2)^3 within a
-    thousandth, or this refuses.&quot;&quot;&quot;
+    &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
     g = np.atleast_2d(np.asarray(gradients, float))
@@ -1512,8 +1518,9 @@ import yaml
 AVIF_QUALITY = 50
 
 
-def render_pages(pdf, out_dir, dpi=150):
+def render_pages(pdf, out_dir, dpi=150, white_from=None):
     &quot;&quot;&quot;Every page of ``pdf`` as ``out_dir/p-NN.avif`` at ``dpi`` (poppler&#x27;s pdftoppm, then AVIF from the clean picture: a quarter of the JPEG&#x27;s size at the same sharpness; 24 Dec 2026). Returns the page paths.&quot;&quot;&quot;
+    # white_from: the share of the page&#x27;s width from where its right margin is painted white, where a publisher prints when and from where the copy was fetched (paper.yaml says the same number)
     import tempfile
 
     from PIL import Image
@@ -1522,7 +1529,10 @@ def render_pages(pdf, out_dir, dpi=150):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([&quot;pdftoppm&quot;, &quot;-r&quot;, str(dpi), &quot;-png&quot;, str(pdf), str(Path(tmp) / &quot;p&quot;)], check=True)
         for p in sorted(Path(tmp).glob(&quot;p-*.png&quot;)):                                                # pdftoppm pads to the page count&#x27;s width; keep two digits
-            Image.open(p).convert(&quot;RGB&quot;).save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
+            im = Image.open(p).convert(&quot;RGB&quot;)
+            if white_from:
+                im.paste((255, 255, 255), (int(white_from * im.width), 0, im.width, im.height))
+            im.save(out / f&quot;p-{int(p.stem.split(&#x27;-&#x27;)[1]):02d}.avif&quot;, &quot;avif&quot;, quality=AVIF_QUALITY, speed=4)
     return sorted(out.glob(&quot;p-*.avif&quot;))
 
 
@@ -1548,6 +1558,16 @@ def box_fraction(box, size):
     &quot;&quot;&quot;A figure&#x27;s box as fractions of the page, as the edition places its canvas.&quot;&quot;&quot;
     W, H = size
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
+
+
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
 
 
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
@@ -1648,6 +1668,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1678,7 +1703,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
