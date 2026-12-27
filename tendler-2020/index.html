@@ -57,11 +57,11 @@ header.top p{margin:4px 0;color:#444}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition: Modeling an equivalent b-value in diffusion-weighted steady-state free precession</h1>
-<p>The article's own pages, as published under CC BY 4.0. Fig. 1 C, D (page 2), Fig. 1 E, F (page 2), Fig. 2 (page 5), Fig. 3 (page 7), Fig. 5 (page 9) are live: switch between the original, the replay and the difference. Fig. 1 A, B (page 2) is played: press Play.</p>
+<p>The article's own pages, as published under CC BY 4.0. Fig. 1 C, D (page 2), Fig. 1 E, F (page 2), Fig. 2 (page 5), Fig. 3 (page 7), Fig. 5 (page 9) are live: switch between the original and the replay. Fig. 1 A, B (page 2) is played: press Play.</p>
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Most scans prepare the water, measure once and wait. A steady-state scan never waits: pulse follows pulse, and each signal is a mixture of many echoes, some old, some new. So nobody can say how long it watched the water move. This article finds the ordinary scan that would have given the same answer. Its simulated figures are calculated again here. The article's curves come back. The flip angle does in the steady state what b does in an ordinary scan.</p>
+<p class="lede">Most scans prepare the water, measure once and wait. A steady-state scan never waits: pulse follows pulse, and each signal is a mixture of many echoes, some old, some new. So no single time says how long it watched the water move. This article finds the ordinary scan that would have given the same answer. Its simulated figures are calculated again here. The article's curves come back, those of Fig. 1 D with another setting than its caption gives. The flip angle does in the steady state what b does in an ordinary scan.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1 A, B</td><td>The two sequences, played.</td></tr><tr><td><a href="#page-2">Fig. 1 C, D</a></td><td><span class="ok">Calculated and checked.</span> Water between two walls.</td></tr><tr><td><a href="#page-2">Fig. 1 E, F</a></td><td><span class="ok">Calculated and checked.</span> The pathways, one by one.</td></tr><tr><td><a href="#page-5">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Three spreads of diffusivity.</td></tr><tr><td><a href="#page-7">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Steady state and spin echo on the same water.</td></tr><tr><td>Fig. 4</td><td>Measured in a brain after death.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Two formulas beside the exact signal, four T2.</td></tr><tr><td>Figs. S1, S2</td><td>The pathways drawn; the processing.</td></tr></tbody></table>
 </section>
@@ -89,7 +89,7 @@ header.top p{margin:4px 0;color:#444}
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py</code> then <code>papers/tendler-2020/figures/fig1a/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig1a/replay.py</span><button type="button" data-copy="code-fig1a-0">Copy</button></div><pre id="code-fig1a-0"><code>&quot;&quot;&quot;Fig. 1 A and B, played, part 1 of 2: arrows of spins that lie side by side along the gradient. Steady state: a pulse of 60 degrees and one gradient every 28.2 ms, seen after 300 of them, four periods long. Spin echo: 90 and
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1a/replay.py</span><button type="button" data-copy="code-fig1a-0">Copy</button></div><pre id="code-fig1a-0"><code>&quot;&quot;&quot;Fig. 1 A and B, played, part 1 of 2: arrows of spins that lie side by side along the gradient. Steady state: a pulse of 60 degrees and one gradient every 28.2 ms, seen after 300 of them, four periods long. Spin echo: 90 and
 180 degrees with the same gradient on each side. The article&#x27;s times (T1 600 ms, T2 20 ms); no diffusion, so that the arrows show the sequence alone. The arrows of the plane are drawn larger, as said on the page.
 Output: spins.npz and illustration.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py
@@ -216,7 +216,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py</code> then <code>papers/tendler-2020/figures/fig1c/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig1c/replay.py</span><button type="button" data-copy="code-fig1c-0">Copy</button></div><pre id="code-fig1c-0"><code>&quot;&quot;&quot;Fig. 1 C and D, part 1 of 2. C: what diffusion between two walls leaves of the steady-state signal, for five flip angles; D: the same for a spin echo at five b (the pulses 100 ms apart and the strength setting b, or the strength of the steady state and the time setting b), D 0.35 um2/ms, T1 600 ms, T2 20 ms.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1c/replay.py</span><button type="button" data-copy="code-fig1c-0">Copy</button></div><pre id="code-fig1c-0"><code>&quot;&quot;&quot;Fig. 1 C and D, part 1 of 2. C: what diffusion between two walls leaves of the steady-state signal, for five flip angles; D: the same for a spin echo at five b (the pulses 100 ms apart and the strength setting b, or the strength of the steady state and the time setting b), D 0.35 um2/ms, T1 600 ms, T2 20 ms.
 Both with the exact signal between two plates for short pulses; the steady state is the sum of its pathways by the article&#x27;s Eq. 1, each with its own diffusion time. Output: signals.json.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py
 &quot;&quot;&quot;
@@ -300,7 +300,7 @@ d.write_figure(HERE, &quot;fig1c&quot;, [1500, 700], [d.panel((110, 710, 50, 590
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1e/replay.py</code> then <code>papers/tendler-2020/figures/fig1e/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig1e/replay.py</span><button type="button" data-copy="code-fig1e-0">Copy</button></div><pre id="code-fig1e-0"><code>&quot;&quot;&quot;Fig. 1 E and F, part 1 of 2: what each echo pathway of the steady state brings, by the article&#x27;s Eq. 1: E in thousandths of the full signal, F beside the shortest one. Free water, D 0.35 um2/ms, T1 600 ms, T2 20 ms.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1e/replay.py</span><button type="button" data-copy="code-fig1e-0">Copy</button></div><pre id="code-fig1e-0"><code>&quot;&quot;&quot;Fig. 1 E and F, part 1 of 2: what each echo pathway of the steady state brings, by the article&#x27;s Eq. 1: E in thousandths of the full signal, F beside the shortest one. Free water, D 0.35 um2/ms, T1 600 ms, T2 20 ms.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1e/replay.py
 &quot;&quot;&quot;
 import json
@@ -377,7 +377,7 @@ d.write_figure(HERE, &quot;fig1e&quot;, [900, 1272], [d.panel((130, 860, 50, 530
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig2/replay.py</code> then <code>papers/tendler-2020/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: three gamma distributions of diffusivity (mean 0.3 um2/ms), the diffusivity one would read at each flip angle, the same against b in a spin echo, and the b that belongs to each flip angle.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: three gamma distributions of diffusivity (mean 0.3 um2/ms), the diffusivity one would read at each flip angle, the same against b in a spin echo, and the b that belongs to each flip angle.
 By the article&#x27;s formulas (Eqs. 2 to 4), and with our exact signal read by the same formula. Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig2/replay.py
 &quot;&quot;&quot;
@@ -461,7 +461,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 1494], [
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig3/replay.py</code> then <code>papers/tendler-2020/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the steady state and a spin echo on the same water, a gamma distribution of diffusivities (0.15 and 0.21 um2/ms), T1 568 ms, T2 19.8 ms. A, B: what is left of the signal; the article&#x27;s formulas, a gamma
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the steady state and a spin echo on the same water, a gamma distribution of diffusivities (0.15 and 0.21 um2/ms), T1 568 ms, T2 19.8 ms. A, B: what is left of the signal; the article&#x27;s formulas, a gamma
 distribution and one single diffusivity fitted to our exact values. C, D: the diffusivity read from each. E: the b of a spin echo that reads the same. F: both on one curve.
 Where the article walked molecules, one step a period, we solve exactly. Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig3/replay.py
@@ -562,7 +562,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1500, 2250], [
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig5/replay.py</code> then <code>papers/tendler-2020/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/tendler-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: what diffusion leaves of the signal against the flip angle, for four T2 and a gamma distribution of diffusivities (0.15 and 0.21 um2/ms, T1 568 ms): exact, by Buxton&#x27;s formula and by two periods.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: what diffusion leaves of the signal against the flip angle, for four T2 and a gamma distribution of diffusivities (0.15 and 0.21 um2/ms, T1 568 ms): exact, by Buxton&#x27;s formula and by two periods.
 Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig5/replay.py
 &quot;&quot;&quot;
@@ -945,7 +945,7 @@ def has_stretches(pk):
 
 def steady_echo(gradients, echo_s, steps=12800):
     &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
-    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
     be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
@@ -1312,6 +1312,16 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 
 
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1349,7 +1359,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1410,11 +1420,17 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
@@ -1439,7 +1455,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
