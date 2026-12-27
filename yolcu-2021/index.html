@@ -91,6 +91,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> in the narrow cylinders the long wait changes almost nothing: in 15 ms the water has already been all over them. In the wide ones it loses more.</p>
   <p><b>Our choice:</b> the chapter holds its water with a spring, which has no wall to draw. We play its sequence on closed cylinders. Water of 2 &micro;m&sup2;/ms and pulses of 5 ms and 80 mT/m are ours too: the drawing names no numbers.</p>
   <p><b>Check:</b> the signal of 30,000 molecules is held to the exact one: 0.956 and 0.954 in 10 &micro;m (exact 0.955 and 0.954), 0.859 and 0.775 in 20 &micro;m (exact 0.859 and 0.775).</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the exact solution, within 0.001.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/yolcu-2021/figures/fig1/replay.py</code> then <code>papers/yolcu-2021/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -117,7 +118,7 @@ X.pack_for_the_page(HERE, &quot;fig1&quot;, {&quot;short&quot;: (&quot;One pair,
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/d84f0963099b1ccc81eea523c11b5599b0d9bd33">dmipy-analytic <code>d84f0963</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@d84f0963099b1ccc81eea523c11b5599b0d9bd33</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
 <div class="ctrl player" id="ctrl-fig2">
   <span class="figname">Fig. 2</span>
@@ -132,6 +133,7 @@ X.pack_for_the_page(HERE, &quot;fig1&quot;, {&quot;short&quot;: (&quot;One pair,
   <p><b>What to look for:</b> on the left the two pulses in the middle push the same way and add up; on the right they cancel. So the signal is lower at 0 degrees than at 180, as in Figs. 3a and 3b with the shortest wait. The wide cylinders show it best.</p>
   <p><b>Our choice:</b> closed cylinders in place of the chapter's spring, water of 2 &micro;m&sup2;/ms, and pulses of 5 ms and 80 mT/m, the two of a pair starting 50 ms apart; the drawing names no numbers.</p>
   <p><b>Check:</b> the signal of 30,000 molecules is held to the exact one: 0.890 and 0.929 in 10 &micro;m, at 0 and 180 degrees (exact 0.890 and 0.929), 0.489 and 0.739 in 20 &micro;m (exact 0.485 and 0.737).</p>
+  <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the exact solution, within 0.005.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/yolcu-2021/figures/fig2/replay.py</code> then <code>papers/yolcu-2021/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
@@ -158,7 +160,7 @@ X.pack_for_the_page(HERE, &quot;fig2&quot;, {&quot;zero&quot;: (&quot;Angle 0: t
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/d84f0963099b1ccc81eea523c11b5599b0d9bd33">dmipy-analytic <code>d84f0963</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@d84f0963099b1ccc81eea523c11b5599b0d9bd33</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-03.avif" alt="Page 3 of the original article" loading="lazy">
   <div class="figbox" id="fig1" style="display:none;left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -214,6 +216,7 @@ X.pack_for_the_page(HERE, &quot;fig2&quot;, {&quot;zero&quot;: (&quot;Angle 0: t
   <p><b>What to look for:</b> with the shortest wait both kinds of pore give one crest, at 180 degrees. With the longest wait the round ones give an almost flat line. The long ones show two crests, at 0 and at 180 degrees, as the free water below does. In this model that wave has one cause: the water moves more easily one way than the others.</p>
   <p><b>How:</b> the chapter's formula for water on a spring (its Eqs. 6 and 7), from dmipy-analytic, averaged over all directions in our own way; the chapter's Eq. 25 gives the same curves.</p>
   <p><b>Check:</b> the printed curves were taken from the PDF, where they are drawn as lines, not read by eye. (c) agrees within 0.0001. In (a) ours lie 0.001 higher, in (b) 0.005 lower, all along. They fall on the printed curves with a weakest rate of 0.099 in (a), and with rates of 1, 1 and 0.99 and a pulse of 0.66 in (b), in place of the caption's 0.1, 1 and 2/3.</p>
+  <p><b>Checked by two methods:</b> the averages over directions in closed form, and by another program from the chapter’s Eq. 25: within 0.0000001 on all 17 curves. The second was itself held against plain sums over 65,536 directions.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -283,7 +286,7 @@ write_figure(HERE, &quot;fig3&quot;, [1000, 631], panels, dict(tick=16, label=18
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/d84f0963099b1ccc81eea523c11b5599b0d9bd33">dmipy-analytic <code>d84f0963</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@d84f0963099b1ccc81eea523c11b5599b0d9bd33</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind Figs. 1 and 2 state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does). Fig. 3 reads no pack.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-11.avif" alt="Page 11 of the original article" loading="eager">
   <div class="figbox" id="fig3" style="left:12.6000%;top:7.9000%;width:75.0000%;height:31.2000%"><canvas></canvas></div>
@@ -415,7 +418,142 @@ def pack_for_the_page(here, fid, heads, arrows=None):
     out = dict(id=fid, box=dict(x=0.0, y=0.0, w=1.0, h=1.0), frame=[1000, 420], half_um=VIEW / 2, box_um=[box, box], pores=[dict(at=list(p), d=w) for w in PLACES for p in PLACES[w]], water=[&quot;10 μm&quot;, &quot;20 μm&quot;], water_long=[&quot;in 10 μm&quot;, &quot;in 20 μm&quot;], runs=runs)
     (here / &quot;player.json&quot;).write_text(json.dumps(out, separators=(&quot;,&quot;, &quot;:&quot;)))
     print(&quot;player.json written,&quot;, round((here / &quot;player.json&quot;).stat().st_size / 1e6, 2), &quot;MB&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/yolcu-2021/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Reevaluate Fig. 3 with Eq. 25 and check it by direct pulse and sphere integration.&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.special import gammaln, hyp1f1
+
+HERE = Path(__file__).resolve().parent
+PATH = HERE / &quot;second.json&quot;
+SETTINGS = {&quot;a&quot;: (1.0, 10.0, 0.16, (1.0, 0.1)), &quot;b&quot;: (2 / 3, 3.0, 1.0, (1.0, 1.0))}
+SERIES_TERMS = (32, 64)
+TIME_CELLS = (512, 1024)
+SPHERE_CELLS = ((256, 64), (512, 128))
+PULSES = np.array([[1, 0], [-1, 0], [0, -1], [0, 1]])
+
+
+def eq25(to, tx, strength, cosine, terms):
+    transverse, axial = strength * (to[:, None] + tx[:, None] * cosine)
+    anisotropy = strength * ((to[0] - to[1]) * cosine + tx[0] - tx[1])
+    n = np.arange(terms)[:, None]
+    coefficient = np.exp(gammaln(2 * n + 1) - 2 * gammaln(n + 1) - gammaln(2 * n + 1.5) - (2 * n + 1) * np.log(2))
+    summands = coefficient * anisotropy**(2 * n) * hyp1f1(2 * n + 1, 2 * n + 1.5, transverse - axial)
+    summands *= np.sqrt(np.pi) * np.exp(-2 * transverse)
+    # Bound successive azimuth-series terms uniformly in the polar angle.
+    ratio = (anisotropy / (2 * terms))**2
+    if np.any(ratio &gt;= 1):
+        raise ValueError(&quot;Eq. 25 tail is not bounded at this order&quot;)
+    return summands.sum(axis=0), summands[-1] * ratio / (1 - ratio)
+
+
+def closed_weights(delta, separation, wait, rates):
+    rate = np.array(rates)
+    x = rate * delta
+    pulse = -np.expm1(-x)
+    pair = -np.expm1(-rate * separation)
+    to = (pair * pulse**2 * np.exp(x) + np.expm1(-2 * x) * np.exp(x) + 2 * x) / rate**3
+    tx = 0.5 * np.exp(-rate * (wait - delta)) * (pulse * pair)**2 / rate**3
+    return to, tx
+
+
+def confined_weights(delta, separation, wait, rates, cells):
+    starts = np.array([0, separation, separation + wait, 2 * separation + wait])
+    gap = np.maximum(abs(starts[:, None] - starts) - delta, 0)
+    step = delta / cells
+    u = (np.arange(cells) + 0.5) * step
+    weights = []
+    for rate in rates:
+        decay = np.exp(-rate * u)
+        covariance = np.exp(-rate * gap) * (step * decay.sum())**2
+        np.fill_diagonal(covariance, 2 * step * ((delta - u) @ decay))
+        weights.append(PULSES.T @ covariance @ PULSES / (2 * rate))
+    return np.array(weights)
+
+
+def free_weights(b, eccentricity, cells):
+    # Four touching unit pulses realize the specified b per balanced pair.
+    before = np.cumsum(PULSES, axis=0) - PULSES
+    u = (np.arange(cells) + 0.5) / cells
+    q = before[:, None, :] + u[None, :, None] * PULSES[:, None, :]
+    tensor = (1.5 * b / cells) * np.einsum(&quot;pti,ptj-&gt;ij&quot;, q, q)
+    return np.array([eccentricity * tensor, tensor])
+
+
+@cache
+def sphere_nodes(level):
+    polar, azimuth = SPHERE_CELLS[level]
+    z = (np.arange(polar) + 0.5) / polar
+    phi = (np.arange(azimuth) + 0.5) * np.pi / azimuth
+    return (np.sqrt(1 - z[:, None, None]**2) * np.stack((np.cos(phi), np.sin(phi)), axis=-1)).reshape(-1, 2)
+
+
+def sphere_average(directions, weights, level):
+    baseline = np.einsum(&quot;api,pq,aqi-&gt;a&quot;, directions, weights[0], directions)
+    projected = sphere_nodes(level) @ directions.transpose(0, 2, 1)
+    contrast = np.einsum(&quot;ani,ij,anj-&gt;an&quot;, projected, weights[1] - weights[0], projected)
+    return np.exp(-baseline[:, None] - contrast).mean(axis=1)
+
+
+def compare(panel, key, angles, drawn):
+    start = perf_counter()
+    cosine = np.cos(angles)
+    directions = np.stack((np.tile([1.0, 0.0], (len(angles), 1)), np.column_stack((cosine, np.sin(angles)))), axis=1)
+    if panel == &quot;c&quot;:
+        b, eccentricity = map(float, key.split(&quot;|&quot;))
+        to, tx, strength = b * np.array([eccentricity, 1.0]), np.zeros(2), 1.0
+        weights = [free_weights(b, eccentricity, n) for n in TIME_CELLS]
+    else:
+        delta, separation, strength, rates = SETTINGS[panel]
+        wait = float(key) * delta
+        to, tx = closed_weights(delta, separation, wait, rates)
+        weights = [strength * confined_weights(delta, separation, wait, rates, n) for n in TIME_CELLS]
+    (coarse, _), (fine, tail) = [eq25(to, tx, strength, cosine, n) for n in SERIES_TERMS]
+    direct_coarse, direct_fine = [sphere_average(directions, w, level) for level, w in enumerate(weights)]
+    # Midpoint rules are second order. The Eq. 25 sum has a separate tail bound.
+    correction = (direct_fine - direct_coarse) / 3
+    direct = direct_fine + correction
+    w0, w1 = weights
+    closed = strength * (to[:, None, None] * np.eye(2) + tx[:, None, None] * np.fliplr(np.eye(2)))
+    difference = abs(fine - drawn)
+    index = int(difference.argmax())
+    return dict(
+        x=angles.tolist(), drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(), second=fine.tolist(),
+        moved=abs(fine - coarse).tolist(), series_tail_bound=float(tail.max()),
+        largest=float(difference[index]), largest_at=index, points=len(angles),
+        direct_coarse=direct_coarse.tolist(), direct_fine=direct_fine.tolist(), direct_second=direct.tolist(),
+        direct_moved=abs(correction).tolist(), direct_largest=float(abs(direct - fine).max()),
+        last_weight_change=float(abs(w1 - w0).max()), weight_difference=float(abs(w1 + (w1 - w0) / 3 - closed).max()),
+        seconds=perf_counter() - start,
+    )
+
+
+def main():
+    raw = json.loads((HERE / &quot;fig3/signals.json&quot;).read_text())
+    half = np.array(raw[&quot;angle&quot;])
+    angles = np.r_[half, 2 * np.pi - half[-2::-1]]
+    out = json.loads(PATH.read_text()) if PATH.exists() else {
+        &quot;resolutions&quot;: {&quot;series_terms&quot;: SERIES_TERMS, &quot;time_cells_per_pulse&quot;: TIME_CELLS, &quot;sphere_polar_azimuth&quot;: SPHERE_CELLS},
+        &quot;fig3&quot;: {},
+    }
+    for panel, curves in raw[&quot;panels&quot;].items():
+        for key, values in curves.items():
+            name = f&quot;{panel} {key}&quot;
+            if name not in out[&quot;fig3&quot;]:
+                drawn = np.r_[values, values[-2::-1]]
+                out[&quot;fig3&quot;][name] = compare(panel, key, angles, drawn)
+                PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+            row = out[&quot;fig3&quot;][name]
+            print(f&quot;fig3 {name}: {row[&#x27;points&#x27;]} points, largest {row[&#x27;largest&#x27;]:.7g}, series change {max(row[&#x27;moved&#x27;]):.3g}, &quot;
+                  f&quot;direct change {max(row[&#x27;direct_moved&#x27;]):.3g}, {row[&#x27;seconds&#x27;] / 60:.4f} min&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -752,7 +890,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -787,6 +925,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -838,7 +978,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -922,7 +1062,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1084,6 +1224,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1114,8 +1259,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
