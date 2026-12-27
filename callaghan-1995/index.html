@@ -80,6 +80,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> at T = 0.2 there are no dips yet: in that time the water moves only about a third of the pore's width along the gradient. At T = 1 they stand nearly where they stay.</p>
   <p><b>Walked:</b> in the cylinder and the sphere 550,000 spins each, stored at five moments and nowhere else. Dots are drawn where the echo is five times its error. The plates cannot be walked for such short pulses yet.</p>
   <p><b>Check:</b> the lines are the article's Eqs. 9, 13 and 17; for the cylinder and the sphere the walks lie within 0.0016 of them, 2.3 standard errors.</p>
+  <p><b>Checked by two methods:</b> the article's formulas, and water walked step by step in the cylinder and in the sphere: within 0.0016 (2.3 standard errors).</p>
 
   <p>Calculated from the article&#x27;s equations; walked where the wall takes nothing.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -147,6 +148,7 @@ d.three_shapes(HERE, &quot;fig1&quot;, &quot;Walls that take nothing. T = D Δ /
   <p><b>What you see:</b> the same pores with walls that take signal away (M a / D = 2). Each line is divided by what is left without pulses. The dips move to the right: whoever does not know of the wall reads a pore that is too small.</p>
   <p><b>Beside the print:</b> plates and cylinder agree. For the sphere print and calculation differ, by 0.2 to 0.7 in the logarithm on average and more in the dips; the reading error is 0.01 to 0.02.</p>
   <p><b>Check:</b> without pulses the three formulas give the decay of Brownstein and Tarr to six digits. Diffusion with a relaxing wall solved directly in all three shapes, without the formulas, gives the same lines, within 0.00002 in the logarithm.</p>
+  <p><b>Checked by two methods:</b> the article's formulas, and the pore cut into thin layers with a wall that takes magnetisation away: within 0.00002 in the logarithm of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -206,6 +208,7 @@ d.three_shapes(HERE, &quot;fig2&quot;, &quot;Relaxing walls, M a / D = 2, each l
   <p><b>What to look for:</b> the price of the shift. When the wall moves the dip by a tenth, almost no signal is left to see it.</p>
   <p><b>Beside the print:</b> in b the lines for M a / D of 0.2, 0.5 and 1 agree; that of 2, and all of a, differ from the calculation, as in Figure 2.</p>
   <p><b>Check:</b> the article's Eq. 17. Diffusion in a relaxing sphere solved directly, without the formula, gives the same lines within 0.0002 in the logarithm, at M a / D of 0.5, 1 and 2.</p>
+  <p><b>Checked by two methods:</b> the article's formula, and the sphere cut into 800 thin shells with a wall that takes magnetisation away: within 0.0002 in the logarithm of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -271,6 +274,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1560, 640], [
   <p><b>What you see:</b> the size one reads from the first dip, over the true size, against the strength of the wall; and beside it what the wall leaves of the signal. At T = 2.</p>
   <p><b>What to look for:</b> the plates mislead most, by 14 per cent at M a / D = 2, and keep more signal than the other two, about a tenth. The sphere misleads least and keeps almost nothing.</p>
   <p><b>Check:</b> the printed points lie within 0.007 of our sizes, and within 0.013 of our logarithms but for one: the sphere's last, printed at about 3.1 &times; 10<sup>&minus;4</sup>, here 2.5 &times; 10<sup>&minus;4</sup>.</p>
+  <p><b>Checked by two methods:</b> the article's formulas, and the pore cut into thin layers and stepped through the pulses: within 0.00001, in the size read and in the logarithm of the signal.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -454,7 +458,154 @@ def walked(shape, qa, T):
     x = np.asarray(moved)[:, :2 if shape == &quot;cylinder&quot; else 3] / WIDE
     out = np.array([np.cos(2 * np.pi * q * x).mean(1) for q in qa])
     return out.mean(1), out.std(1) / np.sqrt(out.shape[1])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/callaghan-1995/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Check Fig. 4 with linear finite elements and two-stage implicit diffusion steps.&quot;&quot;&quot;
+import json
+from functools import cache
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import brentq, minimize_scalar
+
+HERE = Path(__file__).resolve().parent
+PATH = HERE / &quot;second.json&quot;
+T = 2.0
+GRIDS = ((128, 256), (256, 512))
+SCOUT = np.linspace(0, 2, 101)
+GAUSS_X, GAUSS_W = np.polynomial.legendre.leggauss(3)
+
+
+@cache
+def mesh(cells):
+    h = 1 / cells
+    r = (np.arange(cells)[:, None] + (GAUSS_X + 1) / 2) * h
+    return r, GAUSS_W * h / 2, np.column_stack((1 - GAUSS_X, 1 + GAUSS_X)) / 2
+
+
+def assemble(elements):
+    diagonal = np.r_[elements[:, 0, 0], 0] + np.r_[0, elements[:, 1, 1]]
+    off = elements[:, 0, 1]
+    return np.diag(diagonal) + np.diag(off, 1) + np.diag(off, -1)
+
+
+def evolution(dim, order, strength, cells, steps):
+    r, weight, basis = mesh(cells)
+    radial = weight * r**(dim - 1)
+    mass = assemble(np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial, basis, basis))
+    slope = np.array([-cells, cells])
+    local = radial.sum(axis=1)[:, None, None] * np.outer(slope, slope)
+    if dim &gt; 1:
+        angular = order * (order + dim - 2)
+        local += angular * np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial / r**2, basis, basis)
+    stiff = assemble(local)
+    stiff[-1, -1] += strength
+    free = slice(int(order &gt; 0), None)
+    rate, modes = eigh(stiff[free, free], mass[free, free])
+    # L-stable, second-order SDIRK transfer factor on each discrete eigenspace.
+    gamma = 1 - 1 / np.sqrt(2)
+    z = -rate * T / steps
+    transfer = (1 + (1 - 2 * gamma) * z) / (1 - gamma * z)**2
+    return free, modes * transfer**(steps // 2)
+
+
+@cache
+def angular_basis(dim):
+    x, w = np.polynomial.legendre.leggauss(32)
+    order = np.arange(5)[:, None]
+    if dim == 2:
+        theta = np.pi * (1 + x) / 2
+        return np.cos(theta), (w / 2) * np.cos(order * theta) * np.sqrt(1 + (order &gt; 0))
+    return x, (w / 2) * np.polynomial.legendre.legvander(x, 4).T * np.sqrt(2 * order + 1)
+
+
+def phase(dim, qr):
+    if dim == 1:
+        return np.array([np.cos(qr), np.sin(qr)])
+    x, weights = angular_basis(dim)
+    projected = np.exp(1j * qr[..., None] * x) @ weights.T
+    return np.moveaxis((projected * (-1j)**np.arange(len(weights))).real, -1, 0)
+
+
+def loads(dim, cells, qa):
+    r, weight, basis = mesh(cells)
+    kick = phase(dim, 2 * np.pi * np.atleast_1d(qa)[:, None, None] * r)
+    local = np.einsum(&quot;ljcq,cq,qa-&gt;ljca&quot;, kick, weight * r**(dim - 1), basis)
+    pad = ((0, 0), (0, 0), (0, 1))
+    return np.pad(local[..., 0], pad) + np.pad(local[..., 1], ((0, 0), (0, 0), (1, 0)))
+
+
+@cache
+def scout_loads(dim, cells):
+    return loads(dim, cells, SCOUT)
+
+
+@cache
+def reference(dim, cells):
+    r, weight, _ = mesh(cells)
+
+    def form_factor(qa):
+        return np.sum(phase(dim, 2 * np.pi * qa * r)[0] * weight * r**(dim - 1))
+
+    return brentq(form_factor, 0, 1, xtol=1e-14)
+
+
+def echo(dim, operators, kicks):
+    return dim * sum(np.sum((kick[:, free] @ modes)**2, axis=1)
+                     for kick, (free, modes) in zip(kicks, operators))
+
+
+def measure(dim, strength, cells, steps, size):
+    if not size:
+        operators = [evolution(dim, 0, strength, cells, steps)]
+        return np.log10(echo(dim, operators, loads(dim, cells, 0)).item())
+    # At T = 2 the omitted angular orders contribute at most exp(-50).
+    operators = [evolution(dim, order, strength, cells, steps) for order in range(2 if dim == 1 else 5)]
+    values = echo(dim, operators, scout_loads(dim, cells))
+    dips = np.flatnonzero((values[1:-1] &lt; values[:-2]) &amp; (values[1:-1] &lt;= values[2:]))
+    first = dips[0] + 1
+    minimum = minimize_scalar(lambda qa: echo(dim, operators, loads(dim, cells, qa)).item(),
+                              bounds=(SCOUT[first - 1], SCOUT[first + 1]), method=&quot;bounded&quot;,
+                              options=dict(xatol=1e-12))
+    if not minimum.success:
+        raise RuntimeError(minimum.message)
+    return reference(dim, cells) / minimum.x, minimum.x
+
+
+def comparison(drawn, coarse, fine):
+    coarse, fine, drawn = np.asarray(coarse), np.asarray(fine), np.asarray(drawn)
+    solved = fine + (fine - coarse) / 3
+    return dict(drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(), second=solved.tolist(),
+                moved=abs(solved - fine).tolist(), largest=float(np.max(abs(drawn - solved))))
+
+
+def main():
+    raw = json.loads((HERE / &quot;fig4&quot; / &quot;values.json&quot;).read_text())
+    out = json.loads(PATH.read_text()) if PATH.exists() else {}
+    curves = out.setdefault(&quot;fig4&quot;, {})
+    for shape, dim in ((&quot;planes&quot;, 1), (&quot;cylinder&quot;, 2), (&quot;sphere&quot;, 3)):
+        for field in (&quot;size&quot;, &quot;left&quot;):
+            key = f&quot;{shape} {field}&quot;
+            if key not in curves:
+                start = perf_counter()
+                size = field == &quot;size&quot;
+                data = raw[&quot;shapes&quot;][shape]
+                coarse, fine = (np.array([measure(dim, m, cells, steps, size) for m in raw[&quot;M&quot;]]) for cells, steps in GRIDS)
+                if size:
+                    result = comparison(data[field], coarse[:, 0], fine[:, 0])
+                    result[&quot;minimum&quot;] = comparison(data[&quot;minimum&quot;], coarse[:, 1], fine[:, 1])
+                else:
+                    result = comparison(np.log10(data[field]), coarse, fine)
+                curves[key] = dict(x=raw[&quot;M&quot;], units=&quot;ratio&quot; if size else &quot;log10 echo&quot;,
+                                   **result, seconds=perf_counter() - start)
+                PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+            row = curves[key]
+            print(f&quot;fig4 {key}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -791,7 +942,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -877,7 +1028,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -961,7 +1112,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1159,7 +1310,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
