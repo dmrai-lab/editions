@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon, so it walks on a curved surface. This article asked whether its signal can tell the size of the sheath. An exact solution, which the same group published in 2026, is laid over its figures here. The authors' walks, our own and the exact solution agree.</p>
+<p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon, so it walks on a curved surface. This article asked whether its signal can tell the size of the sheath. The same group solved this signal exactly for rectangular pulses in 2026. The exact signal, calculated with our own code, is laid over this article's figures here. The authors' walks, our own and the exact solution agree.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Drawing of a myelinated axon.</td></tr><tr><td>Fig. 2</td><td>A drawing, and radii measured in a brain; nothing is simulated.</td></tr><tr><td>Table 1</td><td>The settings of the simulation.</td></tr><tr><td><a href="#page-10">Fig. 3</a></td><td><span class="no">Calculated; differs from print.</span> The article's formula as drawn, and the exact signal beside it.</td></tr><tr><td><a href="#page-11">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Exact lines, and our own walk beside them as dots. The points on the page are the authors' own walk.</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> The spiral, forty rings and single cylinders, all exact.</td></tr><tr><td><a href="#page-14">Fig. 6</a></td><td><span class="no">Calculated; differs from print.</span> The radii as the article finds them, and with the exact signal.</td></tr><tr><td><a href="#page-15">Fig. 7</a></td><td><span class="no">Calculated; differs from print.</span> The radii as the article finds them, and with the exact signal.</td></tr></tbody></table>
 </section>
@@ -129,7 +129,7 @@ header.top p{margin:4px 0;color:#444}
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig3/replay.py</code> then <code>papers/canales-rodriguez-2025/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2025/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the signal of three cylinders up to b = 100 ms/um^2: by the article&#x27;s Eq. 17, and exact. Pulses of 4.612 ms, 9.446 ms apart, as in the article; the exact ones rectangular.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2025/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the signal of three cylinders up to b = 100 ms/um^2: by the article&#x27;s Eq. 17, and exact. Pulses of 4.612 ms, 9.446 ms apart, as in the article; the exact ones rectangular.
 The diffusivity is the one written in the picture, 0.3 um^2/ms. Calculated, as in the article; nothing is walked.
     PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig3/replay.py
 &quot;&quot;&quot;
@@ -218,14 +218,14 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">500 mT/m, 600 T/m/s; timings of Table 1.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal averaged over all directions against the radius of the cylinder, for three diffusivities and six b-values. Long strokes: exact. Dotted: the article's formula. Dashes and dots: its Gaussian approximation. Round dots: our own walk of molecules on the surface. The dots on the article's page are the authors' own walk.</p>
-  <p><b>All directions:</b> the article's walk averages over 92, its formulas and our values over all.</p>
+  <p><b>All directions: the article's walk averages over 92, its formulas and our drawn values over all. For the check against the authors' walk below, ours are averaged over the same 92.</p>
   <p><b>What to look for:</b> formula and exact signal part most between 1 and 3 &micro;m and where water moves fastest.</p>
   <p><b>Check:</b> the authors published their walks. All 900 of their points agree with our exact values within 0.0041; the article's formula is up to 0.020 off. Our own molecules, 62,504 on each of five cylinders that serve every radius and all three diffusivities, give 198 dots; they lie within 2.6 standard errors and 0.004 of the exact lines.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig4/replay.py</code> then <code>papers/canales-rodriguez-2025/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2025/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the signal, averaged over all directions, against the radius of the cylinder, for three diffusivities and six b-values: exact, by the article&#x27;s Eq. 17, and by its Gaussian approximation, Eq. 18. Calculated.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2025/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the signal, averaged over all directions, against the radius of the cylinder, for three diffusivities and six b-values: exact, by the article&#x27;s Eq. 17, and by its Gaussian approximation, Eq. 18. Calculated.
 The plain mean over the article&#x27;s 92 directions is kept beside it: Figs. 6 and 7 fit it.
     PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig4/replay.py
 &quot;&quot;&quot;
@@ -332,7 +332,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig5/replay.py</code> then <code>papers/canales-rodriguez-2025/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2025/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: water on a spiral (inner radius 0.7, outer 1.0 um, 7.5 nm from turn to turn) beside forty separate rings and single cylinders, at the six b-values. Exact, no walk:
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2025/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: water on a spiral (inner radius 0.7, outer 1.0 um, 7.5 nm from turn to turn) beside forty separate rings and single cylinders, at the six b-values. Exact, no walk:
 a walk that turns back at the two ends of an open curve is, folded, a walk around the closed curve that runs out along it and back, and the package takes any closed outline. Rectangular pulses of the b-value
 and the timings of Table 1, for all of them, so that only the shape differs.
     PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig5/replay.py
@@ -456,7 +456,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig6/replay.py</code> then <code>papers/canales-rodriguez-2025/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2025/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: axon radii in four regions, the radii of the myelin layers that follow from them (Eqs. 22 and 23, g = 0.7), and the radius fitted to the signal of each. The fits are those of
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2025/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: axon radii in four regions, the radii of the myelin layers that follow from them (Eqs. 22 and 23, g = 0.7), and the radius fitted to the signal of each. The fits are those of
 fig7/values.json (0.5 um^2/ms), so fig7/replay.py runs first. Nothing is walked.
     PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig6/replay.py
 &quot;&quot;&quot;
@@ -547,7 +547,7 @@ if __name__ == &quot;__main__&quot;:
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig7/replay.py</code> then <code>papers/canales-rodriguez-2025/figures/fig7/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2025/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the radius of the one cylinder that fits the signal of a whole distribution, for four regions and three diffusivities, beside three averages of the distribution. Done in three ways
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2025/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the radius of the one cylinder that fits the signal of a whole distribution, for four regions and three diffusivities, beside three averages of the distribution. Done in three ways
 (myelin.py, WAYS): as the article&#x27;s scripts do it, with the exact signal, and with the exact signal of the myelin layers.
 The signals are those of fig4/values.json, so fig4/replay.py runs first. Calculated; nothing is walked.
     PYTHONPATH=tools python papers/canales-rodriguez-2025/figures/fig7/replay.py
@@ -1459,6 +1459,11 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1489,7 +1494,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
