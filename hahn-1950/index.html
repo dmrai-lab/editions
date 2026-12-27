@@ -110,6 +110,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Beside it:</b> what Carr and Purcell did in 1954. Their second pulse is 180&deg;. Then all the arrows meet again, and the echo is twice as large.</p>
   <p><b>Our choice:</b> the spread of the frequencies and the 10 ms between the pulses. Nothing moves and nothing relaxes here.</p>
   <p><b>Check:</b> for many spins the echo is 0.500 of the full signal, the article's Eq. 21 without its decay, and 1.000 for the pair beside it.</p>
+  <p><b>Checked by two methods:</b> the arrows turned one by one, and the article's formula for the echo without decay: the same number, but for the rounding of the computer.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/hahn-1950/figures/fig1/replay.py</code> then <code>papers/hahn-1950/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -182,6 +183,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the ordinary echo of the first two pulses passes at 20 ms. The stimulated one comes at 50 ms, 10 ms after the third pulse.</p>
   <p><b>Our choice:</b> the spread of the frequencies and the times. Nothing moves and nothing relaxes here.</p>
   <p><b>Check:</b> for many spins the echo is 0.500 of the full signal, as the article's Eq. 22-A without its decay.</p>
+  <p><b>Checked by two methods:</b> the arrows turned one by one, and the article's formula for the stimulated echo without decay: the same number.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/hahn-1950/figures/fig6/replay.py</code> then <code>papers/hahn-1950/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -234,6 +236,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Fitted:</b> the gradient of b, 0.58 gauss/cm, and one scale of height for each photograph. The heights of all twelve echoes then lie within 0.02 of the law. The photograph alone cannot tell the two laws apart: with Hahn's it gives 0.29 gauss/cm.</p>
   <p><b>In a</b> the stimulated echo, with the gradient of Figure 8. Read over the middle of the base line the heights in the photograph fall with 2.3 s; with the base line a tenth higher they give the article's 1.89 s. The exact line falls with 1.78 s.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact in b: at most 0.0033, 1.3 standard errors.</p>
+  <p><b>Checked by two methods:</b> the exact lines and the stored walk above, and a new walk of two million molecules: within 0.001 of the lines and 0.0031 of the dots. Hahn's own law, the dotted line, is only drawn, not checked: free water does not follow it.</p>
 
   <p>Walked, and calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -314,6 +317,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Fitted:</b> the gradient, 0.79 gauss/cm, is the slope of the article's own points with its diffusion of 2 &times; 10<sup>&minus;5</sup> cm&sup2;/s. The article gives 0.9 in its text. T1 is the article's 2.3 s.</p>
   <p><b>Our choice:</b> the third pulse comes after 5, 10, 15 and 20 times the first waiting time; the rate is the slope through these four echoes.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.011 per second, within one standard error.</p>
+  <p><b>Checked by two methods:</b> the walked water, and the formula for the rate: at most 0.011 per second, within one standard error.</p>
 
   <p>Walked, and calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -478,7 +482,125 @@ def pack(here, fig, heads):
     out = dict(id=fig, box=dict(x=0.1, y=0.1, w=0.8, h=0.3), half_um=1.3, box_um=[box, box], pores=[], globe=dict(tilt=TILT, axes=[axis((1, 0, 0), &quot;x&quot;), axis((0, 1, 0), &quot;y&quot;), axis((0, 0, 1), &quot;z&quot;)]), water=[&quot;signal&quot;, &quot;&quot;], water_long=[&quot;the signal, in the plane&quot;, &quot;&quot;], runs=runs)
     (here / &quot;player.json&quot;).write_text(json.dumps(out, separators=(&quot;,&quot;, &quot;:&quot;)))
     print(&quot;player.json written,&quot;, round((here / &quot;player.json&quot;).stat().st_size / 1e6, 2), &quot;MB&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/water.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Water in a steady gradient after two and after three pulses, by the settings of Hahn 1950 (10.1103/PhysRev.80.580): D 2e-5 cm2/s, T1 2.3 s. Pulses are instants. After two pulses the echo at t has lost
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Echo pathways for Figures 1 and 6 and an independent free-water walk for Figure 7.
+
+Run with OMP_NUM_THREADS=1. Completed curves are saved to second.json; remove it to rerun all curves.
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+RESULT = HERE / &quot;second.json&quot;
+GAMMA, D, T1, T2 = 267.513e6, 2.0e-9, 2.3, 2.4  # rad/s/T, m²/s, s, s
+TAU = 0.0039  # Figure 7a, seconds
+WALKERS, STEPS, SEED = 2**21, 8, 1950  # coarse steps per active interval
+
+
+def read(name):
+    return json.loads((HERE / name).read_text())
+
+
+def record(out, fig, curve, x, drawn, second, moved, start, **details):
+    largest = float(np.max(np.abs(np.asarray(drawn) - second)))
+    out.setdefault(fig, {})[curve] = dict(x=list(x), drawn=list(drawn), second=list(second), moved=list(moved),
+                                         largest=largest, seconds=perf_counter() - start, **details)
+    RESULT.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+
+
+def report(fig, curve, row):
+    print(f&quot;{fig} {curve}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+
+
+def illustrations(out):
+    for fig in (&quot;fig1&quot;, &quot;fig6&quot;):
+        for curve, run in read(f&quot;{fig}/illustration.json&quot;)[&quot;runs&quot;].items():
+            if curve not in out.get(fig, {}):
+                start = perf_counter()
+                times, angles = np.asarray(run[&quot;pulses_ms&quot;]).T
+                end = run[&quot;total_ms&quot;]
+                if times[0] != 0 or not np.isclose(end - times[-1], times[1] - times[0]):
+                    raise ValueError(f&quot;{fig} {curve}: pulse times do not refocus at the stored echo&quot;)
+                sine = np.sin(np.deg2rad(angles))
+                amplitude = sine[0] * np.sin(np.deg2rad(angles[1]) / 2)**2 if len(angles) == 2 else np.prod(sine) / 2
+                record(out, fig, curve, [end], [run[&quot;echo_many_spins&quot;]], [float(abs(amplitude))], [0.0], start,
+                       x_unit=&quot;ms&quot;, pulses_ms=run[&quot;pulses_ms&quot;], method=&quot;closed-form echo pathway&quot;)
+            report(fig, curve, out[fig][curve])
+
+
+def interval(rng):
+    &quot;&quot;&quot;Trapezoid integrals of unit Brownian motion on nested grids, and its final displacement.&quot;&quot;&quot;
+    coarse, fine, position = np.zeros((3, WALKERS))
+    n = 2 * STEPS
+    for step in range(n):
+        jump = rng.standard_normal(WALKERS)
+        position += jump
+        coarse += (1 - (step // 2 + 0.5) / STEPS) * jump
+        fine += (1 - (step + 0.5) / n) * jump
+    return coarse / np.sqrt(n), fine / np.sqrt(n), position / np.sqrt(n)
+
+
+def phase_samples():
+    rng = np.random.default_rng(SEED)
+    a_coarse, a_fine, end = interval(rng)
+    b_coarse, b_fine, _ = interval(rng)
+    return a_coarse - end - b_coarse, a_fine - end - b_fine, rng.standard_normal(WALKERS)
+
+
+def walk(point, gradient, stimulated, phases):
+    if stimulated:
+        third = max(point, TAU)
+        active, storage = TAU, third - TAU
+    else:
+        active, storage = point / 2, 0.0  # the two-pulse sequence never stores longitudinal magnetization
+    coarse, fine, gap = phases
+    scale = GAMMA * gradient * np.sqrt(2 * D) * active
+    shift = scale * np.sqrt(storage) * gap
+    a = np.cos(scale * np.sqrt(active) * coarse - shift)
+    b = np.cos(scale * np.sqrt(active) * fine - shift)
+    relaxation = np.exp(-storage / T1 - 2 * active / T2)
+    # For Gaussian increments, the trapezoid phase variance has an O(step²) error.
+    extrapolated = b + (b - a) / 3
+    return relaxation * np.array([a.mean(), b.mean(), extrapolated.mean(), extrapolated.std(ddof=1) / np.sqrt(WALKERS)])
+
+
+def water(out):
+    q = read(&quot;fig7/signals.json&quot;)
+    g_a, g_b = q[&quot;gradient_T_per_m&quot;]
+    third, stimulated = q[&quot;three&quot;]
+    echo_ms, corrected = q[&quot;two&quot;]
+    rows = q[&quot;rows&quot;]
+    curves = (
+        (&quot;a: stimulated echo&quot;, third, stimulated, third, g_a, True, &quot;s&quot;),
+        (&quot;b: t³/12&quot;, echo_ms, corrected, np.asarray(echo_ms) / 1000, g_b, False, &quot;ms&quot;),
+        (&quot;b: walked&quot;, [row[&quot;time_ms&quot;] for row in rows], [row[&quot;signal&quot;] for row in rows],
+         [row[&quot;echo&quot;] / 60 for row in rows], g_b, False, &quot;ms&quot;),
+        (&quot;b: t³/3&quot;, echo_ms, q[&quot;two_by_hahn&quot;], np.asarray(echo_ms) / 1000, g_b, False, &quot;ms&quot;),
+    )
+    phases, solved = None, {}
+    for curve, x, drawn, times, gradient, stimulated, unit in curves:
+        if curve not in out.get(&quot;fig7&quot;, {}):
+            start = perf_counter()
+            if phases is None:
+                phases = phase_samples()
+            key = tuple(times), gradient, stimulated
+            if key not in solved:
+                solved[key] = np.array([walk(point, gradient, stimulated, phases) for point in times]).T
+            coarse, fine, second, se = solved[key]
+            reference = {&quot;drawn_se&quot;: [row[&quot;error&quot;] for row in rows]} if curve == &quot;b: walked&quot; else {}
+            record(out, &quot;fig7&quot;, curve, x, drawn, second, np.abs(second - fine), start, x_unit=unit, gradient_T_per_m=gradient,
+                   coarse=coarse.tolist(), fine=fine.tolist(), se=se.tolist(), walkers=WALKERS, seed=SEED,
+                   steps_per_active_interval=[STEPS, 2 * STEPS], **reference)
+        report(&quot;fig7&quot;, curve, out[&quot;fig7&quot;][curve])
+
+
+if __name__ == &quot;__main__&quot;:
+    results = read(RESULT.name) if RESULT.exists() else {}
+    illustrations(results)
+    water(results)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/water.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Water in a steady gradient after two and after three pulses, by the settings of Hahn 1950 (10.1103/PhysRev.80.580): D 2e-5 cm2/s, T1 2.3 s. Pulses are instants. After two pulses the echo at t has lost
 exp(-k t^3 / 12), k = (gamma G)^2 D (Carr and Purcell&#x27;s correction; Hahn has t^3 / 3); the stimulated echo at T + tau, stored upright between the second and the third pulse, exp(-k tau^2 (T - tau / 3)) and its T1.
 
 One walk of water without walls serves all: water has no size, so seen s times larger it lasts s^2 times longer.
@@ -530,7 +652,7 @@ def three_pulses(G, tau, ratio):
     w = np.zeros((ratio + 1) * steps)
     w[:steps], w[-steps:] = G, -G
     return spins(w, (ratio + 1) * tau)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -867,7 +989,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -953,7 +1075,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1037,7 +1159,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1235,7 +1357,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
