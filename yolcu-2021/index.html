@@ -216,7 +216,7 @@ X.pack_for_the_page(HERE, &quot;fig2&quot;, {&quot;zero&quot;: (&quot;Angle 0: t
   <p><b>What to look for:</b> with the shortest wait both kinds of pore give one crest, at 180 degrees. With the longest wait the round ones give an almost flat line. The long ones show two crests, at 0 and at 180 degrees, as the free water below does. In this model that wave has one cause: the water moves more easily one way than the others.</p>
   <p><b>How:</b> the chapter's formula for water on a spring (its Eqs. 6 and 7), from dmipy-analytic, averaged over all directions in our own way; the chapter's Eq. 25 gives the same curves.</p>
   <p><b>Check:</b> the printed curves were taken from the PDF, where they are drawn as lines, not read by eye. (c) agrees within 0.0001. In (a) ours lie 0.001 higher, in (b) 0.005 lower, all along. They fall on the printed curves with a weakest rate of 0.099 in (a), and with rates of 1, 1 and 0.99 and a pulse of 0.66 in (b), in place of the caption's 0.1, 1 and 2/3.</p>
-  <p><b>Checked by two methods:</b> the averages over directions in closed form, and by another program from the chapter’s Eq. 25: within 0.0000001 on all 17 curves. The second was itself held against plain sums over 65,536 directions.</p>
+  <p><b>Checked by two methods:</b> the mean over all directions by our library&rsquo;s series, and by scipy&rsquo;s own integration over the pulses and the sphere: within 0.00000005 at 1,241 points on all 17 curves.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -342,7 +342,92 @@ write_figure(HERE, &quot;fig3&quot;, [1000, 631], panels, dict(tick=16, label=18
   <div class="sheet"><img src="pages/p-21.avif" alt="Page 21 of the original article" loading="lazy">
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/yolcu-2021/figures/played.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;The article&#x27;s two sequences (Figs. 1 and 2), played on water in closed cylinders of 10 and 20 um seen end on. The article holds its water with a spring, which has no wall to draw; a closed pore does the same to the signal in kind.
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/yolcu-2021/figures/exact.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Check Fig. 3 by SciPy quadrature of the pulse covariance and sphere average.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.integrate import quad, quad_vec
+from scipy.special import roots_legendre
+
+HERE = Path(__file__).resolve().parent
+PULSES = np.array([[1, 0], [-1, 0], [0, -1], [0, 1]])
+# Pulse duration, pair separation, squared gradient strength, transverse and axial rates.
+SETTINGS = {&quot;a&quot;: (1.0, 10.0, 0.16, (1.0, 0.1)), &quot;b&quot;: (2 / 3, 3.0, 1.0, (1.0, 1.0))}
+TOL = 1e-11
+
+
+def confined_weights(delta, separation, wait, strength, rates):
+    &quot;&quot;&quot;Integrate the stationary covariance exp(-rate * |t - s|) / rate.&quot;&quot;&quot;
+    starts = np.array([0, separation, separation + wait, 2 * separation + wait])
+    gaps = abs(starts[:, None] - starts) - delta
+    weights = []
+    for rate in rates:
+        # Distinct pulses do not overlap: integrate from their nearest edges.
+        edge = quad(lambda t: np.exp(-rate * t), 0, delta, epsabs=TOL, epsrel=TOL)[0]
+        covariance = np.exp(-rate * gaps) * edge**2
+        # Within one pulse, integrate the two triangles at fixed time difference.
+        same = quad(lambda t: 2 * (delta - t) * np.exp(-rate * t), 0, delta, epsabs=TOL, epsrel=TOL)[0]
+        np.fill_diagonal(covariance, same)
+        weights.append(strength * (PULSES.T @ covariance @ PULSES) / (2 * rate))
+    return np.array(weights)
+
+
+def average(directions, weights, order):
+    &quot;&quot;&quot;Integrate the signal over uniform azimuth and uniform cosine of the polar angle.&quot;&quot;&quot;
+    transverse, axial = weights
+    baseline = np.einsum(&quot;aij,ik,akj-&gt;a&quot;, directions, transverse, directions)
+    contrast = directions.transpose(0, 2, 1) @ (axial - transverse) @ directions
+    eigenvalues = np.linalg.eigvalsh(contrast)
+    nodes, azimuth_weights = roots_legendre(order)
+    phi = (nodes + 1) * np.pi / 2
+    exponents = eigenvalues @ np.array([np.cos(phi)**2, np.sin(phi)**2])
+
+    def ring(z):
+        return np.exp(-baseline[:, None] - (1 - z**2) * exponents) @ (azimuth_weights / 2)
+
+    result, _, info = quad_vec(ring, 0, 1, epsabs=TOL, epsrel=TOL, full_output=True)
+    if not info.success:
+        raise ValueError(info.message)
+    return result
+
+
+def main():
+    start = perf_counter()
+    shown = json.loads((HERE / &quot;fig3&quot; / &quot;signals.json&quot;).read_text())
+    # The first method stores the half-circle angles rounded to seven decimals.
+    angles = np.linspace(0, 2 * np.pi, 2 * len(shown[&quot;angle&quot;]) - 1)
+    directions = np.empty((angles.size, 2, 2))
+    directions[:, 0] = [1, 0]
+    directions[:, 1] = np.column_stack((np.cos(angles), np.sin(angles)))
+    rows = {}
+    for panel, curves in shown[&quot;panels&quot;].items():
+        for key, half in curves.items():
+            if panel == &quot;c&quot;:
+                b, eccentricity = map(float, key.split(&quot;|&quot;))
+                weights = b * np.array([eccentricity, 1])[:, None, None] * np.eye(2)
+            else:
+                delta, separation, strength, rates = SETTINGS[panel]
+                weights = confined_weights(delta, separation, float(key) * delta, strength, rates)
+            drawn = np.r_[half, half[-2::-1]]
+            coarse = average(directions, weights, 32)
+            fine = average(directions, weights, 64)
+            rows[f&quot;{panel} {key}&quot;] = {
+                &quot;second&quot;: fine.tolist(),
+                &quot;points&quot;: fine.size,
+                &quot;largest&quot;: float(abs(fine - drawn).max()),
+                &quot;quadrature_change&quot;: float(abs(fine - coarse).max()),
+            }
+    seconds = perf_counter() - start
+    out = {&quot;fig3&quot;: {&quot;curves&quot;: rows, &quot;seconds&quot;: seconds}}
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;fig3: {sum(row[&#x27;points&#x27;] for row in rows.values())} points in {seconds:.3f} s&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/yolcu-2021/figures/played.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The article&#x27;s two sequences (Figs. 1 and 2), played on water in closed cylinders of 10 and 20 um seen end on. The article holds its water with a spring, which has no wall to draw; a closed pore does the same to the signal in kind.
 A picture to learn from; its numbers are held to the exact signal. Every molecule walks on its own recorded path (walks in cylinders of 6 and 10 um, seen larger and in water of 2 um2/ms).
 Arrows: the sum over pores spread evenly over the view.&quot;&quot;&quot;
 import json
@@ -418,141 +503,6 @@ def pack_for_the_page(here, fid, heads, arrows=None):
     out = dict(id=fid, box=dict(x=0.0, y=0.0, w=1.0, h=1.0), frame=[1000, 420], half_um=VIEW / 2, box_um=[box, box], pores=[dict(at=list(p), d=w) for w in PLACES for p in PLACES[w]], water=[&quot;10 μm&quot;, &quot;20 μm&quot;], water_long=[&quot;in 10 μm&quot;, &quot;in 20 μm&quot;], runs=runs)
     (here / &quot;player.json&quot;).write_text(json.dumps(out, separators=(&quot;,&quot;, &quot;:&quot;)))
     print(&quot;player.json written,&quot;, round((here / &quot;player.json&quot;).stat().st_size / 1e6, 2), &quot;MB&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/yolcu-2021/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Reevaluate Fig. 3 with Eq. 25 and check it by direct pulse and sphere integration.&quot;&quot;&quot;
-import json
-from functools import cache
-from pathlib import Path
-from time import perf_counter
-
-import numpy as np
-from scipy.special import gammaln, hyp1f1
-
-HERE = Path(__file__).resolve().parent
-PATH = HERE / &quot;second.json&quot;
-SETTINGS = {&quot;a&quot;: (1.0, 10.0, 0.16, (1.0, 0.1)), &quot;b&quot;: (2 / 3, 3.0, 1.0, (1.0, 1.0))}
-SERIES_TERMS = (32, 64)
-TIME_CELLS = (512, 1024)
-SPHERE_CELLS = ((256, 64), (512, 128))
-PULSES = np.array([[1, 0], [-1, 0], [0, -1], [0, 1]])
-
-
-def eq25(to, tx, strength, cosine, terms):
-    transverse, axial = strength * (to[:, None] + tx[:, None] * cosine)
-    anisotropy = strength * ((to[0] - to[1]) * cosine + tx[0] - tx[1])
-    n = np.arange(terms)[:, None]
-    coefficient = np.exp(gammaln(2 * n + 1) - 2 * gammaln(n + 1) - gammaln(2 * n + 1.5) - (2 * n + 1) * np.log(2))
-    summands = coefficient * anisotropy**(2 * n) * hyp1f1(2 * n + 1, 2 * n + 1.5, transverse - axial)
-    summands *= np.sqrt(np.pi) * np.exp(-2 * transverse)
-    # Bound successive azimuth-series terms uniformly in the polar angle.
-    ratio = (anisotropy / (2 * terms))**2
-    if np.any(ratio &gt;= 1):
-        raise ValueError(&quot;Eq. 25 tail is not bounded at this order&quot;)
-    return summands.sum(axis=0), summands[-1] * ratio / (1 - ratio)
-
-
-def closed_weights(delta, separation, wait, rates):
-    rate = np.array(rates)
-    x = rate * delta
-    pulse = -np.expm1(-x)
-    pair = -np.expm1(-rate * separation)
-    to = (pair * pulse**2 * np.exp(x) + np.expm1(-2 * x) * np.exp(x) + 2 * x) / rate**3
-    tx = 0.5 * np.exp(-rate * (wait - delta)) * (pulse * pair)**2 / rate**3
-    return to, tx
-
-
-def confined_weights(delta, separation, wait, rates, cells):
-    starts = np.array([0, separation, separation + wait, 2 * separation + wait])
-    gap = np.maximum(abs(starts[:, None] - starts) - delta, 0)
-    step = delta / cells
-    u = (np.arange(cells) + 0.5) * step
-    weights = []
-    for rate in rates:
-        decay = np.exp(-rate * u)
-        covariance = np.exp(-rate * gap) * (step * decay.sum())**2
-        np.fill_diagonal(covariance, 2 * step * ((delta - u) @ decay))
-        weights.append(PULSES.T @ covariance @ PULSES / (2 * rate))
-    return np.array(weights)
-
-
-def free_weights(b, eccentricity, cells):
-    # Four touching unit pulses realize the specified b per balanced pair.
-    before = np.cumsum(PULSES, axis=0) - PULSES
-    u = (np.arange(cells) + 0.5) / cells
-    q = before[:, None, :] + u[None, :, None] * PULSES[:, None, :]
-    tensor = (1.5 * b / cells) * np.einsum(&quot;pti,ptj-&gt;ij&quot;, q, q)
-    return np.array([eccentricity * tensor, tensor])
-
-
-@cache
-def sphere_nodes(level):
-    polar, azimuth = SPHERE_CELLS[level]
-    z = (np.arange(polar) + 0.5) / polar
-    phi = (np.arange(azimuth) + 0.5) * np.pi / azimuth
-    return (np.sqrt(1 - z[:, None, None]**2) * np.stack((np.cos(phi), np.sin(phi)), axis=-1)).reshape(-1, 2)
-
-
-def sphere_average(directions, weights, level):
-    baseline = np.einsum(&quot;api,pq,aqi-&gt;a&quot;, directions, weights[0], directions)
-    projected = sphere_nodes(level) @ directions.transpose(0, 2, 1)
-    contrast = np.einsum(&quot;ani,ij,anj-&gt;an&quot;, projected, weights[1] - weights[0], projected)
-    return np.exp(-baseline[:, None] - contrast).mean(axis=1)
-
-
-def compare(panel, key, angles, drawn):
-    start = perf_counter()
-    cosine = np.cos(angles)
-    directions = np.stack((np.tile([1.0, 0.0], (len(angles), 1)), np.column_stack((cosine, np.sin(angles)))), axis=1)
-    if panel == &quot;c&quot;:
-        b, eccentricity = map(float, key.split(&quot;|&quot;))
-        to, tx, strength = b * np.array([eccentricity, 1.0]), np.zeros(2), 1.0
-        weights = [free_weights(b, eccentricity, n) for n in TIME_CELLS]
-    else:
-        delta, separation, strength, rates = SETTINGS[panel]
-        wait = float(key) * delta
-        to, tx = closed_weights(delta, separation, wait, rates)
-        weights = [strength * confined_weights(delta, separation, wait, rates, n) for n in TIME_CELLS]
-    (coarse, _), (fine, tail) = [eq25(to, tx, strength, cosine, n) for n in SERIES_TERMS]
-    direct_coarse, direct_fine = [sphere_average(directions, w, level) for level, w in enumerate(weights)]
-    # Midpoint rules are second order. The Eq. 25 sum has a separate tail bound.
-    correction = (direct_fine - direct_coarse) / 3
-    direct = direct_fine + correction
-    w0, w1 = weights
-    closed = strength * (to[:, None, None] * np.eye(2) + tx[:, None, None] * np.fliplr(np.eye(2)))
-    difference = abs(fine - drawn)
-    index = int(difference.argmax())
-    return dict(
-        x=angles.tolist(), drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(), second=fine.tolist(),
-        moved=abs(fine - coarse).tolist(), series_tail_bound=float(tail.max()),
-        largest=float(difference[index]), largest_at=index, points=len(angles),
-        direct_coarse=direct_coarse.tolist(), direct_fine=direct_fine.tolist(), direct_second=direct.tolist(),
-        direct_moved=abs(correction).tolist(), direct_largest=float(abs(direct - fine).max()),
-        last_weight_change=float(abs(w1 - w0).max()), weight_difference=float(abs(w1 + (w1 - w0) / 3 - closed).max()),
-        seconds=perf_counter() - start,
-    )
-
-
-def main():
-    raw = json.loads((HERE / &quot;fig3/signals.json&quot;).read_text())
-    half = np.array(raw[&quot;angle&quot;])
-    angles = np.r_[half, 2 * np.pi - half[-2::-1]]
-    out = json.loads(PATH.read_text()) if PATH.exists() else {
-        &quot;resolutions&quot;: {&quot;series_terms&quot;: SERIES_TERMS, &quot;time_cells_per_pulse&quot;: TIME_CELLS, &quot;sphere_polar_azimuth&quot;: SPHERE_CELLS},
-        &quot;fig3&quot;: {},
-    }
-    for panel, curves in raw[&quot;panels&quot;].items():
-        for key, values in curves.items():
-            name = f&quot;{panel} {key}&quot;
-            if name not in out[&quot;fig3&quot;]:
-                drawn = np.r_[values, values[-2::-1]]
-                out[&quot;fig3&quot;][name] = compare(panel, key, angles, drawn)
-                PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
-            row = out[&quot;fig3&quot;][name]
-            print(f&quot;fig3 {name}: {row[&#x27;points&#x27;]} points, largest {row[&#x27;largest&#x27;]:.7g}, series change {max(row[&#x27;moved&#x27;]):.3g}, &quot;
-                  f&quot;direct change {max(row[&#x27;direct_moved&#x27;]):.3g}, {row[&#x27;seconds&#x27;] / 60:.4f} min&quot;, flush=True)
-
-
-if __name__ == &quot;__main__&quot;:
-    main()
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
@@ -795,7 +745,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1126,6 +1092,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1133,7 +1114,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1226,7 +1207,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1274,7 +1255,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
