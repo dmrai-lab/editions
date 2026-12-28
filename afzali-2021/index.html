@@ -494,7 +494,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Many experiments for one:</b> the article shows one noisy experiment for each point, with its confidence interval. Here each point is the middle of 200, and the bar holds 95 % of them. The maps show the middle p-value of 20.</p>
   <p><b>Our settings:</b> plain least squares on the averaged signals; radius between 0.1 and 12 &micro;m, diffusivities between 0.05 and 3 &micro;m&sup2;/ms; the best of five starts.</p>
   <p><b>Check:</b> without noise, and with the article's formula in the signal, the fit returns every value it was given. The difference shown is the fitted radius minus the true one.</p>
-  <p><b>Checked by two methods:</b> the random walk and the exact solution of the same eighteen measurements, with the same noise and the same fit. The middle radius moves by 0.007 to 0.014 &micro;m at a typical point and by 0.13 &micro;m at most: 0.088 in our run, 0.127 on another computer, because a few of the noisy experiments are fitted equally well by two radii.</p>
+  <p><b>Checked by two methods:</b> the random walk and the exact solution of the same eighteen measurements, with the same noise and the same fit. The middle radius moves by 0.007 to 0.014 &micro;m at a typical point and by 0.13 &micro;m at most: 0.088 in our first run, 0.127 in a second with newer versions of Python, NumPy and SciPy, because a few of the noisy experiments are fitted equally well by two radii.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
