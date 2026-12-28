@@ -87,7 +87,7 @@ header.top p{margin:4px 0;color:#444}
   outside travels too far for that. At the echo the pulsed sequence leaves 0.94 of the signal inside and practically nothing outside, the oscillating one 0.95 and 0.58.</p>
   <p><b>An illustration, not a measurement:</b> 6,000 walkers, of which 240 are drawn; ideal pulses, no relaxation. <b>Check:</b> the exact signal inside is 0.942 and 0.953. Outside, a separate calculation without walkers gives 0.0001 and 0.58: the 0.01 in the picture is the noise of its few walkers. The paper's formula treats the water outside as free but slowed; here it is
   the water between the cylinders itself, on a regular lattice.</p>
-  <p><b>Checked by two methods:</b> the walkers of the picture, and the same cell cut into small squares and stepped through the pulses: 0.012 apart at most, the noise of so few walkers.</p>
+  <p><b>Checked by two methods:</b> the walkers of the picture, which you can run, and a second program of ours without walkers, which is not released (no formula and no public library gives the water between the cylinders). They agree within 0.012, the noise of so few walkers. The signal inside is held against the exact one of our public library as well.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/drobnjak-2016/figures/fig1/replay.py</code> then <code>papers/drobnjak-2016/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -258,7 +258,7 @@ if __name__ == &quot;__main__&quot;:
   G = 250&ndash;300 mT/m, the replay agrees to within 0.0012.
   </p>
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
-  <p><b>Checked by two methods:</b> stored random walks, and the round section cut into rings of finite volume and stepped through the same pulses. The signals agree within 0.0017, the slopes as said above.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: the signals agree within 0.0017, the slopes as said above.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -534,7 +534,7 @@ if __name__ == &quot;__main__&quot;:
   137 ms.</p>
   <p><b>The view:</b> computed at 20 durations and 15 strengths for each N, interpolated in between. Left of the slanted edge the scanner cannot ramp fast enough (200 T/m/s), as in the print. In the difference view, grey is
   within two error bars of the paper's model.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume: at 11 settings in each panel the slopes agree within two error bars. Our star for 8 &micro;m lies 0.55 per cent below their best.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: at 11 settings in each panel the slopes agree within two error bars. By the exact slope our star for 8 &micro;m lies 0.55 per cent below the printed place.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -608,7 +608,7 @@ if __name__ == &quot;__main__&quot;:
   is no longer the longest. The star is the largest replayed value, the ring the maximum given in the paper's text. The thin white line
   holds every sequence that does as well as the best within the error bars; the printed maximum lies inside it in every panel. <b>Check:</b> the exact cylinder gives the printed durations. Our maps show twice the slope per &micro;m of a, to stand on the scale of the printed colour bars.</p>
   <p><b>The water outside</b> has no part in the slope: in the paper's model it does not depend on the axon diameter.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume: the best durations agree within 2.7 ms at 2 &micro;m, where the top is flat, and within 1 ms at the other widths.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: at 11 settings in each panel the slopes agree within two error bars. The best durations agree within 2.5 ms at 2 &micro;m, where the top is flat, and within 0.8 ms at the other widths.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -688,7 +688,7 @@ if __name__ == &quot;__main__&quot;:
   tilts are read from the same walks. Our maps show twice the slope per &micro;m of a, to stand on the scale of the printed colour bars.</p>
   <p><b>Across and along:</b> the signal of a straight fibre is a product, as in the paper. Across the fibre the water is held by the wall: that part is replayed from the packs, with the gradient's component across the fibre. Along
   it the water diffuses freely, which has an exact expression; reading that part from the walk too would only add its noise.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume: at 11 settings in each panel the slopes agree within two error bars, the best durations within 1.5 ms.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: at 11 settings in each panel the slopes agree within two error bars, the best durations within 1.3 ms.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -763,7 +763,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Errors:</b> &plusmn; is one standard error, from doing everything again with one cylinder size left out at a time, with 0.2 ms added in quadrature for finding the top between durations 3 ms apart. The few wide ones (4 to 5 ms)
   come from a = 1 &micro;m, where only six sizes are stored close enough and leaving out one of them moves a flat top far. <b>Check:</b> the printed values are whole milliseconds; the exact cylinder gives them within a millisecond.</p>
   <p><b>&dagger;</b> These four are short by about 1 ms, and we know why: at 1 &micro;m the stored walks leave out the fastest part of the motion, which takes up to 7% off the slope for one long pulse. The exact cylinder gives 35.6 to 35.8 ms.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume: all 60 durations agree within 1.6 error bars, 2.2 ms at most.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: all 60 durations agree within 1.7 error bars, 2.3 ms at most.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -889,7 +889,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>The spread:</b> we average over the fibre directions ourselves, at 200 angles between fibre and gradient. For each angle the signal is taken apart as in Figure 5: replayed across the fibre, exact along it. The replayed
   part changes smoothly with the gradient's component across the fibre, so it is read at four components and interpolated. All angles use the same walkers, so their errors are added up, not averaged.</p>
   <p><b>The paper's model</b> in the difference view is the Gaussian-phase cylinder averaged over the same angles in the same way. It equals the average of its single directions within 0.01% at fifteen settings.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume: at 12 settings the slopes agree within 1.5 error bars, the best durations within 1.4 ms.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library, averaged over the same directions: at three settings in each panel the slopes agree within 1.4 error bars, the best durations within 1.2 ms.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -974,7 +974,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Dispersed fibres</b> (&kappa; = 16): the paper's model beside the replay is the Gaussian-phase cylinder, averaged over the fibre directions as in Figure 6; it equals the average of its single directions within 0.01%. The
   point at a = 0 is exact.</p>
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume agree within 0.0026 on every point of all curves.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: within 0.0017 on every point of all curves.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1238,7 +1238,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Check</b> against the print: 61 of the 72 values are within 0.1 &micro;m of the print, 70 within 0.15. Two lie beyond two of their error bounds: 2.64 against 2.7
   (n &perp; G, 300 mT/m, SNR 20, N = 1), and 7.36 against 7.5 (n &perp; G, 60 mT/m, SNR 10, N &gt; 1), where the paper's own model gives 7.38.</p>
   <p><b>Errors:</b> &plusmn; is a cautious bound on one standard error, from the packs' certified floors. The measured errors are several times smaller; they will be shown once the reader returns them.</p>
-  <p><b>Checked by two methods:</b> rings of finite volume give every one of the 72 values within the error bound of ours, 0.16 &micro;m apart at most.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: all 177 values that have a limit, at three levels of noise, agree within our error bound, 0.17 &micro;m apart at most.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1452,7 +1452,7 @@ print(len(rows), &quot;cells&quot;)
   as printed. The point at a = 0 is exact, and the
   paper's model beside them is averaged over the fibre directions as in Figure 6.</p>
   <p><b>Band and window:</b> every sequence was served by the reader, all stored bands read; none was refused.</p>
-  <p><b>Checked by two methods:</b> the stored walks and rings of finite volume agree within 0.0029 on every point of all curves.</p>
+  <p><b>Checked by two methods:</b> the stored walks, and the exact signal of the same cylinders by the matrix method of our public library: within 0.0029 on every point of all curves.</p>
 
   <p>Checked by the lab before publication, against an exact solution wherever there is one.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1767,303 +1767,156 @@ def pack(a_um):
 def case_orientation(case):
     &quot;&quot;&quot;(axis, watson kappa) for the three Fig. 7 cases.&quot;&quot;&quot;
     return {&quot;perp&quot;: (Z, None), &quot;theta10&quot;: (axis_tilted(10.0), None), &quot;kappa16&quot;: (Z, 16.0)}[case]
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/second.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Reflecting disc: radial linear finite elements, cosine harmonics and midpoint Strang splitting. Run with one BLAS thread. Fig. 2 slopes stand on the scale of the printed colour bar, Table 2 diameters in µm.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/exact.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Every figure and table once more without a walk: the exact signal of a closed cylinder (dmipy-analytic, matrix method) under the same waveforms, beside the numbers of the stored walks. Writes exact.json.
+Tilted and dispersed fibres are put together as the walks are (sensitivity.py); water outside and T2 decay stand in closed form in both.
+    PYTHONPATH=tools python papers/drobnjak-2016/figures/exact.py [fig2 fig7 fig8 table2 fig3 fig4 fig5 fig6 table1]&quot;&quot;&quot;
+import importlib.util
 import json
-import re
-from functools import cache, lru_cache
+import sys
+from functools import lru_cache
 from pathlib import Path
-from time import perf_counter
+
 import numpy as np
-from scipy.linalg import eigh
-from scipy.interpolate import CubicSpline
-from scipy.optimize import brentq, minimize, minimize_scalar
-from scipy.special import i0e
+
 HERE = Path(__file__).resolve().parent
-PATH = HERE / &quot;second.json&quot;
-def read(name): return json.loads((HERE / name).read_text())
-OUT = read(PATH.name) if PATH.exists() else {}
-D, FRACTION, T2, GAMMA, SLEW = 1.7, .7, 70., .0002675221874, 200.  # µm²/ms, ms, rad/(ms µm mT/m), (mT/m)/ms
-RULE = np.polynomial.legendre.leggauss
-@cache
-def disc(level):
-    cells, modes = 12 * 2**level, (4, 4, 3, 3, 2, 2, 1, 1)
-    x, w = RULE(4)
-    r = ((np.arange(cells)[:, None] + (x+1)/2) / cells).ravel()
-    weight = np.tile(w, cells) * r / (2*cells)
-    hat = np.eye(cells + 1)
-    basis = ((1-x)[:, None]*hat[:-1, None]/2 + (1+x)[:, None]*hat[1:, None]/2).reshape(-1, cells+1)
-    deriv = np.repeat(cells * np.diff(hat, axis=0), len(x), axis=0)
-    mass = basis.T @ (weight[:, None] * basis)
-    stiff = deriv.T @ (weight[:, None] * deriv)
-    angular = basis.T @ ((weight / r**2)[:, None] * basis)
-    rates, funcs = [], []
-    for m, count in enumerate(modes):
-        use = slice(int(m &gt; 0), None)
-        rate, vec = eigh((stiff + m*m*angular)[use, use], mass[use, use], subset_by_index=(0, count - 1))
-        rates.extend(rate); funcs.append(basis[:, use] @ vec)
-    edge = np.r_[0, np.cumsum(modes)]
-    coordinate = np.zeros((sum(modes),)*2)
-    for m, (left, right) in enumerate(zip(funcs, funcs[1:])):
-        block = left.T @ ((weight*r)[:, None] * right) / (np.sqrt(2) if m == 0 else 2)
-        i, j = slice(edge[m], edge[m+1]), slice(edge[m+1], edge[m+2])
-        coordinate[i, j], coordinate[j, i] = block, block.T
-    return np.maximum(rates, 0), *eigh(coordinate), np.repeat((-1)**np.arange(len(modes)), modes)
-def echo(a, wave, gaps, across, level, *, steps=None):
-    if a == 0: return np.ones((len(across), len(gaps)))
-    N, d, G = wave
-    radius, ramp = a/2, G/SLEW
-    eigenvalues, ix, vec, parity = disc(level)
-    rate = eigenvalues * D / radius**2
-    amplitude = GAMMA * G * radius * across[:, None]
-    def step(h, scale):
-        heat = np.exp(-h * rate/2)[:, None] * vec
-        return (heat * np.exp(1j * h * scale * amplitude * ix)[:, None, :]) @ heat.T
-    ramp_steps = 2**level * (int(np.ceil(ramp/.25)) if steps is None else steps[0])
-    up = np.broadcast_to(np.eye(len(rate)), (len(across), len(rate), len(rate)))
-    for k in range(ramp_steps): up = step(ramp/ramp_steps, (k+.5)/ramp_steps) @ up
-    flat = d/N - 2*ramp
-    flat_steps = 2**level * (max(1, int(np.ceil(flat/.25))) if steps is None else steps[1])
-    lobe = up.swapaxes(-1, -2) @ np.linalg.matrix_power(step(flat/flat_steps, 1), flat_steps) @ up
-    v = lobe[:, :, :1]
-    for k in range(1, N): v = (lobe.conj() if k % 2 else lobe) @ v
-    # The refocused second block is the first block&#x27;s conjugate; reversing lobe order adds parity for even N.
-    return (abs(v[:, :, 0])**2 * (1 if N % 2 else parity)) @ np.exp(-rate[:, None] * gaps)
-@cache
-def b_value(wave):
-    N, d, G = wave
-    ramp = G/SLEW
-    lengths = np.insert(np.tile([ramp, d/N - 2*ramp, ramp], 2*N), 3*N, 10.)
-    signs = (-1)**(np.arange(2*N) % N + np.arange(2*N)//N)
-    starts, ends = [np.insert((signs[:, None] * levels).ravel(), 3*N, 0.) for levels in ([0, G, G], [G, G, 0])]
-    q = np.r_[0., np.cumsum(lengths * (starts + ends)/2)]
-    x, w = RULE(3)
-    sample = q[:-1, None] + lengths[:, None] * (1+x)/2 * (starts[:, None] + (ends-starts)[:, None]*(1+x)/4)
-    return float((lengths * (sample**2 @ w)).sum() * GAMMA**2 / 2)
-@cache
-def orientation(case, wave):
-    b = b_value(wave)
-    if not case.startswith(&quot;kappa&quot;):
-        u2 = np.sin(np.deg2rad(float(case.removeprefix(&quot;theta&quot;)) if case != &quot;perp&quot; else 0.))**2
-        axial = np.exp(-b * D * u2)
-        return np.array([np.sqrt(1-u2)]), np.array([axial]), axial * np.exp(-b * D * (1-FRACTION) * (1-u2))
-    kappa, (u, w) = float(case.removeprefix(&quot;kappa&quot;)), RULE(96)
-    u2 = ((u+1)/2)**2
-    density = w * np.exp(-kappa*u2) * i0e(kappa * (1-u2)/2)
-    axial = density / density.sum() * np.exp(-b*D*u2)
-    nodes = (1-np.cos(np.linspace(0, np.pi, 9)))/2
-    polynomials = np.polynomial.chebyshev.chebvander(1-2*u2, len(nodes)-1)
-    weights = np.linalg.solve(np.polynomial.chebyshev.chebvander(2*nodes-1, len(nodes)-1).T, axial @ polynomials)
-    return np.sqrt(nodes), weights, axial @ np.exp(-b*D*(1-FRACTION)*(1-u2))
-@cache
-def signal(a, wave, case, te, level, drop=False):
-    across, weights, outside = orientation(case, wave)
-    restricted = echo(a, wave, np.array([10.]), across, level)[:, 0]
-    inside, hindered = (1-restricted, 0.) if drop else (restricted, outside)
-    return np.exp(-te/T2) * (FRACTION*(weights @ inside) + (1-FRACTION)*hindered)
-def record(fig, curve, x, drawn, coarse, fine, error, start, **extra):
-    coarse, fine = np.asarray(coarse), np.asarray(fine)
-    second = np.asarray(extra.pop(&quot;second&quot;, fine + (fine-coarse)/3))
-    row = dict(x=list(x), drawn=list(drawn), coarse=coarse.tolist(), fine=fine.tolist(), second=second.tolist(),
-               moved=abs(second-fine).tolist(), largest=float(max(abs(second-drawn))), error=list(error), seconds=perf_counter()-start, **extra)
-    OUT.setdefault(fig, {})[curve] = row
-    PATH.write_text(json.dumps(OUT, indent=1, allow_nan=False) + &quot;\n&quot;)
-    print(f&quot;{fig} {curve}: {len(x)} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+sys.path.insert(0, str(HERE))
+import drobnjak as DB  # noqa: E402
+import sensitivity as V  # noqa: E402
+from drobnjak import P  # noqa: E402
+from scipy.optimize import brentq  # noqa: E402
+
+read = lambda name: json.loads((HERE / name).read_text())                                             # noqa: E731
+SETTINGS = [(1, 60, 300), (1, 60, 100), (1, 30, 300), (1, 18, 300), (1, 12, 200), (2, 36, 300), (2, 21, 200), (3, 45, 240), (4, 30, 300), (5, 60, 300), (5, 39, 160)]
+out = read(&quot;exact.json&quot;) if (HERE / &quot;exact.json&quot;).exists() else {}
+
+
+def keep(fig, key, walked, exact, error=None):
+    walked, exact = np.asarray(walked, float), np.asarray(exact, float)
+    off = np.abs(walked - exact)
+    row = dict(walked=walked.round(6).tolist(), exact=exact.round(6).tolist(), largest=round(float(off.max()), 6))
+    if error is not None:
+        e = np.asarray(error, float)
+        row[&quot;in_errors&quot;] = round(float((off[e &gt; 0] / e[e &gt; 0]).max()), 2)
+    out.setdefault(fig, {})[key] = row
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=0) + &quot;\n&quot;)
+    print(fig, key, len(np.ravel(walked)), &quot;largest&quot;, row[&quot;largest&quot;], &quot;errors&quot;, row.get(&quot;in_errors&quot;), flush=True)
+
+
+@lru_cache(maxsize=None)
+def across(a, N, d, G, part):
+    return 1.0 if a == 0 else float(P.cylinder_exact(P.scheme(V.sequence(N, d, [G], part)), a * 1e-6, DB.D, DB.Z)[0])
+
+
+def inside(a, case, N, d, G):
+    &quot;&quot;&quot;The signal of the water inside, all directions of the case together.&quot;&quot;&quot;
+    axis, kappa = case if isinstance(case, tuple) else V.CASES[case]
+    b = float(P.b_value(V.sequence(N, d, [G]))[0])
+    if kappa is None:
+        return across(a, N, d, G, float(np.sqrt(1 - axis[0]**2))) * float(np.exp(-b * axis[0]**2 * DB.D))
+    c0, c = V.average_weights(b, kappa)
+    return float(c0 + sum(w * across(a, N, d, G, float(x)) for w, x in zip(c, V.COMPONENTS)))
+
+
+def slope(a, case, N, d, G):
+    h = .001 * a
+    return (inside(a + h, case, N, d, G) - inside(a - h, case, N, d, G)) / (2 * h)
+
+
 def fig2():
+    spec = importlib.util.spec_from_file_location(&quot;fig2_replay&quot;, HERE / &quot;fig2&quot; / &quot;replay.py&quot;)
+    F = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(F)
     raw = read(&quot;fig2/signals.json&quot;)
-    delta = np.asarray(raw[&quot;Delta&quot;])
-    for diameter, row in raw[&quot;a&quot;].items():
-        for i, g in enumerate(raw[&quot;G&quot;]):
-            a, start = float(diameter), perf_counter()
-            stem = f&quot;a={a:g} G={g}&quot;
-            targets = {&quot;dSr&quot;: row[&quot;dSr_mc&quot;][i]}
-            if g in (100, 150, 200, 250, 300): targets[&quot;Sr&quot;] = row[&quot;Sr_mc&quot;][i]
-            targets = {k: v for k, v in targets.items() if f&quot;{stem} {k}&quot; not in OUT.get(&quot;fig2&quot;, {})}
-            if not targets: continue
-            solved = [np.array([echo(a*s, (1, 5., g), delta-5, np.ones(1), level)[0] for s in (.98, 1., 1.02)]) for level in (0, 1)]
-            ripple = 2*np.std((np.array(row[&quot;dSr_mc&quot;])-row[&quot;dSr_gpd&quot;])[-1, delta &gt;= 20])
-            for k, drawn in targets.items():
-                scale, errors = (1, row[&quot;Sr_sig&quot;][i]) if k == &quot;Sr&quot; else (2, [float(ripple)] * len(delta))
-                values = [v[1] if k == &quot;Sr&quot; else 2*abs(v[2]-v[0])/(.04*a) for v in solved]
-                record(&quot;fig2&quot;, f&quot;{stem} {k}&quot;, raw[&quot;Delta&quot;], (scale*np.asarray(drawn)).tolist(), *values, errors, start)
-                start = perf_counter()
-def curves(fig, a, entries):
-    for stem, case, seq, row in entries:
-        plots = [(0, &quot;S*&quot;)] if fig == &quot;fig8&quot; else [(0, &quot;S*&quot;), (1, &quot;difference 0.5 um&quot;), (2, &quot;difference 1 um&quot;)]
-        if all(f&quot;{stem} {label}&quot; in OUT.get(fig, {}) for _, label in plots): continue
-        wave, start = (seq[&quot;N&quot;], seq[&quot;delta_ms&quot;], seq[&quot;G&quot;]), perf_counter()
-        values = [[signal(x, wave, case, 1000*seq[&quot;TE&quot;], level) for x in a] for level in (0, 1)]
-        for lag, label in plots:
-            if f&quot;{stem} {label}&quot; in OUT.get(fig, {}): continue
-            def span(v): return np.abs(np.asarray(v[lag:])-v[:-lag]) if lag else v
-            err = np.hypot(row[&quot;sig&quot;][lag:], row[&quot;sig&quot;][:-lag]).tolist() if lag else row[&quot;sig&quot;]
-            record(fig, f&quot;{stem} {label}&quot;, a[lag:], span(row[&quot;mc&quot;]), *map(span, values), err, start)
-            start = perf_counter()
-def threshold(row, noise, level):
-    def residual(a): return signal(a, (row[&quot;N&quot;], row[&quot;delta_ms&quot;], row[&quot;G&quot;]), row[&quot;case&quot;], 1000*row[&quot;TE_s&quot;], level, True) - noise
-    hi = next((a for a in np.arange(.5, 10.5, .5) if residual(a) &gt;= 0), None)
-    return brentq(residual, hi-.5, hi, xtol=1e-6) if hi is not None else np.inf
+    for a, g in raw[&quot;a&quot;].items():
+        for i, G in enumerate(raw[&quot;G&quot;]):
+            if f&quot;a={a} G={G} slope&quot; in out.get(&quot;fig2&quot;, {}):
+                continue
+            sch = P.scheme(F.seq_for(G))
+            up, down = (P.cylinder_exact(sch, float(a) * s * 1e-6, DB.D, DB.Z) for s in (1 + F.EPS, 1 - F.EPS))
+            keep(&quot;fig2&quot;, f&quot;a={a} G={G} signal&quot;, g[&quot;Sr_mc&quot;][i], (up + down) / 2, g[&quot;Sr_sig&quot;][i])
+            keep(&quot;fig2&quot;, f&quot;a={a} G={G} slope&quot;, g[&quot;dSr_mc&quot;][i], np.abs(up - down) / (2 * F.EPS * float(a)))
+
+
+def curves(fig, rows, sizes):
+    for key, case, seq, row in rows:
+        if key not in out.get(fig, {}):
+            part = DB.F * P.t2_decay(seq[&quot;TE&quot;], DB.T2)
+            outside = row[&quot;mc&quot;][1] - part * row[&quot;sr&quot;][1]                                              # the same for every width, in closed form
+            ex = [outside + part * inside(a, case, seq[&quot;N&quot;], seq[&quot;delta_ms&quot;], seq[&quot;G&quot;]) for a in sizes]
+            keep(fig, key, row[&quot;mc&quot;], ex, row[&quot;sig&quot;])
+
+
+def fig7():
+    raw = read(&quot;fig7/signals.json&quot;)
+    curves(&quot;fig7&quot;, ((f&quot;{s[&#x27;case&#x27;]} G={s[&#x27;G&#x27;]} N={s[&#x27;N&#x27;]}&quot;, s[&quot;case&quot;], s, s) for s in raw[&quot;seqs&quot;]), raw[&quot;a&quot;])
+
+
+def fig8():
+    raw = read(&quot;fig8/signals.json&quot;)
+    case = lambda c: (DB.axis_tilted(float(c[&quot;v&quot;])), None) if c[&quot;mode&quot;] == &quot;theta&quot; else (DB.Z, float(c[&quot;v&quot;]))      # noqa: E731
+    curves(&quot;fig8&quot;, ((f&quot;{p[&#x27;opt&#x27;]} {c[&#x27;mode&#x27;]}{c[&#x27;v&#x27;]:g}&quot;, case(c), p, c) for p in raw[&quot;panels&quot;] for c in p[&quot;curves&quot;]), raw[&quot;a&quot;])
+
+
 def table2():
-    rows = read(&quot;table2/values.json&quot;)[&quot;rows&quot;]
-    for case, g in dict.fromkeys((r[&quot;case&quot;], r[&quot;G&quot;]) for r in rows):
-        stem, start = f&quot;{case} G={g}&quot;, perf_counter()
-        if stem in OUT.get(&quot;table2&quot;, {}): continue
-        group = sorted((r for r in rows if (r[&quot;case&quot;], r[&quot;G&quot;]) == (case, g)), key=lambda r: r[&quot;N&quot;])
-        results = []
-        for snr in (10, 20, 50):
-            noise = np.exp(-120/T2)/snr
-            roots = np.array([[threshold(r, noise, level) for r in group] for level in (0, 1)])
-            finite = np.isfinite(roots).all(0)
-            ext = np.full(len(group), np.inf)
-            ext[finite] = (4*roots[1, finite]-roots[0, finite])/3
-            for column, s in ((&quot;N=1&quot;, slice(0, 1)), (&quot;N&gt;1&quot;, slice(1, None))):
-                candidates = [r for r in group[s] if r[&quot;a0&quot;][str(snr)] is not None]
-                best = min(candidates, key=lambda r: r[&quot;a0&quot;][str(snr)][&quot;a0&quot;])
-                replay, winners = best[&quot;a0&quot;][str(snr)], [best[&quot;N&quot;], group[s][int(np.argmin(ext[s]))][&quot;N&quot;]]
-                results.append(([snr, column], replay[&quot;a0&quot;], replay[&quot;se_bound&quot;], min(roots[0, s]), min(roots[1, s]), min(ext[s]), winners))
-        points, drawn, errors, coarse, fine, second, winners = zip(*results)
-        record(&quot;table2&quot;, stem, points, drawn, coarse, fine, errors, start, second=second, winner_N=winners)
-MAP_SETTINGS = [(1, 60, 300), (1, 60, 100), (1, 30, 300), (1, 18, 300), (1, 12, 200), (2, 36, 300),
-                (2, 21, 200), (3, 45, 240), (4, 30, 300), (5, 60, 300), (5, 39, 160)]
-DISPERSED_SETTINGS = {
-    &quot;kappa16 a=2&quot;: [(4, 28, 300), (1, 12, 300)], &quot;kappa16 a=4&quot;: [(2, 20, 300), (5, 60, 300)],
-    &quot;kappa16 a=6&quot;: [(2, 18, 300), (1, 44, 120)], &quot;kappa8 a=2&quot;: [(4, 28, 300), (2, 60, 150)],
-    &quot;kappa8 a=4&quot;: [(1, 12, 300), (4, 28, 300)], &quot;kappa8 a=6&quot;: [(2, 16, 300), (3, 32, 210)],
-}
+    for r in read(&quot;table2/values.json&quot;)[&quot;rows&quot;]:
+        key = f&quot;{r[&#x27;case&#x27;]} G={r[&#x27;G&#x27;]} N={r[&#x27;N&#x27;]}&quot;
+        have = [k for k in r[&quot;a0&quot;] if r[&quot;a0&quot;][k] is not None]
+        if key in out.get(&quot;table2&quot;, {}) or not have:
+            continue
+        part, found = DB.F * P.t2_decay(r[&quot;TE_s&quot;], DB.T2), []
+        for snr in have:
+            level = float(P.t2_decay(.12, DB.T2)) / float(snr)
+            gone = lambda a: part * (inside(0, r[&quot;case&quot;], r[&quot;N&quot;], r[&quot;delta_ms&quot;], r[&quot;G&quot;]) - inside(a, r[&quot;case&quot;], r[&quot;N&quot;], r[&quot;delta_ms&quot;], r[&quot;G&quot;])) - level      # noqa: B023, E731
+            top = next(a for a in np.arange(1, 14, 1.0) if gone(a) &gt;= 0)
+            found.append(brentq(gone, max(top - 1, .05), top, xtol=1e-4))
+        keep(&quot;table2&quot;, key, [r[&quot;a0&quot;][k][&quot;a0&quot;] for k in have], found, [r[&quot;a0&quot;][k][&quot;se_bound&quot;] for k in have])
 
 
-@lru_cache(maxsize=16384)
-def ring_slope(a, wave, case, level):
-    across, weights, _ = orientation(case, wave)
-    h = .001 * a / 2**level
-    # Fixed counts keep the objective smooth as the optimiser varies duration and strength.
-    max_step = .0625 if a &lt; 2 else .125
-    steps = (int(np.ceil(1.5 / max_step)), int(np.ceil(60 / (wave[0] * max_step))))
-    lo, hi = (echo(a + h * sign, wave, np.array([10.]), across, level, steps=steps)[:, 0] for sign in (-1, 1))
-    return float(weights @ (hi - lo) / (2 * h))
-
-
-def decay(d):
-    return FRACTION * np.exp(-(2*d + 30)/T2)
-
-
-def slope(a, wave, case, level, full):
-    if level == 2:
-        coarse, fine = (ring_slope(a, wave, case, k) for k in (0, 1))
-        value = fine + (fine - coarse) / 3
-    else:
-        value = ring_slope(a, wave, case, level)
-    return value * decay(wave[1]) if full else value
-
-
-def best_1d(loss, lo, hi):
-    grid = np.linspace(lo, hi, 11)
-    samples = [(loss(x), float(x)) for x in grid]
-    i = int(np.argmin([y for y, _ in samples]))
-    result = minimize_scalar(loss, bounds=(grid[max(i-1, 0)], grid[min(i+1, 10)]), method=&quot;bounded&quot;, options={&quot;xatol&quot;: .002})
-    return min(samples[i], (float(result.fun), float(result.x)))
-
-
-def best_panel(a, case, ns, level, full, max_g):
-    def loss(n, d, g):
-        return -abs(slope(a, (n, d, g), case, level, full))
-
-    choices = []
-    for n in ns:
-        def duration(fraction, g):
-            lo = 2 * n * g / SLEW
-            return lo + fraction * (60 - lo)
-
-        def objective(point):
-            fraction, strength = point
-            g = max_g * strength
-            return loss(n, duration(fraction, g), g)
-
-        bounds = [(0., 1.), (.01, 1.)]
-        seed = min((objective((u, v)), u, v) for u in np.linspace(0, 1, 9) for v in np.linspace(.1, 1, 7))
-        fit = minimize(objective, seed[1:], method=&quot;Nelder-Mead&quot;, bounds=bounds, options={&quot;xatol&quot;: 1e-5, &quot;fatol&quot;: 1e-12})
-        u, v = map(float, fit.x)
-        upper_g = best_1d(lambda d: loss(n, d, max_g), duration(0, max_g), 60.)
-        upper_d = best_1d(lambda g: loss(n, 60., g), .01 * max_g, max_g)
-        choices.extend([(float(fit.fun), n, duration(u, v * max_g), v * max_g),
-                        (upper_g[0], n, upper_g[1], max_g), (upper_d[0], n, 60., upper_d[1])])
-    score, n, d, g = min(choices)
-    return [n, d, g], -score
-
-
-def map_slopes(raw, row, points, full):
-    drawn, error, source = [], [], []
-    for n, d, g in points:
-        i, k = raw[&quot;N&quot;].index(n), raw[&quot;G&quot;].index(g)
-        x = raw[&quot;delta&quot;]
-        if d in x:
-            j = x.index(d)
-            value, se = row[&quot;slope&quot;][i][j][k], row[&quot;sig&quot;][i][j][k]
-            source.append(&quot;map sample&quot;)
-        else:
-            samples = [(t, s[k], e[k]) for t, s, e in zip(x, row[&quot;slope&quot;][i], row[&quot;sig&quot;][i]) if s[k] is not None]
-            x, y, e = zip(*samples)
-            value, se = float(CubicSpline(x, y)(d)), float(np.interp(d, x, e))
-            source.append(&quot;interpolated duration&quot;)
-        weight = 2 * (decay(d) if full else 1.)
-        drawn.append(abs(value) * weight)
-        error.append(se * weight)
-    return drawn, error, source
-
-
-def maps():
-    for fig in (&quot;fig3&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;fig6&quot;):
-        raw, stars = read(f&quot;{fig}/signals.json&quot;), read(&quot;stars.json&quot;)[fig]                       # our star and the printed ring of each panel, as drawn
-        for key, row in raw[&quot;maps&quot;].items():
-            a, case, start = row[&quot;a&quot;], row[&quot;case&quot;], perf_counter()
-            full = fig != &quot;fig3&quot;
-            points = DISPERSED_SETTINGS[key] if fig == &quot;fig6&quot; else MAP_SETTINGS
-            if f&quot;{key} slope&quot; not in OUT.get(fig, {}):
-                drawn, error, source = map_slopes(raw, row, points, full and fig != &quot;fig4&quot;)
-                coarse, fine = (np.array([slope(a, wave, case, k, full) for wave in points]) for k in (0, 1))
-                derivative = fine + (fine - coarse) / 3
-                record(fig, f&quot;{key} slope&quot;, points, drawn, 2 * abs(coarse), 2 * abs(fine), error, start,
-                       second=2 * abs(derivative), signed_derivative=derivative.tolist(), reference=source,
-                       coordinates=[&quot;N&quot;, &quot;delta_ms&quot;, &quot;G_mT_per_m&quot;], units=&quot;µm⁻¹&quot;)
-            if f&quot;{key} best duration&quot; in OUT.get(fig, {}): continue
-            start = perf_counter()
-            marks = stars[key]
-            results = [best_panel(a, case, raw[&quot;N&quot;], k, full, max(raw[&quot;G&quot;])) for k in (0, 1, 2)]
-            durations = [[point[1]] for point, _ in results]
-            at_star = 2 * abs(slope(a, tuple(marks[&quot;star&quot;]), case, 2, full))
-            record(fig, f&quot;{key} best duration&quot;, [a], [marks[&quot;star&quot;][1]], *durations[:2], [None], start, second=durations[2],
-                   units=&quot;ms&quot;, replay_settings=marks[&quot;star&quot;], printed_settings=marks[&quot;ring&quot;],
-                   ring_settings=[point for point, _ in results], optimum_slope=2 * results[2][1], slope_at_replay_settings=at_star)
+def maps(fig):
+    raw, star = read(f&quot;{fig}/signals.json&quot;), read(&quot;stars.json&quot;)[fig]
+    for key, m in raw[&quot;maps&quot;].items():
+        at = [(raw[&quot;N&quot;].index(n), raw[&quot;delta&quot;].index(d), raw[&quot;G&quot;].index(g)) for n, d, g in SETTINGS if d in raw[&quot;delta&quot;] and g in raw[&quot;G&quot;]]
+        at = [q for q in at if m[&quot;slope&quot;][q[0]][q[1]][q[2]] is not None]
+        if f&quot;{key} slopes&quot; not in out.get(fig, {}):                                                   # Fig. 4 stores the slope of the whole signal, its decay in it
+            keep(fig, f&quot;{key} slopes&quot;, [m[&quot;slope&quot;][i][j][k] for i, j, k in at], [slope(m[&quot;a&quot;], m[&quot;case&quot;], raw[&quot;N&quot;][i], raw[&quot;delta&quot;][j], raw[&quot;G&quot;][k]) * (float(V.decay(raw[&quot;delta&quot;][j])[0]) if fig == &quot;fig4&quot; else 1) for i, j, k in at], [m[&quot;sig&quot;][i][j][k] for i, j, k in at])
+        if f&quot;{key} star&quot; not in out.get(fig, {}):                                                     # how good our star is by the exact slope, against the exact best on the same strength and lobes
+            n, d, g = star[key][&quot;star&quot;]
+            weight = (lambda t: 1.0) if fig == &quot;fig3&quot; else (lambda t: float(V.decay(t)[0]))
+            grid = [t for t in np.linspace(max(3, 2.02 * n * g / 200), 60, 24)]
+            v = [abs(slope(m[&quot;a&quot;], m[&quot;case&quot;], n, float(t), g)) * weight(t) for t in grid]
+            p = np.polyfit(grid[max(0, int(np.argmax(v)) - 2):int(np.argmax(v)) + 3], v[max(0, int(np.argmax(v)) - 2):int(np.argmax(v)) + 3], 2)
+            best = float(np.clip(-p[1] / (2 * p[0]), grid[0], 60)) if p[0] &lt; 0 else float(grid[int(np.argmax(v))])
+            keep(fig, f&quot;{key} star&quot;, [d], [best])
+            m_, d_, g_ = star[key][&quot;ring&quot;]
+            out[fig][f&quot;{key} star&quot;][&quot;slope_at_star_over_printed_place&quot;] = round(abs(slope(m[&quot;a&quot;], m[&quot;case&quot;], n, d, g)) * weight(d) / (abs(slope(m[&quot;a&quot;], m[&quot;case&quot;], m_, float(d_), g_)) * weight(float(d_))), 5)
+            out[fig][f&quot;{key} star&quot;][&quot;slope_at_star_over_best&quot;] = round(abs(slope(m[&quot;a&quot;], m[&quot;case&quot;], n, d, g)) * weight(d) / max(v), 5)
 
 
 def table1():
-    raw = read(&quot;table1/values.json&quot;)
-    cells = read(&quot;stars.json&quot;)[&quot;table1&quot;]                                                              # printed, ours, its error, as shown
-    cases = tuple(dict.fromkeys(row[&quot;case&quot;] for row in raw[&quot;maps&quot;].values()))
-    keys = [(case, g, n) for case in cases for g in raw[&quot;G&quot;] for n in raw[&quot;N&quot;]]
-    shown = dict(zip(keys, (tuple(map(float, c)) for c in cells), strict=True))
-    for case in cases:
+    raw, cells = read(&quot;table1/values.json&quot;), read(&quot;stars.json&quot;)[&quot;table1&quot;]
+    cases = tuple(dict.fromkeys(r[&quot;case&quot;] for r in raw[&quot;maps&quot;].values()))
+    shown = dict(zip([(c, g, n) for c in cases for g in raw[&quot;G&quot;] for n in raw[&quot;N&quot;]], cells, strict=True))
+    for c in cases:
         for g in raw[&quot;G&quot;]:
-            stem, start = f&quot;{case} G={g}&quot;, perf_counter()
-            if stem in OUT.get(&quot;table1&quot;, {}): continue
-            ns = raw[&quot;N&quot;]
-            printed, drawn, error = zip(*(shown[case, g, n] for n in ns))
-            levels = []
-            for level in (0, 1, 2):
-                durations = [[best_1d(lambda d: -abs(slope(a, (n, d, g), case, level, True)),
-                                      2*n*g/SLEW, max(raw[&quot;delta&quot;]))[1] for a in (1., 2., 3.)] for n in ns]
-                levels.append(np.mean(durations, axis=1))
-            record(&quot;table1&quot;, stem, ns, drawn, *levels[:2], error, start, second=levels[2], printed=list(printed), units=&quot;ms&quot;)
+            if f&quot;{c} G={g}&quot; in out.get(&quot;table1&quot;, {}):
+                continue
+            found = []
+            for n in raw[&quot;N&quot;]:
+                each = []
+                for a in (1., 2., 3.):
+                    grid = np.linspace(max(5, 2.02 * n * g / 200), max(raw[&quot;delta&quot;]), 16)
+                    v = np.array([abs(slope(a, c, n, float(t), g)) * float(V.decay(t)[0]) for t in grid])
+                    i = int(np.clip(np.argmax(v), 1, len(v) - 2))
+                    p = np.polyfit(grid[i - 1:i + 2], v[i - 1:i + 2], 2)
+                    each.append(float(np.clip(-p[1] / (2 * p[0]), grid[0], grid[-1])) if p[0] &lt; 0 else float(grid[int(np.argmax(v))]))
+                found.append(np.mean(each))
+            keep(&quot;table1&quot;, f&quot;{c} G={g}&quot;, [float(shown[c, g, n][1]) for n in raw[&quot;N&quot;]], found, [float(shown[c, g, n][2]) for n in raw[&quot;N&quot;]])
 
 
 if __name__ == &quot;__main__&quot;:
-    fig2()
-    raw = read(&quot;fig7/signals.json&quot;)
-    curves(&quot;fig7&quot;, raw[&quot;a&quot;], ((f&#x27;{s[&quot;case&quot;]} G={s[&quot;G&quot;]} N={s[&quot;N&quot;]}&#x27;, s[&quot;case&quot;], s, s) for s in raw[&quot;seqs&quot;]))
-    raw = read(&quot;fig8/signals.json&quot;)
-    curves(&quot;fig8&quot;, raw[&quot;a&quot;], ((f&#x27;{p[&quot;opt&quot;]} {c[&quot;mode&quot;]}{c[&quot;v&quot;]:g}&#x27;, f&#x27;{c[&quot;mode&quot;]}{c[&quot;v&quot;]:g}&#x27;, p, c) for p in raw[&quot;panels&quot;] for c in p[&quot;curves&quot;]))
-    table2()
-    maps()
-    table1()
+    for name in sys.argv[1:] or [&quot;fig2&quot;, &quot;fig7&quot;, &quot;fig8&quot;, &quot;table2&quot;, &quot;fig3&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;fig6&quot;, &quot;table1&quot;]:
+        maps(name) if name in (&quot;fig3&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;fig6&quot;) else globals()[name]()
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=0) + &quot;\n&quot;)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/drobnjak-2016/figures/sensitivity.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;What Figs. 3 to 6 and Table 1 share: the slope of the restricted signal with axon diameter, S_r&#x27;(a), from the packs.
 
 What it does: for one diameter a, it reads the same sequences on up to nine neighbouring stored cylinders, each with a walk of its own, and takes the slope at a of the cubic through those signals. The slope&#x27;s
@@ -2746,6 +2599,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -3045,7 +2900,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -3093,7 +2948,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
