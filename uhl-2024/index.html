@@ -57,7 +57,7 @@ header.top p{margin:4px 0;color:#444}
 </style></head><body>
 <header class="top">
 <h1>Replayed edition: Quantifying human gray matter microstructure using NEXI and 300 mT/m gradients</h1>
-<p>The article's own pages, as published under CC BY 4.0. Fig. 2 (page 8), Fig. S1 (page 25) are live: switch between the original, the replay and the difference. Table 1 (page 7) has its replayed values beside the printed ones. Table 2 (page 9) has its replayed values beside the printed ones.</p>
+<p>The article's own pages, as published under CC BY 4.0. Fig. 2 (page 8), Fig. S1 (page 25) are live: switch between the original and the replay. Table 1 (page 7) has its replayed values beside the printed ones. Table 2 (page 9) has its replayed values beside the printed ones.</p>
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
@@ -109,11 +109,12 @@ header.top p{margin:4px 0;color:#444}
   <p><b>As described:</b> one search by least squares from the best point of a grid. The article does not print the grid. It stands in the authors' public code, which also moves the grid's best point at random by up to one step. For the dot neither says where the search begins: we took four points, with which the printed errors come back; with three or five they do not. Where the dot begins moves the middle error between 27 and 41 ms.</p>
   <p><b>Lowest:</b> the same voxels searched from three places, the best end kept. That lowers the root mean square error of the outer diffusivity by up to a third.</p>
   <p><b>Check:</b> the error beside each value is how much it would change with another 10,000 voxels. The printed ones have the same. The noise is 0.03, as in the captions; the text has a signal-to-noise ratio of 34, which is 0.029. As described, all 32 values lie within 2.3 errors of the print, its own error counted too.</p>
+  <p><b>Checked by two methods:</b> the exchange between the two waters solved by its two decay rates, as in the article, and by the matrix of the exchange, which our public library&rsquo;s solver gives as well. Both use the same 10,000 noisy voxels, grid of directions and search. The errors in the table agree within 0.06 ms for the exchange time, 0.0017 &micro;m&sup2;/ms for the diffusivities and 0.0004 for the share of neurites.</p>
 
   <p>Checked against the model&#x27;s independent reference form.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/uhl-2024/figures/table1/replay.py</code> then <code>papers/uhl-2024/figures/table1/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/uhl-2024/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: how far four variants of the model miss the truth of 10,000 voxels with noise, as the median of the absolute error and as the root of the mean square; once with the fit the article describes, once with a search for
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/uhl-2024/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: how far four variants of the model miss the truth of 10,000 voxels with noise, as the median of the absolute error and as the root of the mean square; once with the fit the article describes, once with a search for
 the lowest place. Fig. 2 is drawn from the same fits. Output: values.json beside this script.
     PYTHONPATH=tools python papers/uhl-2024/figures/table1/replay.py
 &quot;&quot;&quot;
@@ -151,7 +152,7 @@ beside.table(HERE, &quot;The model&quot;, [(&quot;NEXI&quot;, &quot;NEXI&quot;, 
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 jax==0.12.2 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-07.avif" alt="Page 7 of the original article" loading="lazy">
   </div>
@@ -170,11 +171,12 @@ beside.table(HERE, &quot;The model&quot;, [(&quot;NEXI&quot;, &quot;NEXI&quot;, 
   <p><b>What to look for:</b> without the noise's mean (blue) the time is found too long, by 20 to 40 ms in the middle for true times up to 120 ms; with it (orange) the middle error stays near zero. With a dot it is found too short.</p>
   <p><b>The boxes:</b> no error can be larger. The dashed boxes end where the fit's bounds really lie: from 1 ms, from 0.1 &mu;m&sup2;/ms, and up to a share of 0.9. In print the first two reach down to zero and the share's up to one.</p>
   <p><b>Check:</b> drawn from the same fits as Table 1.</p>
+  <p><b>Checked by two methods:</b> the exchange between the two waters solved by its two decay rates, as in the article, and by the matrix of the exchange, which our public library&rsquo;s solver gives as well. Both use the same 10,000 noisy voxels, grid of directions and search. The middle results and quarters agree within 1.2 ms for the exchange time, 0.022 &micro;m&sup2;/ms for the diffusivities and 0.0009 for the share of neurites.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/uhl-2024/figures/fig2/replay.py</code> then <code>papers/uhl-2024/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/uhl-2024/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the errors of the four variants, in bins of the truth. The fits are those of Table 1, so table1/replay.py runs first; this takes the bins out of them. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/uhl-2024/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the errors of the four variants, in bins of the truth. The fits are those of Table 1, so table1/replay.py runs first; this takes the bins out of them. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/uhl-2024/figures/fig2/replay.py
 &quot;&quot;&quot;
 import json
@@ -203,7 +205,7 @@ d.draw(HERE, &quot;fig2&quot;, {way: [(label, ink, r[k]) for k, label, ink in WA
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 jax==0.12.2 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-08.avif" alt="Page 8 of the original article" loading="eager">
   <div class="figbox" id="fig2" style="left:14.5000%;top:9.5000%;width:75.0000%;height:51.0000%"><canvas></canvas></div>
@@ -220,11 +222,12 @@ d.draw(HERE, &quot;fig2&quot;, {way: [(label, ink, r[k]) for k, label, ink in WA
   <p><b>What you see:</b> the version that knows the noise's mean, when the noise it is told of is right, or 10, 20 and 50 per cent too large.</p>
   <p><b>What to look for:</b> 10 per cent too much costs one millisecond of the middle error of the exchange time, 20 per cent two or three, 50 per cent nine: then knowing the noise wrongly is no better than not knowing it (Table 1).</p>
   <p><b>Check:</b> the same 10,000 voxels in every row, so the rows differ by the noise level alone. The first row is that of Table 1. As described, all 32 values lie within 2.5 errors of the print, its own error counted too.</p>
+  <p><b>Checked by two methods:</b> the exchange between the two waters solved by its two decay rates, as in the article, and by the matrix of the exchange, which our public library&rsquo;s solver gives as well. Both use the same 10,000 noisy voxels, grid of directions and search. The errors in the table agree within 0.06 ms for the exchange time, 0.0006 &micro;m&sup2;/ms for the diffusivities and 0.0002 for the share of neurites.</p>
 
   <p>Checked against the model&#x27;s independent reference form.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/uhl-2024/figures/table2/replay.py</code> then <code>papers/uhl-2024/figures/table2/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/uhl-2024/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2: the same voxels, fitted with the mean of the noise, when the noise is taken to be right or 10, 20 and 50 per cent too large. Fig. S1 is drawn from the same fits. The first row is that of Table 1, so
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/uhl-2024/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2: the same voxels, fitted with the mean of the noise, when the noise is taken to be right or 10, 20 and 50 per cent too large. Fig. S1 is drawn from the same fits. The first row is that of Table 1, so
 table1/replay.py runs first. Output: values.json beside this script.
     PYTHONPATH=tools python papers/uhl-2024/figures/table2/replay.py
 &quot;&quot;&quot;
@@ -262,7 +265,7 @@ beside.table(HERE, &quot;The noise is taken&quot;, [(&quot;right&quot;, &quot;1&
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 jax==0.12.2 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-09.avif" alt="Page 9 of the original article" loading="lazy">
   </div>
@@ -355,11 +358,12 @@ beside.table(HERE, &quot;The noise is taken&quot;, [(&quot;right&quot;, &quot;1&
   <p><b>What you see:</b> the version with the noise's mean, when the noise is taken right or too large, against the true value.</p>
   <p><b>What to look for:</b> noise taken half too large (dark red) makes the time come out too short, the more so the longer it really is.</p>
   <p><b>Check:</b> drawn from the same fits as Table 2.</p>
+  <p><b>Checked by two methods:</b> the exchange between the two waters solved by its two decay rates, as in the article, and by the matrix of the exchange, which our public library&rsquo;s solver gives as well. Both use the same 10,000 noisy voxels, grid of directions and search. The middle results and quarters agree within 0.7 ms for the exchange time, 0.0062 &micro;m&sup2;/ms for the diffusivities and 0.0009 for the share of neurites.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/uhl-2024/figures/figS1/replay.py</code> then <code>papers/uhl-2024/figures/figS1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/uhl-2024/figures/figS1/replay.py</span><button type="button" data-copy="code-figS1-0">Copy</button></div><pre id="code-figS1-0"><code>&quot;&quot;&quot;Fig. S1, part 1 of 2: the errors of the model with the noise&#x27;s mean, in bins of the truth, when the noise is taken right or too large. The fits are those of Table 2, so table2/replay.py runs first; this takes the bins out of them. Output: signals.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/uhl-2024/figures/figS1/replay.py</span><button type="button" data-copy="code-figS1-0">Copy</button></div><pre id="code-figS1-0"><code>&quot;&quot;&quot;Fig. S1, part 1 of 2: the errors of the model with the noise&#x27;s mean, in bins of the truth, when the noise is taken right or too large. The fits are those of Table 2, so table2/replay.py runs first; this takes the bins out of them. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/uhl-2024/figures/figS1/replay.py
 &quot;&quot;&quot;
 import json
@@ -388,7 +392,7 @@ d.draw(HERE, &quot;figS1&quot;, {way: [(label, ink, r[k]) for k, label, ink in W
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/996dd831ff154df39712cf4b83e3c0912c99a448">dmipy-replay <code>996dd831</code></a>; <a href="https://github.com/dmrai-lab/dmipy-fit/tree/d9123662bbf032ca4663539b46dc842989bc6d75">dmipy-fit <code>d9123662</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/039048d50b060a7ea233b618155d463364cdec70">dmipy-analytic <code>039048d5</code></a>. Read again on the public main branch of 2026-12-26.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 jax==0.12.2 git+https://github.com/dmrai-lab/dmipy-replay@996dd831ff154df39712cf4b83e3c0912c99a448 git+https://github.com/dmrai-lab/dmipy-fit@d9123662bbf032ca4663539b46dc842989bc6d75 git+https://github.com/dmrai-lab/dmipy-analytic@039048d50b060a7ea233b618155d463364cdec70</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-25.avif" alt="Page 25 of the original article" loading="eager">
   <div class="figbox" id="figS1" style="left:9.9000%;top:22.4000%;width:77.0000%;height:51.7000%"><canvas></canvas></div>
@@ -506,7 +510,199 @@ def draw(here, fid, fits, note):
         panels.append(p)
     write_figure(here, fid, [1620, 1390], panels, dict(tick=23, label=27, ylabel=27, title=24, inside=22, dot=6), note, difference=False,
                  selectors=[dict(id=&quot;fit&quot;, label=&quot;&quot;, options=list(fits), default=next(iter(fits)))])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/uhl-2024/figures/exchange.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The noise study of Uhl et al. 2024: water that moves between neurites and what lies around them (the NEXI model), measured with noise, fitted in four ways.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/uhl-2024/figures/exact.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Recompute the NEXI summaries with dmipy-analytic&#x27;s matrix propagator.
+
+Use the same simulated measurements, starting points rule and L-BFGS-B settings
+so that the comparison changes the signal calculation alone.
+&quot;&quot;&quot;
+import json
+from itertools import product
+from pathlib import Path
+from time import perf_counter
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+from scipy.optimize import minimize
+
+import exchange as study
+from dmipy_analytic.jax.exchange import _expm2, exchange_matrix  # noqa: E402 (the pinned code first)
+
+HERE = Path(__file__).resolve().parent
+NODES, WEIGHTS = np.polynomial.legendre.leggauss(32)
+COSINES = (NODES + 1) / 2
+
+
+def library_signal(p):
+    &quot;&quot;&quot;Act on equilibrium with dmipy-analytic&#x27;s two-pool matrix exponential.&quot;&quot;&quot;
+    time, inner, outer, share = p[:4]
+    generator = exchange_matrix((1 - share) / time, share)
+    equilibrium = jnp.array([share, 1 - share])
+    # The pinned library&#x27;s two-pool propagator acts on each direction and scan.
+    # An unweighted interval before encoding leaves equilibrium fixed.
+    diffusivity = jnp.column_stack((inner * COSINES**2, jnp.full_like(COSINES, outer)))
+    attenuation = jax.vmap(jnp.diag)(diffusivity) * study.B[:, None, None, None]
+    matrices = generator * study.T[:, None, None, None] - attenuation
+    return ((_expm2(matrices) @ equilibrium).sum(-1)) @ (WEIGHTS / 2)
+
+
+def propagated(p):
+    &quot;&quot;&quot;Contract the two-pool matrix exponential with the equilibrium vector.&quot;&quot;&quot;
+    time, inner, outer, share = p[:4]
+    b, rate = study.B[:, None], study.T[:, None] / time
+    a = -rate * (1 - share) - b * inner * COSINES**2
+    d = -rate * share - b * outer
+    offset, center = (a - d) / 2, (a + d) / 2
+    # Cayley–Hamilton: exp(M) is a weighted sum of I and M - center I.
+    # The exchange and fractions in this study give a strictly positive gap.
+    gap = jnp.sqrt(offset**2 + rate**2 * share * (1 - share))
+    plus, minus = jnp.exp(center + gap), jnp.exp(center - gap)
+    weighted_rates = (a + rate * (1 - share) - center) * share + (d + rate * share - center) * (1 - share)
+    kernel = (plus + minus + (weighted_rates / gap) * (plus - minus)) / 2
+    return kernel @ (WEIGHTS / 2)
+
+
+def prediction(params, sigma, dot, rician):
+    signal = propagated(params)
+    if dot:
+        signal = (1 - params[4]) * signal + params[4]
+    return study.rice_mean(signal, sigma) if rician else signal
+
+
+def initial_grid(described, dot):
+    low, high = study.LOW, study.HIGH
+    if described:
+        axes = [np.linspace(a, b, n + 2)[1:-1] for a, b, n in zip(low, high, study.POINTS)]
+        grid = np.array(list(product(*axes)))
+        groups = [grid]
+    else:
+        grid, _ = study.grid()
+        groups = [grid[grid[:, 0] &lt; 15], grid[(grid[:, 0] &gt; 15) &amp; (grid[:, 0] &lt; 60)], grid[grid[:, 0] &gt; 60]]
+    if not dot:
+        return groups
+    shares = study.DOTS if described else (0.01, 0.1, 0.2)
+    return [np.concatenate([np.column_stack((g, np.full(len(g), f))) for f in shares]) for g in groups]
+
+
+def fitted(observations, way, variant, sigma):
+    dot, rician = &quot;dot&quot; in variant, &quot;RM&quot; in variant
+    described = way == study.WAYS[0]
+    low, high = study.LOW, study.HIGH
+    if dot:
+        low, high = np.r_[low, study.DOT[0]], np.r_[high, study.DOT[1]]
+    width = high - low
+    grids = initial_grid(described, dot)
+    def predict(p):
+        return prediction(p, sigma, dot, rician)
+
+    predict_grid = jax.jit(jax.vmap(predict))
+    signals = [np.asarray(predict_grid(g)) for g in grids]
+    grid_starts = []
+    for grid, signal in zip(grids, signals):
+        norm = np.sum(signal**2, axis=1)
+        nearest = []
+        for batch in np.array_split(observations, 100):
+            cost = norm[:, None] - 2*signal @ batch.T
+            for y, column in zip(batch, cost.T):
+                candidates = np.flatnonzero(column &lt;= column.min() + 1e-12)
+                best = np.argmin(np.sum((signal[candidates] - y)**2, axis=1))
+                nearest.append(grid[candidates[best]])
+        grid_starts.append(nearest)
+    move = 2 * width / (np.array((*study.POINTS, 4) if dot else study.POINTS) + 1)
+    if variant == &quot;NEXI&quot;:
+        move[-1] = 0  # lab: fallback-ok the specified plain fit does not perturb the share
+    rng = np.random.default_rng(study.SEEDS[&quot;move&quot;])
+    lower, upper = (low, high) if described else (np.zeros_like(low), np.ones_like(high))
+
+    def cost(u, y):
+        p = u if described else low + u * width
+        residual = (predict(p) - y)**2
+        return residual.sum() if described else residual.mean()
+
+    value_and_grad = jax.jit(jax.value_and_grad(cost))
+    result = []
+    for y, starts in zip(observations, zip(*grid_starts)):
+        if described:
+            starts = [np.clip(starts[0] + move * (rng.random(len(low)) - 0.5), low, high)]
+        else:
+            starts = [np.clip((start - low) / width, 0.001, 0.999) for start in starts]
+
+        def both(u):
+            value, grad = value_and_grad(u, y)
+            grad = np.asarray(grad)
+            if not np.isfinite(value) or not np.isfinite(grad).all():
+                raise ValueError(f&quot;Nonfinite objective or gradient at {u}&quot;)
+            return float(value), grad
+
+        best = min((minimize(both, start, jac=True, bounds=list(zip(lower, upper)), method=&quot;L-BFGS-B&quot;,
+                             tol=1e-14) for start in starts), key=lambda fit: fit.fun)
+        result.append((best.x if described else low + best.x * width)[:4])
+    return np.array(result)
+
+
+def comparison(reference, estimate):
+    difference = np.abs(np.asarray(estimate) - reference)
+    return dict(count=difference.size, largest=float(difference.max()), values=np.asarray(estimate).tolist())
+
+
+def summarize(truth, errors, table, figure):
+    table_checks, figure_checks = {}, {}
+    for j, name in enumerate(study.NAMES):
+        e = errors[:, j]
+        estimate = [np.median(np.abs(e)), np.sqrt(np.mean(e**2))]
+        shown = [table[key][&quot;value&quot;][j] for key in (&quot;median&quot;, &quot;rms&quot;)]
+        uncertainty = [table[key][&quot;error&quot;][j] for key in (&quot;median&quot;, &quot;rms&quot;)]
+        t = comparison(shown, estimate)
+        t[&quot;largest_in_resampling_errors&quot;] = float(np.max(np.abs(np.asarray(estimate) - shown) / uncertainty))
+        table_checks[name] = t
+        ref = figure[name]
+        _, half = study.BINS[name]
+        quartiles = [np.percentile(e[np.abs(truth[:, j] - x) &lt;= half], (25, 50, 75)) for x in ref[&quot;at&quot;]]
+        figure_checks[name] = comparison(np.array([ref[q] for q in (&quot;low&quot;, &quot;middle&quot;, &quot;high&quot;)]).T, quartiles)
+    return table_checks, figure_checks
+
+
+def main():
+    start = perf_counter()
+    first = {fig: json.loads((HERE / fig / filename).read_text())[&quot;ways&quot;]
+             for fig, filename in ((&quot;table1&quot;, &quot;values.json&quot;), (&quot;table2&quot;, &quot;values.json&quot;),
+                                   (&quot;fig2&quot;, &quot;signals.json&quot;), (&quot;figS1&quot;, &quot;signals.json&quot;))}
+    truth, observations = study.voxels()
+    exact = np.asarray(jax.jit(jax.vmap(propagated))(truth))
+    fast = np.asarray(jax.jit(jax.vmap(study.nexi))(truth))
+    direct = np.asarray(jax.jit(jax.vmap(library_signal))(truth))
+    difference = float(np.max(np.abs(exact - fast)))
+    library_difference = float(np.max(np.abs(exact - direct)))
+    print(f&quot;signals | {fast.size} places | {difference:.6g} against NEXI | {library_difference:.6g} against propagator&quot;, flush=True)
+    if library_difference &gt; 1e-12:
+        raise ValueError(f&quot;Contracted matrix propagation differs from dmipy-analytic by {library_difference:.6g}&quot;)
+    out = dict(signal_check=dict(count=fast.size, largest=difference, largest_from_library=library_difference),
+               **{fig: {} for fig in first})
+    output = HERE / &quot;exact.json&quot;
+    for way in study.WAYS:
+        cases = [(v, study.SIGMA, &quot;table1&quot;, &quot;fig2&quot;, v) for v in (&quot;NEXI RM&quot;, &quot;NEXI&quot;, &quot;NEXI dot&quot;, &quot;NEXI dot,RM&quot;)]
+        cases += [(&quot;NEXI RM&quot;, study.SIGMA * float(k), &quot;table2&quot;, &quot;figS1&quot;, k)
+                  for k in first[&quot;table2&quot;][way] if k != &quot;1&quot;]
+        for variant, sigma, table, figure, key in cases:
+            began = perf_counter()
+            errors = fitted(observations, way, variant, sigma) - truth
+            rows = summarize(truth, errors, first[table][way][key], first[figure][way][key])
+            for fig, row in zip((table, figure), rows):
+                out[fig].setdefault(way, {})[key] = row
+            if key == &quot;NEXI RM&quot;:
+                for fig, row in zip((&quot;table2&quot;, &quot;figS1&quot;), rows):
+                    out[fig].setdefault(way, {})[&quot;1&quot;] = row
+            out[&quot;seconds&quot;] = round(perf_counter() - start, 3)
+            output.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+            largest = max(q[&quot;largest_in_resampling_errors&quot;] for q in rows[0].values())
+            print(f&quot;{way} | {key} | {largest:.6g} table resampling errors | {perf_counter() - began:.2f} s&quot;, flush=True)
+            if largest &gt; 4:
+                raise ValueError(f&quot;{table} {way} {key} differs by {largest:.6g} table resampling errors&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/uhl-2024/figures/exchange.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The noise study of Uhl et al. 2024: water that moves between neurites and what lies around them (the NEXI model), measured with noise, fitted in four ways.
 
 Signal: dmipy-fit&#x27;s fast form of the model (nexi_spherical_mean; the same as its reference form to rounding, checks/same_model.py), b of 1, 2.5, 4, 6 and 7.5 ms/um2 at diffusion times of 20, 29, 39 and 49 ms. Truths: 10,000 random ones between the article&#x27;s bounds, inner diffusivity
 above the outer. Noise: twenty magnitudes with a noise of 0.03 of the signal without weighting, averaged. Fit: least squares from the best point of a grid, by L-BFGS-B, as in the article.
@@ -703,7 +899,7 @@ def study(variant, sigma=SIGMA, n=VOXELS, way=WAYS[1]):
         q = [np.percentile(e[np.abs(true[:, j] - c) &lt;= half, j], [25, 50, 75]) for c in at]
         out[&quot;bins&quot;][name] = dict(at=[round(float(c), 3) for c in at], low=[round(float(v[0]), 4) for v in q], middle=[round(float(v[1]), 4) for v in q], high=[round(float(v[2]), 4) for v in q])
     return out
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -735,10 +931,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -897,7 +1090,7 @@ def has_stretches(pk):
 
 def steady_echo(gradients, echo_s, steps=12800):
     &quot;&quot;&quot;Spin echoes under a gradient that is never off, the 180 pulse at half the echo time. ``gradients``: one vector (T/m) per measurement. A sample is the gradient from that moment on, so a closing zero would be exact; but a
-    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps too high (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
+    walk stored for gentle slopes refuses the fall to zero, and without it one step too many counts: b lies 6 / steps above the asked one (3 per cent at 200 steps, 0.05 at 12,800), and a million walkers see that. Hence the many steps. b must
     be 2/3 (gamma G)^2 (TE/2)^3 within a thousandth, or this refuses.&quot;&quot;&quot;
     from dmipy_analytic.constants import GAMMA
     from dmipy_replay.sequences import from_btensor_waveform
@@ -945,7 +1138,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1040,7 +1249,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1056,7 +1265,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -1075,6 +1284,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1126,7 +1337,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1210,7 +1421,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1264,6 +1475,31 @@ def box_fraction(box, size):
     return dict(x=box[&quot;x&quot;] / W, y=box[&quot;y&quot;] / H, w=box[&quot;w&quot;] / W, h=box[&quot;h&quot;] / H)
 
 
+def idle_switches_off(panels):
+    &quot;&quot;&quot;The panels, those whose curves are the same in every position of their switch without it: a switch that changes nothing is not offered there.&quot;&quot;&quot;
+    for p in panels:
+        kinds = list(p[&quot;data&quot;].values()) if p.get(&quot;by&quot;) else []
+        if kinds and all(k == kinds[0] for k in kinds):
+            del p[&quot;by&quot;], p[&quot;data&quot;]
+            p.update(kinds[0])
+    return panels
+
+
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1271,7 +1507,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1301,7 +1537,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t)))};
+  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1332,7 +1568,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1362,16 +1599,28 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
         line(); cx.strokeStyle = s.dash && s.dash.length ? '#000' : s.color; cx.lineWidth = 3; cx.setLineDash(s.dash || []); cx.stroke(); cx.setLineDash([]); return;
       }
+      if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
+        cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
+        return;
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
       if (s.exact || s.truth) { cx.globalAlpha = 1; cx.lineWidth = 1.8; cx.setLineDash(s.stroke || [7, 4]); } // exact: calculated, not walked; truth: what the fit should have found. A broken line without dots
-      cx.stroke(); cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
+      if (s.joined !== false) cx.stroke();                                                              // measured points stand alone
+      cx.globalAlpha = 1; cx.setLineDash([]); cx.lineWidth = 1.5;
       if (s.exact || s.truth) return;
       xs.forEach((x, i) => {
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1391,8 +1640,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area ? 48 : 31), y); return; }
-        if (!s.points) { cx.strokeStyle = s.color; cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
@@ -1406,7 +1655,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
@@ -1417,8 +1666,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1455,7 +1710,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
