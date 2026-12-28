@@ -128,18 +128,18 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="replay" class="on">Replayed</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Pulses of 3 ms, 11 ms apart; 0.8 μm²/ms.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> the signal of water that walks on the surface of a cylinder, averaged over all directions, for three radii. Long strokes: exact. Dotted: the Gaussian approximation, which assumes that the spins' phases follow a bell curve. Nothing is walked here, in the article or by us.</p>
+  <p><b>What you see:</b> the signal of water that walks on the surface of a cylinder, averaged over all directions, for three radii. Long strokes: exact. Dotted: the Gaussian approximation, which assumes that the spins' phases follow a bell curve. Dots: our own walk of molecules on the surface; the article walks nothing here.</p>
   <p><b>What to look for:</b> at 2 &micro;m (orange) the signal falls to 0.014 near b = 22 and rises again. The approximation cannot follow: it goes on falling.</p>
   <p><b>Check:</b> our Gaussian line is not the article's formula but the limit of the exact signal at weak gradients. The two agree to a few parts in a hundred million.</p>
-  <p><b>Checked by two methods:</b> the circle in angular modes, stepped through the pulses, and the circle cut into 64 and 128 cells: within 0.0000001.</p>
+  <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces (dots), and the exact signal of the same cylinders by our public library: 38 points within 0.0040, 2.4 standard errors at the most. Points read from one stored walk share their molecules. At 2 &micro;m seven stronger weightings are not walked: the stored walks do not allow the gradient or are too short.</p>
 
-  <p>Calculated from the article&#x27;s settings.</p></details>
+  <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig1/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2026/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the exact signal of water on a cylinder&#x27;s surface, averaged over all directions, against b, and its Gaussian approximation. Calculated, as in the article; nothing is walked.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig1/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2026/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the exact signal of water on a cylinder&#x27;s surface, averaged over all directions, against b, and its Gaussian approximation. Stored surface walks check the exact curves wherever the encoding fits.
     PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig1/replay.py
 &quot;&quot;&quot;
 import json
@@ -151,8 +151,34 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import surface as S  # noqa: E402
+from replay_tools import surface_walks as W  # noqa: E402
 
 d, Dl, dt = 3e-3, 11e-3, 1e-3                                              # the figure&#x27;s own title
+
+
+AT = (0.5, 1, 2, 3, 4, 5, 7.5, 10, 12.5, 15, 20, 25, 30, 35, 40)
+
+
+def stored_points(out):
+    walked, refused, stored = {}, {}, []
+    z, w = S.cosines(24)
+    for r, curve in out[&quot;exact&quot;].items():
+        walked[r], refused[r] = [], {}
+        for b in AT:
+            G = S.strength(b, d, Dl)
+            g, refocus = S.pgse_waveform(G, d, Dl, dt, (1., 0., 0.))
+            exact = curve[round(2 * b)]
+            finer = S.exact_mean(b, d, Dl, dt / 4, float(r) * 1e-6)
+            if abs(exact - finer) &gt; 1e-6:
+                raise RuntimeError(f&quot;exact curve {r} µm changed on refining b={b:g}&quot;)
+            try:
+                row, pack = W.point(b, finer, W.effective(g, refocus)[:, 0], dt, float(r), S.D, z, w)
+            except W.Refused as exc:
+                refused[r][b] = str(exc)
+            else:
+                walked[r].append(row)
+                stored.append(pack)
+    out.update(walked=walked, refusals=refused, packs=W.packs(stored))
 
 
 def main():
@@ -161,6 +187,7 @@ def main():
     for r in (1, 2, 3):
         out[&quot;exact&quot;][r] = [round(S.exact_mean(x, d, Dl, dt, r * 1e-6), 7) for x in b]
         out[&quot;gaussian&quot;][r] = [round(S.gaussian_mean(x, d, Dl, dt, r * 1e-6), 7) for x in b]
+    stored_points(out)
     json.dump(out, open(HERE / &quot;values.json&quot;, &quot;w&quot;), indent=0)
     print({r: (min(v), v[-1]) for r, v in out[&quot;exact&quot;].items()})
 
@@ -189,6 +216,13 @@ def main():
     for r, ink in INK.items():
         for key, name, stroke in ((&quot;exact&quot;, &quot;exact&quot;, [12, 3]), (&quot;gaussian&quot;, &quot;Gaussian&quot;, [2, 4])):
             series.append(dict(label=f&quot;{r} μm, {name}&quot;, color=ink, dash=[], hollow=False, exact=True, stroke=stroke, replay=dict(y=log(raw[key][r]), sig=none), diff=dict(y=[None] * len(none), sig=none)))
+    for r, ink in INK.items():
+        dots = [(x, y, e) for x, y, e in raw[&quot;walked&quot;][r] if y &gt; 2 * e]
+        series.append(dict(label=&quot;walked&quot; if r == &quot;1&quot; else &quot;&quot;, color=ink, joined=False,
+                           x=[x for x, _, _ in dots],
+                           replay=dict(y=log([y for _, y, _ in dots]), sig=[0.0] * len(dots),
+                                       lo=log([y - e for _, y, e in dots]), hi=log([y + e for _, y, e in dots])),
+                           diff=dict(y=[None] * len(dots), sig=[0.0] * len(dots))))
     panel = dict(type=&quot;curves&quot;, rect=[158, 1067, 40, 702], xs=raw[&quot;b_ms_um2&quot;], series=series, x=dict(lo=0, hi=40, step=5, label=&quot;b (ms/μm²)&quot;),
                  y=dict(lo=-2, hi=math.log10(1.1), step=1, ticks=[[0, &quot;1&quot;], [-1, &quot;0.1&quot;], [-2, &quot;0.01&quot;]], label=&quot;signal, mean over directions&quot;), ylabel_dx=70, title=&quot;&quot;, legend=dict(x=540, y=56, w=500, row=34, cols=2, font=23, border=False))
     write_figure(HERE, &quot;fig1&quot;, [1116, 792], [panel], dict(tick=24, label=26, ylabel=26, title=24, inside=22, dot=5), &quot;Pulses of 3 ms, 11 ms apart; 0.8 μm²/ms.&quot;, difference=False)
@@ -199,6 +233,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
+  <details class="packs"><summary>The packs behind this figure (3)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>c03f4303fd8812a6b2db022491d117b3c023327d</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d2.10um-T125.00ms.rpk">packs/cylinder-surface/d2.10um-T125.00ms.rpk</a></td><td><code>b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d5.60um-T125.00ms.rpk">packs/cylinder-surface/d5.60um-T125.00ms.rpk</a></td><td><code>827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d15.00um-T125.00ms.rpk">packs/cylinder-surface/d15.00um-T125.00ms.rpk</a></td><td><code>181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65</code></td></tr></tbody></table></details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-12.avif" alt="Page 12 of the original article" loading="eager">
@@ -218,12 +253,12 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the signal averaged over all directions against the radius of the cylinder, for six b-values. Long strokes: exact. Dotted: the Gaussian approximation. Dots: our own walk of molecules on the surface. The circles on the article's page are the authors' own walk.</p>
   <p><b>What to look for:</b> every exact curve is nearly flat below half a micrometre and above four. Outside that range the signal, with these pulses, says little about the radius.</p>
   <p><b>Check:</b> the authors published their walks. Averaged over the 92 directions, all 300 of their points agree with our exact values within 0.0033. Our own molecules, 62,504 on each of five cylinders that serve every radius, give 66 dots; they lie within 2.5 standard errors and 0.005 of the lines. The lines stand for rectangular pulses, as in the article; the dots for pulses that rise and fall in 1 ms.</p>
-  <p><b>Checked by two methods:</b> the solved lines and stored walks, 0.005 apart at most.</p>
+  <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces (dots), and the exact signal of the same cylinders by our public library: 66 points within 0.0053, 2.8 standard errors at the most, both with pulses that rise and fall in 1 ms. Points read from one stored walk share their molecules.</p>
 
-  <p>Calculated from the article&#x27;s settings.</p></details>
+  <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig2/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2026/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the signal averaged over all directions against the radius of the cylinder, for six b-values. The article&#x27;s lines: rectangular pulses with the timings of Table 1.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig2/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2026/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the signal averaged over all directions against the radius of the cylinder, for six b-values. The article&#x27;s lines: rectangular pulses with the timings of Table 1.
 The points on the article&#x27;s page are the authors&#x27; own walk.
     PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/fig2/replay.py
 &quot;&quot;&quot;
@@ -250,10 +285,17 @@ def main():
     # walked: molecules on the wall of a cylinder, under trapezoids of 500 mT/m reached at 500 T/m/s (Section 3.8), at eleven of the radii
     at = [0.1] + [k / 2 for k in range(1, 11)]
     out.update(code=S.P.made_with(), packs=[S.P.pack_meta(u) for u in S.WALKS.values()], walked=dict(radius_um=at, rows={}))
+    out[&quot;trapezoid_exact&quot;] = {}
     for b in S.TABLE1:
         q = [S.walked(b, a) for a in at]
-        out[&quot;walked&quot;][&quot;rows&quot;][b] = dict(y=[round(v, 6) for v, _ in q], sig=[round(e, 6) for _, e in q])
-        print(b, &quot;walked, in errors from the line:&quot;, [round(float(v - out[&quot;rows&quot;][b][&quot;exact&quot;][round(a * 10) - 1]) / e, 1) for (v, e), a in zip(q, at)], flush=True)
+        out[&quot;walked&quot;][&quot;rows&quot;][b] = dict(y=[round(v, 6) for v, _, _ in q], sig=[round(e, 6) for _, e, _ in q])
+        reference = [S.trapezoidal_mean(b, a, DT / 4) for a in at]
+        for a, (value, error, stored), fine in zip(at, q, reference):
+            S.W.check(value, error, fine, S.W.accuracy(stored), f&quot;Fig. 2 trapezoid at b={b}, radius {a:g} µm&quot;)
+            if abs(S.trapezoidal_mean(b, a, DT) - fine) &gt; 1e-5:
+                raise RuntimeError(f&quot;Fig. 2 trapezoid exact value changed on refinement at b={b}, radius {a:g} µm&quot;)
+        out[&quot;trapezoid_exact&quot;][b] = reference
+        print(b, &quot;walked, in errors from the line:&quot;, [round(float(v - out[&quot;rows&quot;][b][&quot;exact&quot;][round(a * 10) - 1]) / e, 1) for (v, e, _), a in zip(q, at)], flush=True)
     json.dump(out, open(HERE / &quot;values.json&quot;, &quot;w&quot;), indent=0)
 
 
@@ -282,7 +324,7 @@ def main():
     at = raw[&quot;walked&quot;][&quot;radius_um&quot;]                                                                  # our own walk: dots with their errors, at eleven of the radii
     for b, ink in INK.items():
         q, line = raw[&quot;walked&quot;][&quot;rows&quot;][b], raw[&quot;rows&quot;][b][&quot;exact&quot;]
-        series.append(dict(label=&quot;dots: walked&quot; if b == &quot;1&quot; else &quot;&quot;, color=ink, dash=[1, 0], hollow=False, x=at, replay=dict(y=q[&quot;y&quot;], sig=q[&quot;sig&quot;]), diff=dict(y=[round(v - line[round(a * 10) - 1], 6) for v, a in zip(q[&quot;y&quot;], at)], sig=q[&quot;sig&quot;])))
+        series.append(dict(label=&quot;walked&quot; if b == &quot;1&quot; else &quot;&quot;, color=ink, joined=False, hollow=False, x=at, replay=dict(y=q[&quot;y&quot;], sig=q[&quot;sig&quot;]), diff=dict(y=[round(v - line[round(a * 10) - 1], 6) for v, a in zip(q[&quot;y&quot;], at)], sig=q[&quot;sig&quot;])))
     panel = dict(type=&quot;curves&quot;, rect=[142, 1066, 160, 725], xs=raw[&quot;radius_um&quot;], series=series, x=dict(lo=0, hi=5, step=0.5, label=&quot;radius (μm)&quot;), y=dict(lo=0, hi=1, step=0.2, label=&quot;signal, mean over directions&quot;, diff_label=&quot;walked − exact&quot;),
                  ylabel_dx=66, title=&quot;&quot;, legend=dict(x=180, y=0, w=780, row=20, cols=2, font=21, border=False))
     write_figure(HERE, &quot;fig2&quot;, [1116, 815], [panel], dict(tick=24, label=26, ylabel=26, title=24, inside=22, dot=5), &quot;500 mT/m; timings of Table 1; 0.8 μm²/ms.&quot;)
@@ -304,20 +346,21 @@ if __name__ == &quot;__main__&quot;:
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under CC BY 4.0. Original: Canales-Rodr&iacute;guez EJ, Tax CMW, G&oacute;rriz JM, Jones DK, Thiran J-P, Rafael-Pati&ntilde;o J. Phys Med Biol 2026;71:215006, <a href='https://doi.org/10.1088/1361-6560/aeb2a0'>doi:10.1088/1361-6560/aeb2a0</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
 <div class="ctrl" id="ctrl-table2">
   <span class="figname">Table 2</span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Order M</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>3</th><td>4.1&middot;10<sup>-3</sup></td><td><b>4.12&middot;10<sup>-3</sup></b></td><td>6.2&middot;10<sup>-2</sup></td><td><b>6.17&middot;10<sup>-2</sup></b></td><td>4.5</td><td><b>4.51</b></td></tr><tr><th>5</th><td>2.8&middot;10<sup>-7</sup></td><td><b>2.76&middot;10<sup>-7</sup></b></td><td>2.4&middot;10<sup>-5</sup></td><td><b>2.43&middot;10<sup>-5</sup></b></td><td>5.1&middot;10<sup>-2</sup></td><td><b>5.08&middot;10<sup>-2</sup></b></td></tr><tr><th>10</th><td>3.8&middot;10<sup>-11</sup></td><td><b>7.79&middot;10<sup>-12</sup></b></td><td>1.8&middot;10<sup>-11</sup></td><td><b>9.82&middot;10<sup>-12</sup></b></td><td>2.5&middot;10<sup>-10</sup></td><td><b>2.19&middot;10<sup>-10</sup></b></td></tr><tr><th>20</th><td>3.4&middot;10<sup>-11</sup></td><td><b>8.39&middot;10<sup>-12</sup></b></td><td>2.4&middot;10<sup>-11</sup></td><td><b>8.71&middot;10<sup>-12</sup></b></td><td>3.2&middot;10<sup>-11</sup></td><td><b>7.47&middot;10<sup>-12</sup></b></td></tr><tr><th>Gaussian</th><td>3.05</td><td><b>3.049</b></td><td>14.6</td><td><b>14.59</b></td><td>61.0</td><td><b>60.99</b></td></tr></tbody></table>
+<details><summary>Stored-walk checks of the reference signal</summary><table class="replayed"><thead><tr><th>b (ms/µm²)</th><th>radius (µm)</th><th>walked ± one error</th><th>exact</th></tr></thead><tbody><tr><th>3</th><td>0.4</td><td>0.555292 ± 0.001599</td><td>0.554811</td></tr><tr><th>3</th><td>1</td><td>0.518373 ± 0.001659</td><td>0.522314</td></tr><tr><th>3</th><td>1.1</td><td>0.507471 ± 0.001674</td><td>0.510586</td></tr><tr><th>3</th><td>2.8</td><td>0.316396 ± 0.002078</td><td>0.318212</td></tr><tr><th>3</th><td>3</td><td>0.308075 ± 0.002099</td><td>0.309548</td></tr><tr><th>6</th><td>0.4</td><td>0.403443 ± 0.001746</td><td>0.402288</td></tr><tr><th>6</th><td>1</td><td>0.349917 ± 0.001809</td><td>0.352473</td></tr><tr><th>6</th><td>2.8</td><td>0.127081 ± 0.002100</td><td>0.128872</td></tr></tbody></table></details>
 </div></details>
   <details><summary>How this table was calculated</summary>
   <p><b>What is compared:</b> the exact signal is a sum over angular modes. The table says how much is lost when only the first few are kept, against 50, averaged over 50 radii, in per cent. The last row is the Gaussian approximation.</p>
   <p><b>Where the numbers part:</b> below about 10<sup>-10</sup> per cent only the rounding of the computer is left, and that differs from one program to the next.</p>
   <p><b>Check:</b> all errors above 10<sup>&minus;9</sup> per cent return as printed.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
-  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
+  <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces, and the exact signal of the same cylinders by our public library: 8 signals within 0.0040, 2.4 standard errors at the most. Points read from one stored walk share their molecules. Walked is the exact signal the table compares with, where the stored walks allow it; at b = 20 none does. The table&rsquo;s small errors are calculated.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table2/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table2/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2026/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2, part 1 of 2: how fast the exact signal settles as angular modes are added, against 50 modes, and how far the Gaussian approximation lies.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table2/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table2/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2026/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table 2, part 1 of 2: how fast the exact signal settles as angular modes are added, against 50 modes, and how far the Gaussian approximation lies.
     PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table2/replay.py
 &quot;&quot;&quot;
 import json
@@ -337,6 +380,7 @@ def main():
         out[b] = {M: S.percent([S.mean_over(b, r, zs, ws, M) for r in S.RADII], ref) for M in (3, 5, 10, 20)}
         out[b][&quot;gaussian&quot;] = S.percent([S.gaussian_mean(b, S.PULSE, S.APART, S.STEP, r) for r in S.RADII], ref)
         print(b, out[b], flush=True)
+    S.walked_references(out, 50, (zs, ws))
     json.dump(out, open(HERE / &quot;values.json&quot;, &quot;w&quot;), indent=0)
 
 
@@ -365,23 +409,25 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
+  <details class="packs"><summary>The packs behind this figure (3)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>c03f4303fd8812a6b2db022491d117b3c023327d</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d2.10um-T125.00ms.rpk">packs/cylinder-surface/d2.10um-T125.00ms.rpk</a></td><td><code>b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d5.60um-T125.00ms.rpk">packs/cylinder-surface/d5.60um-T125.00ms.rpk</a></td><td><code>827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d15.00um-T125.00ms.rpk">packs/cylinder-surface/d15.00um-T125.00ms.rpk</a></td><td><code>181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65</code></td></tr></tbody></table></details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
 <div class="ctrl" id="ctrl-table3">
   <span class="figname">Table 3</span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Substeps p</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>5</th><td>0.55</td><td><b>0.553</b></td><td>1.01</td><td><b>1.009</b></td><td>2.0</td><td><b>2.01</b></td></tr><tr><th>10</th><td>0.14</td><td><b>0.141</b></td><td>0.26</td><td><b>0.258</b></td><td>0.53</td><td><b>0.527</b></td></tr><tr><th>20</th><td>0.036</td><td><b>0.0355</b></td><td>0.065</td><td><b>0.0652</b></td><td>0.135</td><td><b>0.1348</b></td></tr><tr><th>40</th><td>0.009</td><td><b>0.0089</b></td><td>0.016</td><td><b>0.0164</b></td><td>0.034</td><td><b>0.0342</b></td></tr><tr><th>80</th><td>0.002</td><td><b>0.0022</b></td><td>0.004</td><td><b>0.0041</b></td><td>0.009</td><td><b>0.0086</b></td></tr></tbody></table>
+<details><summary>Stored-walk checks of the reference signal</summary><table class="replayed"><thead><tr><th>b (ms/µm²)</th><th>radius (µm)</th><th>walked ± one error</th><th>exact</th></tr></thead><tbody><tr><th>3</th><td>0.4</td><td>0.555292 ± 0.001599</td><td>0.554811</td></tr><tr><th>3</th><td>1</td><td>0.518373 ± 0.001659</td><td>0.522314</td></tr><tr><th>3</th><td>1.1</td><td>0.507471 ± 0.001674</td><td>0.510586</td></tr><tr><th>3</th><td>2.8</td><td>0.316396 ± 0.002078</td><td>0.318212</td></tr><tr><th>3</th><td>3</td><td>0.308075 ± 0.002099</td><td>0.309548</td></tr><tr><th>6</th><td>0.4</td><td>0.403443 ± 0.001746</td><td>0.402288</td></tr><tr><th>6</th><td>1</td><td>0.349917 ± 0.001809</td><td>0.352473</td></tr><tr><th>6</th><td>2.8</td><td>0.127081 ± 0.002100</td><td>0.128872</td></tr></tbody></table></details>
 </div></details>
   <details><summary>How this table was calculated</summary>
   <p><b>What is compared:</b> a fast way to compute the signal cuts each pulse into p short steps, and in each lets the water move for half of it, feel the gradient, and move for the other half. The table says how much that costs, in per cent, against the exact signal. It is as if each pulse were played as p sharp kicks.</p>
   <p><b>Check:</b> fourteen of the fifteen errors return as printed; the other is 0.0355 for a printed 0.036. Twice the steps, a quarter of the error.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
-  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
+  <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces, and the exact signal of the same cylinders by our public library: 8 signals within 0.0040, 2.4 standard errors at the most, the same as in Table 2. Points read from one stored walk share their molecules. Walked is the exact signal the table compares with, where the stored walks allow it; at b = 20 none does. The table&rsquo;s small errors are calculated.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table3/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table3/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2026/figures/table3/replay.py</span><button type="button" data-copy="code-table3-0">Copy</button></div><pre id="code-table3-0"><code>&quot;&quot;&quot;Table 3, part 1 of 2: what the article&#x27;s fast split costs in accuracy, against the exact product with 10 modes.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table3/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table3/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2026/figures/table3/replay.py</span><button type="button" data-copy="code-table3-0">Copy</button></div><pre id="code-table3-0"><code>&quot;&quot;&quot;Table 3, part 1 of 2: what the article&#x27;s fast split costs in accuracy, against the exact product with 10 modes. Table 2 runs first because both tables use the same walks and directions.
     PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table3/replay.py
 &quot;&quot;&quot;
 import json
@@ -422,6 +468,19 @@ def main():
         ref = [S.mean_over(b, r, zs, ws, 10) for r in S.RADII]
         out[b] = {p: S.percent([split(b, r, zs, ws, p) for r in S.RADII], ref) for p in (5, 10, 20, 40, 80)}
         print(b, out[b], flush=True)
+    # The 10- and 50-mode references use the same waveform and the same
+    # directions, so replaying the walks again would give the same samples.
+    with (HERE.parent / &quot;table2&quot; / &quot;values.json&quot;).open() as source:
+        sampled = json.load(source)
+    walked = {}
+    for b in S.BS:
+        walked[b] = []
+        for radius, value, error, earlier in sampled[&quot;walked&quot;][str(b)]:
+            reference = S.mean_over(b, radius * 1e-6, zs, ws, 10)
+            if abs(reference - earlier) &gt; 1e-7:
+                raise RuntimeError(f&quot;the shared reference changed at b={b}, radius {radius:g} µm&quot;)
+            walked[b].append([radius, value, error, reference])
+    out.update(walked=walked, refusals=sampled[&quot;refusals&quot;], packs=sampled[&quot;packs&quot;])
     json.dump(out, open(HERE / &quot;values.json&quot;, &quot;w&quot;), indent=0)
 
 
@@ -450,6 +509,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
+  <details class="packs"><summary>The packs behind this figure (3)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>c03f4303fd8812a6b2db022491d117b3c023327d</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d2.10um-T125.00ms.rpk">packs/cylinder-surface/d2.10um-T125.00ms.rpk</a></td><td><code>b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d5.60um-T125.00ms.rpk">packs/cylinder-surface/d5.60um-T125.00ms.rpk</a></td><td><code>827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d15.00um-T125.00ms.rpk">packs/cylinder-surface/d15.00um-T125.00ms.rpk</a></td><td><code>181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65</code></td></tr></tbody></table></details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-14.avif" alt="Page 14 of the original article" loading="lazy">
@@ -459,20 +519,22 @@ if __name__ == &quot;__main__&quot;:
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under CC BY 4.0. Original: Canales-Rodr&iacute;guez EJ, Tax CMW, G&oacute;rriz JM, Jones DK, Thiran J-P, Rafael-Pati&ntilde;o J. Phys Med Biol 2026;71:215006, <a href='https://doi.org/10.1088/1361-6560/aeb2a0'>doi:10.1088/1361-6560/aeb2a0</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
 <div class="ctrl" id="ctrl-table4">
   <span class="figname">Table 4</span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Angles</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>5</th><td>4.93&middot;10<sup>-5</sup></td><td><b>4.93&middot;10<sup>-5</sup></b></td><td>1.37&middot;10<sup>-4</sup></td><td><b>1.37&middot;10<sup>-4</sup></b></td><td>6.23&middot;10<sup>-2</sup></td><td><b>6.23&middot;10<sup>-2</sup></b></td></tr><tr><th>6</th><td>1.02&middot;10<sup>-6</sup></td><td><b>1.02&middot;10<sup>-6</sup></b></td><td>3.10&middot;10<sup>-5</sup></td><td><b>3.10&middot;10<sup>-5</sup></b></td><td>2.05&middot;10<sup>-2</sup></td><td><b>2.05&middot;10<sup>-2</sup></b></td></tr><tr><th>7</th><td>1.60&middot;10<sup>-8</sup></td><td><b>1.60&middot;10<sup>-8</sup></b></td><td>2.39&middot;10<sup>-6</sup></td><td><b>2.39&middot;10<sup>-6</sup></b></td><td>4.42&middot;10<sup>-3</sup></td><td><b>4.42&middot;10<sup>-3</sup></b></td></tr><tr><th>8</th><td>1.81&middot;10<sup>-10</sup></td><td><b>1.83&middot;10<sup>-10</sup></b></td><td>1.09&middot;10<sup>-7</sup></td><td><b>1.09&middot;10<sup>-7</sup></b></td><td>4.05&middot;10<sup>-4</sup></td><td><b>4.05&middot;10<sup>-4</sup></b></td></tr><tr><th>20</th><td>1.80&middot;10<sup>-12</sup></td><td><b>9.62&middot;10<sup>-13</sup></b></td><td>2.09&middot;10<sup>-12</sup></td><td><b>4.33&middot;10<sup>-13</sup></b></td><td>3.21&middot;10<sup>-12</sup></td><td><b>1.19&middot;10<sup>-12</sup></b></td></tr></tbody></table>
+<details><summary>Stored-walk checks of the reference signal</summary><table class="replayed"><thead><tr><th>b (ms/µm²)</th><th>radius (µm)</th><th>walked ± one error</th><th>exact</th></tr></thead><tbody><tr><th>3</th><td>0.4</td><td>0.555104 ± 0.001600</td><td>0.554622</td></tr><tr><th>3</th><td>1</td><td>0.518202 ± 0.001660</td><td>0.522143</td></tr><tr><th>3</th><td>1.1</td><td>0.507304 ± 0.001674</td><td>0.510422</td></tr><tr><th>3</th><td>2.8</td><td>0.316323 ± 0.002078</td><td>0.318138</td></tr><tr><th>3</th><td>3</td><td>0.308004 ± 0.002099</td><td>0.309478</td></tr><tr><th>6</th><td>0.4</td><td>0.403054 ± 0.001747</td><td>0.401897</td></tr><tr><th>6</th><td>1</td><td>0.349590 ± 0.001810</td><td>0.352149</td></tr><tr><th>6</th><td>2.8</td><td>0.126996 ± 0.002101</td><td>0.128785</td></tr></tbody></table></details>
+<details><summary>Angle errors on the readable radii (%)</summary><table class="replayed"><thead><tr><th>b (ms/µm²)</th><th>angles</th><th>walked ± one error</th><th>exact</th></tr></thead><tbody><tr><th>3</th><td>5</td><td>0.000281433 ± 0.000350074</td><td>6.16692e-05</td></tr><tr><th>3</th><td>6</td><td>0.000145882 ± 0.000187431</td><td>1.28318e-06</td></tr><tr><th>3</th><td>7</td><td>9.21691e-05 ± 0.000119037</td><td>2.01178e-08</td></tr><tr><th>3</th><td>8</td><td>6.25133e-05 ± 8.08168e-05</td><td>2.24332e-10</td></tr><tr><th>3</th><td>20</td><td>4.14091e-06 ± 5.4024e-06</td><td>3.93019e-13</td></tr><tr><th>6</th><td>5</td><td>0.000199796 ± 0.000713233</td><td>6.26082e-05</td></tr><tr><th>6</th><td>6</td><td>0.000394792 ± 0.000660256</td><td>4.58515e-05</td></tr><tr><th>6</th><td>7</td><td>0.000217124 ± 0.000375621</td><td>3.33136e-06</td></tr><tr><th>6</th><td>8</td><td>0.000146565 ± 0.000256242</td><td>1.50686e-07</td></tr><tr><th>6</th><td>20</td><td>9.7477e-06 ± 1.71922e-05</td><td>1.35447e-12</td></tr></tbody></table></details>
 </div></details>
   <details><summary>How this table was calculated</summary>
   <p><b>What is compared:</b> how many angles one needs to average the signal over all directions. The table gives the error in per cent against 100 angles. Eight are plenty.</p>
   <p><b>Where the numbers part:</b> in the last row only the rounding of the computer is left, and that differs from one program to the next.</p>
   <p><b>Check:</b> eleven of the twelve errors in the first four rows return as printed; the smallest is 1.83 for 1.81, already near the floor.</p>
   <p><b>Not repeated:</b> the computing times. They belong to the authors' computer and code.</p>
-  <p><b>Checked by two methods:</b> as in Fig. 1: every error agrees within 0.000002 of a per cent.</p>
+  <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces, and the exact signal of the same cylinders by our public library: 8 signals within 0.0040, 2.4 standard errors at the most. Points read from one stored walk share their molecules. Walked is the exact signal the table compares with, where the stored walks allow it; at b = 20 none does. The table&rsquo;s small errors are calculated.</p>
 
   <p>Checked against the authors&#x27; published walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table4/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table4/table.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/canales-rodriguez-2026/figures/table4/replay.py</span><button type="button" data-copy="code-table4-0">Copy</button></div><pre id="code-table4-0"><code>&quot;&quot;&quot;Table 4, part 1 of 2: how many angles the mean over directions needs, against 100.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table4/replay.py</code> then <code>papers/canales-rodriguez-2026/figures/table4/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/canales-rodriguez-2026/figures/table4/replay.py</span><button type="button" data-copy="code-table4-0">Copy</button></div><pre id="code-table4-0"><code>&quot;&quot;&quot;Table 4, part 1 of 2: how many angles the mean over directions needs, against 100.
     PYTHONPATH=tools python papers/canales-rodriguez-2026/figures/table4/replay.py
 &quot;&quot;&quot;
 import json
@@ -490,6 +552,7 @@ def main():
         ref = [S.mean_over(b, r, *S.cosines(100), 10) for r in S.RADII]
         out[b] = {n: S.percent([S.mean_over(b, r, *S.cosines(n), 10) for r in S.RADII], ref) for n in (5, 6, 7, 8, 20)}
         print(b, out[b], flush=True)
+    S.walked_references(out, 10, S.cosines(100), angle_counts=(5, 6, 7, 8, 20))
     json.dump(out, open(HERE / &quot;values.json&quot;, &quot;w&quot;), indent=0)
 
 
@@ -518,6 +581,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
+  <details class="packs"><summary>The packs behind this figure (3)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>c03f4303fd8812a6b2db022491d117b3c023327d</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d2.10um-T125.00ms.rpk">packs/cylinder-surface/d2.10um-T125.00ms.rpk</a></td><td><code>b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d5.60um-T125.00ms.rpk">packs/cylinder-surface/d5.60um-T125.00ms.rpk</a></td><td><code>827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d15.00um-T125.00ms.rpk">packs/cylinder-surface/d15.00um-T125.00ms.rpk</a></td><td><code>181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65</code></td></tr></tbody></table></details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-15.avif" alt="Page 15 of the original article" loading="lazy">
@@ -558,167 +622,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="sheet"><img src="pages/p-22.avif" alt="Page 22 of the original article" loading="lazy">
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/second.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Surface Bloch–Torrey integration and phase covariance in µm and ms.
-The full circle uses sixth-order angular differences. Table rows with fixed mode counts use cosine projection.&quot;&quot;&quot;
-import json
-from pathlib import Path
-from time import perf_counter
-import numpy as np
-from scipy.integrate import cubature
-from scipy.spatial import SphericalVoronoi
-from scipy.special import erf
-
-HERE = Path(__file__).resolve().parent
-PATH = HERE / &quot;second.json&quot;
-D, TABLE_PULSE = 0.8, (4.61, 9.45)
-GRIDS = ((64, 48), (128, 96))
-# (R(x) - 1) / x for the seventh-order, L-stable [3/4] Padé step.
-DEN = np.array([1, -4/7, 1/7, -2/105, 1/840])
-POLES = np.polynomial.polynomial.polyroots(DEN)
-WEIGHTS = -np.polynomial.polynomial.polyval(POLES, [1, -1/14, 1/42, -1/840]) / np.polynomial.polynomial.polyval(POLES, np.polynomial.polynomial.polyder(DEN))
-
-def read(figure):
-    return json.loads((HERE / figure / &quot;values.json&quot;).read_text())
-
-def angular(cells, modes):
-    m = np.arange(cells if modes is None else modes + 1)
-    theta = (np.arange(cells) + 0.5) * np.pi / cells
-    basis = np.cos(m[:, None] * theta) * np.sqrt((1 + (m &gt; 0))[:, None])
-    coupling = np.mean(basis[:-1] * np.cos(theta) * basis[1:], axis=1)
-    s = np.sin(np.pi * m / (2 * cells))
-    decay = (2 * cells / np.pi * s)**2 * (1 + s**2 / 3 + 8 * s**4 / 45)
-    return (decay if modes is None else m**2), coupling
-
-def lobe(rate, kick, steps):
-    diag, side = -rate[..., None] / steps, 1j * kick[..., None] / steps
-    inv = 1 / (POLES - diag)
-    upper = np.empty_like(inv)
-    upper[-1] = 0
-    for j in range(len(rate) - 1):
-        upper[j] = side[j] * inv[j]
-        inv[j+1] = 1 / (POLES - diag[j+1] - side[j] * upper[j])
-    state = np.zeros_like(inv[..., 0])
-    state[0] = 1
-    work = np.empty_like(inv)
-    for _ in range(steps):
-        work[0] = state[0, ..., None] * inv[0]
-        for j in range(1, len(rate)):
-            work[j] = (state[j, ..., None] + side[j-1] * work[j-1]) * inv[j]
-        for j in range(len(rate) - 2, -1, -1):
-            work[j] += upper[j] * work[j+1]
-        delta = work @ WEIGHTS
-        change = diag[..., 0] * delta
-        change[:-1] += side[..., 0] * delta[1:]
-        change[1:] += side[..., 0] * delta[:-1]
-        state += change
-    return state
-
-def signal(b, r, z, pulse, grid, modes=None, split=None):
-    cells, steps = grid
-    d, apart = pulse
-    decay, coupling = angular(cells, modes)
-    phase = r * np.sqrt(b * (1 - z**2) / (apart - d/3))
-    rate = decay[:, None, None] * D / r**2 + np.zeros_like(phase)
-    if split is None:
-        state = lobe(rate * d, coupling[:, None, None] * phase, steps)
-    else:
-        pos, vec = np.linalg.eigh(np.diag(coupling, 1) + np.diag(coupling, -1))
-        half = np.moveaxis(np.exp(-rate * d / (2 * split)), 0, -1)
-        turn = np.exp(1j * phase[..., None] * pos / split)
-        state = np.zeros_like(turn)
-        state[..., 0] = 1
-        for _ in range(split):
-            state = (((state * half) @ vec) * turn) @ vec.T * half
-        state = np.moveaxis(state, -1, 0)
-    # Opposite lobes are adjoints, so only the state after the first is needed.
-    return np.sum(abs(state)**2 * np.exp(-rate * (apart - d)), axis=0) * np.exp(-b * D * z**2)
-
-def mean(b, r, pulse, grid, modes=None, angles=None):
-    if angles is None:
-        integral = cubature(lambda z: signal(b, r, z[:, 0], pulse, grid, modes).T, [0.], [1.], atol=2e-14, rtol=2e-13)
-        if integral.status != &quot;converged&quot;:
-            raise RuntimeError(&quot;angular quadrature did not converge&quot;)
-        return integral.estimate
-    z, w = angles
-    return signal(b, r, z, pulse, grid, modes) @ w
-
-def gaussian(b, r, pulse):
-    d, apart = pulse
-    tau = r**2 / D
-    # Integrate the autocovariance (r²/2) exp(-|lag|/tau) within and across the lobes.
-    decay = -np.expm1(-d / tau)
-    radial = r**2 * (2 * tau * (d - tau * decay) - tau**2 * decay**2 * np.exp(-(apart - d) / tau)) / (2 * d**2 * (apart - d / 3))
-    x = np.sqrt(b * (D - radial))
-    factor = np.divide(erf(x) * np.sqrt(np.pi) / 2, x, out=np.ones_like(x), where=x != 0)
-    return np.exp(-b * radial) * factor
-
-def refine(levels, order):
-    coarse, fine = levels
-    return fine + (fine - coarse) / (2**order - 1)
-
-def record(out, figure, curve, x, drawn, coarse, fine, second, seconds):
-    if curve in out.get(figure, {}):
-        return
-    largest = float(np.max(abs(second - drawn)))
-    out.setdefault(figure, {})[curve] = dict(x=list(x), drawn=list(drawn), coarse=coarse.tolist(), fine=fine.tolist(),
-                                            second=second.tolist(), moved=abs(second-fine).tolist(), largest=largest, seconds=seconds)
-    PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
-    print(f&quot;{figure} {curve}: {len(x)} points, largest {largest:.8g}&quot;, flush=True)
-
-def fig1(out):
-    raw = read(&quot;fig1&quot;)
-    x = np.array(raw[&quot;b_ms_um2&quot;])
-    for radius, drawn in raw[&quot;exact&quot;].items():
-        args, curve = (x[:, None], float(radius), (3., 11.)), f&quot;exact {radius} um&quot;
-        if curve not in out.get(&quot;fig1&quot;, {}):
-            start = perf_counter()
-            levels = [mean(*args, grid) for grid in GRIDS]
-            record(out, &quot;fig1&quot;, curve, x, drawn, *levels, refine(levels, 6), perf_counter() - start)
-        start = perf_counter()
-        g = gaussian(*args).ravel()
-        record(out, &quot;fig1&quot;, f&quot;Gaussian {radius} um&quot;, x, raw[&quot;gaussian&quot;][radius], g, g, g, perf_counter() - start)
-
-def tables(out):
-    u = np.loadtxt(HERE / &quot;directions.txt&quot;)
-    u /= np.linalg.norm(u, axis=1)[:, None]
-    area = SphericalVoronoi(np.concatenate((u, -u))).calculate_areas().reshape(2, -1).sum(axis=0)
-    angles = abs(u[:, 2]), area / (4 * np.pi)
-    r = np.linspace(0.1, 5., 50)[:, None]
-    for figure in (&quot;table2&quot;, &quot;table3&quot;, &quot;table4&quot;):
-        start = perf_counter()
-        raw = read(figure)
-        x, rows = list(raw), list(next(iter(raw.values())))
-        if set(rows) == out.get(figure, {}).keys():
-            continue
-        levels = np.empty((len(GRIDS), len(x), len(rows) + 1, len(r)))
-        for i, grid in enumerate(GRIDS):
-            for j, b in enumerate(x):
-                args = float(b), r, TABLE_PULSE, grid
-                mode = None if figure == &quot;table2&quot; else 10
-                levels[i, j, -1] = mean(*args, mode, angles if figure != &quot;table4&quot; else None)
-                for k, row in enumerate(rows):
-                    if row == &quot;gaussian&quot;:
-                        prediction = gaussian(*args[:3]).ravel()
-                    elif figure == &quot;table2&quot;:
-                        prediction = mean(*args, int(row), angles)
-                    elif figure == &quot;table3&quot;:
-                        prediction = signal(*args[:2], angles[0], *args[2:], mode, int(row)) @ angles[1]
-                    else:
-                        z, w = np.polynomial.legendre.leggauss(int(row))
-                        prediction = mean(*args, mode, ((1 + z) / 2, w / 2))
-                    levels[i, j, k] = prediction
-        order = np.full((len(rows) + 1, 1), 7)
-        if figure == &quot;table2&quot;:
-            order[-1] = 6
-        errors = [100 * np.mean(abs(a[:, :-1] / a[:, -1:] - 1), axis=-1) for a in (*levels, refine(levels, order))]
-        seconds = (perf_counter() - start) / len(rows)
-        for k, row in enumerate(rows):
-            record(out, figure, row, [int(b) for b in x], [raw[b][row] for b in x], *[a[:, k] for a in errors], seconds)
-if __name__ == &quot;__main__&quot;:
-    results = json.loads(PATH.read_text()) if PATH.exists() else {}
-    fig1(results)
-    tables(results)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/surface.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Water on the surface of a straight cylinder: what the figures of Canales-Rodriguez et al. 2026 share.
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/canales-rodriguez-2026/figures/surface.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Water on the surface of a straight cylinder: what the figures of Canales-Rodriguez et al. 2026 share.
 
 The exact signal is dmipy_analytic.restricted.surface.circle_signal; nothing is modelled here. A signal averaged over all directions is a Gauss-Legendre mean over the cosine between the gradient and the
 axis; along the axis the water is free, across it the circle&#x27;s exact signal. The Gaussian curve is the exact signal&#x27;s own limit for weak gradients, carried to the strength asked.
@@ -807,28 +711,98 @@ def beside(here, title, first, rows, printed, values):
         return f&quot;{x:.{len(like.partition(&#x27;.&#x27;)[2]) + 1}f}&quot;
     head = &quot;&quot;.join(f&#x27;&lt;th colspan=&quot;2&quot;&gt;b = {b} ms/&amp;mu;m&amp;sup2;&lt;/th&gt;&#x27; for b in BS)
     body = &quot;&quot;.join(f&quot;&lt;tr&gt;&lt;th&gt;{name}&lt;/th&gt;&quot; + &quot;&quot;.join(f&quot;&lt;td&gt;{printed[k][i]}&lt;/td&gt;&lt;td&gt;&lt;b&gt;{show(values[str(b)][k], printed[k][i])}&lt;/b&gt;&lt;/td&gt;&quot; for i, b in enumerate(BS)) + &quot;&lt;/tr&gt;&quot; for k, name in rows)
-    (here / &quot;table.html&quot;).write_text(f&#x27;&lt;table class=&quot;replayed&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;{first}&lt;/th&gt;{head}&lt;/tr&gt;&lt;tr&gt;{&quot;&lt;th&gt;printed&lt;/th&gt;&lt;th&gt;calculated&lt;/th&gt;&quot; * 3}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{body}&lt;/tbody&gt;&lt;/table&gt;\n&#x27;)
+    table = (f&#x27;&lt;table class=&quot;replayed&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;{first}&lt;/th&gt;{head}&lt;/tr&gt;&#x27;
+             f&#x27;&lt;tr&gt;{&quot;&lt;th&gt;printed&lt;/th&gt;&lt;th&gt;calculated&lt;/th&gt;&quot; * 3}&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{body}&lt;/tbody&gt;&lt;/table&gt;\n&#x27;)
+    if &quot;walked&quot; in values:
+        rows = [f&#x27;&lt;tr&gt;&lt;th&gt;{b}&lt;/th&gt;&lt;td&gt;{r:g}&lt;/td&gt;&lt;td&gt;{value:.6f} ± {error:.6f}&lt;/td&gt;&lt;td&gt;{exact:.6f}&lt;/td&gt;&lt;/tr&gt;&#x27;
+                for b, samples in values[&quot;walked&quot;].items() for r, value, error, exact in samples]
+        table += (&#x27;&lt;details&gt;&lt;summary&gt;Stored-walk checks of the reference signal&lt;/summary&gt;&lt;table class=&quot;replayed&quot;&gt;&#x27;
+                  &#x27;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;b (ms/µm²)&lt;/th&gt;&lt;th&gt;radius (µm)&lt;/th&gt;&lt;th&gt;walked ± one error&lt;/th&gt;&lt;th&gt;exact&lt;/th&gt;&#x27;
+                  f&#x27;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{&quot;&quot;.join(rows)}&lt;/tbody&gt;&lt;/table&gt;&lt;/details&gt;\n&#x27;)
+    if &quot;walked_angle_errors&quot; in values:
+        rows = [f&#x27;&lt;tr&gt;&lt;th&gt;{b}&lt;/th&gt;&lt;td&gt;{n}&lt;/td&gt;&lt;td&gt;{value:.6g} ± {error:.6g}&lt;/td&gt;&lt;td&gt;{exact:.6g}&lt;/td&gt;&lt;/tr&gt;&#x27;
+                for b, samples in values[&quot;walked_angle_errors&quot;].items() for n, (value, error, exact) in samples.items()]
+        table += (&#x27;&lt;details&gt;&lt;summary&gt;Angle errors on the readable radii (%)&lt;/summary&gt;&lt;table class=&quot;replayed&quot;&gt;&#x27;
+                  &#x27;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;b (ms/µm²)&lt;/th&gt;&lt;th&gt;angles&lt;/th&gt;&lt;th&gt;walked ± one error&lt;/th&gt;&lt;th&gt;exact&lt;/th&gt;&#x27;
+                  f&#x27;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{&quot;&quot;.join(rows)}&lt;/tbody&gt;&lt;/table&gt;&lt;/details&gt;\n&#x27;)
+    (here / &quot;table.html&quot;).write_text(table)
     print(title, &quot;written&quot;)
 
 
-# --- walked: water on the wall of a cylinder, stored by the shop; five walks seen at other sizes and diffusivities serve every radius of this article and of its sister of 2025
-WALKS = {}                                                                                           # radius walked (um) -&gt; pack
-WALKS[0.4] = &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d0.80um-T125.00ms.rpk&quot;
-P.SHA256[WALKS[0.4]] = &quot;b6c4234c515dc85d16a8f430a04de7ff0936da99438b727040e3c7f38b72fe0b&quot;
-WALKS[1.05] = &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d2.10um-T125.00ms.rpk&quot;
-P.SHA256[WALKS[1.05]] = &quot;b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566&quot;
-WALKS[0.15] = &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d0.30um-T125.00ms.rpk&quot;
-P.SHA256[WALKS[0.15]] = &quot;bd335001770888fbb88310db4c6231d7710b8bcff294693e8ef9eaa831c3f1ec&quot;
-P.REVISIONS[&quot;canonical-pores&quot;] = &quot;c03f4303fd8812a6b2db022491d117b3c023327d&quot;
-P.WHOLE_PACK_ONLY.add(&quot;canonical-pores&quot;)
-WALKS[2.8] = &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d5.60um-T125.00ms.rpk&quot;
-P.SHA256[WALKS[2.8]] = &quot;827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e&quot;
-WALKS[7.5] = &quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d15.00um-T125.00ms.rpk&quot;
-P.SHA256[WALKS[7.5]] = &quot;181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65&quot;
+from replay_tools import surface_walks as W  # noqa: E402
+
+WALKS = {radius: W.WALKS[radius] for radius in (0.4, 1.05, 0.15, 2.8, 7.5)}
+
+
+def walked_references(out, order, directions, angle_counts=()):
+    &quot;&quot;&quot;Sample the tables&#x27; own reference signals at radii spanning their grid.&quot;&quot;&quot;
+    tried_um = (0.1, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0, 1.1, 1.2, 1.3, 1.4,
+                1.6, 2.0, 2.5, 2.8, 3.0, 3.2, 3.5, 4.0, 4.5, 5.0)
+    rules = [directions, *(cosines(n) for n in angle_counts)]
+    z, w = W.common_directions(rules)
+    shapes = {}
+    for b in BS:
+        g, refocus = pgse_waveform(strength(b, PULSE, APART), PULSE, APART, STEP, (1., 0., 0.))
+        shapes[b] = W.effective(g, refocus)[:, 0]
+    walked, refused, packs = {b: [] for b in BS}, {b: {} for b in BS}, []
+    values, exact, groups = {b: [] for b in BS}, {b: [] for b in BS}, {b: [] for b in BS}
+    for radius in tried_um:
+        for b in BS:
+            try:
+                mean, error, stored, less = W.read(shapes[b], STEP, radius, D, z, w)
+            except W.Refused as exc:
+                refused[b][radius] = str(exc)
+                continue
+            reference = [mean_over(b, radius * 1e-6, *rule, order) for rule in rules]
+            W.check(mean[0], error[0], reference[0], W.accuracy(stored), f&quot;table reference at b={b}, radius {radius:g} µm&quot;)
+            walked[b].append([radius, float(mean[0]), float(error[0]), reference[0]])
+            packs.append(stored)
+            values[b].append(mean)
+            exact[b].append(reference)
+            groups[b].append((stored, less - mean))
+    for b in BS:
+        print(b, len(walked[b]), &quot;stored reference points&quot;, flush=True)
+    out.update(walked=walked, refusals=refused, packs=W.packs(packs))
+
+    if angle_counts:
+        def relative_deviations(reads):
+            return 100 * np.mean(np.abs(reads[:, 1:] / reads[:, :1] - 1), axis=0)
+
+        out[&quot;walked_angle_errors&quot;] = {}
+        for b in BS:
+            if not values[b]:
+                continue
+            mean = np.array(values[b])
+            perturbations = {}
+            for i, (stored, less) in enumerate(groups[b]):
+                delta = perturbations.setdefault(stored, np.zeros((len(less), *mean.shape)))
+                delta[:, i, :] = less
+            deviation, error = W.jackknife(mean, perturbations, relative_deviations)
+            reference = relative_deviations(np.array(exact[b]))
+            fidelity = np.array([W.accuracy(stored) for stored, _ in groups[b]])[:, None]
+            ratio = mean[:, 1:] / mean[:, :1]
+            lower = (mean[:, 1:] - fidelity) / (mean[:, :1] + fidelity)
+            upper = (mean[:, 1:] + fidelity) / (mean[:, :1] - fidelity)
+            deviation_fidelity = 100 * np.mean(np.maximum(ratio - lower, upper - ratio), axis=0)
+            out[&quot;walked_angle_errors&quot;][b] = {}
+            for n, value, e, ref, accuracy in zip(angle_counts, deviation, error, reference, deviation_fidelity):
+                W.check(value, e, ref, accuracy, f&quot;angle table at b={b}, order {n}&quot;)
+                out[&quot;walked_angle_errors&quot;][b][n] = [float(value), float(e), float(ref)]
 
 
 STRONGEST, RAMP = 0.5, 1.0                                                                            # T/m; ms: 500 mT/m reached at 500 T/m/s, as Section 3.8 states them
 _x, _w = np.polynomial.legendre.leggauss(12)
+
+
+def trapezoidal_mean(b, radius, dt):
+    &quot;&quot;&quot;Fig. 2&#x27;s stored dots with the same trapezoids in the exact solver.&quot;&quot;&quot;
+    Dl, d = (v * 1e-3 for v in TABLE1[b])
+    total = 0.
+    for z, w in zip(*cosines(12)):
+        direction = (math.sqrt(1 - z*z), 0., z)
+        g, refocus = pgse_waveform(STRONGEST, d, Dl, dt, direction, ramp=RAMP * 1e-3)
+        total += w * float(np.real(circle_signal(g, dt, 2 * radius * 1e-6, D, refocus=refocus)))
+    return total
 
 
 def walked(b, radius):
@@ -856,9 +830,9 @@ def walked(b, radius):
         E = E if E.shape[0] == len(w) else E.T
         each = E @ (_w / 2)
         m = float(w @ each / w.sum())
-        return m, float(np.sqrt((w**2 * (each - m)**2).sum()) / w.sum())
+        return m, float(np.sqrt((w**2 * (each - m)**2).sum()) / w.sum()), R
     raise ValueError(f&quot;no walk serves {radius} um : {why}&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -890,10 +864,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -1100,7 +1071,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1195,7 +1182,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1211,7 +1198,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -1230,6 +1217,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1281,7 +1270,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1365,7 +1354,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1429,6 +1418,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1436,11 +1440,149 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/surface_walks.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Read the five published cylinder-wall walks at the size and diffusivity asked.&quot;&quot;&quot;
+from functools import lru_cache
+
+import numpy as np
+
+from . import physics as P
+from dmipy_replay.sequences import from_waveform
+
+REVISION = &quot;c03f4303fd8812a6b2db022491d117b3c023327d&quot;
+DIGESTS = {
+    0.15: &quot;bd335001770888fbb88310db4c6231d7710b8bcff294693e8ef9eaa831c3f1ec&quot;,
+    0.4: &quot;b6c4234c515dc85d16a8f430a04de7ff0936da99438b727040e3c7f38b72fe0b&quot;,
+    1.05: &quot;b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566&quot;,
+    2.8: &quot;827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e&quot;,
+    7.5: &quot;181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65&quot;,
+}
+WALKS = {
+    radius: f&quot;hf://SubstrateCommons/canonical-pores/packs/cylinder-surface/d{2 * radius:04.2f}um-T125.00ms.rpk&quot;
+    for radius in DIGESTS
+}
+P.REVISIONS[&quot;canonical-pores&quot;] = REVISION
+P.WHOLE_PACK_ONLY.add(&quot;canonical-pores&quot;)
+P.SHA256.update({WALKS[radius]: sha for radius, sha in DIGESTS.items()})
+
+
+class Refused(ValueError):
+    &quot;&quot;&quot;No stored surface walk meets the acquisition&#x27;s limits.&quot;&quot;&quot;
+
+
+@lru_cache(maxsize=len(WALKS))
+def pack(radius):
+    return P.loaded_pack(WALKS[radius])
+
+
+@lru_cache(maxsize=12)
+def scaled(stored, radius, D):
+    base = pack(stored)
+    view = base if stored == radius else base.at_length_scale(radius / stored)
+    return view.at_diffusivity(D)
+
+
+def effective(g, refocus):
+    &quot;&quot;&quot;The signed samples used by both the solver and the reader.&quot;&quot;&quot;
+    g = np.array(g, dtype=float, copy=True)
+    for step in refocus:
+        g[step:] *= -1
+    return g
+
+
+def common_directions(rules):
+    &quot;&quot;&quot;Put several angular quadratures on one grid, adding coincident weights.&quot;&quot;&quot;
+    z = np.unique(np.concatenate([nodes for nodes, _ in rules]))
+    w = np.zeros((len(rules), len(z)))
+    for i, (nodes, weights) in enumerate(rules):
+        np.add.at(w[i], np.searchsorted(z, nodes), weights)
+    return z, w
+
+
+def read(shape, dt, radius, D, z, weights):
+    &quot;&quot;&quot;Return a direction mean and its error, with the leave-one-group-out means.
+
+    Each row of weights can give a different average over the same directions
+    and molecules. The group index refers to the same molecules on reuse of a pack.
+    &quot;&quot;&quot;
+    z, weights = np.asarray(z), np.atleast_2d(weights)
+    directions = np.column_stack((np.sqrt(1 - z*z), np.zeros_like(z), z))
+    waves = np.r_[shape, 0.0][None, :, None] * directions[:, None, :]
+    seq = from_waveform(waves, dt, directions)
+    # The free-bridge band estimate is invariant under the direction of a
+    # unit gradient. Ask for the error at the stored band, not a larger band
+    # that would meet a target. The reader still checks the full waveform.
+    axial = np.array([[0., 0., 1.]])
+    band_seq = from_waveform(np.r_[shape, 0.0][None, :, None] * axial[:, None, :], dt, axial)
+    reasons = []
+    for stored in WALKS:
+        view = scaled(stored, radius, D)
+        try:
+            w, ew, signal = view.walker_signals(seq, tol=None)
+            band = view.waveform_band(band_seq, tol=1.)[2]
+            signal = np.asarray(signal.real) @ weights.T
+            w, ew = np.asarray(w), np.asarray(ew)
+            total = w.sum()
+            each = ew[:, None] * signal
+            mean = each.sum(axis=0) / total
+            error = np.linalg.norm(each - w[:, None] * mean, axis=0) / total
+            if band &gt; max(float(error.min()) / 3, 2e-5):
+                raise ValueError(f&quot;the walk stores too few bands for this waveform: up to {band:.2g} of the signal would be left out&quot;)
+        except ValueError as exc:
+            reasons.append(f&quot;{2 * stored:g} µm: {exc}&quot;)
+            continue
+        groups = 20
+        less = np.array([(total * mean - each[i::groups].sum(axis=0)) / (total - w[i::groups].sum())
+                         for i in range(groups)])
+        return mean, error, stored, less
+    raise Refused(&quot; | &quot;.join(reasons))
+
+
+def point(x, ref, shape, dt, radius, D, z, weights):
+    &quot;&quot;&quot;One plottable point and the identity of the walk it came from.&quot;&quot;&quot;
+    mean, error, stored, _ = read(shape, dt, radius, D, z, weights)
+    row = [float(x), float(mean[0]), float(error[0])]
+    check(row[1], row[2], ref, accuracy(stored), f&quot;at {x:g}, radius {radius:g} µm, D={D:g}, stored diameter {2 * stored:g} µm&quot;)
+    return row, stored
+
+
+def accuracy(stored):
+    &quot;&quot;&quot;The pack&#x27;s stated absolute signal fidelity, apart from walker scatter.&quot;&quot;&quot;
+    return float(pack(stored).meta[&quot;fidelity&quot;][&quot;err_max&quot;])
+
+
+def check(value, error, exact, fidelity, where):
+    difference = abs(value - exact)
+    if difference &gt; 4 * error:
+        detail = (f&quot;{where}: walked {value:.9g}, exact {exact:.9g}, standard error {error:.9g}, &quot;
+                  f&quot;absolute fidelity {fidelity:.9g}, absolute difference {difference:.9g}&quot;)
+        if difference &gt; fidelity:
+            raise RuntimeError(detail)
+        print(detail, flush=True)
+
+
+def packs(stored):
+    return [dict(P.pack_meta(WALKS[radius]), absolute_fidelity=accuracy(radius)) for radius in sorted(set(stored))]
+
+
+def jackknife(mean, less, reducer):
+    &quot;&quot;&quot;Propagate a nonlinear observable, omitting one group of walkers at a time.
+
+    Each set in less pertains to one independent pack and holds the changes
+    to the reducer&#x27;s input when the same group of walkers is left out of
+    every read of that pack.
+    &quot;&quot;&quot;
+    value = reducer(mean)
+    variance = 0.0
+    for changes in less.values():
+        drawn = np.asarray([reducer(mean + row) for row in changes])
+        n = len(drawn)
+        variance += (n - 1) / n * np.sum((drawn - drawn.mean(axis=0))**2, axis=0)
+    return value, np.sqrt(variance)
 </code></pre></div></details></div></section>
-<script>window.REPLAY_FIGURES = [{"id":"fig1","frame":[1116,792],"box":{"x":0.27582,"y":0.086578,"w":0.57459,"h":0.28828},"panels":[{"type":"curves","rect":[158,1067,40,702],"xs":[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5,32.0,32.5,33.0,33.5,34.0,34.5,35.0,35.5,36.0,36.5,37.0,37.5,38.0,38.5,39.0,39.5,40.0],"series":[{"label":"1 \u03bcm, exact","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.05884,-0.11236,-0.16105,-0.20541,-0.24593,-0.28306,-0.31722,-0.34879,-0.37811,-0.40546,-0.43109,-0.45522,-0.47804,-0.49971,-0.52036,-0.54012,-0.55907,-0.5773,-0.5949,-0.61191,-0.62841,-0.64444,-0.66003,-0.67524,-0.69008,-0.7046,-0.71881,-0.73274,-0.74642,-0.75985,-0.77306,-0.78606,-0.79887,-0.81149,-0.82395,-0.83625,-0.8484,-0.86041,-0.87229,-0.88405,-0.89569,-0.90722,-0.91865,-0.92998,-0.94121,-0.95237,-0.96344,-0.97443,-0.98535,-0.9962,-1.007,-1.0177,-1.0284,-1.039,-1.0495,-1.06,-1.0705,-1.0809,-1.0913,-1.1016,-1.1119,-1.1222,-1.1324,-1.1426,-1.1528,-1.163,-1.1731,-1.1832,-1.1933,-1.2033,-1.2134,-1.2234,-1.2334,-1.2434,-1.2534,-1.2634,-1.2733,-1.2833,-1.2932,-1.3032],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"1 \u03bcm, Gaussian","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.05883,-0.11234,-0.16101,-0.20533,-0.2458,-0.28287,-0.31696,-0.34844,-0.37764,-0.40487,-0.43037,-0.45435,-0.477,-0.49849,-0.51894,-0.53847,-0.55719,-0.57518,-0.59251,-0.60924,-0.62544,-0.64116,-0.65642,-0.67128,-0.68575,-0.69989,-0.7137,-0.72721,-0.74045,-0.75343,-0.76616,-0.77868,-0.79098,-0.80308,-0.81499,-0.82672,-0.83829,-0.8497,-0.86095,-0.87207,-0.88305,-0.8939,-0.90463,-0.91523,-0.92573,-0.93612,-0.94641,-0.9566,-0.96669,-0.9767,-0.98661,-0.99645,-1.0062,-1.0159,-1.0255,-1.035,-1.0445,-1.0539,-1.0632,-1.0725,-1.0817,-1.0908,-1.0999,-1.1089,-1.1179,-1.1269,-1.1357,-1.1446,-1.1534,-1.1621,-1.1708,-1.1795,-1.1881,-1.1966,-1.2052,-1.2137,-1.2221,-1.2305,-1.2389,-1.2473],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"2 \u03bcm, exact","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.07661,-0.14956,-0.2192,-0.28586,-0.34988,-0.41155,-0.47119,-0.52905,-0.58538,-0.6404,-0.69429,-0.74722,-0.79934,-0.85074,-0.90155,-0.95181,-1.0016,-1.051,-1.0999,-1.1484,-1.1964,-1.2439,-1.2909,-1.3372,-1.3827,-1.4273,-1.4708,-1.5131,-1.5538,-1.5928,-1.6298,-1.6646,-1.6969,-1.7265,-1.7532,-1.7769,-1.7974,-1.8148,-1.8289,-1.84,-1.8482,-1.8536,-1.8565,-1.8572,-1.8559,-1.8528,-1.8483,-1.8426,-1.836,-1.8285,-1.8205,-1.8121,-1.8034,-1.7946,-1.7857,-1.7769,-1.7682,-1.7597,-1.7514,-1.7434,-1.7357,-1.7284,-1.7214,-1.7147,-1.7084,-1.7025,-1.697,-1.6919,-1.6872,-1.6828,-1.6789,-1.6753,-1.6721,-1.6692,-1.6667,-1.6646,-1.6628,-1.6614,-1.6603,-1.6596],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"2 \u03bcm, Gaussian","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.0765,-0.1491,-0.2181,-0.28381,-0.34653,-0.40655,-0.46415,-0.51958,-0.57308,-0.62486,-0.67511,-0.72399,-0.77166,-0.81824,-0.86386,-0.9086,-0.95255,-0.99581,-1.0384,-1.0804,-1.122,-1.163,-1.2036,-1.2437,-1.2835,-1.323,-1.3621,-1.401,-1.4395,-1.4778,-1.5159,-1.5537,-1.5914,-1.6288,-1.666,-1.7031,-1.74,-1.7767,-1.8133,-1.8498,-1.8861,-1.9223,-1.9583,-1.9942,-2.0301,-2.0658,-2.1014,-2.1369,-2.1723,-2.2077,-2.2429,-2.2781,-2.3132,-2.3482,-2.3831,-2.418,-2.4527,-2.4875,-2.5221,-2.5567,-2.5913,-2.6258,-2.6602,-2.6945,-2.7289,-2.7631,-2.7973,-2.8315,-2.8656,-2.8997,-2.9337,-2.9677,-3.0016,-3.0355,-3.0694,-3.1032,-3.137,-3.1708,-3.2045,-3.2382],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"3 \u03bcm, exact","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.0915,-0.18012,-0.26594,-0.349,-0.42934,-0.50695,-0.58175,-0.65366,-0.72255,-0.78822,-0.8505,-0.90918,-0.96404,-1.0149,-1.0617,-1.1042,-1.1426,-1.1769,-1.2072,-1.2337,-1.2569,-1.2769,-1.2942,-1.3091,-1.3219,-1.3332,-1.343,-1.3518,-1.3597,-1.367,-1.374,-1.3807,-1.3873,-1.3939,-1.4005,-1.4074,-1.4144,-1.4218,-1.4294,-1.4374,-1.4457,-1.4543,-1.4633,-1.4726,-1.4823,-1.4924,-1.5027,-1.5133,-1.5243,-1.5355,-1.5469,-1.5586,-1.5705,-1.5826,-1.5948,-1.6071,-1.6195,-1.632,-1.6445,-1.657,-1.6695,-1.6819,-1.6942,-1.7064,-1.7184,-1.7303,-1.7419,-1.7532,-1.7643,-1.7751,-1.7856,-1.7957,-1.8054,-1.8148,-1.8237,-1.8322,-1.8403,-1.848,-1.8552,-1.862],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"3 \u03bcm, Gaussian","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.0915,-0.18017,-0.26619,-0.34973,-0.43099,-0.51015,-0.58739,-0.66287,-0.73675,-0.80919,-0.88031,-0.95024,-1.0191,-1.087,-1.154,-1.2201,-1.2856,-1.3504,-1.4145,-1.4782,-1.5413,-1.6039,-1.6661,-1.7279,-1.7894,-1.8505,-1.9112,-1.9717,-2.032,-2.0919,-2.1516,-2.2111,-2.2704,-2.3295,-2.3884,-2.4471,-2.5057,-2.5641,-2.6223,-2.6804,-2.7384,-2.7962,-2.8539,-2.9115,-2.969,-3.0264,-3.0837,-3.1409,-3.198,-3.2549,-3.3119,-3.3687,-3.4254,-3.482,-3.5387,-3.5952,-3.6517,-3.708,-3.7642,-3.8205,-3.8768,-3.9329,-3.9888,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}}],"x":{"lo":0,"hi":40,"step":5,"label":"b (ms/\u03bcm\u00b2)"},"y":{"lo":-2,"hi":0.041393,"step":1,"ticks":[[0,"1"],[-1,"0.1"],[-2,"0.01"]],"label":"signal, mean over directions"},"ylabel_dx":70,"title":"","legend":{"x":540,"y":56,"w":500,"row":34,"cols":2,"font":23,"border":false}}],"fonts":{"tick":24,"label":26,"ylabel":26,"title":24,"inside":22,"dot":5},"note":"Pulses of 3 ms, 11 ms apart; 0.8 \u03bcm\u00b2/ms.","no_difference":true},{"id":"fig2","frame":[1116,815],"box":{"x":0.27582,"y":0.086578,"w":0.57459,"h":0.29673},"panels":[{"type":"curves","rect":[142,1066,160,725],"xs":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4.0,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0],"series":[{"label":"b = 1 ms/\u03bcm\u00b2, exact","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.78681,0.78676,0.78653,0.78594,0.78476,0.78278,0.77984,0.77584,0.77077,0.76471,0.75779,0.75022,0.74221,0.734,0.72579,0.71774,0.70997,0.70259,0.69563,0.68913,0.68309,0.67752,0.67238,0.66767,0.66335,0.65939,0.65577,0.65245,0.64941,0.64663,0.64407,0.64173,0.63957,0.63758,0.63575,0.63406,0.6325,0.63105,0.62971,0.62847,0.62731,0.62623,0.62523,0.62429,0.62341,0.62259,0.62182,0.62109,0.62041,0.61977],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 1 ms/\u03bcm\u00b2, Gaussian","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.78681,0.78676,0.78653,0.78594,0.78476,0.78278,0.77985,0.77586,0.77081,0.76478,0.75792,0.75042,0.74251,0.73441,0.7263,0.71835,0.71066,0.70331,0.69636,0.68982,0.68371,0.67801,0.67271,0.6678,0.66325,0.65903,0.65513,0.65151,0.64816,0.64505,0.64217,0.6395,0.63701,0.6347,0.63254,0.63053,0.62866,0.6269,0.62526,0.62373,0.62229,0.62094,0.61967,0.61848,0.61736,0.6163,0.6153,0.61436,0.61347,0.61262],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 2 ms/\u03bcm\u00b2, exact","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.64903,0.64896,0.64868,0.64796,0.6465,0.644,0.64017,0.63481,0.62783,0.61925,0.60922,0.59802,0.58596,0.5734,0.56068,0.5481,0.53589,0.52424,0.51326,0.50302,0.49357,0.48489,0.47697,0.46978,0.46325,0.45735,0.45203,0.44722,0.44288,0.43896,0.43541,0.43221,0.42931,0.42667,0.42428,0.4221,0.42011,0.41829,0.41663,0.4151,0.41369,0.4124,0.41121,0.4101,0.40908,0.40813,0.40725,0.40643,0.40566,0.40494],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 2 ms/\u03bcm\u00b2, Gaussian","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.64903,0.64896,0.64868,0.64796,0.6465,0.644,0.64018,0.63483,0.62789,0.61938,0.60948,0.59845,0.58663,0.57435,0.56194,0.54966,0.53771,0.52625,0.51536,0.50511,0.49552,0.48659,0.47829,0.4706,0.46349,0.45691,0.45083,0.44522,0.44003,0.43522,0.43078,0.42666,0.42284,0.41929,0.41599,0.41292,0.41006,0.4074,0.40491,0.40258,0.4004,0.39836,0.39644,0.39464,0.39295,0.39136,0.38986,0.38844,0.38711,0.38585],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 3 ms/\u03bcm\u00b2, exact","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.55577,0.5557,0.5554,0.55462,0.55304,0.55029,0.54605,0.54003,0.53208,0.52218,0.51046,0.49722,0.48282,0.46771,0.45231,0.43702,0.42217,0.408,0.3947,0.38237,0.37107,0.3608,0.35154,0.34324,0.33582,0.32922,0.32337,0.31818,0.31358,0.30951,0.30591,0.30271,0.29987,0.29734,0.29509,0.29308,0.29127,0.28965,0.28819,0.28687,0.28568,0.2846,0.28361,0.28271,0.28188,0.28113,0.28043,0.27979,0.27919,0.27864],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 3 ms/\u03bcm\u00b2, Gaussian","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.55577,0.5557,0.5554,0.55462,0.55304,0.5503,0.54606,0.54006,0.53216,0.52236,0.51081,0.49784,0.48381,0.46915,0.45426,0.43949,0.42511,0.41132,0.39825,0.38597,0.37451,0.36388,0.35404,0.34497,0.33661,0.32891,0.32183,0.31532,0.30932,0.3038,0.2987,0.294,0.28966,0.28564,0.28192,0.27846,0.27526,0.27227,0.2695,0.26691,0.26449,0.26223,0.26011,0.25813,0.25627,0.25453,0.25288,0.25134,0.24988,0.2485],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 4 ms/\u03bcm\u00b2, exact","color":"#d62728","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.48976,0.48969,0.48938,0.48857,0.48691,0.48404,0.47956,0.47317,0.46466,0.45397,0.44123,0.42673,0.41088,0.39416,0.37709,0.36012,0.34365,0.328,0.31337,0.29992,0.28771,0.27674,0.26699,0.25838,0.25082,0.24424,0.23852,0.23356,0.22927,0.22557,0.22238,0.21962,0.21724,0.21517,0.21338,0.21182,0.21045,0.20926,0.20821,0.20728,0.20646,0.20572,0.20507,0.20448,0.20395,0.20347,0.20303,0.20263,0.20227,0.20194],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 4 ms/\u03bcm\u00b2, Gaussian","color":"#d62728","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.48976,0.48969,0.48938,0.48857,0.48691,0.48404,0.47957,0.47321,0.46475,0.45418,0.44166,0.42749,0.41212,0.39601,0.37964,0.36339,0.34761,0.33251,0.31825,0.30492,0.29254,0.28111,0.2706,0.26096,0.25213,0.24405,0.23666,0.2299,0.22371,0.21804,0.21284,0.20806,0.20366,0.19961,0.19588,0.19243,0.18924,0.18628,0.18354,0.18099,0.17862,0.17641,0.17434,0.17241,0.17061,0.16892,0.16733,0.16584,0.16444,0.16312],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 5 ms/\u03bcm\u00b2, exact","color":"#9467bd","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.44104,0.44096,0.44065,0.43982,0.43814,0.43519,0.43059,0.42399,0.41514,0.40398,0.39061,0.37531,0.35853,0.3408,0.32266,0.30464,0.28719,0.27067,0.25533,0.24134,0.22877,0.21763,0.20787,0.19941,0.19214,0.18595,0.1807,0.17628,0.17258,0.16948,0.1669,0.16475,0.16297,0.16148,0.16025,0.15921,0.15835,0.15762,0.157,0.15648,0.15603,0.15565,0.15531,0.15502,0.15477,0.15454,0.15434,0.15415,0.15399,0.15384],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 5 ms/\u03bcm\u00b2, Gaussian","color":"#9467bd","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.44104,0.44096,0.44065,0.43982,0.43814,0.43519,0.4306,0.42402,0.41524,0.40422,0.39109,0.37619,0.35999,0.34299,0.32571,0.3086,0.29202,0.27622,0.26137,0.24756,0.23481,0.22312,0.21244,0.2027,0.19385,0.1858,0.17849,0.17184,0.16579,0.16028,0.15526,0.15067,0.14647,0.14262,0.13909,0.13584,0.13285,0.13009,0.12754,0.12518,0.12299,0.12095,0.11906,0.1173,0.11566,0.11412,0.11268,0.11134,0.11008,0.10889],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 6 ms/\u03bcm\u00b2, exact","color":"#8c564b","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.40371,0.40364,0.40332,0.40249,0.40079,0.3978,0.39313,0.38639,0.37735,0.36588,0.3521,0.33629,0.31891,0.30051,0.28169,0.26301,0.24498,0.22799,0.21232,0.19816,0.18558,0.17459,0.16512,0.15707,0.15032,0.14471,0.14011,0.13637,0.13336,0.13096,0.12906,0.12756,0.1264,0.1255,0.12481,0.12428,0.12388,0.12357,0.12334,0.12317,0.12304,0.12294,0.12286,0.1228,0.12276,0.12272,0.12269,0.12266,0.12263,0.12261],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 6 ms/\u03bcm\u00b2, Gaussian","color":"#8c564b","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.40371,0.40364,0.40332,0.40249,0.40079,0.3978,0.39314,0.38643,0.37745,0.36614,0.35263,0.33727,0.32053,0.30298,0.28516,0.26755,0.25054,0.23442,0.21934,0.2054,0.19263,0.18099,0.17043,0.16088,0.15226,0.14447,0.13745,0.13111,0.12538,0.1202,0.1155,0.11123,0.10735,0.10382,0.10059,0.097636,0.094929,0.092443,0.090156,0.088047,0.086099,0.084297,0.082627,0.081077,0.079635,0.078292,0.077039,0.075869,0.074774,0.073749],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"dots: walked","color":"#1f77b4","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.78915,0.78654,0.76695,0.72695,0.68824,0.66447,0.64601,0.63575,0.62979,0.6246,0.62192],"sig":[0.000977,0.000983,0.001029,0.00113,0.001251,0.001345,0.001435,0.001482,0.001515,0.00154,0.001556]},"diff":{"y":[0.00234,0.001779,0.002238,0.001162,-0.00089,0.001117,-0.000615,-8e-06,0.001327,0.001189,0.002146],"sig":[0.000977,0.000983,0.001029,0.00113,0.001251,0.001345,0.001435,0.001482,0.001515,0.00154,0.001556]}},{"label":"","color":"#ff7f0e","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.65124,0.64861,0.62096,0.56009,0.50211,0.46264,0.43809,0.42284,0.41516,0.40992,0.40596],"sig":[0.001399,0.001406,0.001455,0.001582,0.001728,0.001843,0.001929,0.00198,0.002002,0.002022,0.002031]},"diff":{"y":[0.002212,0.002108,0.001712,-0.000598,-0.000912,-0.000617,-0.00087,-0.001435,6.5e-05,0.000841,0.001017],"sig":[0.001399,0.001406,0.001455,0.001582,0.001728,0.001843,0.001929,0.00198,0.002002,0.002022,0.002031]}},{"label":"","color":"#2ca02c","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.55684,0.55507,0.52274,0.44928,0.38244,0.33311,0.30781,0.29373,0.2859,0.28229,0.27894],"sig":[0.001594,0.001598,0.001649,0.001776,0.001918,0.002031,0.002098,0.002133,0.002143,0.00215,0.00216]},"diff":{"y":[0.001068,0.002034,0.00056,-0.003032,7e-05,-0.002711,-0.001698,-0.001358,-0.000971,0.000404,0.000298],"sig":[0.001594,0.001598,0.001649,0.001776,0.001918,0.002031,0.002098,0.002133,0.002143,0.00215,0.00216]}},{"label":"","color":"#d62728","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.49082,0.48973,0.45518,0.37352,0.30208,0.24853,0.22449,0.21412,0.20754,0.20477,0.20339],"sig":[0.001684,0.001686,0.001736,0.001858,0.001991,0.002092,0.002141,0.002155,0.002159,0.002159,0.002162]},"diff":{"y":[0.001059,0.002814,0.001209,-0.003567,0.002158,-0.002293,-0.001084,0.000742,0.000259,0.000826,0.001452],"sig":[0.001684,0.001686,0.001736,0.001858,0.001991,0.002092,0.002141,0.002155,0.002159,0.002159,0.002162]}},{"label":"","color":"#9467bd","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.44132,0.44074,0.40486,0.3181,0.24351,0.18993,0.16796,0.16158,0.15715,0.15522,0.15532],"sig":[0.001726,0.001727,0.001774,0.001892,0.002014,0.0021,0.002129,0.002133,0.002131,0.002129,0.002125]},"diff":{"y":[0.000288,0.002602,0.000879,-0.004562,0.002166,-0.002216,-0.001521,0.001333,0.000664,0.000458,0.001487],"sig":[0.001726,0.001727,0.001774,0.001892,0.002014,0.0021,0.002129,0.002133,0.002131,0.002129,0.002125]}},{"label":"","color":"#8c564b","dash":[1,0],"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.4035,0.4033,0.36618,0.27687,0.19975,0.14871,0.12907,0.12602,0.12442,0.12318,0.12386],"sig":[0.001743,0.001744,0.001786,0.001901,0.00201,0.002084,0.002095,0.002095,0.002087,0.002085,0.002082]},"diff":{"y":[-0.000209,0.002517,0.000296,-0.00482,0.001591,-0.00161,-0.001892,0.001213,0.001248,0.000426,0.001249],"sig":[0.001743,0.001744,0.001786,0.001901,0.00201,0.002084,0.002095,0.002095,0.002087,0.002085,0.002082]}}],"x":{"lo":0,"hi":5,"step":0.5,"label":"radius (\u03bcm)"},"y":{"lo":0,"hi":1,"step":0.2,"label":"signal, mean over directions","diff_label":"walked \u2212 exact"},"ylabel_dx":66,"title":"","legend":{"x":180,"y":0,"w":780,"row":20,"cols":2,"font":21,"border":false}}],"fonts":{"tick":24,"label":26,"ylabel":26,"title":24,"inside":22,"dot":5},"note":"500 mT/m; timings of Table 1; 0.8 \u03bcm\u00b2/ms."}];</script>
+<script>window.REPLAY_FIGURES = [{"id":"fig1","frame":[1116,792],"box":{"x":0.27582,"y":0.086578,"w":0.57459,"h":0.28828},"panels":[{"type":"curves","rect":[158,1067,40,702],"xs":[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5,32.0,32.5,33.0,33.5,34.0,34.5,35.0,35.5,36.0,36.5,37.0,37.5,38.0,38.5,39.0,39.5,40.0],"series":[{"label":"1 \u03bcm, exact","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.05884,-0.11236,-0.16105,-0.20541,-0.24593,-0.28306,-0.31722,-0.34879,-0.37811,-0.40546,-0.43109,-0.45522,-0.47804,-0.49971,-0.52036,-0.54012,-0.55907,-0.5773,-0.5949,-0.61191,-0.62841,-0.64444,-0.66003,-0.67524,-0.69008,-0.7046,-0.71881,-0.73274,-0.74642,-0.75985,-0.77306,-0.78606,-0.79887,-0.81149,-0.82395,-0.83625,-0.8484,-0.86041,-0.87229,-0.88405,-0.89569,-0.90722,-0.91865,-0.92998,-0.94121,-0.95237,-0.96344,-0.97443,-0.98535,-0.9962,-1.007,-1.0177,-1.0284,-1.039,-1.0495,-1.06,-1.0705,-1.0809,-1.0913,-1.1016,-1.1119,-1.1222,-1.1324,-1.1426,-1.1528,-1.163,-1.1731,-1.1832,-1.1933,-1.2033,-1.2134,-1.2234,-1.2334,-1.2434,-1.2534,-1.2634,-1.2733,-1.2833,-1.2932,-1.3032],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"1 \u03bcm, Gaussian","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.05883,-0.11234,-0.16101,-0.20533,-0.2458,-0.28287,-0.31696,-0.34844,-0.37764,-0.40487,-0.43037,-0.45435,-0.477,-0.49849,-0.51894,-0.53847,-0.55719,-0.57518,-0.59251,-0.60924,-0.62544,-0.64116,-0.65642,-0.67128,-0.68575,-0.69989,-0.7137,-0.72721,-0.74045,-0.75343,-0.76616,-0.77868,-0.79098,-0.80308,-0.81499,-0.82672,-0.83829,-0.8497,-0.86095,-0.87207,-0.88305,-0.8939,-0.90463,-0.91523,-0.92573,-0.93612,-0.94641,-0.9566,-0.96669,-0.9767,-0.98661,-0.99645,-1.0062,-1.0159,-1.0255,-1.035,-1.0445,-1.0539,-1.0632,-1.0725,-1.0817,-1.0908,-1.0999,-1.1089,-1.1179,-1.1269,-1.1357,-1.1446,-1.1534,-1.1621,-1.1708,-1.1795,-1.1881,-1.1966,-1.2052,-1.2137,-1.2221,-1.2305,-1.2389,-1.2473],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"2 \u03bcm, exact","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.07661,-0.14956,-0.2192,-0.28586,-0.34988,-0.41155,-0.47119,-0.52905,-0.58538,-0.6404,-0.69429,-0.74722,-0.79934,-0.85074,-0.90155,-0.95181,-1.0016,-1.051,-1.0999,-1.1484,-1.1964,-1.2439,-1.2909,-1.3372,-1.3827,-1.4273,-1.4708,-1.5131,-1.5538,-1.5928,-1.6298,-1.6646,-1.6969,-1.7265,-1.7532,-1.7769,-1.7974,-1.8148,-1.8289,-1.84,-1.8482,-1.8536,-1.8565,-1.8572,-1.8559,-1.8528,-1.8483,-1.8426,-1.836,-1.8285,-1.8205,-1.8121,-1.8034,-1.7946,-1.7857,-1.7769,-1.7682,-1.7597,-1.7514,-1.7434,-1.7357,-1.7284,-1.7214,-1.7147,-1.7084,-1.7025,-1.697,-1.6919,-1.6872,-1.6828,-1.6789,-1.6753,-1.6721,-1.6692,-1.6667,-1.6646,-1.6628,-1.6614,-1.6603,-1.6596],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"2 \u03bcm, Gaussian","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.0765,-0.1491,-0.2181,-0.28381,-0.34653,-0.40655,-0.46415,-0.51958,-0.57308,-0.62486,-0.67511,-0.72399,-0.77166,-0.81824,-0.86386,-0.9086,-0.95255,-0.99581,-1.0384,-1.0804,-1.122,-1.163,-1.2036,-1.2437,-1.2835,-1.323,-1.3621,-1.401,-1.4395,-1.4778,-1.5159,-1.5537,-1.5914,-1.6288,-1.666,-1.7031,-1.74,-1.7767,-1.8133,-1.8498,-1.8861,-1.9223,-1.9583,-1.9942,-2.0301,-2.0658,-2.1014,-2.1369,-2.1723,-2.2077,-2.2429,-2.2781,-2.3132,-2.3482,-2.3831,-2.418,-2.4527,-2.4875,-2.5221,-2.5567,-2.5913,-2.6258,-2.6602,-2.6945,-2.7289,-2.7631,-2.7973,-2.8315,-2.8656,-2.8997,-2.9337,-2.9677,-3.0016,-3.0355,-3.0694,-3.1032,-3.137,-3.1708,-3.2045,-3.2382],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"3 \u03bcm, exact","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.0,-0.0915,-0.18012,-0.26594,-0.349,-0.42934,-0.50695,-0.58175,-0.65366,-0.72255,-0.78822,-0.8505,-0.90918,-0.96404,-1.0149,-1.0617,-1.1042,-1.1426,-1.1769,-1.2072,-1.2337,-1.2569,-1.2769,-1.2942,-1.3091,-1.3219,-1.3332,-1.343,-1.3518,-1.3597,-1.367,-1.374,-1.3807,-1.3873,-1.3939,-1.4005,-1.4074,-1.4144,-1.4218,-1.4294,-1.4374,-1.4457,-1.4543,-1.4633,-1.4726,-1.4823,-1.4924,-1.5027,-1.5133,-1.5243,-1.5355,-1.5469,-1.5586,-1.5705,-1.5826,-1.5948,-1.6071,-1.6195,-1.632,-1.6445,-1.657,-1.6695,-1.6819,-1.6942,-1.7064,-1.7184,-1.7303,-1.7419,-1.7532,-1.7643,-1.7751,-1.7856,-1.7957,-1.8054,-1.8148,-1.8237,-1.8322,-1.8403,-1.848,-1.8552,-1.862],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"3 \u03bcm, Gaussian","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.0,-0.0915,-0.18017,-0.26619,-0.34973,-0.43099,-0.51015,-0.58739,-0.66287,-0.73675,-0.80919,-0.88031,-0.95024,-1.0191,-1.087,-1.154,-1.2201,-1.2856,-1.3504,-1.4145,-1.4782,-1.5413,-1.6039,-1.6661,-1.7279,-1.7894,-1.8505,-1.9112,-1.9717,-2.032,-2.0919,-2.1516,-2.2111,-2.2704,-2.3295,-2.3884,-2.4471,-2.5057,-2.5641,-2.6223,-2.6804,-2.7384,-2.7962,-2.8539,-2.9115,-2.969,-3.0264,-3.0837,-3.1409,-3.198,-3.2549,-3.3119,-3.3687,-3.4254,-3.482,-3.5387,-3.5952,-3.6517,-3.708,-3.7642,-3.8205,-3.8768,-3.9329,-3.9888,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"walked","color":"#1f77b4","joined":false,"x":[0.5,1.0,2.0,3.0,4.0,5.0,7.5,10.0,12.5,15.0,20.0,25.0,30.0,35.0,40.0],"replay":{"y":[-0.05875,-0.11222,-0.2052,-0.28633,-0.35229,-0.40887,-0.52279,-0.61288,-0.68942,-0.75756,-0.87913,-0.98951,-1.0937,-1.1936,-1.2896],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lo":[-0.05906,-0.11279,-0.20621,-0.28773,-0.35401,-0.41087,-0.52542,-0.61607,-0.69315,-0.76185,-0.88461,-0.99635,-1.1022,-1.204,-1.3022],"hi":[-0.05844,-0.11164,-0.20419,-0.28494,-0.35058,-0.40688,-0.52018,-0.60971,-0.68571,-0.75331,-0.87372,-0.98277,-1.0854,-1.1834,-1.2773]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"","color":"#ff7f0e","joined":false,"x":[0.5,1.0,2.0,3.0,4.0,5.0,7.5,10.0],"replay":{"y":[-0.07706,-0.15033,-0.28691,-0.41255,-0.52978,-0.64068,-0.89977,-1.1422],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lo":[-0.07744,-0.15106,-0.28833,-0.41469,-0.53274,-0.64458,-0.90681,-1.1542],"hi":[-0.07668,-0.1496,-0.28549,-0.41041,-0.52684,-0.63683,-0.89285,-1.1306]},"diff":{"y":[null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"","color":"#2ca02c","joined":false,"x":[0.5,1.0,2.0,3.0,4.0,5.0,7.5,10.0,12.5,15.0,20.0,25.0,30.0,35.0,40.0],"replay":{"y":[-0.09139,-0.17988,-0.35162,-0.51097,-0.65908,-0.79497,-1.0704,-1.2405,-1.3237,-1.3644,-1.4302,-1.5274,-1.6511,-1.7726,-1.8605],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lo":[-0.09184,-0.18077,-0.35348,-0.51393,-0.66336,-0.8008,-1.081,-1.2553,-1.341,-1.3826,-1.4502,-1.5514,-1.6821,-1.8126,-1.9083],"hi":[-0.09094,-0.17899,-0.34978,-0.50803,-0.65485,-0.78921,-1.0602,-1.2261,-1.3071,-1.3468,-1.411,-1.5047,-1.6222,-1.736,-1.8174]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}}],"x":{"lo":0,"hi":40,"step":5,"label":"b (ms/\u03bcm\u00b2)"},"y":{"lo":-2,"hi":0.041393,"step":1,"ticks":[[0,"1"],[-1,"0.1"],[-2,"0.01"]],"label":"signal, mean over directions"},"ylabel_dx":70,"title":"","legend":{"x":540,"y":56,"w":500,"row":34,"cols":2,"font":23,"border":false}}],"fonts":{"tick":24,"label":26,"ylabel":26,"title":24,"inside":22,"dot":5},"note":"Pulses of 3 ms, 11 ms apart; 0.8 \u03bcm\u00b2/ms.","no_difference":true},{"id":"fig2","frame":[1116,815],"box":{"x":0.27582,"y":0.086578,"w":0.57459,"h":0.29673},"panels":[{"type":"curves","rect":[142,1066,160,725],"xs":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4.0,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0],"series":[{"label":"b = 1 ms/\u03bcm\u00b2, exact","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.78681,0.78676,0.78653,0.78594,0.78476,0.78278,0.77984,0.77584,0.77077,0.76471,0.75779,0.75022,0.74221,0.734,0.72579,0.71774,0.70997,0.70259,0.69563,0.68913,0.68309,0.67752,0.67238,0.66767,0.66335,0.65939,0.65577,0.65245,0.64941,0.64663,0.64407,0.64173,0.63957,0.63758,0.63575,0.63406,0.6325,0.63105,0.62971,0.62847,0.62731,0.62623,0.62523,0.62429,0.62341,0.62259,0.62182,0.62109,0.62041,0.61977],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 1 ms/\u03bcm\u00b2, Gaussian","color":"#1f77b4","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.78681,0.78676,0.78653,0.78594,0.78476,0.78278,0.77985,0.77586,0.77081,0.76478,0.75792,0.75042,0.74251,0.73441,0.7263,0.71835,0.71066,0.70331,0.69636,0.68982,0.68371,0.67801,0.67271,0.6678,0.66325,0.65903,0.65513,0.65151,0.64816,0.64505,0.64217,0.6395,0.63701,0.6347,0.63254,0.63053,0.62866,0.6269,0.62526,0.62373,0.62229,0.62094,0.61967,0.61848,0.61736,0.6163,0.6153,0.61436,0.61347,0.61262],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 2 ms/\u03bcm\u00b2, exact","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.64903,0.64896,0.64868,0.64796,0.6465,0.644,0.64017,0.63481,0.62783,0.61925,0.60922,0.59802,0.58596,0.5734,0.56068,0.5481,0.53589,0.52424,0.51326,0.50302,0.49357,0.48489,0.47697,0.46978,0.46325,0.45735,0.45203,0.44722,0.44288,0.43896,0.43541,0.43221,0.42931,0.42667,0.42428,0.4221,0.42011,0.41829,0.41663,0.4151,0.41369,0.4124,0.41121,0.4101,0.40908,0.40813,0.40725,0.40643,0.40566,0.40494],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 2 ms/\u03bcm\u00b2, Gaussian","color":"#ff7f0e","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.64903,0.64896,0.64868,0.64796,0.6465,0.644,0.64018,0.63483,0.62789,0.61938,0.60948,0.59845,0.58663,0.57435,0.56194,0.54966,0.53771,0.52625,0.51536,0.50511,0.49552,0.48659,0.47829,0.4706,0.46349,0.45691,0.45083,0.44522,0.44003,0.43522,0.43078,0.42666,0.42284,0.41929,0.41599,0.41292,0.41006,0.4074,0.40491,0.40258,0.4004,0.39836,0.39644,0.39464,0.39295,0.39136,0.38986,0.38844,0.38711,0.38585],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 3 ms/\u03bcm\u00b2, exact","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.55577,0.5557,0.5554,0.55462,0.55304,0.55029,0.54605,0.54003,0.53208,0.52218,0.51046,0.49722,0.48282,0.46771,0.45231,0.43702,0.42217,0.408,0.3947,0.38237,0.37107,0.3608,0.35154,0.34324,0.33582,0.32922,0.32337,0.31818,0.31358,0.30951,0.30591,0.30271,0.29987,0.29734,0.29509,0.29308,0.29127,0.28965,0.28819,0.28687,0.28568,0.2846,0.28361,0.28271,0.28188,0.28113,0.28043,0.27979,0.27919,0.27864],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 3 ms/\u03bcm\u00b2, Gaussian","color":"#2ca02c","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.55577,0.5557,0.5554,0.55462,0.55304,0.5503,0.54606,0.54006,0.53216,0.52236,0.51081,0.49784,0.48381,0.46915,0.45426,0.43949,0.42511,0.41132,0.39825,0.38597,0.37451,0.36388,0.35404,0.34497,0.33661,0.32891,0.32183,0.31532,0.30932,0.3038,0.2987,0.294,0.28966,0.28564,0.28192,0.27846,0.27526,0.27227,0.2695,0.26691,0.26449,0.26223,0.26011,0.25813,0.25627,0.25453,0.25288,0.25134,0.24988,0.2485],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 4 ms/\u03bcm\u00b2, exact","color":"#d62728","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.48976,0.48969,0.48938,0.48857,0.48691,0.48404,0.47956,0.47317,0.46466,0.45397,0.44123,0.42673,0.41088,0.39416,0.37709,0.36012,0.34365,0.328,0.31337,0.29992,0.28771,0.27674,0.26699,0.25838,0.25082,0.24424,0.23852,0.23356,0.22927,0.22557,0.22238,0.21962,0.21724,0.21517,0.21338,0.21182,0.21045,0.20926,0.20821,0.20728,0.20646,0.20572,0.20507,0.20448,0.20395,0.20347,0.20303,0.20263,0.20227,0.20194],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 4 ms/\u03bcm\u00b2, Gaussian","color":"#d62728","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.48976,0.48969,0.48938,0.48857,0.48691,0.48404,0.47957,0.47321,0.46475,0.45418,0.44166,0.42749,0.41212,0.39601,0.37964,0.36339,0.34761,0.33251,0.31825,0.30492,0.29254,0.28111,0.2706,0.26096,0.25213,0.24405,0.23666,0.2299,0.22371,0.21804,0.21284,0.20806,0.20366,0.19961,0.19588,0.19243,0.18924,0.18628,0.18354,0.18099,0.17862,0.17641,0.17434,0.17241,0.17061,0.16892,0.16733,0.16584,0.16444,0.16312],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 5 ms/\u03bcm\u00b2, exact","color":"#9467bd","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.44104,0.44096,0.44065,0.43982,0.43814,0.43519,0.43059,0.42399,0.41514,0.40398,0.39061,0.37531,0.35853,0.3408,0.32266,0.30464,0.28719,0.27067,0.25533,0.24134,0.22877,0.21763,0.20787,0.19941,0.19214,0.18595,0.1807,0.17628,0.17258,0.16948,0.1669,0.16475,0.16297,0.16148,0.16025,0.15921,0.15835,0.15762,0.157,0.15648,0.15603,0.15565,0.15531,0.15502,0.15477,0.15454,0.15434,0.15415,0.15399,0.15384],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 5 ms/\u03bcm\u00b2, Gaussian","color":"#9467bd","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.44104,0.44096,0.44065,0.43982,0.43814,0.43519,0.4306,0.42402,0.41524,0.40422,0.39109,0.37619,0.35999,0.34299,0.32571,0.3086,0.29202,0.27622,0.26137,0.24756,0.23481,0.22312,0.21244,0.2027,0.19385,0.1858,0.17849,0.17184,0.16579,0.16028,0.15526,0.15067,0.14647,0.14262,0.13909,0.13584,0.13285,0.13009,0.12754,0.12518,0.12299,0.12095,0.11906,0.1173,0.11566,0.11412,0.11268,0.11134,0.11008,0.10889],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 6 ms/\u03bcm\u00b2, exact","color":"#8c564b","dash":[],"hollow":false,"exact":true,"stroke":[12,3],"replay":{"y":[0.40371,0.40364,0.40332,0.40249,0.40079,0.3978,0.39313,0.38639,0.37735,0.36588,0.3521,0.33629,0.31891,0.30051,0.28169,0.26301,0.24498,0.22799,0.21232,0.19816,0.18558,0.17459,0.16512,0.15707,0.15032,0.14471,0.14011,0.13637,0.13336,0.13096,0.12906,0.12756,0.1264,0.1255,0.12481,0.12428,0.12388,0.12357,0.12334,0.12317,0.12304,0.12294,0.12286,0.1228,0.12276,0.12272,0.12269,0.12266,0.12263,0.12261],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"b = 6 ms/\u03bcm\u00b2, Gaussian","color":"#8c564b","dash":[],"hollow":false,"exact":true,"stroke":[2,4],"replay":{"y":[0.40371,0.40364,0.40332,0.40249,0.40079,0.3978,0.39314,0.38643,0.37745,0.36614,0.35263,0.33727,0.32053,0.30298,0.28516,0.26755,0.25054,0.23442,0.21934,0.2054,0.19263,0.18099,0.17043,0.16088,0.15226,0.14447,0.13745,0.13111,0.12538,0.1202,0.1155,0.11123,0.10735,0.10382,0.10059,0.097636,0.094929,0.092443,0.090156,0.088047,0.086099,0.084297,0.082627,0.081077,0.079635,0.078292,0.077039,0.075869,0.074774,0.073749],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"diff":{"y":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},{"label":"walked","color":"#1f77b4","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.78915,0.78654,0.76695,0.72695,0.68824,0.66447,0.64601,0.63575,0.62979,0.6246,0.62192],"sig":[0.000977,0.000983,0.001029,0.00113,0.001251,0.001345,0.001435,0.001482,0.001515,0.00154,0.001556]},"diff":{"y":[0.00234,0.001779,0.002238,0.001162,-0.00089,0.001117,-0.000615,-8e-06,0.001327,0.001189,0.002146],"sig":[0.000977,0.000983,0.001029,0.00113,0.001251,0.001345,0.001435,0.001482,0.001515,0.00154,0.001556]}},{"label":"","color":"#ff7f0e","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.65124,0.64861,0.62096,0.56009,0.50211,0.46264,0.43809,0.42284,0.41516,0.40992,0.40596],"sig":[0.001399,0.001406,0.001455,0.001582,0.001728,0.001843,0.001929,0.00198,0.002002,0.002022,0.002031]},"diff":{"y":[0.002212,0.002108,0.001712,-0.000598,-0.000912,-0.000617,-0.00087,-0.001435,6.5e-05,0.000841,0.001017],"sig":[0.001399,0.001406,0.001455,0.001582,0.001728,0.001843,0.001929,0.00198,0.002002,0.002022,0.002031]}},{"label":"","color":"#2ca02c","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.55684,0.55507,0.52274,0.44928,0.38244,0.33311,0.30781,0.29373,0.2859,0.28229,0.27894],"sig":[0.001594,0.001598,0.001649,0.001776,0.001918,0.002031,0.002098,0.002133,0.002143,0.00215,0.00216]},"diff":{"y":[0.001068,0.002034,0.00056,-0.003032,7e-05,-0.002711,-0.001698,-0.001358,-0.000971,0.000404,0.000298],"sig":[0.001594,0.001598,0.001649,0.001776,0.001918,0.002031,0.002098,0.002133,0.002143,0.00215,0.00216]}},{"label":"","color":"#d62728","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.49082,0.48973,0.45518,0.37352,0.30208,0.24853,0.22449,0.21412,0.20754,0.20477,0.20339],"sig":[0.001684,0.001686,0.001736,0.001858,0.001991,0.002092,0.002141,0.002155,0.002159,0.002159,0.002162]},"diff":{"y":[0.001059,0.002814,0.001209,-0.003567,0.002158,-0.002293,-0.001084,0.000742,0.000259,0.000826,0.001452],"sig":[0.001684,0.001686,0.001736,0.001858,0.001991,0.002092,0.002141,0.002155,0.002159,0.002159,0.002162]}},{"label":"","color":"#9467bd","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.44132,0.44074,0.40486,0.3181,0.24351,0.18993,0.16796,0.16158,0.15715,0.15522,0.15532],"sig":[0.001726,0.001727,0.001774,0.001892,0.002014,0.0021,0.002129,0.002133,0.002131,0.002129,0.002125]},"diff":{"y":[0.000288,0.002602,0.000879,-0.004562,0.002166,-0.002216,-0.001521,0.001333,0.000664,0.000458,0.001487],"sig":[0.001726,0.001727,0.001774,0.001892,0.002014,0.0021,0.002129,0.002133,0.002131,0.002129,0.002125]}},{"label":"","color":"#8c564b","joined":false,"hollow":false,"x":[0.1,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],"replay":{"y":[0.4035,0.4033,0.36618,0.27687,0.19975,0.14871,0.12907,0.12602,0.12442,0.12318,0.12386],"sig":[0.001743,0.001744,0.001786,0.001901,0.00201,0.002084,0.002095,0.002095,0.002087,0.002085,0.002082]},"diff":{"y":[-0.000209,0.002517,0.000296,-0.00482,0.001591,-0.00161,-0.001892,0.001213,0.001248,0.000426,0.001249],"sig":[0.001743,0.001744,0.001786,0.001901,0.00201,0.002084,0.002095,0.002095,0.002087,0.002085,0.002082]}}],"x":{"lo":0,"hi":5,"step":0.5,"label":"radius (\u03bcm)"},"y":{"lo":0,"hi":1,"step":0.2,"label":"signal, mean over directions","diff_label":"walked \u2212 exact"},"ylabel_dx":66,"title":"","legend":{"x":180,"y":0,"w":780,"row":20,"cols":2,"font":21,"border":false}}],"fonts":{"tick":24,"label":26,"ylabel":26,"title":24,"inside":22,"dot":5},"note":"500 mT/m; timings of Table 1; 0.8 \u03bcm\u00b2/ms."}];</script>
 <script>/* Replaying the field: one renderer for every replayed figure.
  *
  * A figure is a JSON description (built by tools/replay_tools/figure.py) drawn on a canvas laid over the printed
@@ -1497,7 +1639,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1529,7 +1672,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1543,6 +1686,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1562,7 +1711,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1577,7 +1726,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
@@ -1588,8 +1737,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1626,7 +1781,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
