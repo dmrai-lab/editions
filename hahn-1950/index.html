@@ -110,7 +110,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Beside it:</b> what Carr and Purcell did in 1954. Their second pulse is 180&deg;. Then all the arrows meet again, and the echo is twice as large.</p>
   <p><b>Our choice:</b> the spread of the frequencies and the 10 ms between the pulses. Nothing moves and nothing relaxes here.</p>
   <p><b>Check:</b> for many spins the echo is 0.500 of the full signal, the article's Eq. 21 without its decay, and 1.000 for the pair beside it.</p>
-  <p><b>Checked by two methods:</b> the arrows turned one by one, and the article&rsquo;s own Eq. 21 without its decay, one half: the same number.</p>
+  <p><b>Checked by two methods:</b> the arrows turned one by one, and the same pulses in <a href="https://github.com/py-baudin/epgpy">epgpy</a> (by py-baudin and contributors, BSD 3-Clause licence), an open package that is not ours: the two echoes agree to fifteen digits.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/hahn-1950/figures/fig1/replay.py</code> then <code>papers/hahn-1950/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -142,7 +142,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-04.avif" alt="Page 4 of the original article" loading="lazy">
   <div class="figbox" id="fig1" style="display:none;left:10.0000%;top:10.0000%;width:80.0000%;height:30.0000%"><canvas></canvas></div>
@@ -183,7 +183,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What to look for:</b> the ordinary echo of the first two pulses passes at 20 ms. The stimulated one comes at 50 ms, 10 ms after the third pulse.</p>
   <p><b>Our choice:</b> the spread of the frequencies and the times. Nothing moves and nothing relaxes here.</p>
   <p><b>Check:</b> for many spins the echo is 0.500 of the full signal, as the article's Eq. 22-A without its decay.</p>
-  <p><b>Checked by two methods:</b> the arrows turned one by one, and the article&rsquo;s own Eq. 22-A without its decay, one half: the same number.</p>
+  <p><b>Checked by two methods:</b> the arrows turned one by one, and the same pulses in epgpy, an open package that is not ours: both give one half.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/hahn-1950/figures/fig6/replay.py</code> then <code>papers/hahn-1950/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
@@ -215,7 +215,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-09.avif" alt="Page 9 of the original article" loading="lazy">
   <div class="figbox" id="fig6" style="display:none;left:10.0000%;top:10.0000%;width:80.0000%;height:30.0000%"><canvas></canvas></div>
@@ -310,7 +310,7 @@ if __name__ == &quot;__main__&quot;:
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
   <details class="packs"><summary>The packs behind this figure (1)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>6bc673a5c4d12e4d62865a7210d5414d202c6820</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/6bc673a5c4d12e4d62865a7210d5414d202c6820/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
 <div class="ctrl" id="ctrl-fig8">
   <span class="figname">Fig. 8</span>
@@ -387,7 +387,7 @@ if __name__ == &quot;__main__&quot;:
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
   <details class="packs"><summary>The packs behind this figure (1)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>6bc673a5c4d12e4d62865a7210d5414d202c6820</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/6bc673a5c4d12e4d62865a7210d5414d202c6820/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-10.avif" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:6.6000%;top:7.5500%;width:39.8000%;height:33.2500%"><canvas></canvas></div>
@@ -419,7 +419,53 @@ if __name__ == &quot;__main__&quot;:
   <div class="sheet"><img src="pages/p-15.avif" alt="Page 15 of the original article" loading="lazy">
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/globe.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Hahn&#x27;s Figs. 1 and 6, played: spins of many frequencies as arrows on a sphere, through two or three pulses. Calculated, not walked: every pulse is a turn about the x axis, in the article&#x27;s sense, and between two pulses each spin turns about z
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/exact.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Recompute the undamped echoes in Figs. 1 and 6 with epgpy.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+from epgpy import ADC, S, T, simulate
+
+HERE = Path(__file__).resolve().parent
+
+
+def echo(run, wait_ms, spread_turns):
+    &quot;&quot;&quot;Evolve phase orders over a uniform frequency spread and sample order zero.&quot;&quot;&quot;
+    sequence = []
+    previous_ms = 0.0
+    for time_ms, flip in [*run[&quot;pulses_ms&quot;], (run[&quot;total_ms&quot;], None)]:
+        turns = spread_turns * (time_ms - previous_ms) / wait_ms
+        shift = round(turns)
+        if shift &lt; 0 or abs(turns - shift) &gt; 1e-10:
+            raise ValueError(&quot;EPG shifts require a whole number of turns across the frequency spread&quot;)
+        if shift:
+            sequence.append(S(shift))
+        if flip is not None:
+            sequence.append(T(flip, 0))
+        previous_ms = time_ms
+    sequence.append(ADC)
+    return float(abs(simulate(sequence).item()))
+
+
+def main():
+    out = {}
+    for fig in (&quot;fig1&quot;, &quot;fig6&quot;):
+        start = perf_counter()
+        illustration = json.loads((HERE / fig / &quot;illustration.json&quot;).read_text())
+        rows = {}
+        for case, run in illustration[&quot;runs&quot;].items():
+            second = echo(run, illustration[&quot;wait_ms&quot;], illustration[&quot;spread_turns&quot;])
+            drawn = run[&quot;echo_many_spins&quot;]
+            rows[case] = {&quot;second&quot;: second, &quot;drawn&quot;: drawn, &quot;largest&quot;: abs(second - drawn), &quot;time_ms&quot;: run[&quot;total_ms&quot;]}
+        seconds = perf_counter() - start
+        out[fig] = {&quot;echoes&quot;: rows, &quot;seconds&quot;: seconds}
+        print(f&quot;{fig}: {len(rows)} echoes in {seconds:.3f} s&quot;)
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/globe.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Hahn&#x27;s Figs. 1 and 6, played: spins of many frequencies as arrows on a sphere, through two or three pulses. Calculated, not walked: every pulse is a turn about the x axis, in the article&#x27;s sense, and between two pulses each spin turns about z
 at its own speed. No relaxation, no diffusion. The spread of the frequencies is even; its width is our choice.
 &quot;&quot;&quot;
 import base64
@@ -490,7 +536,7 @@ def pack(here, fig, heads):
     out = dict(id=fig, box=dict(x=0.1, y=0.1, w=0.8, h=0.3), half_um=1.3, box_um=[box, box], pores=[], globe=dict(tilt=TILT, axes=[axis((1, 0, 0), &quot;x&quot;), axis((0, 1, 0), &quot;y&quot;), axis((0, 0, 1), &quot;z&quot;)]), water=[&quot;signal&quot;, &quot;&quot;], water_long=[&quot;the signal, in the plane&quot;, &quot;&quot;], runs=runs)
     (here / &quot;player.json&quot;).write_text(json.dumps(out, separators=(&quot;,&quot;, &quot;:&quot;)))
     print(&quot;player.json written,&quot;, round((here / &quot;player.json&quot;).stat().st_size / 1e6, 2), &quot;MB&quot;)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/water.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Water in a steady gradient after two and after three pulses, by the settings of Hahn 1950 (10.1103/PhysRev.80.580): D 2e-5 cm2/s, T1 2.3 s. Pulses are instants. After two pulses the echo at t has lost
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/hahn-1950/figures/water.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Water in a steady gradient after two and after three pulses, by the settings of Hahn 1950 (10.1103/PhysRev.80.580): D 2e-5 cm2/s, T1 2.3 s. Pulses are instants. After two pulses the echo at t has lost
 exp(-k t^3 / 12), k = (gamma G)^2 D (Carr and Purcell&#x27;s correction; Hahn has t^3 / 3); the stimulated echo at T + tau, stored upright between the second and the third pulse, exp(-k tau^2 (T - tau / 3)) and its T1.
 
 One walk of water without walls serves all: water has no size, so seen s times larger it lasts s^2 times longer.
@@ -542,7 +588,7 @@ def three_pulses(G, tau, ratio):
     w = np.zeros((ratio + 1) * steps)
     w[:steps], w[-steps:] = G, -G
     return spins(w, (ratio + 1) * tau)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -784,7 +830,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -879,7 +941,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -967,7 +1029,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1051,7 +1113,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1115,6 +1177,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1122,7 +1199,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1215,7 +1292,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1263,7 +1340,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
