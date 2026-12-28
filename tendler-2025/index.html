@@ -202,7 +202,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-02.avif" alt="Page 2 of the original article" loading="eager">
   <div class="figbox" id="fig1" style="display:none;left:2.0000%;top:5.0000%;width:96.0000%;height:90.0000%"><canvas></canvas></div>
@@ -223,7 +223,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p><b>How:</b> exact. The line for the repetition begins at 14.7 ms, our first point at which the gradient of 13.56 ms fits in.</p>
   <p><b>The switch:</b> the printed line for the gradient's length &delta; lies higher than ours. It comes back when T1 runs from 1 to 100 ms along that line and does not stay at 600.</p>
   <p><b>Check:</b> the other six lines of the print, read at three to six places each, lie within 0.012 of ours; the one for &delta; too, with the switch.</p>
-  <p><b>Checked by two methods:</b> the signals come from configuration states; the same scan followed in real space, place by place along the gradient, until it repeats itself gives every line within 0.00001, at 45 or 50 points each.</p>
+  <p><b>Checked by two methods:</b> our steady state, from configuration states, and the same scans in <a href="https://github.com/py-baudin/epgpy">epgpy</a> (by py-baudin and contributors, BSD 3-Clause licence), an open package that is not ours, solved until they repeat: every line within 0.000005, at 395 points.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -279,7 +279,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 598], [
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-03.avif" alt="Page 3 of the original article" loading="eager">
   <div class="figbox" id="fig2" style="left:20.3600%;top:58.6600%;width:72.7300%;height:22.0600%"><canvas></canvas></div>
@@ -313,7 +313,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 598], [
   <p><b>What you see:</b> three of the many ways in which an echo can come about. Left, the gradient that such an echo feels: up and down while its spins lie across the field, nothing while they wait along it. Right, the b it has collected; every length of the waits is an echo of its own, and echoes with the same b share a bar.</p>
   <p><b>What to look for:</b> in a one wait makes a simple series. With two or three, many combinations end at the same b, and the shortest waits no longer give the highest bar: it moves to 42 and 233 ms/&mu;m&sup2;.</p>
   <p><b>How:</b> each repetition of waiting costs the square of the gradients wound by then, times 1.0 ms/&mu;m&sup2;, and leaves 0.87 of the amplitude. The waits begin at one repetition.</p>
-  <p><b>Checked by two methods:</b> every b comes from a simple rule for the gradients wound; integrating the wound phase in small steps gives the same b for all 2,505 bars, and a count of the waits their heights within 0.000005.</p>
+  <p><b>Checked by two methods:</b> every b from a simple rule for the gradients wound, and from the gradients played in epgpy, an open package that is not ours, the same to every digit; the heights of all 2,505 bars within 0.000005.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -396,7 +396,7 @@ d.write_figure(HERE, &quot;fig4&quot;, [1500, 1919], panels, dict(tick=24, label
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-07.avif" alt="Page 7 of the original article" loading="eager">
   <div class="figbox" id="fig4" style="left:26.1900%;top:6.4500%;width:66.6900%;height:64.9100%"><canvas></canvas></div>
@@ -420,7 +420,7 @@ d.write_figure(HERE, &quot;fig4&quot;, [1500, 1919], panels, dict(tick=24, label
   <p><b>What you see:</b> one signal of this scan, taken apart. Every echo in it has its own history, and so its own weighting by diffusion, b. Each stroke is the share of the signal with that b.</p>
   <p><b>What to look for:</b> at 20&deg; the signal is a mixture of b from below 1 to more than 100: old echoes count. At 160&deg; nearly three quarters of it has the b of an ordinary spin echo (red).</p>
   <p><b>Below the line:</b> echoes that take away from the signal.</p>
-  <p><b>Checked by two methods:</b> the signal is taken apart with configuration states; the same scan solved for a train of values of bD and taken apart by a transform gives every stroke within 0.0000005 of the signal.</p>
+  <p><b>Checked by two methods:</b> the signal taken apart by b with configuration states, and by a transform of the steady state in epgpy, an open package that is not ours: all 746 bars within 0.0000005 of the signal, the b of the spin echo within 0.000003 ms/&micro;m&sup2;.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -481,7 +481,7 @@ d.write_figure(HERE, &quot;fig5&quot;, [1500, 576], panels, dict(tick=25, label=
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-09.avif" alt="Page 9 of the original article" loading="eager">
   <div class="figbox" id="fig5" style="left:20.2800%;top:58.1500%;width:72.8100%;height:21.2900%"><canvas></canvas></div>
@@ -502,7 +502,7 @@ d.write_figure(HERE, &quot;fig5&quot;, [1500, 576], panels, dict(tick=25, label=
   <p><b>Beside the print:</b> its spin echo peaks at 29.7, ours at 27.9. The author's script cuts a repetition into ten steps here, so its gradient lasts 14 ms and not 13.56; that gives 29.7.</p>
   <p><b>Our choice:</b> echoes with two or four repetitions across the field, as in the article, down to a millionth of the signal; together 0.97 of it. Cells of 0.05 Hz by 1,667.</p>
   <p><b>Check:</b> the curve of a spin echo from the formula agrees with one summed in steps of 0.05 ms within 0.2 per cent.</p>
-  <p><b>Checked by two methods:</b> the histories and their curves come from one library; every history followed one by one, with its transform summed in small steps, gives every cell of the map within 0.0005 of the signal, and the curve of the spin echo within 0.0001.</p>
+  <p><b>Checked by two methods:</b> the histories from our library, and from the pulses of epgpy, an open package that is not ours, with their transforms summed in small steps: every cell of the map within 0.0005 of the signal, the spectrum of the spin echo within 0.0001 (rad ms/&micro;m)&sup2;.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -554,7 +554,7 @@ d.write_figure(HERE, &quot;fig6&quot;, [1500, 602], [
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-10.avif" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig6" style="left:24.1100%;top:55.5500%;width:68.9800%;height:21.0700%"><canvas></canvas></div>
@@ -578,7 +578,7 @@ d.write_figure(HERE, &quot;fig6&quot;, [1500, 602], [
   <p><b>What you see:</b> the same scan with an oscillating gradient. a: one repetition of it. b: the signal taken apart by b. c and d: at which frequencies a spin echo and the steady state watch the water.</p>
   <p><b>What to look for:</b> each repetition across the field costs the same b, 0.35 ms/&mu;m&sup2;, whatever came before; and an echo needs an even number of them. So b has only a few bars. And both scans now look at about 150 Hz, not at zero.</p>
   <p><b>Beside the print:</b> the bars stand at 0.70, 1.40, 2.10 as printed. The spin echo's highest point is 12.8 at 141.5 Hz, in print about 13.2 at the same place.</p>
-  <p><b>Checked by two methods:</b> the histories and their curves come from one library; every history followed one by one, with its transform summed in small steps, gives the bars within 0.0000002, their b within 0.003 ms/&mu;m&sup2; and the map within 0.002 of the signal, but for sixteen of its 2,057 filled cells: there a curve runs along the edge between two cells, and the cells differ by up to 0.017.</p>
+  <p><b>Checked by two methods:</b> as in Figure 6: the bars within 0.0000002, their b within 0.003 ms/&micro;m&sup2;, the spectrum of the spin echo within 0.004 (rad ms/&micro;m)&sup2;. The map agrees within 0.002, but for sixteen cells at the edge between two rows, which differ by up to 0.017.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -639,7 +639,7 @@ d.write_figure(HERE, &quot;fig7&quot;, [1500, 1229], [
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-12.avif" alt="Page 12 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:23.7500%;top:6.4500%;width:69.3500%;height:43.2200%"><canvas></canvas></div>
@@ -712,7 +712,7 @@ d.write_figure(HERE, &quot;fig8&quot;, [1500, 1270], [
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-13.avif" alt="Page 13 of the original article" loading="eager">
   <div class="figbox" id="fig8" style="left:26.1900%;top:6.4500%;width:67.9800%;height:43.8100%"><canvas></canvas></div>
@@ -739,7 +739,7 @@ d.write_figure(HERE, &quot;fig8&quot;, [1500, 1270], [
   <p><b>Without:</b> the appendix multiplies the signals by what diffusion leaves, 0.25 at this b; the printed curves are without it, and so are ours.</p>
   <p><b>The switch:</b> as described, b and c are for 1000 mT/m. The printed curves of b come back with 420 mT/m, those of c when T2* stays at 26.8 ms while T2 runs. At T1 = 552 ms panel b should repeat the right edge of a, 4.3 and 4.6; it has the 3.4 at which the two curves of a cross, at 420 mT/m.</p>
   <p><b>Check:</b> read at five places each, the printed curves of a and d lie within 0.03 of ours, but for the stimulated echo above 800 mT/m: in print it stays at 2.36, ours rises to 2.43. With the switch b lies within 0.02 and c within 0.04.</p>
-  <p><b>Checked by two methods:</b> the best settings are sought by least squares from many starts; a search of its own, over a grid and then downhill, with the steady state followed in real space, gives the same signal within 0.00001 per cent at nine points of every curve.</p>
+  <p><b>Checked by two methods:</b> the best settings by least squares from many starts, and by a grid and a search of its own on signals from epgpy, an open package that is not ours: the same signal within 0.00001 of a percentage point at nine points on each of 15 curves.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -871,7 +871,7 @@ d.write_figure(HERE, &quot;fig10&quot;, [1500, 1162], [
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 &#x27;epgpy @ git+https://github.com/py-baudin/epgpy@82eebbf0e8a59b100682758c2a04a889fc1ee55c&#x27;</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-15.avif" alt="Page 15 of the original article" loading="eager">
   <div class="figbox" id="fig10" style="left:26.1900%;top:6.4500%;width:68.1000%;height:40.1600%"><canvas></canvas></div>
@@ -1037,166 +1037,384 @@ def echo(radius, tau=TAU, oscillating=False):
     wave[:len(g)] += g
     wave[n:n + len(g)] -= g
     return float(abs(pore(radius).signal(wave, step * 1e-3)))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2025/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent checks in ms, µm and mT/m, with one thread.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2025/figures/exact.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Open checks with epgpy and SciPy. Times in ms, lengths in µm and gradients in mT/m.&quot;&quot;&quot;
+
 import json
 import sys
 from itertools import combinations
 from pathlib import Path
 from time import perf_counter
+
 import numpy as np
-from scipy import optimize as opt, signal
+from epgpy.diffusion import compute_bmatrix
+from epgpy.transition import rotation_operator
+from scipy import optimize as opt
+from scipy import signal
+from scipy.linalg import solve_banded
+
 HERE, GAMMA, TAU, TR = Path(__file__).resolve().parent, 267.513e-6, 13.56, 28
-Q, OUT = GAMMA*52*TAU, {}
+Q, OUT = GAMMA * 52 * TAU, {}
+
+
 def save(fig, curve, x, first, coarse, fine, order=0, corrected=None):
     first, coarse, fine = map(np.asarray, (first, coarse, fine))
-    second = corrected if corrected is not None else fine + ((fine-coarse)/(2**order-1) if order else 0)
-    OUT.setdefault(fig, {})[curve] = dict(points=np.asarray(x).tolist(), first=first.tolist(), second=second.tolist(),
-                                         coarse=coarse.tolist(), fine=fine.tolist(), move=(second-fine).tolist(), largest=float(np.max(abs(second-first))))
-    print(fig, curve, first.size, f&quot;{np.max(abs(second-first)):.8g}&quot;, flush=True)
-def spins(n, flip, tr, tau, q, d, t1, t2):
-    &quot;&quot;&quot;Boltzmann recovery and RF in position space; wrapped Brownian bridge between RF pulses.&quot;&quot;&quot;
-    k, twist = np.fft.fftfreq(n, 1/n), np.exp(2j*np.pi*np.arange(n)/n)
-    a, e1, e2 = np.deg2rad(flip), np.exp(-tr/t1), np.exp(-tr/t2)
-    transverse = np.fft.ifft(e2 * np.exp(-d * q*q * (tr*k*k - tau*k + tau/3))[:, None] * np.fft.fft(np.diag(twist), axis=0), axis=0)
-    z = np.fft.ifft(e1 * np.exp(-d * q*q * tr*k*k)[:, None] * np.fft.fft(np.eye(n), axis=0), axis=0).real
-    c, s = np.cos(a), np.sin(a)
-    matrix = np.block([[transverse.real,-c*transverse.imag,-s*transverse.imag],[transverse.imag,c*transverse.real,s*transverse.real],[np.zeros_like(z),-s*z,c*z]])
-    primary = 1j*s*(1-e1)/(1-c*e1)*e2*np.exp(-d*q*q*(tr-2*tau/3))*twist
-    residual = matrix@np.r_[primary.real,primary.imag,np.zeros(n)]
-    return np.linalg.norm(np.linalg.solve(np.eye(3*n)-matrix,residual).reshape(3,n)[:2].mean(axis=1))
-def transfer(n, flip, tr, tau, q, d, t1, t2, phase=None, oscillating=False):
-    &quot;&quot;&quot;Eliminate longitudinal magnetization and terminate the two-way circular modes at order n.&quot;&quot;&quot;
-    a, e1, e2 = np.deg2rad(flip), np.exp(-tr/t1), np.exp(-tr/t2)
-    c, s = np.cos(a), np.sin(a)
-    response = 0
-    for k in range(n, -1, -1):
-        ez = e1 if oscillating else e1 * (np.exp(-d*q*q*tr*k*k) if phase is None else phase**(700*k*k))
-        same = (1+c)/2-ez*s*s/(2*(1-c*ez))
-        link = e2**2*(np.exp(-d*q*q*(2*tr*k*(k+1)+tr-tau/3)) if phase is None else phase**(2 if oscillating else 1400*k*(k+1)+587))
-        response = link*response / (1 - link*response*(same-1))
-        response = same-1 + same*same*response if k else response
-    return response*s*(1-e1)/(1-c*e1)/(1-response*same)
+    second = (
+        corrected
+        if corrected is not None
+        else fine + ((fine - coarse) / (2**order - 1) if order else 0)
+    )
+    OUT.setdefault(fig, {})[curve] = {
+        &quot;points&quot;: np.asarray(x).tolist(),
+        &quot;first&quot;: first.tolist(),
+        &quot;second&quot;: second.tolist(),
+        &quot;coarse&quot;: coarse.tolist(),
+        &quot;fine&quot;: fine.tolist(),
+        &quot;move&quot;: (second - fine).tolist(),
+        &quot;largest&quot;: float(np.max(abs(second - first))),
+    }
+    print(fig, curve, first.size, f&quot;{np.max(abs(second - first)):.8g}&quot;, flush=True)
+
+
+def gains(tr, tau, q, d, t1, t2, k):
+    tr, tau, q, d, t1, t2 = (np.asarray(x)[..., None] for x in (tr, tau, q, d, t1, t2))
+    q1 = (q * k)[..., None]
+    q0 = (q * (k - 1))[..., None]
+    pulse = compute_bmatrix(tau[..., None, None], q0, q1)[..., 0, 0]
+    flat = compute_bmatrix((tr - tau)[..., None, None], q1)[..., 0, 0]
+    z = compute_bmatrix(tr[..., None, None], q1)[..., 0, 0]
+    return np.exp(-tr / t2 - d * (pulse + flat) * 1e-3), np.exp(-tr / t1 - d * z * 1e-3)
+
+
+def steady(flip, tr, tau, q, d, t1, t2, order=15, phase=None, oscillating=False):
+    &quot;&quot;&quot;Solve (I - one repetition) M = recovery in the epgpy basis.
+
+    If phase is supplied, weight each configuration by a power whose
+    exponent is the number of b steps. Keep the complex echo for the FFT.
+    &quot;&quot;&quot;
+    flip, tr, tau, q, d, t1, t2 = np.broadcast_arrays(
+        np.atleast_1d(flip), tr, tau, q, d, t1, t2, np.empty(np.shape(phase))
+    )[:-1]
+    k = np.arange(-order, order + 1)
+    if phase is None:
+        f, z = gains(tr, tau, q, d, t1, t2, k)
+    else:
+        phase = np.asarray(phase)[..., None]
+        transverse_bins = np.ones_like(k) if oscillating else 700 * k * k - 339 * k + 113
+        longitudinal_bins = np.zeros_like(k) if oscillating else 700 * k * k
+        f = np.exp(-tr[..., None] / t2[..., None]) * phase**transverse_bins
+        z = np.exp(-tr[..., None] / t1[..., None]) * phase**longitudinal_bins
+    rf = rotation_operator(flip, 0)
+    system = np.zeros(flip.shape + (11, 3 * len(k)), complex)
+    system[..., 5, :] = 1
+    for component, shift, decay in ((0, 1, f), (1, -1, f[..., ::-1]), (2, 0, z)):
+        origin = slice(max(0, -shift), len(k) - max(0, shift))
+        destination = slice(max(0, shift), len(k) - max(0, -shift))
+        for previous in range(3):
+            offset = 3 * shift + component - previous
+            col = (3 * np.arange(len(k)) + previous)[origin]
+            system[..., 5 + offset, col] -= (
+                decay[..., destination] * rf[..., component, previous, None]
+            )
+    source = np.zeros(flip.shape + (3 * len(k),), complex)
+    source[..., 3 * order + 2] = -np.expm1(-tr / t1)
+    echo = solve_banded((5, 5), system, source[..., None])[..., 3 * order, 0]
+    return abs(echo) if phase is None else -1j * echo
+
+
 def fig2(data):
-    ranges = dict(G=(0, 300), tau=(.01, 20), flip=(1, 180), TR=(5, 100), D=(0, 1), T1=(10, 1000), T2=(1, 100), **{&quot;tau, T1 along&quot;: (.01, 20)})
-    defaults = dict(G=52, tau=TAU, flip=24, TR=TR, D=.2, T1=600, T2=40)
+    ranges = dict(
+        G=(0, 300),
+        tau=(0.01, 20),
+        flip=(1, 180),
+        TR=(5, 100),
+        D=(0, 1),
+        T1=(10, 1000),
+        T2=(1, 100),
+        **{&quot;tau, T1 along&quot;: (0.01, 20)},
+    )
+    defaults = {&quot;G&quot;: 52, &quot;tau&quot;: TAU, &quot;flip&quot;: 24, &quot;TR&quot;: TR, &quot;D&quot;: 0.2, &quot;T1&quot;: 600, &quot;T2&quot;: 40}
     for name, first in data[&quot;left&quot;].items():
         ix = np.flatnonzero([v is not None for v in first])
-        u, (lo, hi) = ix/(len(first)-1), ranges[name]
-        inputs = {**defaults, name.split(&quot;,&quot;)[0]:lo+(hi-lo)*u, **({&quot;T1&quot;:1+99*u} if &quot;,&quot; in name else {})}
-        rows = np.broadcast_arrays(*(inputs[k] for k in (&quot;flip&quot;, &quot;TR&quot;, &quot;tau&quot;, &quot;G&quot;, &quot;D&quot;, &quot;T1&quot;, &quot;T2&quot;)))
-        values = [[spins(n,a,r,t,GAMMA*g*t,d,b,c)/spins(n,a,r,t,GAMMA*g*t,0,b,c) for a,r,t,g,d,b,c in zip(*rows)] for n in (128,256)]
+        u, (lo, hi) = ix / (len(first) - 1), ranges[name]
+        inputs = {
+            **defaults,
+            name.split(&quot;,&quot;)[0]: lo + (hi - lo) * u,
+            **({&quot;T1&quot;: 1 + 99 * u} if &quot;,&quot; in name else {}),
+        }
+        rows = np.broadcast_arrays(
+            *(inputs[k] for k in (&quot;flip&quot;, &quot;TR&quot;, &quot;tau&quot;, &quot;G&quot;, &quot;D&quot;, &quot;T1&quot;, &quot;T2&quot;))
+        )
+        a, r, t, g, d, b, c = rows
+        values = [
+            steady(a, r, t, 1e6 * GAMMA * g * t, d, b, c, n)
+            / steady(a, r, t, 1e6 * GAMMA * g * t, 0, b, c, n)
+            for n in (16, 32)
+        ]
         save(&quot;fig2&quot;, name, np.asarray(data[&quot;at&quot;])[ix], np.asarray(first)[ix].astype(float), *values)
+
+
 def fig4(data):
     for name, row in data[&quot;kinds&quot;].items():
         signs = np.array([1 if s == &quot;+&quot; else -1 if s == &quot;-&quot; else 0 for s in row[&quot;kind&quot;].split()])
         end, bins = np.cumsum(signs), np.array(row[&quot;bin&quot;])
-        b = [Q**2*(np.mean((end[:,None]-signs[:,None]*(np.arange(n)+.5)/n)**2,axis=1).sum()*TAU+np.sum(end**2)*(TR-TAU)) for n in (32,64)]
-        mass, decay = np.eye(1,bins[-1]+1).ravel(), np.exp(-TR/600)*np.cos(np.deg2rad(24))
-        for w in end[signs==0]**2:
-            mass = signal.lfilter([1],np.r_[1,np.zeros(w-1),-decay],mass)
-        save(&quot;fig4&quot;,name+&quot; b&quot;,bins,row[&quot;first&quot;]+bins*data[&quot;step&quot;],*(v+bins*Q**2*TR for v in b),order=2)
-        save(&quot;fig4&quot;,name+&quot; share&quot;,bins,row[&quot;share&quot;],*([mass[bins]/mass.max()]*2))
+        k0, k1 = (end - signs)[:, None] * Q * 1e6, end[:, None] * Q * 1e6
+        b = (compute_bmatrix(TAU, k0, k1) + compute_bmatrix(TR - TAU, k1)).sum() * 1e-3
+        mass = np.eye(1, bins[-1] + 1).ravel()
+        decay = np.exp(-TR / 600) * rotation_operator(24, 0)[0, 2, 2].real
+        for w in end[signs == 0] ** 2:
+            mass = signal.lfilter([1], np.r_[1, np.zeros(w - 1), -decay], mass)
+        b_values = b + bins * Q**2 * TR
+        shares = mass[bins] / mass.max()
+        save(&quot;fig4&quot;, name + &quot; b&quot;, bins, row[&quot;first&quot;] + bins * data[&quot;step&quot;], b_values, b_values)
+        save(&quot;fig4&quot;, name + &quot; share&quot;, bins, row[&quot;share&quot;], shares, shares)
+
+
 def bars(bins, flip, osc):
     for size, n in ((131072, 10), (262144, 20)) if not osc else ((128, 10), (256, 20)):
-        radius, angles = np.exp(-16/size), -2j*np.pi*np.arange(size//2+1)/size
-        samples = transfer(n, flip, 25 if osc else TR, TAU, Q, 0, 600, 40, radius*np.exp(angles), osc)
-        yield -np.fft.irfft(samples, n=size)[bins]/radius**bins
+        radius, angles = np.exp(-16 / size), -2j * np.pi * np.arange(size // 2 + 1) / size
+        phases = radius * np.exp(angles)
+        samples = np.concatenate(
+            [
+                steady(flip, 25 if osc else TR, TAU, Q, 0, 600, 40, n, part, osc)
+                for part in np.array_split(phases, max(1, len(phases) // 2048))
+            ]
+        )
+        yield np.fft.irfft(samples, n=size)[bins] / radius**bins
+
+
 def wave(t):
-    part, u = np.divmod(t/(20/12), 1)
-    return np.where((part==0)|(part==11), np.sin(np.pi*u), np.sin(np.pi*(part+1+u)/2))
+    part, u = np.divmod(t / (20 / 12), 1)
+    return np.where(
+        (part == 0) | (part == 11), np.sin(np.pi * u), np.sin(np.pi * (part + 1 + u) / 2)
+    )
+
+
 def waveform(osc, step):
-    t = (np.arange(round((25 if osc else TR)/step))+.5)*step
-    return t, GAMMA*674*step*(np.cumsum(wave(t)*(t&lt;20))-wave(t)*(t&lt;20)/2) if osc else Q*np.minimum(t/TAU,1)
+    t = (np.arange(round((25 if osc else TR) / step)) + 0.5) * step
+    return t, GAMMA * 674 * step * (
+        np.cumsum(wave(t) * (t &lt; 20)) - wave(t) * (t &lt; 20) / 2
+    ) if osc else Q * np.minimum(t / TAU, 1)
+
+
 def transform(f, osc, grid):
-    (t,q), w = grid, 2j*np.pi*f/1000
-    weight, z = np.exp(-w[:,None]*t)*(t[1]-t[0]), np.exp(-w*TR)
-    return weight@q if osc else weight@q+Q*weight.sum(1)*np.divide(z,1-z,out=np.zeros_like(z),where=w!=0)
+    (t, q), w = grid, 2j * np.pi * f / 1000
+    weight, z = np.exp(-w[:, None] * t) * (t[1] - t[0]), np.exp(-w * TR)
+    return (
+        weight @ q
+        if osc
+        else weight @ q
+        + Q * weight.sum(1) * np.divide(z, 1 - z, out=np.zeros_like(z), where=w != 0)
+    )
+
+
 def maps(f, top, cells, osc, kernels):
     tr = 25 if osc else TR
-    (c,s), e1, e2 = (np.cos(np.pi*24/180),np.sin(np.pi*24/180)), np.exp(-tr/600), np.exp(-tr/40)
-    rf = np.array([[(1+c)/2,(c-1)/2,s],[(c-1)/2,(1+c)/2,s],[-s/2,-s/2,c]])
-    result, scale = np.zeros((3,len(f),cells)), -s*(1-e1)/((1-c*e1)*spins(48,24,tr,TAU,Q,0,600,40))
-    for across in (2,4):
-        gaps = np.indices((160,)*(across-1),dtype=np.int16).reshape(across-1,-1).T
-        for plus in combinations(range(across-1),across//2):
-            signs = np.where(np.isin(np.arange(across),plus),1,-1)
-            prev, nxt = (signs[:-1]&lt;0).astype(int),(signs[1:]&lt;0).astype(int)
-            rf_steps = np.where(gaps==0,rf[nxt,prev],rf[nxt,2]*rf[2,prev]*e1*(c*e1)**np.maximum(0,gaps-1))
-            amp = scale*e2**across*np.prod(rf_steps,axis=1)
-            keep = abs(amp)&gt;=1e-6
-            times = np.column_stack((np.zeros(keep.sum(),dtype=int),np.cumsum(gaps[keep]+1,axis=1)))
-            amplitudes = amp[keep], amp[keep]*np.all(gaps[keep]&lt;80,axis=1)
+    e1, e2 = np.exp(-tr / 600), np.exp(-tr / 40)
+    rf = rotation_operator(24, 90)[0].real
+    # A 90° RF phase puts the pathway coefficients on the real axis.
+    s = rf[0, 2]
+    c = rf[2, 2]
+    result = np.zeros((3, len(f), cells))
+    scale = -s * (1 - e1) / ((1 - c * e1) * steady(24, tr, TAU, 1e6 * Q, 0, 600, 40).item())
+    for across in (2, 4):
+        gaps = np.indices((160,) * (across - 1), dtype=np.int16).reshape(across - 1, -1).T
+        for plus in combinations(range(across - 1), across // 2):
+            signs = np.where(np.isin(np.arange(across), plus), 1, -1)
+            prev, nxt = (signs[:-1] &lt; 0).astype(int), (signs[1:] &lt; 0).astype(int)
+            rf_steps = np.where(
+                gaps == 0,
+                rf[nxt, prev],
+                rf[nxt, 2] * rf[2, prev] * e1 * (c * e1) ** np.maximum(0, gaps - 1),
+            )
+            amp = scale * e2**across * np.prod(rf_steps, axis=1)
+            keep = abs(amp) &gt;= 1e-6
+            times = np.column_stack(
+                (np.zeros(keep.sum(), dtype=int), np.cumsum(gaps[keep] + 1, axis=1))
+            )
+            amplitudes = amp[keep], amp[keep] * np.all(gaps[keep] &lt; 80, axis=1)
             for j, freq in enumerate(f):
-                turns = np.exp(-2j*np.pi*freq*tr*times/1000)@signs
+                turns = np.exp(-2j * np.pi * freq * tr * times / 1000) @ signs
                 for m, k in enumerate(kernels):
-                    power = (Q*TR*(times@signs))**2 if freq==0 and not osc else abs(k[j]*turns)**2
-                    result[m,j] += np.bincount((power*cells/top).astype(int),amplitudes[m==0],minlength=cells)[:cells]
+                    power = (
+                        (Q * TR * (times @ signs)) ** 2
+                        if freq == 0 and not osc
+                        else abs(k[j] * turns) ** 2
+                    )
+                    result[m, j] += np.bincount(
+                        (power * cells / top).astype(int), amplitudes[m == 0], minlength=cells
+                    )[:cells]
     return result
-def frequency(fig,data,osc):
+
+
+def frequency(fig, data, osc):
     f, echo = np.array(data[&quot;f&quot;]), np.array(data[&quot;fine&quot; if osc else &quot;slow&quot;])
-    coarse, fine = (waveform(osc,step) for step in (.05,.025))
+    coarse, fine = (waveform(osc, step) for step in (0.05, 0.025))
     if not osc:
-        echo_power = [abs(np.exp(-2j*np.pi*np.outer(echo,np.r_[t,t+TR])/1000)@np.r_[q,Q-q]*(t[1]-t[0]))**2 for t,q in (coarse,fine)]
+        echo_power = [
+            abs(
+                np.exp(-2j * np.pi * np.outer(echo, np.r_[t, t + TR]) / 1000)
+                @ np.r_[q, Q - q]
+                * (t[1] - t[0])
+            )
+            ** 2
+            for t, q in (coarse, fine)
+        ]
     else:
-        echo_power = [abs(transform(echo,osc,w)*(-np.expm1(-2j*np.pi*echo*25/1000)))**2 for w in (coarse,fine)]
-    save(fig,&quot;spin echo&quot;,echo,data[&quot;spin_echo&quot;],*echo_power,order=2)
-    z, (a,b) = np.asarray(data[&quot;map&quot;]).T, [transform(f,osc,w) for w in (coarse,fine)]
-    low, high, corrected = maps(f,data[&quot;top&quot;],z.shape[1],osc,(a,b,b+(b-a)/3))
-    save(fig,&quot;steady state map&quot;,f,z,low,high,corrected=corrected)
+        echo_power = [
+            abs(transform(echo, osc, w) * (-np.expm1(-2j * np.pi * echo * 25 / 1000))) ** 2
+            for w in (coarse, fine)
+        ]
+    save(fig, &quot;spin echo&quot;, echo, data[&quot;spin_echo&quot;], *echo_power, order=2)
+    z, (a, b) = np.asarray(data[&quot;map&quot;]).T, [transform(f, osc, w) for w in (coarse, fine)]
+    low, high, corrected = maps(f, data[&quot;top&quot;], z.shape[1], osc, (a, b, b + (b - a) / 3))
+    save(fig, &quot;steady state map&quot;, f, z, low, high, corrected=corrected)
     if osc:
-        bins,t = np.arange(len(data[&quot;b&quot;])),np.array(data[&quot;t&quot;])
-        save(fig,&quot;gradient&quot;,np.r_[t,20,25],[*data[&quot;gradient&quot;],0,0],*([*wave(t),0,0] for _ in range(2)))
-        save(fig,&quot;b&quot;,bins,data[&quot;b&quot;],*(bins*np.sum(q*q)*(t[1]-t[0]) for t,q in (coarse,fine)),order=2)
-        save(fig,&quot;amplitude&quot;,bins,data[&quot;amplitude&quot;],*bars(bins,24,True))
+        bins, t = np.arange(len(data[&quot;b&quot;])), np.array(data[&quot;t&quot;])
+        save(
+            fig,
+            &quot;gradient&quot;,
+            np.r_[t, 20, 25],
+            [*data[&quot;gradient&quot;], 0, 0],
+            *([*wave(t), 0, 0] for _ in range(2)),
+        )
+        save(
+            fig,
+            &quot;b&quot;,
+            bins,
+            data[&quot;b&quot;],
+            *(bins * np.sum(q * q) * (t[1] - t[0]) for t, q in (coarse, fine)),
+            order=2,
+        )
+        save(fig, &quot;amplitude&quot;, bins, data[&quot;amplitude&quot;], *bars(bins, 24, True))
+
+
 def optimize(way, panel, at, printed, n):
-    g, t1, t2 = {&quot;a&quot;: (at, 552, 26.8), &quot;b&quot;: (420 if printed else 1000, at, 26.8), &quot;c&quot;: (1000, 552, at), &quot;d&quot;: (1000, 552, 26.8)}[panel]
-    ss, se, osc = way==&quot;steady state&quot;, way==&quot;spin echo&quot;, panel==&quot;d&quot;
-    lo, hi = {&quot;steady state&quot;:((at,1,1),(at,2000,179)) if osc else ((.1,1,1),(80,100,179)),&quot;spin echo&quot;:((at,.1,100),(at,200,20000)) if osc else ((.1,100),(80,20000)),&quot;stimulated echo&quot;:((1,1e-9,100),(80,50,20000))}[way]
-    held, scale = printed and panel==&quot;c&quot; and ss, np.array(hi)
-    def evaluate(x, physical=False):
+    g, t1, t2 = {
+        &quot;a&quot;: (at, 552, 26.8),
+        &quot;b&quot;: (420 if printed else 1000, at, 26.8),
+        &quot;c&quot;: (1000, 552, at),
+        &quot;d&quot;: (1000, 552, 26.8),
+    }[panel]
+    ss, se, osc = way == &quot;steady state&quot;, way == &quot;spin echo&quot;, panel == &quot;d&quot;
+    lo, hi = {
+        &quot;steady state&quot;: ((at, 1, 1), (at, 2000, 179)) if osc else ((0.1, 1, 1), (80, 100, 179)),
+        &quot;spin echo&quot;: ((at, 0.1, 100), (at, 200, 20000)) if osc else ((0.1, 100), (80, 20000)),
+        &quot;stimulated echo&quot;: ((1, 1e-9, 100), (80, 50, 20000)),
+    }[way]
+    held, scale = printed and panel == &quot;c&quot; and ss, np.array(hi)
+
+    def evaluate(x):
         tau, read = x[..., :2].T
-        q2 = (GAMMA*g*tau)**2
+        q2 = (GAMMA * g * tau) ** 2
         if ss:
-            tr, flip = tau+read, x[..., 2]
-            s0 = spins(4*n,flip,tr,tau,np.sqrt(q2),0,t1,t2) if physical else abs(transfer(n,flip,tr,tau,np.sqrt(q2),0,t1,t2))
-            e = s0*np.sqrt(read/tr)*np.exp(-read/2*(1/26.8-1/t2) if held else 0)
-            sd = s0 if osc or physical else abs(transfer(n,flip,tr,tau,np.sqrt(q2),.14,t1,t2))
-            return e, -np.log(np.maximum(sd,1e-300)/s0)/.14
+            tr, flip = tau + read, x[..., 2]
+            s0 = steady(flip, tr, tau, 1e6 * np.sqrt(q2), 0, t1, t2, n).reshape(np.shape(tau))
+            e = s0 * np.sqrt(read / tr) * np.exp(-read / 2 * (1 / 26.8 - 1 / t2) if held else 0)
+            sd = (
+                s0
+                if osc
+                else steady(flip, tr, tau, 1e6 * np.sqrt(q2), 0.14, t1, t2, n).reshape(
+                    np.shape(tau)
+                )
+            )
+            return e, -np.log(np.maximum(sd, 1e-300) / s0) / 0.14
         if se:
-            apart, tr = (tau+read,x[...,2]) if osc else (np.clip(10/q2+tau/3,tau,100),read)
-            return -np.expm1(-tr/t1)*np.exp(-2*apart/t2)*np.sqrt(2*(apart-tau)/tr), q2*(apart-tau/3)
-        tr, te = x[...,2], 2*tau+read
-        wait = np.clip(10/q2-2*tau/3-read/2,0,tr)
-        return -.5*np.expm1(-(tr-wait)/t1)*np.exp(-wait/t1-te/t2)*np.sqrt(read/tr), q2*(te/2+wait-tau/3)
+            apart, tr = (
+                (tau + read, x[..., 2]) if osc else (np.clip(10 / q2 + tau / 3, tau, 100), read)
+            )
+            return -np.expm1(-tr / t1) * np.exp(-2 * apart / t2) * np.sqrt(
+                2 * (apart - tau) / tr
+            ), q2 * (apart - tau / 3)
+        tr, te = x[..., 2], 2 * tau + read
+        wait = np.clip(10 / q2 - 2 * tau / 3 - read / 2, 0, tr)
+        return -0.5 * np.expm1(-(tr - wait) / t1) * np.exp(-wait / t1 - te / t2) * np.sqrt(
+            read / tr
+        ), q2 * (te / 2 + wait - tau / 3)
+
     def score(u):
-        e, b = evaluate(u*scale)
-        return (1-e)**2 if osc else (1-e)**2 + (b/10-1)**2
+        e, b = evaluate(u * scale)
+        return (1 - e) ** 2 if osc else (1 - e) ** 2 + (b / 10 - 1) ** 2
+
     def seeds(m):
-        grid = np.stack(np.meshgrid(*(np.linspace(a/b,1,m) for a,b in zip(lo,hi)),indexing=&quot;ij&quot;),axis=-1).reshape(-1,len(lo))
-        return grid[np.argsort(score(grid))[[0,len(grid)//15]]]
-    starts = [*seeds(7), *(seeds(13) if n==24 else []), (1+lo/scale)/2]
-    best = min((opt.minimize(score,u,bounds=list(zip(lo/scale,hi/scale)),method=&quot;L-BFGS-B&quot;,options=dict(ftol=1e-13,gtol=1e-9)) for u in starts),key=lambda r:r.fun)
-    return 100*evaluate(best.x*scale,physical=True)[0]
+        grid = np.stack(
+            np.meshgrid(*(np.linspace(a / b, 1, m) for a, b in zip(lo, hi)), indexing=&quot;ij&quot;), axis=-1
+        ).reshape(-1, len(lo))
+        return grid[np.argsort(score(grid))[[0, len(grid) // 15]]]
+
+    starts = [*seeds(7), *(seeds(13) if n == 24 else []), (1 + lo / scale) / 2]
+    best = min(
+        (
+            opt.minimize(
+                score,
+                u,
+                bounds=list(zip(lo / scale, hi / scale)),
+                method=&quot;L-BFGS-B&quot;,
+                options={&quot;ftol&quot;: 1e-13, &quot;gtol&quot;: 1e-9},
+            )
+            for u in starts
+        ),
+        key=lambda r: r.fun,
+    )
+    return 100 * evaluate(best.x * scale)[0]
+
+
 def fig10(data):
     for setting, panels in data[&quot;ways&quot;].items():
-        printed = setting==&quot;as the printed curves&quot;
-        for panel, way in [(p,w) for p in &quot;abcd&quot; for w in panels[p] if not printed or p==&quot;b&quot; or (p==&quot;c&quot; and w==&quot;steady state&quot;)]:
+        printed = setting == &quot;as the printed curves&quot;
+        for panel, way in [
+            (p, w)
+            for p in &quot;abcd&quot;
+            for w in panels[p]
+            if not printed or p == &quot;b&quot; or (p == &quot;c&quot; and w == &quot;steady state&quot;)
+        ]:
             x, y = np.array(data[&quot;at&quot;][panel]), np.array(panels[panel][way])
-            ix = np.unique(np.r_[np.linspace(0,len(x)-1,7).round().astype(int),np.argsort(abs(np.diff(y,n=2)))[-2:]+1])
-            save(&quot;fig10&quot;,f&quot;{panel} {setting} {way}&quot;,x[ix],y[ix],*([optimize(way,panel,u,printed,n) for u in x[ix]] for n in (12,24)))
+            ix = np.unique(
+                np.r_[
+                    np.linspace(0, len(x) - 1, 7).round().astype(int),
+                    np.argsort(abs(np.diff(y, n=2)))[-2:] + 1,
+                ]
+            )
+            save(
+                &quot;fig10&quot;,
+                f&quot;{panel} {setting} {way}&quot;,
+                x[ix],
+                y[ix],
+                *([optimize(way, panel, u, printed, n) for u in x[ix]] for n in (12, 24)),
+            )
+
+
 def fig5(data):
     for flip, row in data[&quot;angles&quot;].items():
-        save(&quot;fig5&quot;,flip+&quot;°&quot;,np.array(row[&quot;bin&quot;])*data[&quot;step&quot;],row[&quot;amplitude&quot;],*bars(np.array(row[&quot;bin&quot;]),int(flip),False))
-    save(&quot;fig5&quot;,&quot;spin echo b&quot;,[0],[data[&quot;spin_echo_b&quot;]],*([[Q**2*(TR-TAU/3)]]*2))
+        save(
+            &quot;fig5&quot;,
+            flip + &quot;°&quot;,
+            np.array(row[&quot;bin&quot;]) * data[&quot;step&quot;],
+            row[&quot;amplitude&quot;],
+            *bars(np.array(row[&quot;bin&quot;]), int(flip), False),
+        )
+    save(&quot;fig5&quot;, &quot;spin echo b&quot;, [0], [data[&quot;spin_echo_b&quot;]], *([[Q**2 * (TR - TAU / 3)]] * 2))
+
+
 if __name__ == &quot;__main__&quot;:
-    checks = {&quot;fig2&quot;:fig2,&quot;fig4&quot;:fig4,&quot;fig5&quot;:fig5,&quot;fig6&quot;:lambda d:frequency(&quot;fig6&quot;,d,False),&quot;fig7&quot;:lambda d:frequency(&quot;fig7&quot;,d,True),&quot;fig10&quot;:fig10}
-    output = HERE/&quot;second.json&quot;
-    OUT.update(json.loads(output.read_text()) if &quot;--resume&quot; in sys.argv and output.exists() else {})
+    checks = {
+        &quot;fig2&quot;: fig2,
+        &quot;fig4&quot;: fig4,
+        &quot;fig5&quot;: fig5,
+        &quot;fig6&quot;: lambda d: frequency(&quot;fig6&quot;, d, False),
+        &quot;fig7&quot;: lambda d: frequency(&quot;fig7&quot;, d, True),
+        &quot;fig10&quot;: fig10,
+    }
+    output = HERE / &quot;exact.json&quot;
+    if len(sys.argv) &gt; 1:
+        checks = {fig: checks[fig] for fig in sys.argv[1:]}
     for fig in (f for f in checks if f not in OUT):
-        began, filename = perf_counter(), &quot;signals.json&quot; if fig in (&quot;fig2&quot;,&quot;fig10&quot;) else &quot;values.json&quot;
-        checks[fig](json.loads((HERE/fig/filename).read_text()))
-        OUT[fig][&quot;minutes&quot;] = round((perf_counter()-began)/60,4)
-        output.write_text(json.dumps(OUT,separators=(&quot;,&quot;,&quot;:&quot;),allow_nan=False)+&quot;\n&quot;)
+        began, filename = (
+            perf_counter(),
+            &quot;signals.json&quot; if fig in (&quot;fig2&quot;, &quot;fig10&quot;) else &quot;values.json&quot;,
+        )
+        checks[fig](json.loads((HERE / fig / filename).read_text()))
+        OUT[fig][&quot;seconds&quot;] = round(perf_counter() - began, 3)
+        output.write_text(json.dumps(OUT, separators=(&quot;,&quot;, &quot;:&quot;), allow_nan=False) + &quot;\n&quot;)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tendler-2025/figures/spectra.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Figs. 6 and 7 of Tendler 2025: at which frequencies each echo of the steady state watches the water. An echo&#x27;s history (one sign for every repetition, dmipy_analytic.epg.steady_state_pathways) gives the wound phase q(t), and
 |the Fourier transform of q|^2 its power spectrum, in (rad ms/um)^2. Exact transforms: with the constant gradient q rises over the gradient&#x27;s length and then stays; with the oscillating one it swings and comes back to zero.
 A map adds, at every frequency, the amplitude of each echo to the cell in which its curve lies.
@@ -1502,7 +1720,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1833,6 +2067,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1840,7 +2089,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1933,7 +2182,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1981,7 +2230,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
