@@ -379,28 +379,103 @@ if __name__ == &quot;__main__&quot;:
   <p><b>How:</b> r/(3&kappa;) + r&sup2;/(15 D), the mean time until a spin that may start anywhere leaves a sphere.</p>
   <p><b>Beside the print:</b> the printed times are 4 to 21 per cent shorter. They come back at 600 &mu;m/s: 2115, 128, 69, 36 and 20 ms beside the printed 2100, 130, 70, 35 and 21. The article's rule for crossing, Eq. 1, belongs to steps along the axes; its walk takes steps of a fixed length in any direction, and with such steps the same rule lets water through 1.5 times as fast as the number it is given.</p>
   <p><b>Check:</b> the formula is exact for a sphere; it needs no walk.</p>
-  <p><b>Checked by two methods:</b> the formula, and the sphere cut into thin shells with a leaking wall and followed in time: within 0.05 ms in all five rows, which is the rounding of the table.</p>
+  <p><b>Checked by two methods:</b> the formula, and the water still inside added up over time by our public library&rsquo;s solver, with an outside that gives almost nothing back: all five times within 0.004 ms, which is better than the 0.02 ms we can promise for the solver itself. Not walked: the stored walks take far weaker walls only.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/table1/replay.py</code> then <code>papers/gilani-2016/figures/table1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/gilani-2016/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: the mean time water stays in a spherical duct whose wall lets it through at 400 um/s, for the five mean radii. Calculated: r / (3 kappa) + r^2 / (15 D), the mean first-exit time of a spin that may start
-anywhere. Output: values.json beside this script.
+  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/gilani-2016/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: the mean first-exit time of water from a sphere with a leaking wall.
+
+Compare the closed form with the integrated excess inside occupancy from two
+fast, wide shells in dmipy-analytic. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/gilani-2016/figures/table1/replay.py
 &quot;&quot;&quot;
+
 import json
 import sys
 from pathlib import Path
 
+import numpy as np
+from scipy.integrate import simpson
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import ducts as M  # noqa: E402
+from dmipy_analytic.permeable_shell import PermeableShell as Shell, ShellSpec  # noqa: E402
 
-DUCTS, KAPPA = {&quot;healthy&quot;: 300, &quot;grade 3&quot;: 65, &quot;score 3+4&quot;: 45, &quot;grade 4&quot;: 30, &quot;grade 5&quot;: 20}, 0.4   # um; um/ms
-rows = [dict(duct=k, radius_um=r, stay_ms=round(r / (3 * KAPPA) + r**2 / (15 * M.D), 1)) for k, r in DUCTS.items()]
-print(rows)
-(HERE / &quot;values.json&quot;).write_text(json.dumps(dict(code=M.P.made_with(), rows=rows), indent=0) + &quot;\n&quot;)
+DUCTS = {&quot;healthy&quot;: 300, &quot;grade 3&quot;: 65, &quot;score 3+4&quot;: 45, &quot;grade 4&quot;: 30, &quot;grade 5&quot;: 20}
+KAPPA = 0.4  # um/ms
+GRIDS = ((256, 16), (512, 32), (1024, 64))  # inside and outside radial cells
+OUTSIDES = ((100, 2e7), (200, 4e7))  # outer radius / inner radius, D_out / D_in
+ACCURACY_MS = 0.02
+
+
+def integrate_inside(model, equilibrium):
+    &quot;&quot;&quot;Integrate the transient inside occupancy, with time in seconds.&quot;&quot;&quot;
+    rate = model.exchange_rate()
+    timescale = 1 / (10_000 * rate)
+    x = np.linspace(0, np.log1p(32 * 10_000), 2049)
+    times = timescale * np.expm1(x)
+    inside = model.exchange(times)[0, 0] - equilibrium
+    integrand = inside * timescale * np.exp(x)
+    area = simpson(integrand, x=x)
+    quadrature_change = abs(area - simpson(integrand[::2], x=x[::2]))
+    # The transient is a sum of exponentials with nonnegative weights. Its
+    # slowest decay rate bounds the tail after the last sample.
+    tail_bound = abs(inside[-1]) / rate
+    return float(1000 * area), float(1000 * (quadrature_change + tail_bound))
+
+
+def compare_shells(radius_um, formula_ms):
+    radius_m = radius_um * 1e-6
+    diffusivity = M.D * 1e-9
+    integrals, integration_errors, absorbing = [], [], []
+    for outer_ratio, diffusion_ratio in OUTSIDES:
+        spec = ShellSpec(&quot;sphere&quot;, radius_m, outer_ratio * radius_m,
+                         diffusivity, diffusion_ratio * diffusivity, KAPPA * 1e-3)
+        areas, errors = [], []
+        for n_in, n_out in GRIDS:
+            model = Shell(spec, n_in=n_in, n_out=n_out, n_harmonics=1)
+            area, error = integrate_inside(model, outer_ratio ** -3)
+            areas.append(area)
+            errors.append(error)
+            if (n_in, n_out) == GRIDS[-1]:
+                absorbing.append(1000 * model.mean_residence_time(&quot;intra&quot;))
+        integrals.append(areas)
+        integration_errors.append(errors)
+
+    finest = [areas[-1] for areas in integrals]
+    grid_change = max(abs(areas[-1] - areas[-2]) for areas in integrals)
+    outside_change = abs(finest[0] - finest[1])
+    absorbing_gap = max(abs(area - sink) for area, sink in zip(finest, absorbing))
+    error_estimate = grid_change + max(outside_change, absorbing_gap) + max(map(max, integration_errors))
+
+    if not np.isfinite(error_estimate) or error_estimate &gt; ACCURACY_MS:
+        raise RuntimeError(f&quot;radius {radius_um} um: shell accuracy estimate {error_estimate:.6g} ms &quot;
+                           f&quot;exceeds {ACCURACY_MS} ms&quot;)
+    for area in finest:
+        if abs(area - formula_ms) &gt; ACCURACY_MS:
+            raise RuntimeError(f&quot;radius {radius_um} um: {area:.9f} ms from the shell versus &quot;
+                               f&quot;{formula_ms:.9f} ms from the formula, beyond {ACCURACY_MS} ms&quot;)
+    return dict(formula_ms=formula_ms, shell_integrals_ms=integrals,
+                absorbing_stay_ms=absorbing, integration_error_ms=integration_errors)
+
+
+def main():
+    rows, comparisons = [], []
+    for duct, radius in DUCTS.items():
+        formula = radius / (3 * KAPPA) + radius**2 / (15 * M.D)
+        rows.append(dict(duct=duct, radius_um=radius, stay_ms=round(formula, 1)))
+        comparisons.append(compare_shells(radius, formula))
+    shell_check = dict(shell_grids=GRIDS, shell_outsides=OUTSIDES,
+                       numerical_accuracy_ms=ACCURACY_MS, shell_comparisons=comparisons)
+    result = dict(code=M.P.made_with(), rows=rows, shell_check=shell_check)
+    (HERE / &quot;values.json&quot;).write_text(json.dumps(result, indent=0, allow_nan=False) + &quot;\n&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
 </code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/gilani-2016/figures/table1/figure.py</span><button type="button" data-copy="code-table1-1">Copy</button></div><pre id="code-table1-1"><code>&quot;&quot;&quot;Table 1, part 2 of 2: the time water stays in a duct against its radius. Nothing is computed here.
     PYTHONPATH=tools python papers/gilani-2016/figures/table1/figure.py
 &quot;&quot;&quot;
@@ -619,56 +694,7 @@ def replayed(shape, r, h, TD, b):
             error[j] += (away @ weights).var() / len(q)
         mean_error += (away.reshape(len(q), n, -1) * other / n).sum(1).var(0) / len(q)
     return value, np.sqrt(error), S.mean(0), np.sqrt(mean_error)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/gilani-2016/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Check Table 1 with radial finite volumes and a Robin wall.&quot;&quot;&quot;
-
-import json
-from pathlib import Path
-
-import numpy as np
-from scipy.linalg import solve_banded
-
-HERE = Path(__file__).resolve().parent
-DIFFUSIVITY_UM2_MS = 3.08
-WALL_SPEED_UM_MS = 0.4
-COARSE_CELLS = 64
-
-
-def mean_stay_ms(radius_um, cells):
-    &quot;&quot;&quot;Solve -D ∇²T = 1 with a Robin wall and average T over the sphere.&quot;&quot;&quot;
-    faces = np.linspace(0.0, radius_um, cells + 1)
-    step = radius_um / cells
-    volumes = np.diff(faces**3) / 3
-    conductance = DIFFUSIVITY_UM2_MS * faces**2 / step
-    # The outer half-cell and wall contribute resistances in series.
-    conductance[-1] = radius_um**2 / (step / (2 * DIFFUSIVITY_UM2_MS) + 1 / WALL_SPEED_UM_MS)
-    bands = np.zeros((3, cells))
-    bands[0, 1:] = bands[2, :-1] = -conductance[1:-1]
-    bands[1] = conductance[:-1] + conductance[1:]
-    stay = solve_banded((1, 1), bands, volumes)
-    return float(np.average(stay, weights=volumes))
-
-
-def main():
-    rows = json.loads((HERE / &quot;table1&quot; / &quot;values.json&quot;).read_text())[&quot;rows&quot;]
-    radii = [row[&quot;radius_um&quot;] for row in rows]
-    drawn = np.array([row[&quot;stay_ms&quot;] for row in rows])
-    cells = [COARSE_CELLS, 2 * COARSE_CELLS]
-    coarse, fine = np.array([[mean_stay_ms(radius, count) for radius in radii] for count in cells])
-    second = fine + (fine - coarse) / 3
-    largest = float(np.max(abs(drawn - second)))
-    curve = dict(
-        x=radii, duct=[row[&quot;duct&quot;] for row in rows], x_unit=&quot;um&quot;, y_unit=&quot;ms&quot;, cells=cells,
-        drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(),
-        second=second.tolist(), moved=abs(second - fine).tolist(), largest=largest,
-    )
-    result = {&quot;table1&quot;: {&quot;calculated&quot;: curve}}
-    (HERE / &quot;second.json&quot;).write_text(json.dumps(result, indent=1, allow_nan=False) + &quot;\n&quot;)
-    print(f&quot;table1 calculated: {len(radii)} points, largest {largest:.7g} ms&quot;, flush=True)
-
-
-if __name__ == &quot;__main__&quot;:
-    main()
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -700,10 +726,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -910,7 +933,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1005,7 +1044,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1021,7 +1060,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -1040,6 +1079,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1091,7 +1132,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1175,7 +1216,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1239,6 +1280,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1246,7 +1302,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1307,7 +1363,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1339,7 +1396,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1353,6 +1410,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1372,7 +1435,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1387,8 +1450,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1398,8 +1461,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1436,7 +1505,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
