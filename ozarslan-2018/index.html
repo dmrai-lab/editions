@@ -222,7 +222,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>What you see:</b> the signal of water on circles that lie in every direction, against the strength of the gradient times the radius. From line to line the two gradient pulses last longer.</p>
   <p><b>What to look for:</b> with short pulses the signal ends on a straight line, falling as one over the strength: the mark of thin, straight fibres, though every branch here is bent. With long pulses that line is gone: while a pulse lasts, a molecule rounds the bend.</p>
   <p><b>Check:</b> every line is exact. With ever shorter pulses it runs into the article's own formula, a sum of Bessel functions (its Eq. 10): 0.0035 apart at the most for the shortest pulse here, 0.00035 for one ten times shorter. The faint ripple of the shortest pulse at the right is real: the formula has it too, a circle interferes with itself.</p>
-  <p><b>Checked by two methods:</b> the circle's modes, and the circle cut into small cells and stepped through the pulses: within 0.000003.</p>
+  <p><b>Checked by two methods:</b> the circle&rsquo;s own waves by our public library, and the circle cut into small cells between which the water moves, by numpy and scipy alone: 320 points within 0.000003. Not walked: the pulses are stronger and steeper than the stored walks allow.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -295,8 +295,8 @@ d.draw(HERE, &quot;fig3&quot;, series, dict(lo=0, hi=1.9031, step=1, ticks=[[0, 
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same with the pulses of a clinical scanner, 50 ms long, for nerve branches with bends of 8 to 27 &micro;m radius.</p>
   <p><b>What to look for:</b> between the grey lines (b from 1 to 10 ms/&micro;m&sup2;, roughly the range of a brain study the article discusses), the two wider bends stay within a tenth of straight fibres; at the low end the 12 &micro;m bend lies a quarter above them, the 8 &micro;m bend more than half, and a little further on four fifths. Further to the right every one leaves the straight line, the tightest first.</p>
-  <p><b>Check:</b> every line is exact; the mean over all directions is within 0.000001 of solving for each direction by itself.</p>
-  <p><b>Checked by two methods:</b> the circle's modes, and the circle cut into small cells and stepped through the pulses: within 0.000002.</p>
+  <p><b>Check:</b> every line is exact; the mean over all directions is within 0.000002 of solving for each direction by itself.</p>
+  <p><b>Checked by two methods:</b> the circle&rsquo;s own waves by our public library, and the circle cut into small cells between which the water moves, by numpy and scipy alone: 320 points within 0.000003. Not walked: the water here moves at 3 &micro;m&sup2;/ms, faster than the stored walks serve.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -403,7 +403,7 @@ def circle(q, radius, D, delta, Delta, step, modes=None):
 
 def mean_signal(q, radius, D, delta, Delta, step, spacing=0.2, nodes=400):
     &quot;&quot;&quot;The signal averaged over all directions. A gradient at an angle to the plane counts with its share in it, so the circle&#x27;s signal is solved once, at places 0.2 / radius apart in q, and the mean is taken on
-    the smooth curve through them (checks/averaging.py: within 1e-6 of solving for every direction).&quot;&quot;&quot;
+    the smooth curve through them (checks/averaging.py: within 2e-6 of solving for every direction).&quot;&quot;&quot;
     q = np.asarray(q, float)
     x, w = np.polynomial.legendre.leggauss(nodes)
     share, w = np.sqrt(1 - ((x + 1) / 2)**2), w / 2
@@ -440,139 +440,57 @@ def draw(here, fid, series, x, note, legend):
     p = dict(type=&quot;curves&quot;, rect=[98, 722, 20, 430], xs=series[0][&quot;x&quot;], series=series, x=x, y=dict(lo=-2, hi=0.05, step=1, ticks=[[-2, &quot;0.01&quot;], [-1, &quot;0.10&quot;], [0, &quot;1.00&quot;]], label=&quot;mean signal, all directions&quot;),
              ylabel_dx=60, title=&quot;&quot;, legend=dict(row=22, cols=1, font=17, border=False, **legend))
     write_figure(here, fid, [738, 500], [p], dict(tick=19, label=20, ylabel=19, title=18, inside=16, dot=4), note, difference=False)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/ozarslan-2018/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent finite-volume circle echoes for Figures 3 and 4.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/ozarslan-2018/figures/exact.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The curves of Figs. 3 and 4 once more, without dmipy-analytic: half the circle is cut into cells, water passes from each to the next, and while a pulse lasts the phases of the cells turn and the water moves on in
+short turns. Two grids, carried on to infinitely fine cells and steps; numpy and scipy only. Writes exact.json; run the figures first.
+    PYTHONPATH=tools python papers/ozarslan-2018/figures/exact.py&quot;&quot;&quot;
 import json
 from pathlib import Path
-from time import perf_counter
 
 import numpy as np
-from scipy.fft import dct, idct
+from scipy.interpolate import make_interp_spline
+from scipy.linalg import eigh_tridiagonal
 
 HERE = Path(__file__).resolve().parent
-RESULT = HERE / &quot;second.json&quot;
-CELLS = 128
-DIRECTIONS = 64
 
 
-def read(path):
-    return json.loads(path.read_text())
+def echo(qR, pulse, apart, cells, steps):
+    &quot;&quot;&quot;The signals with the gradient in the circle&#x27;s plane for all qR at once; times in units of radius^2 / D.&quot;&quot;&quot;
+    h = np.pi / cells
+    middle = np.full(cells, -2.0)
+    middle[[0, -1]] = -1                                                                              # nothing passes the two ends: the other half of the circle is the same
+    rate, wave = eigh_tridiagonal(middle / h**2, np.full(cells - 1, 1 / h**2))
+    move = lambda t: (wave * np.exp(rate * t)) @ wave.T
+    turn = np.exp(-1j * np.outer(np.cos((np.arange(cells) + .5) * h), qR) / steps)
+    step, u = move(pulse / steps), np.full((cells, len(qR)), 1 / np.sqrt(cells), complex)
+    half = np.sqrt(turn)                                                                              # each turn is far below half a circle
+    for k in range(steps):
+        u = u * half
+        u = step @ u.real + 1j * (step @ u.imag)
+        u = u * half
+    return (np.conj(u) * (move(apart - pulse) @ u.real + 1j * (move(apart - pulse) @ u.imag))).real.sum(0)
 
 
-def echo(qr, pulse, separation, refinement):
-    &quot;&quot;&quot;Use R²/D as the time unit and qR as the gradient area.&quot;&quot;&quot;
-    cells = CELLS * refinement
-    # Reflecting cell faces at 0 and pi fold together the two halves of the circle.
-    width = np.pi / cells
-    position = np.cos((np.arange(cells) + 0.5) * width)
-    decay = 4 * (np.sin(np.arange(cells) * width / 2) / width)**2
-    steps = max(128, int(np.ceil(128 * pulse)), int(np.ceil(2 * qr.max()))) * refinement
-    dt = pulse / steps
-    heat = np.exp(-dt * decay)
-
-    # Integrate sin(theta) dtheta over the angle to the plane normal.
-    nodes, weights = np.polynomial.legendre.leggauss(DIRECTIONS)
-    angle = (nodes + 1) * (np.pi / 4)
-    projection = np.sin(angle)
-    weights *= (np.pi / 4) * projection
-
-    half_phase = np.exp((0.5j / steps) * qr[:, None, None] * projection[:, None] * position)
-    phase = half_phase**2
-    state = half_phase.copy()
-    for _ in range(steps - 1):
-        coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
-        coefficients *= heat
-        state = idct(coefficients, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
-        state *= phase
-    coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
-    coefficients *= heat
-    state = idct(coefficients, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
-    state *= half_phase
-
-    # The negative pulse is the adjoint of the positive pulse.
-    # The echo is the squared norm after one pulse and half the free interval.
-    coefficients = dct(state, norm=&quot;ortho&quot;, overwrite_x=True, workers=1)
-    power = np.abs(coefficients)**2
-    power *= np.exp(-(separation - pulse) * decay) / cells
-    return (power.sum(axis=-1) * weights).sum(axis=-1)
-
-
-def report(fig, curve, row):
-    print(f&quot;{fig} {curve}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
-
-
-def record(out, fig, curve, x, drawn, coarse, fine, start):
-    second = fine + (fine - coarse) / 3
-    difference = np.abs(second - drawn)
-    index = int(np.argmax(difference))
-    row = dict(x=x.tolist(), drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(),
-               second=second.tolist(), moved=np.abs(second - fine).tolist(), largest=float(difference[index]),
-               largest_index=index, seconds=perf_counter() - start)
-    out[fig][curve] = row
-    RESULT.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
-    report(fig, curve, row)
-
-
-def curves(out, fig, raw, x_key, settings):
-    x = np.asarray(raw[x_key])
-    for name, drawn in raw[&quot;exact&quot;].items():
-        if name in out[fig]:
-            report(fig, name, out[fig][name])
-            continue
-        start = perf_counter()
-        qr, pulse, separation = settings(x, float(name))
-        coarse, fine = (echo(qr, pulse, separation, level) for level in (1, 2))
-        record(out, fig, name, x, np.asarray(drawn), coarse, fine, start)
-    return x
-
-
-def guide(out, fig, x, selected, anchor_curve, anchor_x, scale):
-    name = &quot;one over q&quot;
-    if name in out[fig]:
-        report(fig, name, out[fig][name])
-        return
-    start = perf_counter()
-    anchor = int(np.argmin(abs(x - anchor_x)))
-    factor = scale * x[anchor] / x[selected]
-    row = out[fig][anchor_curve]
-    record(out, fig, name, x[selected], *(row[key][anchor] * factor for key in (&quot;drawn&quot;, &quot;coarse&quot;, &quot;fine&quot;)), start)
-
-
-def fig3_settings(qr, pulse):
-    return qr, pulse, 1.0
-
-
-def fig4_settings(q, radius):
-    unit_ms = radius**2 / 3.0
-    return q * radius, 50 / unit_ms, 60 / unit_ms
-
-
-def b_markers(out, drawn):
-    name = &quot;b markers&quot;
-    if name in out[&quot;fig4&quot;]:
-        report(&quot;fig4&quot;, name, out[&quot;fig4&quot;][name])
-        return
-    start = perf_counter()
-    b = np.array([1.0, 10.0])
-    q = np.sqrt(b / (60 - 50 / 3))
-    record(out, &quot;fig4&quot;, name, b, np.asarray(drawn), q, q, start)
-
-
-def main():
-    out = read(RESULT) if RESULT.exists() else {}
-    for fig in (&quot;fig3&quot;, &quot;fig4&quot;):
-        out.setdefault(fig, {})
-    raw = read(HERE / &quot;fig3&quot; / &quot;signals.json&quot;)
-    qr = curves(out, &quot;fig3&quot;, raw, &quot;qR&quot;, fig3_settings)
-    guide(out, &quot;fig3&quot;, qr, qr &gt;= 12, &quot;0.02&quot;, 40, 1.12)
-
-    raw = read(HERE / &quot;fig4&quot; / &quot;signals.json&quot;)
-    q = curves(out, &quot;fig4&quot;, raw, &quot;q&quot;, fig4_settings)
-    guide(out, &quot;fig4&quot;, q, (q &gt;= 0.12) &amp; (q &lt;= 0.65), &quot;27&quot;, 0.3, 0.85)
-    b_markers(out, raw[&quot;b_1_and_10&quot;])
+def mean(qR, pulse, apart):
+    &quot;&quot;&quot;The mean over all directions of the circle&#x27;s plane.&quot;&quot;&quot;
+    at = np.linspace(0, qR.max(), int(np.ceil(qR.max() / .15)) + 1)
+    a, b = (echo(at, pulse, apart, n, k) for n, k in ((400, 200), (800, 400)))
+    curve = make_interp_spline(at, (4 * b - a) / 3, k=5)
+    x, w = np.polynomial.legendre.leggauss(300)
+    angle = (x + 1) * np.pi / 4
+    return curve(np.outer(qR, np.sin(angle))) @ (w * np.pi / 4 * np.sin(angle))
 
 
 if __name__ == &quot;__main__&quot;:
-    main()
+    out = {}
+    for fig, key in ((&quot;fig3&quot;, &quot;qR&quot;), (&quot;fig4&quot;, &quot;q&quot;)):
+        page = json.loads((HERE / fig / &quot;signals.json&quot;).read_text())
+        x, out[fig] = np.array(page[key]), {}
+        for name, y in page[&quot;exact&quot;].items():
+            v = float(name)                                                                           # Fig. 3: the pulse in radius^2 / D; Fig. 4: the radius in um, at 3 um^2/ms, pulses of 50 ms, 60 ms apart
+            solved = mean(x, v, 1.0) if fig == &quot;fig3&quot; else mean(x * v, 50 * 3 / v**2, 60 * 3 / v**2)
+            out[fig][name] = dict(solved=solved.tolist(), largest=float(np.abs(solved - y).max()))
+            print(fig, name, len(y), &quot;points, farthest&quot;, out[fig][name][&quot;largest&quot;], &quot;at&quot;, x[np.abs(solved - y).argmax()], flush=True)
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=0) + &quot;\n&quot;)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
@@ -605,10 +523,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -815,7 +730,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -926,7 +857,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -945,6 +876,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1144,6 +1077,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1151,7 +1099,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1212,7 +1160,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1244,7 +1193,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1258,6 +1207,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1277,7 +1232,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1292,8 +1247,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1303,8 +1258,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1341,7 +1302,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
