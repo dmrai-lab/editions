@@ -213,13 +213,14 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <p><b>What to look for:</b> on the left only the flip angle changes, yet the lines part as they do on the right, where b changes. That is the article's idea in one picture.</p>
   <p><b>The switch:</b> b can be set by the strength of the gradient or by the time between its two pulses. For water between walls that is not the same. By the caption the strength sets b, the pulses 100 ms apart; the printed lines come back when the time between the pulses sets it.</p>
   <p><b>Check:</b> exact between two plates for short pulses. On the left our lines end within 0.004 of the printed ones; on the right they do so when the time sets b.</p>
-  <p><b>Checked by two methods:</b> the calculation above, which you can run, counts echoes over two periods, as the article&rsquo;s Eq. 1 does. A second program of ours, which is not released, cuts the water between the walls into thin layers and counts every echo. On the left the lines lie up to 0.013 lower with every echo; on the right the two agree within 0.000001.</p>
+  <p><b>Checked by two methods:</b> the echoes between the plates from the plates&rsquo; own waves, and from our public library&rsquo;s solver that cuts the gap into cells, both summed over the same 300 waits of the article&rsquo;s Eq. 1: all 205 points within 0.0000005. Eq. 1 counts the echoes over two periods; with every echo counted, by a program of our own, the lines on the left lie up to 0.013 lower. Not walked: the sum runs over waits of up to 8.5 seconds, and no stored walk is that long.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py</code> then <code>papers/tendler-2020/figures/fig1c/figure.py</code>. Step 1 calculates every value; step 2 only
   arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1c/replay.py</span><button type="button" data-copy="code-fig1c-0">Copy</button></div><pre id="code-fig1c-0"><code>&quot;&quot;&quot;Fig. 1 C and D, part 1 of 2. C: what diffusion between two walls leaves of the steady-state signal, for five flip angles; D: the same for a spin echo at five b (the pulses 100 ms apart and the strength setting b, or the strength of the steady state and the time setting b), D 0.35 um2/ms, T1 600 ms, T2 20 ms.
 Both with the exact signal between two plates for short pulses; the steady state is the sum of its pathways by the article&#x27;s Eq. 1, each with its own diffusion time. Output: signals.json.
+The finite-volume check of C uses the same pathways and writes exact.json.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py
 &quot;&quot;&quot;
 import json
@@ -231,6 +232,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import ssfp as X  # noqa: E402
+from dmipy_analytic.bloch_torrey import BlochTorrey1D  # noqa: E402
 from dmipy_analytic.restricted import plane  # noqa: E402
 
 D, T1, T2, DELTA = 0.35, 600.0, 20.0, 0.100
@@ -243,13 +245,51 @@ def between(q, time, gap):
     return np.ravel(plane.sgp(np.asarray(q, float), np.asarray(time, float), gap * 1e-6, D * 1e-9, n_roots=60))
 
 
+def layer_echoes(gap, waits, cells):
+    &quot;&quot;&quot;Two instantaneous phase kicks, separated by each wait, between reflecting walls.&quot;&quot;&quot;
+    width, diffusion = gap * 1e-6, D * 1e-9
+    pore = BlochTorrey1D((-width / 2, width / 2), diffusion, n_cells=cells)
+    # At eight diffusion times across the gap the slowest decaying mode is below 6e-35.
+    # Longer propagations of the uniform mode magnify roundoff in its eigenvalue.
+    times, index = np.unique(np.minimum(waits, 8 * width**2 / diffusion), return_inverse=True)
+    # A kick is at the midpoint of each Strang step. The outer half steps act
+    # on uniform excitation and uniform readout, so the diffusion time is t.
+    moment = np.array([X.Q, -X.Q]) / pore.gamma
+    echoes = [pore.signal(moment / t, t).real for t in times]
+    return np.asarray(echoes)[index]
+
+
+def farthest(first, second):
+    difference = abs(second - first)
+    angle, gap = np.unravel_index(difference.argmax(), difference.shape)
+    return dict(difference=float(difference[angle, gap]), gap_um=float(GAPS[gap]), flip_deg=FLIPS[angle],
+                first=float(first[angle, gap]), second=float(second[angle, gap]))
+
+
+def check_steady(n, weights, series, drawn):
+    waits = n * X.TR
+    counts = (40, 80, 160)
+    sums = []
+    for cells in counts:
+        echoes = np.array([layer_echoes(gap, waits, cells) for gap in GAPS])
+        sums.append(np.array([echoes @ w / w.sum() for w in weights]))
+    low, middle, high = sums
+    # The reflecting finite-volume stencil has second-order spatial error.
+    coarse = middle + (middle - low) / 3
+    fine = high + (high - middle) / 3
+    return dict(points=int(fine.size), waits_per_gap=len(n), cells=list(counts),
+                largest=farthest(drawn, fine), unrounded=farthest(series, fine),
+                grid_doubling=farthest(middle, high), extrapolation_doubling=farthest(coarse, fine),
+                steady={str(a): row.tolist() for a, row in zip(FLIPS, fine)})
+
+
 if __name__ == &quot;__main__&quot;:
     n = np.arange(1, 301)
     inside = np.array([[float(between(X.Q / 2 / np.pi, k * X.TR, g)[0]) for k in n] for g in GAPS])  # gap, pathway
-    steady = {}
-    for a in FLIPS:
-        w = X.pathways(a, T1, T2, n)
-        steady[str(a)] = (inside @ w / w.sum()).round(6).tolist()
+    weights = [X.pathways(a, T1, T2, n) for a in FLIPS]
+    series = np.array([inside @ w / w.sum() for w in weights])
+    drawn = series.round(6)
+    steady = {str(a): row.tolist() for a, row in zip(FLIPS, drawn)}
     echo, timed, one = {}, {}, X.Q / 2 / np.pi
     for b in BS:
         q, time = np.sqrt(b * 1e6 / (DELTA - X.TAU / 3)) / 2 / np.pi, b * 1e6 / X.Q**2 + X.TAU / 3
@@ -258,6 +298,9 @@ if __name__ == &quot;__main__&quot;:
     out = dict(code=X.P.made_with(), gap=GAPS.tolist(), steady=steady, echo=echo, timed=timed)
     (HERE / &quot;signals.json&quot;).write_text(json.dumps(out, indent=0) + &quot;\n&quot;)
     print(&quot;20 um apart: steady&quot;, {k: v[-1] for k, v in steady.items()}, &quot;; spin echo&quot;, {k: v[-1] for k, v in echo.items()}, &quot;; one strength&quot;, {k: v[-1] for k, v in timed.items()})
+    checked = check_steady(n, weights, series, drawn)
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(checked, allow_nan=False) + &quot;\n&quot;)
+    print(&quot;Finite volumes, Fig. 1c:&quot;, checked[&quot;points&quot;], &quot;points, largest difference&quot;, checked[&quot;largest&quot;])
 </code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/tendler-2020/figures/fig1c/figure.py</span><button type="button" data-copy="code-fig1c-1">Copy</button></div><pre id="code-fig1c-1"><code>&quot;&quot;&quot;Fig. 1 C and D, part 2 of 2: the signal between two walls, drawn. Nothing is computed here.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/figure.py
 &quot;&quot;&quot;
@@ -996,10 +1039,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -1209,15 +1249,19 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
 
 
-def size_error(pk, seq, read, orientation=None):
+def size_error(pk, seq, read, orientation=None, *, plain_walkers=None):
     &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
     (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
-    own signals along the direction of the mean.&quot;&quot;&quot;
-    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
-    if how != &quot;naive&quot;:
-        return se
-    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
-    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    own signals along the direction of the mean. For a plain mean assembled from several waveforms on the same
+    molecules, pass their combined contributions as plain_walkers (walkers by measurements).&quot;&quot;&quot;
+    if plain_walkers is None:
+        if getattr(read, &quot;estimator&quot;, None) != &quot;naive&quot;:
+            return np.asarray(read.se, float).ravel()
+        w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+        w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    else:
+        one = np.asarray(plain_walkers)
+        w = np.ones(one.shape[0])
     mean = one.sum(0) / w.sum()
     if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
         raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
@@ -1333,7 +1377,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -1636,7 +1680,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1682,6 +1727,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1701,7 +1752,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1717,7 +1768,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1727,8 +1778,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1765,7 +1822,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
