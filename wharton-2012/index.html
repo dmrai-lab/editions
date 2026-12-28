@@ -81,7 +81,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What to look for:</b> in their best model the frequency hardly changes, by at most 0.1 Hz at 33 ms. The signal does: the difference between fibres along and across the field about halves there. Without the radial cause (second switch: isotropic + exchange) hardly any of that difference is left at long echo times.</p>
   <p><b>The authors foresaw it:</b> on their last page they write that diffusion outside the sheath could reduce the dephasing and so change how fast the signal fades, and that the frequency difference would hardly be affected.</p>
   <p><b>Check:</b> the frequencies at 33 ms are &minus;0.11, &minus;0.42, &minus;0.94, &minus;1.43 and &minus;1.72 Hz; read off the printed lines they are &minus;0.15, &minus;0.43, &minus;0.95, &minus;1.45 and &minus;1.75.</p>
-  <p><b>Checked by two methods:</b> the article's field and a sum over the cell, and the field worked out again on a mesh of rings with its own sum over the cell: within 0.000005 in the signal and 0.00005 Hz in the frequency.</p>
+  <p><b>Checked by two methods:</b> the article&rsquo;s formulas for the field with a sum over the cell, and the field from its equation solved by scipy along the radius, then integrated: at 1,890 places on 60 curves within 0.000005 of the signal and 0.00005 Hz.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -166,7 +166,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Three causes: the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges protons with the myelin's own molecules, which shifts it by the same amount everywhere in the sheath and nowhere else (middle); the sheath is magnetic along its radius other than across it, most likely because the chains of its fats lie along the radius (right).</p>
   <p><b>What to look for:</b> only the third cause shifts the water enclosed by the sheath, and not when the fibre lies along the field.</p>
   <p><b>Check:</b> the maps are the article's formulas (its Table 1). A plain sum over small magnets, without any formula, gives the same at 54 places and angles within 0.00006 ppb.</p>
-  <p><b>Checked by two methods:</b> the article's formulas, and a plain sum over small magnets: within 0.00006 ppb at 54 places and angles.</p>
+  <p><b>Checked by two methods:</b> the article&rsquo;s formulas for the field, and its equation solved by scipy along the radius: within 0.000051 ppb at 106,134 places in all six maps.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -230,125 +230,140 @@ if __name__ == &quot;__main__&quot;:
   <div class="figbox" id="fig4" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
   </div>
 </section>
-<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/wharton-2012/figures/second.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Fig. 2 by a radial finite-element magnetostatic solve and midpoint signal integration.
-
-The two grids use 128 and 256 elements per water region and as many angular samples.
-&quot;&quot;&quot;
+<section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/wharton-2012/figures/exact.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Check the echo curves and field maps with SciPy&#x27;s magnetostatic boundary solve.&quot;&quot;&quot;
 import json
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-from scipy.linalg import solveh_banded
+from scipy.integrate import quad_vec, solve_bvp
+from scipy.special import j0
+
+from sheath import ANGLES, FITTED, G, PER_PPB, SHARE
 
 HERE = Path(__file__).resolve().parent
-RESULT = HERE / &quot;second.json&quot;
-G, FIBRE_SHARE, B0 = 0.8, 0.5, 7.0
-PROTON_MHZ_T = 42.577478518
-COARSE = 128
-# Table 2: sheath and other T2 (ms), isotropic, exchange and radial offsets (ppb), sheath density.
-MODELS = {
-    &quot;chi_I + E&quot;: (8, 36, -160, 50, 0, 0.8),
-    &quot;chi_I + chi_A&quot;: (8, 38, -60, 0, -140, 0.8),
-    &quot;chi_I + E + chi_A&quot;: (8, 36, -100, 20, -100, 0.7),
-}
+TOL = 1e-10
 
 
-def field(n, isotropic, radial):
-    &quot;&quot;&quot;Solve div(grad U) = div(M) with U = u(r) cos(phi) for unit transverse excitation.&quot;&quot;&quot;
-    outer = FIBRE_SHARE**-0.5
-    edges = np.r_[np.linspace(0, G, n, endpoint=False), np.linspace(G, 1, n, endpoint=False), np.linspace(1, outer, n + 1)]
-    width = np.diff(edges)
-    radius = (edges[:-1] + edges[1:]) / 2
-    sheath = (G &lt; radius) &amp; (radius &lt; 1)
-    mr = (isotropic + radial) * sheath
-    mt = (isotropic - radial / 2) * sheath  # M_phi = -mt sin(phi)
+def field(isotropic, anisotropic, exchange):
+    &quot;&quot;&quot;Return the constant and cos(2 phi) field terms in ppb for each region.&quot;&quot;&quot;
+    mr, mt = isotropic + anisotropic, isotropic - anisotropic / 2
 
-    # Weak form: ∫ (r u&#x27; v&#x27; + u v/r) dr = ∫ (r mr v&#x27; + mt v) dr.
-    nodes, weights = np.polynomial.legendre.leggauss(3)
-    basis = np.array([(1 - nodes) / 2, (1 + nodes) / 2])
-    sample_r = radius[:, None] + width[:, None] * nodes / 2
-    mass = np.einsum(&quot;iq,jq,cq-&gt;ijc&quot;, basis, basis, width[:, None] * weights / (2 * sample_r))
-    stiffness = radius / width
-    diagonal = mass[1, 1] + stiffness + np.r_[mass[0, 0, 1:] + stiffness[1:], 0]
-    diagonal[-1] += 1  # Match the exterior u proportional to 1/r.
-    below = np.r_[mass[0, 1, 1:] - stiffness[1:], 0]
-    left = -radius * mr + width * mt / 2
-    right = radius * mr + width * mt / 2
-    rhs = right + np.r_[left[1:], 0]
-    potential = np.r_[0, solveh_banded([diagonal, below], rhs, lower=True)]
-    return radius * width, sheath, mr, mt, np.diff(potential) / width, (potential[:-1] + potential[1:]) / (2 * radius)
+    # For U = u(r) cos(phi), div(M) = (mr - mt) cos(phi) / r.
+    # Match U and the normal component of -grad(U) + M at both interfaces.
+    def equation(r, y):
+        u, derivative = y
+        return np.array([derivative, (u / r - derivative + mr - mt) / r])
 
+    def boundary(inner, outer):
+        return np.array([inner[1] - inner[0] / G - mr, outer[1] + outer[0] - mr])
 
-def signals(te, degrees, n, model, grid):
-    ts, tl, _, exchange, _, density = model
-    area, sheath, mr, mt, du, u_over_r = grid
-    phi = (np.arange(n) + 0.5) * 2 * np.pi / n
-    transverse = np.sin(np.deg2rad(degrees))**2
-    # Lorentz-sphere offset = projected (-grad U + M/3) plus exchange.
-    offset = transverse * (np.outer(mr / 3 - du, np.cos(phi)**2) + np.outer(mt / 3 - u_over_r, np.sin(phi)**2))
-    offset += ((1 - transverse) * mt / 3 + exchange * sheath)[:, None]
-    omega = offset * (2 * np.pi * PROTON_MHZ_T * B0 * 1e-6)
-    weight = area * np.where(sheath, density, 1)
-    weight /= weight.sum()
-    decay = np.exp(-te[:, None] / np.where(sheath, ts, tl))
-    still = np.array([w @ np.exp(1j * t * omega).mean(axis=1) for t, w in zip(te, decay * weight, strict=True)])
-    moving = np.zeros(len(te), complex)
-    for region in np.split(np.arange(len(area)), 3):
-        mass = weight[region].sum()
-        mean = weight[region] @ omega[region].mean(axis=1) / mass
-        moving += mass * decay[:, region[0]] * np.exp(1j * te * mean)
-    return still, moving
+    radii = np.linspace(G, 1, 21)
+    solved = solve_bvp(equation, boundary, radii, np.zeros((2, len(radii))), tol=TOL)
+    if not solved.success:
+        raise ValueError(solved.message)
+    inner, outer = solved.sol([G, 1])[0]
+
+    def terms(radius, theta, region):
+        transverse = np.sin(theta)**2
+        if region == 0:
+            return -transverse * inner / G, 0.0
+        if region == 2:
+            return 0.0, transverse * outer / radius**2
+        u, derivative = solved.sol(radius)
+        radial = mr / 3 - derivative
+        tangential = mt / 3 - u / radius
+        mean = transverse * (radial + tangential) / 2 + np.cos(theta)**2 * mt / 3 + exchange
+        return mean, transverse * (radial - tangential) / 2
+
+    return terms
 
 
-def observables(te, signal):
-    ratio = signal / signal[0]
-    phase = np.unwrap(np.angle(ratio))
-    hz = phase[1:] / (2 * np.pi * (te[1:] - te[0]) * 1e-3)
-    return {&quot;magnitude&quot;: abs(ratio), &quot;hz&quot;: hz - hz[:4].mean()}
+def echo_curves(times, theta, model, terms):
+    ts, tl, _, _, _, density = model
+    phase_scale = 2 * np.pi * PER_PPB * times * 1e-3
+    still, fast = np.zeros((2, len(times)), complex)
+    for region, (lo, hi, t2, rho) in enumerate(((0, G, tl, 1), (G, 1, ts, density), (1, SHARE**-0.5, tl, 1))):
+        def integrands(r):
+            mean, harmonic = terms(r, theta, region)
+            # The azimuthal mean of exp(i z cos(2 phi)) is J_0(z).
+            average = np.exp(1j * phase_scale * mean) * j0(phase_scale * harmonic)
+            return r * np.r_[mean, average]
+
+        integral, _, info = quad_vec(integrands, lo, hi, epsabs=TOL, epsrel=TOL, full_output=True)
+        if not info.success:
+            raise ValueError(info.message)
+        area = (hi**2 - lo**2) / 2
+        decay = rho * np.exp(-times / t2)
+        still += decay * integral[1:]
+        fast += decay * area * np.exp(1j * phase_scale * integral[0].real / area)
+
+    for signal in (still, fast):
+        relative = signal / signal[0]
+        hz = np.unwrap(np.angle(relative))[1:] / (2 * np.pi * (times[1:] - times[0]) * 1e-3)
+        yield {&quot;magnitude&quot;: abs(relative), &quot;hz&quot;: hz - hz[:4].mean()}
 
 
-def record(curves, name, te, drawn, coarse, fine, seconds):
-    second = fine + (fine - coarse) / 3  # Second-order Richardson extrapolation.
-    difference = abs(np.asarray(drawn) - second)
-    curves[name] = {
-        &quot;x&quot;: te.tolist(), &quot;drawn&quot;: drawn, &quot;coarse&quot;: coarse.tolist(), &quot;fine&quot;: fine.tolist(),
-        &quot;second&quot;: second.tolist(), &quot;moved&quot;: abs(second - fine).tolist(), &quot;largest&quot;: float(difference.max()), &quot;seconds&quot;: seconds,
-    }
-    print(f&quot;fig2 {name}: {len(te)} points, largest {difference.max():.7g}&quot;, flush=True)
+def comparison(second, shown):
+    return {&quot;second&quot;: second.tolist(), &quot;points&quot;: second.size, &quot;largest&quot;: float(np.max(abs(second - shown)))}
+
+
+def check_echoes():
+    shown = json.loads((HERE / &quot;fig2&quot; / &quot;values.json&quot;).read_text())
+    times = np.array(shown[&quot;TE_ms&quot;])
+    rows = {}
+    for name, model in FITTED.items():
+        _, _, isotropic, exchange, anisotropic, _ = model
+        terms = field(isotropic, anisotropic, exchange)
+        for group, deg in ANGLES.items():
+            curves = echo_curves(times, np.deg2rad(deg), model, terms)
+            for water, panels in zip((&quot;still&quot;, &quot;moving&quot;), curves, strict=True):
+                key = f&quot;{water}|{name}&quot;
+                reference = shown[&quot;models&quot;][key][group]
+                for panel, values in panels.items():
+                    target = reference[panel] if panel == &quot;magnitude&quot; else reference[panel][1:]
+                    rows[f&quot;{key}|{group}|{panel}&quot;] = comparison(values, target)
+    return rows
+
+
+def check_fields():
+    shown = json.loads((HERE / &quot;fig4&quot; / &quot;values.json&quot;).read_text())
+    x = np.linspace(shown[&quot;places&quot;][0], shown[&quot;places&quot;][-1], len(shown[&quot;places&quot;]))
+    xx, yy = np.meshgrid(x, x)
+    radius = np.hypot(xx, yy)
+    harmonic = np.cos(2 * np.arctan2(xx, yy))
+    masks = (radius &lt; G, (G &lt;= radius) &amp; (radius &lt; 1), radius &gt;= 1)
+    rows = {}
+    for cause, inputs in ((&quot;chi_I&quot;, (1, 0, 0)), (&quot;E&quot;, (0, 0, 1)), (&quot;chi_A&quot;, (0, 1, 0))):
+        terms = field(*inputs)
+        for deg in (0, 90):
+            key = f&quot;{cause}, {deg}&quot;
+            values = np.empty_like(radius)
+            for region, mask in enumerate(masks):
+                mean, amplitude = terms(radius[mask], np.deg2rad(deg), region)
+                values[mask] = mean + amplitude * harmonic[mask]
+            reference = np.array(shown[&quot;maps&quot;][key])
+            difference = abs(values - reference)
+            worst = np.unravel_index(difference.argmax(), difference.shape)
+            rows[key] = {
+                &quot;points&quot;: values.size,
+                &quot;largest&quot;: float(difference[worst]),
+                &quot;largest_at_xy&quot;: [float(xx[worst]), float(yy[worst])],
+                &quot;drawn&quot;: float(reference[worst]),
+                &quot;second&quot;: float(values[worst]),
+            }
+    return rows
 
 
 def main():
-    source = json.loads((HERE / &quot;fig2&quot; / &quot;values.json&quot;).read_text())
-    te = np.array(source[&quot;TE_ms&quot;])
-    result = json.loads(RESULT.read_text()) if RESULT.exists() else {&quot;fig2&quot;: {}}
-    curves = result[&quot;fig2&quot;]
-    for name, model in MODELS.items():
-        grids = {}
-        for angle in source[&quot;models&quot;][f&quot;still|{name}&quot;]:
-            pending = [
-                (water, panel, f&quot;{water}|{name}|{angle}|{panel}&quot;)
-                for water in (&quot;still&quot;, &quot;moving&quot;) for panel in (&quot;magnitude&quot;, &quot;hz&quot;)
-                if f&quot;{water}|{name}|{angle}|{panel}&quot; not in curves
-            ]
-            if not pending:
-                continue
-            start = perf_counter()
-            degrees = np.mean([float(edge) for edge in angle.split(&quot; to &quot;)])
-            resolutions = []
-            for n in (COARSE, 2 * COARSE):
-                if n not in grids:
-                    grids[n] = field(n, model[2], model[4])
-                echoes = signals(te, degrees, n, model, grids[n])
-                resolutions.append({water: observables(te, s) for water, s in zip((&quot;still&quot;, &quot;moving&quot;), echoes, strict=True)})
-            seconds = perf_counter() - start
-            for water, panel, key in pending:
-                drawn = source[&quot;models&quot;][f&quot;{water}|{name}&quot;][angle][panel]
-                times = te
-                if panel == &quot;hz&quot;:
-                    times, drawn = te[1:], drawn[1:]
-                record(curves, key, times, drawn, *(run[water][panel] for run in resolutions), seconds)
-            RESULT.write_text(json.dumps(result, indent=1, allow_nan=False) + &quot;\n&quot;)
+    out = {}
+    for figure, check in ((&quot;fig2&quot;, check_echoes), (&quot;fig4&quot;, check_fields)):
+        start = perf_counter()
+        rows = check()
+        seconds = perf_counter() - start
+        out[figure] = {&quot;curves&quot;: rows, &quot;seconds&quot;: seconds}
+        print(f&quot;{figure}: {sum(row[&#x27;points&#x27;] for row in rows.values())} points in {seconds:.3f} s&quot;)
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -651,7 +666,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -781,6 +812,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -980,6 +1013,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -987,7 +1035,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1080,7 +1128,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1128,7 +1176,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
