@@ -148,7 +148,7 @@ d.three_shapes(HERE, &quot;fig1&quot;, &quot;Walls that take nothing. T = D Δ /
   <p><b>What you see:</b> the same pores with walls that take signal away (M a / D = 2). Each line is divided by what is left without pulses. The dips move to the right: whoever does not know of the wall reads a pore that is too small.</p>
   <p><b>Beside the print:</b> plates and cylinder agree. For the sphere print and calculation differ, by 0.2 to 0.7 in the logarithm on average and more in the dips; the reading error is 0.01 to 0.02.</p>
   <p><b>Check:</b> without pulses the three formulas give the decay of Brownstein and Tarr to six digits. Diffusion with a relaxing wall solved directly in all three shapes, without the formulas, gives the same lines, within 0.00002 in the logarithm.</p>
-  <p><b>Checked by two methods:</b> the article's formulas, and the pore cut into thin layers with a wall that takes magnetisation away: within 0.00002 in the logarithm of the signal.</p>
+  <p><b>Checked by two methods:</b> the article&rsquo;s formulas for the three pores, and the same echoes by our public library&rsquo;s solvers, which cut the pore into cells (for the cylinder and the sphere the wall is a membrane to an outside that gives nothing back): 2,868 points within 0.0003 in the logarithm. What lies below the drawn axis is left out. Not walked: the stored walks take far weaker walls only.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -208,7 +208,7 @@ d.three_shapes(HERE, &quot;fig2&quot;, &quot;Relaxing walls, M a / D = 2, each l
   <p><b>What to look for:</b> the price of the shift. When the wall moves the dip by a tenth, almost no signal is left to see it.</p>
   <p><b>Beside the print:</b> in b the lines for M a / D of 0.2, 0.5 and 1 agree; that of 2, and all of a, differ from the calculation, as in Figure 2.</p>
   <p><b>Check:</b> the article's Eq. 17. Diffusion in a relaxing sphere solved directly, without the formula, gives the same lines within 0.0002 in the logarithm, at M a / D of 0.5, 1 and 2.</p>
-  <p><b>Checked by two methods:</b> the article's formula, and the sphere cut into 800 thin shells with a wall that takes magnetisation away: within 0.0002 in the logarithm of the signal.</p>
+  <p><b>Checked by two methods:</b> the article&rsquo;s Eq. 17, and the same echoes by our public library&rsquo;s solver, which cuts the pore into cells (for the sphere the wall is a membrane to an outside that gives nothing back): 1,568 points within 0.001 in the logarithm, farthest where almost nothing is left. What lies below the drawn axis is left out. Not walked: the stored walks take far weaker walls only.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -274,7 +274,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1560, 640], [
   <p><b>What you see:</b> the size one reads from the first dip, over the true size, against the strength of the wall; and beside it what the wall leaves of the signal. At T = 2.</p>
   <p><b>What to look for:</b> the plates mislead most, by 14 per cent at M a / D = 2, and keep more signal than the other two, about a tenth. The sphere misleads least and keeps almost nothing.</p>
   <p><b>Check:</b> the printed points lie within 0.007 of our sizes, and within 0.013 of our logarithms but for one: the sphere's last, printed at about 3.1 &times; 10<sup>&minus;4</sup>, here 2.5 &times; 10<sup>&minus;4</sup>.</p>
-  <p><b>Checked by two methods:</b> the article's formulas, and the pore cut into thin layers and stepped through the pulses: within 0.00001, in the size read and in the logarithm of the signal.</p>
+  <p><b>Checked by two methods:</b> the article&rsquo;s formulas for the three pores, and the same echoes by our public library&rsquo;s solvers, which cut the pore into cells (for the cylinder and the sphere the wall is a membrane to an outside that gives nothing back): the dips searched for in the same way, all 72 points within 0.00002: the sizes as they are, what is left in the logarithm. Not walked: the stored walks take far weaker walls only.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -458,149 +458,205 @@ def walked(shape, qa, T):
     x = np.asarray(moved)[:, :2 if shape == &quot;cylinder&quot; else 3] / WIDE
     out = np.array([np.cos(2 * np.pi * q * x).mean(1) for q in qa])
     return out.mean(1), out.std(1) / np.sqrt(out.shape[1])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/callaghan-1995/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Check Fig. 4 with linear finite elements and two-stage implicit diffusion steps.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/callaghan-1995/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Repeat the comparisons for Figs. 2–4 with dmipy-analytic&#x27;s finite volumes.
+
+Run after the three replay.py scripts have written values.json:
+    PYTHONPATH=tools python papers/callaghan-1995/figures/second.py
+
+The two
+pulses are instantaneous phase multiplications around a single diffusion
+interval. The fixed library revision supplies the discrete diffusion and
+angular bases. No diffusion operator or pore eigenmode formula is built here.
+&quot;&quot;&quot;
 import json
-from functools import cache
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-from scipy.linalg import eigh
-from scipy.optimize import brentq, minimize_scalar
+from dmipy_analytic.bloch_torrey import BlochTorrey1D
+from dmipy_analytic.permeable_shell import PermeableShell, ShellSpec
+from scipy.optimize import minimize_scalar
+
 
 HERE = Path(__file__).resolve().parent
-PATH = HERE / &quot;second.json&quot;
-T = 2.0
-GRIDS = ((128, 256), (256, 512))
-SCOUT = np.linspace(0, 2, 101)
-GAUSS_X, GAUSS_W = np.polynomial.legendre.leggauss(3)
+RADIUS = 5e-6
+DIFFUSIVITY = 2e-9
+SHELL_RADIUS = 5000 * RADIUS
+OUTSIDE_SPEEDS = (1e9, 4e9)
+# Plate cells, interior shell cells, exterior shell cells, angular harmonics.
+GRIDS = ((512, 160, 16, 16), (1024, 320, 32, 32))
+LONG_TIME = 40.0
+SCOUT = np.linspace(0.3, 1.2, 181)
+ZERO_DIPS = {&quot;planes&quot;: 0.5, &quot;cylinder&quot;: 0.609835, &quot;sphere&quot;: 0.715148}
 
 
-@cache
-def mesh(cells):
-    h = 1 / cells
-    r = (np.arange(cells)[:, None] + (GAUSS_X + 1) / 2) * h
-    return r, GAUSS_W * h / 2, np.column_stack((1 - GAUSS_X, 1 + GAUSS_X)) / 2
+def make_solver(shape, strength, grid, speed):
+    plates, inside, outside, harmonics = grid
+    rho = strength * DIFFUSIVITY / RADIUS
+    if shape == &quot;planes&quot;:
+        return BlochTorrey1D([-RADIUS, RADIUS], DIFFUSIVITY,
+                             wall_relaxivity=rho, n_cells=plates)
+    spec = ShellSpec(shape, RADIUS, SHELL_RADIUS, DIFFUSIVITY, speed * DIFFUSIVITY, rho)
+    return PermeableShell(spec, n_in=inside, n_out=outside, n_harmonics=harmonics)
 
 
-def assemble(elements):
-    diagonal = np.r_[elements[:, 0, 0], 0] + np.r_[0, elements[:, 1, 1]]
-    off = elements[:, 0, 1]
-    return np.diag(diagonal) + np.diag(off, 1) + np.diag(off, -1)
+def pulse_spectrum(solver, qa):
+    &quot;&quot;&quot;Project the first kick into the solver&#x27;s volume-symmetrised basis.
+
+    The opposite kick and observation are its conjugate transpose: both
+    excitation and observation are uniform within the pore and zero outside.
+    &quot;&quot;&quot;
+    winding = 2 * np.pi * np.atleast_1d(qa) / RADIUS
+    if isinstance(solver, BlochTorrey1D):
+        phase = np.exp(-1j * winding[:, None] * solver.x_state)
+        initial = solver.mass0 / solver.sqrt_w
+        modes = (phase * initial) @ solver.U[0]
+        return abs(modes)**2 / solver.mass0.sum(), solver.lam[0]
+
+    inside = solver.n_in
+    # The pinned PermeableShell.signal uses these same angular phase nodes
+    # and diffusion eigenvectors. Taking the kicks separately gives zero width.
+    phase = np.exp(-1j * winding[:, None, None] * solver._mu[:, None]
+                   * solver.centroid[:inside])
+    weights = solver._Q * solver._Q[0]
+    harmonics = np.einsum(&quot;lk,qkr-&gt;lqr&quot;, weights, phase)
+    initial = np.sqrt(solver.volume[:inside])
+    modes = (harmonics * initial) @ solver._U[:, :inside, :]
+    return abs(modes)**2 / solver.volume[:inside].sum(), -solver.lam
 
 
-def evolution(dim, order, strength, cells, steps):
-    r, weight, basis = mesh(cells)
-    radial = weight * r**(dim - 1)
-    mass = assemble(np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial, basis, basis))
-    slope = np.array([-cells, cells])
-    local = radial.sum(axis=1)[:, None, None] * np.outer(slope, slope)
-    if dim &gt; 1:
-        angular = order * (order + dim - 2)
-        local += angular * np.einsum(&quot;cq,qi,qj-&gt;cij&quot;, radial / r**2, basis, basis)
-    stiff = assemble(local)
-    stiff[-1, -1] += strength
-    free = slice(int(order &gt; 0), None)
-    rate, modes = eigh(stiff[free, free], mass[free, free])
-    # L-stable, second-order SDIRK transfer factor on each discrete eigenspace.
-    gamma = 1 - 1 / np.sqrt(2)
-    z = -rate * T / steps
-    transfer = (1 + (1 - 2 * gamma) * z) / (1 - gamma * z)**2
-    return free, modes * transfer**(steps // 2)
+def echo(spectrum, time):
+    power, rates = spectrum
+    fade = np.exp(rates * (time * RADIUS**2 / DIFFUSIVITY))
+    if power.ndim == 2:
+        return power @ fade
+    return np.einsum(&quot;lqn,ln-&gt;q&quot;, power, fade)
 
 
-@cache
-def angular_basis(dim):
-    x, w = np.polynomial.legendre.leggauss(32)
-    order = np.arange(5)[:, None]
-    if dim == 2:
-        theta = np.pi * (1 + x) / 2
-        return np.cos(theta), (w / 2) * np.cos(order * theta) * np.sqrt(1 + (order &gt; 0))
-    return x, (w / 2) * np.polynomial.legendre.legvander(x, 4).T * np.sqrt(2 * order + 1)
-
-
-def phase(dim, qr):
-    if dim == 1:
-        return np.array([np.cos(qr), np.sin(qr)])
-    x, weights = angular_basis(dim)
-    projected = np.exp(1j * qr[..., None] * x) @ weights.T
-    return np.moveaxis((projected * (-1j)**np.arange(len(weights))).real, -1, 0)
-
-
-def loads(dim, cells, qa):
-    r, weight, basis = mesh(cells)
-    kick = phase(dim, 2 * np.pi * np.atleast_1d(qa)[:, None, None] * r)
-    local = np.einsum(&quot;ljcq,cq,qa-&gt;ljca&quot;, kick, weight * r**(dim - 1), basis)
-    pad = ((0, 0), (0, 0), (0, 1))
-    return np.pad(local[..., 0], pad) + np.pad(local[..., 1], ((0, 0), (0, 0), (1, 0)))
-
-
-@cache
-def scout_loads(dim, cells):
-    return loads(dim, cells, SCOUT)
-
-
-@cache
-def reference(dim, cells):
-    r, weight, _ = mesh(cells)
-
-    def form_factor(qa):
-        return np.sum(phase(dim, 2 * np.pi * qa * r)[0] * weight * r**(dim - 1))
-
-    return brentq(form_factor, 0, 1, xtol=1e-14)
-
-
-def echo(dim, operators, kicks):
-    return dim * sum(np.sum((kick[:, free] @ modes)**2, axis=1)
-                     for kick, (free, modes) in zip(kicks, operators))
-
-
-def measure(dim, strength, cells, steps, size):
-    if not size:
-        operators = [evolution(dim, 0, strength, cells, steps)]
-        return np.log10(echo(dim, operators, loads(dim, cells, 0)).item())
-    # At T = 2 the omitted angular orders contribute at most exp(-50).
-    operators = [evolution(dim, order, strength, cells, steps) for order in range(2 if dim == 1 else 5)]
-    values = echo(dim, operators, scout_loads(dim, cells))
+def first_size(solver, spectrum, reference, time):
+    values = echo(spectrum, time)
     dips = np.flatnonzero((values[1:-1] &lt; values[:-2]) &amp; (values[1:-1] &lt;= values[2:]))
     first = dips[0] + 1
-    minimum = minimize_scalar(lambda qa: echo(dim, operators, loads(dim, cells, qa)).item(),
-                              bounds=(SCOUT[first - 1], SCOUT[first + 1]), method=&quot;bounded&quot;,
-                              options=dict(xatol=1e-12))
-    if not minimum.success:
-        raise RuntimeError(minimum.message)
-    return reference(dim, cells) / minimum.x, minimum.x
+    dip = minimize_scalar(lambda qa: echo(pulse_spectrum(solver, qa), time).item(),
+                          bounds=(SCOUT[first - 1], SCOUT[first + 1]),
+                          method=&quot;bounded&quot;, options={&quot;xatol&quot;: 1e-7})
+    if not dip.success:
+        raise RuntimeError(dip.message)
+    return reference / dip.x
 
 
-def comparison(drawn, coarse, fine):
-    coarse, fine, drawn = np.asarray(coarse), np.asarray(fine), np.asarray(drawn)
-    solved = fine + (fine - coarse) / 3
-    return dict(drawn=drawn.tolist(), coarse=coarse.tolist(), fine=fine.tolist(), second=solved.tolist(),
-                moved=abs(solved - fine).tolist(), largest=float(np.max(abs(drawn - solved))))
+def compare(x, shown, coarse, fine, faster, *, log=False, floor=None):
+    &quot;&quot;&quot;Keep the maxima and locations for the difference and each refinement.&quot;&quot;&quot;
+    shown = np.asarray(shown)
+    unit = &quot;log10 echo&quot; if log else &quot;size ratio&quot;
+    # Echoes are stored to five significant digits. The figure also rounds
+    # their logarithms to five decimal places. Sizes are stored to five decimals.
+    if log:
+        half_last_digit = 0.5 * 10 ** (np.floor(np.log10(shown)) - 4)
+        rounding = -np.log10(1 - half_last_digit / shown) + 5e-6
+        shown, coarse, fine, faster = (np.log10(values) for values in (shown, coarse, fine, faster))
+    else:
+        rounding = np.full_like(shown, 5e-6)
+    omitted = 0
+    if floor is not None:
+        visible = shown &gt;= floor
+        omitted = int((~visible).sum())
+        x, shown, coarse, fine, faster, rounding = (
+            values[visible] for values in (x, shown, coarse, fine, faster, rounding)
+        )
+    difference = abs(shown - faster)
+    grid = abs(coarse - fine)
+    outside = abs(fine - faster)
+    # Retain the full measured change on doubling the resolution. This is
+    # more conservative than the library&#x27;s second-order one-third estimate.
+    excess = difference - (grid + outside + rounding)
+
+    def peak(values):
+        i = int(np.argmax(values))
+        return dict(x=float(x[i]), change=float(values[i]), shown=float(shown[i]),
+                    solver=float(faster[i]), grid=float(grid[i]), outside=float(outside[i]),
+                    rounding=float(rounding[i]))
+
+    return dict(n=len(x), below_axis=omitted, unit=unit, largest=peak(difference),
+                doubled_grid=peak(grid), faster_outside=peak(outside),
+                beyond_estimate=int(np.count_nonzero(excess &gt; 0)),
+                largest_excess=peak(excess) if np.any(excess &gt; 0) else None)
+
+
+def values_for(shape, strength, qa, times, size):
+    &quot;&quot;&quot;Return coarse and fine at the same speed, then fine at the faster speed.&quot;&quot;&quot;
+    coarse, fine = GRIDS
+    slow, fast = OUTSIDE_SPEEDS
+    output = []
+    for grid, speed in ((coarse, slow), (fine, slow), (fine, fast)):
+        if shape == &quot;planes&quot; and speed == fast:
+            output.append(output[-1])
+            continue
+        solver = make_solver(shape, strength, grid, speed)
+        spectrum = pulse_spectrum(solver, qa)
+        curves = {time: echo(spectrum, time) for time in times}
+        if size:
+            curves[&quot;size&quot;] = first_size(solver, pulse_spectrum(solver, SCOUT),
+                                        ZERO_DIPS[shape], 2.0)
+        output.append(curves)
+    return output
 
 
 def main():
-    raw = json.loads((HERE / &quot;fig4&quot; / &quot;values.json&quot;).read_text())
-    out = json.loads(PATH.read_text()) if PATH.exists() else {}
-    curves = out.setdefault(&quot;fig4&quot;, {})
-    for shape, dim in ((&quot;planes&quot;, 1), (&quot;cylinder&quot;, 2), (&quot;sphere&quot;, 3)):
-        for field in (&quot;size&quot;, &quot;left&quot;):
-            key = f&quot;{shape} {field}&quot;
-            if key not in curves:
-                start = perf_counter()
-                size = field == &quot;size&quot;
-                data = raw[&quot;shapes&quot;][shape]
-                coarse, fine = (np.array([measure(dim, m, cells, steps, size) for m in raw[&quot;M&quot;]]) for cells, steps in GRIDS)
-                if size:
-                    result = comparison(data[field], coarse[:, 0], fine[:, 0])
-                    result[&quot;minimum&quot;] = comparison(data[&quot;minimum&quot;], coarse[:, 1], fine[:, 1])
-                else:
-                    result = comparison(np.log10(data[field]), coarse, fine)
-                curves[key] = dict(x=raw[&quot;M&quot;], units=&quot;ratio&quot; if size else &quot;log10 echo&quot;,
-                                   **result, seconds=perf_counter() - start)
-                PATH.write_text(json.dumps(out, indent=1, allow_nan=False) + &quot;\n&quot;)
-            row = curves[key]
-            print(f&quot;fig4 {key}: {len(row[&#x27;x&#x27;])} points, largest {row[&#x27;largest&#x27;]:.7g}&quot;, flush=True)
+    data = {n: json.loads((HERE / f&quot;fig{n}&quot; / &quot;values.json&quot;).read_text()) for n in (2, 3, 4)}
+    qa = np.array(data[2][&quot;qa&quot;])
+    if not np.array_equal(qa, data[3][&quot;qa&quot;]):
+        raise ValueError(&quot;Figs. 2 and 3 need the same q a grid for this comparison&quot;)
+    out = {f&quot;fig{n}&quot;: {} for n in data}
+    sphere_by_time = data[3][&quot;by_time&quot;]
+    sphere_by_strength = data[3][&quot;by_strength&quot;]
+    strengths = data[4][&quot;M&quot;]
+    for shape, fig2 in data[2][&quot;shapes&quot;].items():
+        started = perf_counter()
+        size, left = [], []
+        for strength in strengths:
+            times = tuple(map(float, fig2[&quot;times&quot;])) if strength == data[2][&quot;M&quot;] else (1.0, 2.0)
+            curve_qa = qa if strength in (0, data[2][&quot;M&quot;]) or (
+                shape == &quot;sphere&quot; and f&quot;{strength:g}&quot; in sphere_by_strength
+            ) else qa[:1]
+            if strength == 0:
+                times = (*times, LONG_TIME)
+            levels = values_for(shape, strength, curve_qa, times, size=True)
+            size.append([level[&quot;size&quot;] for level in levels])
+            left.append([level[2.0][0] for level in levels])
+            if strength == 0:
+                long = [level[LONG_TIME] for level in levels]
+                out[&quot;fig2&quot;][f&quot;{shape}, for ever&quot;] = compare(qa, fig2[&quot;for_ever&quot;], *long, log=True, floor=-4)
+                if shape == &quot;sphere&quot;:
+                    out[&quot;fig3&quot;][&quot;for ever&quot;] = compare(qa, data[3][&quot;for_ever&quot;], *long, log=True, floor=-8)
+            if strength == data[2][&quot;M&quot;]:
+                for time, shown in fig2[&quot;times&quot;].items():
+                    curves = [level[float(time)] for level in levels]
+                    out[&quot;fig2&quot;][f&quot;{shape}, T={time}&quot;] = compare(
+                        qa, shown, *(curve / curve[0] for curve in curves), log=True, floor=-4)
+                    if shape == &quot;sphere&quot;:
+                        out[&quot;fig3&quot;][f&quot;T={time}, M a / D=2&quot;] = compare(
+                            qa, sphere_by_time[time], *curves, log=True, floor=-8)
+            if shape == &quot;sphere&quot; and f&quot;{strength:g}&quot; in sphere_by_strength:
+                key = f&quot;{strength:g}&quot;
+                out[&quot;fig3&quot;][f&quot;T=1, M a / D={key}&quot;] = compare(
+                    qa, sphere_by_strength[key], *(level[1.0] for level in levels), log=True, floor=-6)
+        for field, values in ((&quot;size&quot;, size), (&quot;left&quot;, left)):
+            out[&quot;fig4&quot;][f&quot;{shape}, {field}&quot;] = compare(
+                strengths, data[4][&quot;shapes&quot;][shape][field], *np.array(values).T, log=field == &quot;left&quot;)
+        print(f&quot;{shape}: {perf_counter() - started:.2f} s&quot;, flush=True)
+
+    for fig, curves in out.items():
+        print(fig, sum(row[&quot;n&quot;] for row in curves.values()), &quot;points;&quot;,
+              sum(row[&quot;beyond_estimate&quot;] for row in curves.values()),
+              &quot;beyond the measured changes and rounding&quot;, flush=True)
+        for metric in (&quot;largest&quot;, &quot;doubled_grid&quot;, &quot;faster_outside&quot;):
+            curve = max(curves, key=lambda name: curves[name][metric][&quot;change&quot;])
+            print(metric, curve, curves[curve][metric], flush=True)
+        for curve, row in curves.items():
+            if row[&quot;beyond_estimate&quot;]:
+                print(&quot;largest excess&quot;, curve, row[&quot;largest_excess&quot;], flush=True)
+    (HERE / &quot;second.json&quot;).write_text(json.dumps(out, indent=2, allow_nan=False) + &quot;\n&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -637,10 +693,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -847,7 +900,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -958,7 +1027,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -977,6 +1046,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1176,6 +1247,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1183,7 +1269,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1244,7 +1330,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1276,7 +1363,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1290,6 +1377,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1309,7 +1402,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1324,8 +1417,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1335,8 +1428,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1373,7 +1472,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
