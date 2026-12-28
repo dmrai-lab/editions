@@ -125,7 +125,7 @@ header.top p{margin:4px 0;color:#444}
   them; here the average is taken over the distribution itself, so the curves have no scatter. One tensor is then fitted to their average signal. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, by plain least squares, diffusivities between 0 and 3 &micro;m&sup2;/ms.</p>
   <p><b>Broken line:</b> the truth.</p>
   <p><b>Check:</b> without spread the fit returns what went in.</p>
-  <p><b>Checked by two methods:</b> the calculation above, which you can run, and a second program of ours with other sums and another search, which is not released. They agree within 0.003. Long tensors only: both searches keep to tensors longer than wide, as the printed values are. The article names no such bound. A flat tensor, wider than long, meets these signals closer from a spread of 0.1 on around one mean, and from 0.2 on around two, unless the true anisotropy is high.</p>
+  <p><b>Checked by two methods:</b> the calculation above, and our public library&rsquo;s signals averaged over the spread of diffusivities by another rule: the long-tensor curves within 0.0027 &micro;m&sup2;/ms. Long tensors only: both searches keep to tensors longer than wide, as the printed values are. The article names no such bound. A flat tensor, wider than long, meets these signals closer from a spread of 0.1 on around one mean, and from 0.2 on around two, unless the true anisotropy is high.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -214,7 +214,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-10.avif" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig5" style="left:7.7275%;top:48.3152%;width:84.3306%;height:33.7440%"><canvas></canvas></div>
@@ -326,7 +326,7 @@ if __name__ == &quot;__main__&quot;:
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
   <details class="packs"><summary>The packs behind this figure (38)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.20um.rpk">packs/cylinder/d00.20um.rpk</a></td><td><code>ab76c71ab2af2c10c0c3970d474e7e0b57ae11c349c34c9b735ba61e87de07f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.40um.rpk">packs/cylinder/d00.40um.rpk</a></td><td><code>8cb29fdaa7b3c66f8fd93fc8f838a8ae9212f44255088396270e12f71bbb9032</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.60um.rpk">packs/cylinder/d00.60um.rpk</a></td><td><code>f697bac0d61eb34dc1e78011154bfc7a3cc9354beda84a1f29078a81109daeac</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.80um.rpk">packs/cylinder/d00.80um.rpk</a></td><td><code>aa4a18f7028e4ff8b9d65e9ce5073f86ce99bc5985c2418420f720cc3afd22bb</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.00um.rpk">packs/cylinder/d01.00um.rpk</a></td><td><code>5d688468c55fd428ed0134e8fc367b8030437901b9a885bf37f0e8a397e60979</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.20um.rpk">packs/cylinder/d01.20um.rpk</a></td><td><code>6652a3fe49d681e1590c07aa43bd6b13bc0cf25ab1fe86c2f194b486fffefac4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.40um.rpk">packs/cylinder/d01.40um.rpk</a></td><td><code>25de32c61c2aded0d76b25f9a3138ba7a990c4ef050f60166fea9e5423acb4e9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.60um.rpk">packs/cylinder/d01.60um.rpk</a></td><td><code>37ab8900d9cbf58c63d7386768203dd4d85abfdb0fc7815fa4721d9af4445f6b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.80um.rpk">packs/cylinder/d01.80um.rpk</a></td><td><code>4b64046273f56578c9a877b992a278a13734f06f81a9f150831887d1811b66e1</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.20um.rpk">packs/cylinder/d02.20um.rpk</a></td><td><code>296ac134179144f39979f1771c2dcc1260ace7d2f0542b044be76ce14ae7794a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.40um.rpk">packs/cylinder/d02.40um.rpk</a></td><td><code>9b0f5eb9a94c9de4867a130d2f91fa7f461dfb25941ce9499af39f483fe52673</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.60um.rpk">packs/cylinder/d02.60um.rpk</a></td><td><code>9d48711eda5c11f486f70a1f8c5cd8f0fa1e14e6e5bf34106719f56d8749dd4f</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.80um.rpk">packs/cylinder/d02.80um.rpk</a></td><td><code>236914f97af307903082eeacde943d9412b80442961e6f0e0bd47be3bf5c517d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.20um.rpk">packs/cylinder/d03.20um.rpk</a></td><td><code>286f991920907c66b716fed35a462a38275483ce37e1ba6f88e3fb71055a93db</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.60um.rpk">packs/cylinder/d03.60um.rpk</a></td><td><code>f4d0e221115957fdc53bf3c362ab5bdf32d6cd4c04e11b0e301eedcff8f64d65</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.80um.rpk">packs/cylinder/d03.80um.rpk</a></td><td><code>f08b6255e27d0bbcbd3e000cfe522772efce2ed24fedbf041ac98915ca2f3e31</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.20um.rpk">packs/cylinder/d04.20um.rpk</a></td><td><code>526e27cef2d7351cb33535807fff57c223158a26e3fb9468a3731246f6a46ab0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.40um.rpk">packs/cylinder/d04.40um.rpk</a></td><td><code>809bae9d16de0fc64dd7ef866555066d25acfbc075441426985b0595b5b2aee3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.60um.rpk">packs/cylinder/d04.60um.rpk</a></td><td><code>dd1ff3a11682d0fb3afcebc118acd08e855d0b6b09f1aa94b1ef684e62a4a9bc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.80um.rpk">packs/cylinder/d04.80um.rpk</a></td><td><code>38a6ee30c211421c7393ec74304c2a8342fffbdc9f0521f800cb814f37e1c2a0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.20um.rpk">packs/cylinder/d05.20um.rpk</a></td><td><code>0ced879925fbe5effc3048059507e3460538d29c671647c988b0297e350e7245</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.40um.rpk">packs/cylinder/d05.40um.rpk</a></td><td><code>b560e114f24b79bd0b861805498307a6689b5cfc0ef768075a57e6adc2b48351</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.60um.rpk">packs/cylinder/d05.60um.rpk</a></td><td><code>56d9d0986fdc43011a2a34b8f8927cb677a7aa0666240f250d10a160aaef04c2</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.80um.rpk">packs/cylinder/d05.80um.rpk</a></td><td><code>03f7a6247aed74e4e544b756b4ff898fc8712604d8d0909ad1e20806028b9437</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.20um.rpk">packs/cylinder/d06.20um.rpk</a></td><td><code>00dd87caccae73cd057a35f5bd739c9fe4d2f6316f2d91a50e5d76d56457c878</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.40um.rpk">packs/cylinder/d06.40um.rpk</a></td><td><code>66a67c5fea4378b6d25f8e757b21c353a86c0fc8fad4695e6acdd3a7c8dbc315</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.60um.rpk">packs/cylinder/d06.60um.rpk</a></td><td><code>252f85fba326c8a3af56712dc30c36f4489947639d3dd98d9ea703b4ff0357ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.80um.rpk">packs/cylinder/d06.80um.rpk</a></td><td><code>bb1bca000e1c13c51626a73ddd0d127108a1de2d73d1037a1b656f6660b4ce93</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.20um.rpk">packs/cylinder/d07.20um.rpk</a></td><td><code>d0a0e9ad170539bb8c8c17b7909fa7157f0435ea4cfdbfe5da95bf4170a6e1f6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.40um.rpk">packs/cylinder/d07.40um.rpk</a></td><td><code>5be028fe2bca1b275a4d803f2c6351f5b6ebea4144d151afb1538616ec2816d5</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.60um.rpk">packs/cylinder/d07.60um.rpk</a></td><td><code>2ee6d2433b655d08fb9256c7912ad96063703d709957235611fd8b145e0c16d3</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-11.avif" alt="Page 11 of the original article" loading="eager">
   <div class="figbox" id="fig6" style="left:9.2394%;top:5.4962%;width:82.3148%;height:33.2327%"><canvas></canvas></div>
@@ -448,7 +448,7 @@ if __name__ == &quot;__main__&quot;:
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
   <details class="packs"><summary>The packs behind this figure (38)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.20um.rpk">packs/cylinder/d00.20um.rpk</a></td><td><code>ab76c71ab2af2c10c0c3970d474e7e0b57ae11c349c34c9b735ba61e87de07f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.40um.rpk">packs/cylinder/d00.40um.rpk</a></td><td><code>8cb29fdaa7b3c66f8fd93fc8f838a8ae9212f44255088396270e12f71bbb9032</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.60um.rpk">packs/cylinder/d00.60um.rpk</a></td><td><code>f697bac0d61eb34dc1e78011154bfc7a3cc9354beda84a1f29078a81109daeac</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.80um.rpk">packs/cylinder/d00.80um.rpk</a></td><td><code>aa4a18f7028e4ff8b9d65e9ce5073f86ce99bc5985c2418420f720cc3afd22bb</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.00um.rpk">packs/cylinder/d01.00um.rpk</a></td><td><code>5d688468c55fd428ed0134e8fc367b8030437901b9a885bf37f0e8a397e60979</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.20um.rpk">packs/cylinder/d01.20um.rpk</a></td><td><code>6652a3fe49d681e1590c07aa43bd6b13bc0cf25ab1fe86c2f194b486fffefac4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.40um.rpk">packs/cylinder/d01.40um.rpk</a></td><td><code>25de32c61c2aded0d76b25f9a3138ba7a990c4ef050f60166fea9e5423acb4e9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.60um.rpk">packs/cylinder/d01.60um.rpk</a></td><td><code>37ab8900d9cbf58c63d7386768203dd4d85abfdb0fc7815fa4721d9af4445f6b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.80um.rpk">packs/cylinder/d01.80um.rpk</a></td><td><code>4b64046273f56578c9a877b992a278a13734f06f81a9f150831887d1811b66e1</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.20um.rpk">packs/cylinder/d02.20um.rpk</a></td><td><code>296ac134179144f39979f1771c2dcc1260ace7d2f0542b044be76ce14ae7794a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.40um.rpk">packs/cylinder/d02.40um.rpk</a></td><td><code>9b0f5eb9a94c9de4867a130d2f91fa7f461dfb25941ce9499af39f483fe52673</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.60um.rpk">packs/cylinder/d02.60um.rpk</a></td><td><code>9d48711eda5c11f486f70a1f8c5cd8f0fa1e14e6e5bf34106719f56d8749dd4f</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.80um.rpk">packs/cylinder/d02.80um.rpk</a></td><td><code>236914f97af307903082eeacde943d9412b80442961e6f0e0bd47be3bf5c517d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.20um.rpk">packs/cylinder/d03.20um.rpk</a></td><td><code>286f991920907c66b716fed35a462a38275483ce37e1ba6f88e3fb71055a93db</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.60um.rpk">packs/cylinder/d03.60um.rpk</a></td><td><code>f4d0e221115957fdc53bf3c362ab5bdf32d6cd4c04e11b0e301eedcff8f64d65</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.80um.rpk">packs/cylinder/d03.80um.rpk</a></td><td><code>f08b6255e27d0bbcbd3e000cfe522772efce2ed24fedbf041ac98915ca2f3e31</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.20um.rpk">packs/cylinder/d04.20um.rpk</a></td><td><code>526e27cef2d7351cb33535807fff57c223158a26e3fb9468a3731246f6a46ab0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.40um.rpk">packs/cylinder/d04.40um.rpk</a></td><td><code>809bae9d16de0fc64dd7ef866555066d25acfbc075441426985b0595b5b2aee3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.60um.rpk">packs/cylinder/d04.60um.rpk</a></td><td><code>dd1ff3a11682d0fb3afcebc118acd08e855d0b6b09f1aa94b1ef684e62a4a9bc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.80um.rpk">packs/cylinder/d04.80um.rpk</a></td><td><code>38a6ee30c211421c7393ec74304c2a8342fffbdc9f0521f800cb814f37e1c2a0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.20um.rpk">packs/cylinder/d05.20um.rpk</a></td><td><code>0ced879925fbe5effc3048059507e3460538d29c671647c988b0297e350e7245</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.40um.rpk">packs/cylinder/d05.40um.rpk</a></td><td><code>b560e114f24b79bd0b861805498307a6689b5cfc0ef768075a57e6adc2b48351</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.60um.rpk">packs/cylinder/d05.60um.rpk</a></td><td><code>56d9d0986fdc43011a2a34b8f8927cb677a7aa0666240f250d10a160aaef04c2</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.80um.rpk">packs/cylinder/d05.80um.rpk</a></td><td><code>03f7a6247aed74e4e544b756b4ff898fc8712604d8d0909ad1e20806028b9437</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.20um.rpk">packs/cylinder/d06.20um.rpk</a></td><td><code>00dd87caccae73cd057a35f5bd739c9fe4d2f6316f2d91a50e5d76d56457c878</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.40um.rpk">packs/cylinder/d06.40um.rpk</a></td><td><code>66a67c5fea4378b6d25f8e757b21c353a86c0fc8fad4695e6acdd3a7c8dbc315</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.60um.rpk">packs/cylinder/d06.60um.rpk</a></td><td><code>252f85fba326c8a3af56712dc30c36f4489947639d3dd98d9ea703b4ff0357ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.80um.rpk">packs/cylinder/d06.80um.rpk</a></td><td><code>bb1bca000e1c13c51626a73ddd0d127108a1de2d73d1037a1b656f6660b4ce93</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.20um.rpk">packs/cylinder/d07.20um.rpk</a></td><td><code>d0a0e9ad170539bb8c8c17b7909fa7157f0435ea4cfdbfe5da95bf4170a6e1f6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.40um.rpk">packs/cylinder/d07.40um.rpk</a></td><td><code>5be028fe2bca1b275a4d803f2c6351f5b6ebea4144d151afb1538616ec2816d5</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.60um.rpk">packs/cylinder/d07.60um.rpk</a></td><td><code>2ee6d2433b655d08fb9256c7912ad96063703d709957235611fd8b145e0c16d3</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-12.avif" alt="Page 12 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:9.2394%;top:5.8796%;width:82.3148%;height:33.7440%"><canvas></canvas></div>
@@ -468,7 +468,7 @@ if __name__ == &quot;__main__&quot;:
   same with 2.3 inside and 1.7 outside. Shown is the error in per cent of what the fit returns: of the share of sticks, of the diffusivity, of the anisotropy. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, the best of twelve starts.</p>
   <p><b>Truth:</b> the anisotropy by the article's Equation 4; in C the diffusivity is the mean of the two by share.</p>
   <p><b>Check:</b> where the ties hold, along the straight line marked 0, share and diffusivity come back without error; the anisotropy by the article's Equation 10 lies up to 3.5 % below that by its Equation 4.</p>
-  <p><b>Checked by two methods:</b> the calculation above, which you can run, and a second program of ours with other sums and another search, which is not released. The shown maps agree within 0.16 of a per cent.</p>
+  <p><b>Checked by two methods:</b> the calculation above, and our public library&rsquo;s signals with the same fit: the maps within 0.0005 percentage points, the line of the tied model within 0.000005.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -570,7 +570,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-13.avif" alt="Page 13 of the original article" loading="eager">
   <div class="figbox" id="fig8" style="left:7.7275%;top:5.6240%;width:84.3306%;height:30.6763%"><canvas></canvas></div>
@@ -592,7 +592,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Where a fit stops</b> decides much of this picture. Here it stops when a step lowers the sum of squares by less than one in a million, a common setting: on a flat valley floor it is then still on its way, and the dots lie strung along the valley. Let run to the end, the same starts gather in a handful of points; those are in the
   data too (to_the_end), and so are the ends of the crosses, which stop early as well (grid_to_the_end).</p>
   <p><b>Check:</b> the walked signal is within 0.00001 of the exact one. In A the fit with four parameters, started on the grid, lies within 0.02 of the truth.</p>
-  <p><b>Checked by two methods:</b> the calculation above, which you can run, and a second program of ours with other sums and another search, which is not released. For A, B and C they agree within 0.011. In D the models do not fix the share of the water inside: ends that meet the signals equally well lie far apart, and the two searches stop at different ones.</p>
+  <p><b>Checked by two methods:</b> the calculation and the walks above, and our public library&rsquo;s signals with the same fits: the black crosses and the fits started on the grid agree within 0.00004 in all four panels. In D the share of the model with three parameters (SM3) is not fixed by the signals: its best fit has no diffusion across the axons outside them either, so both waters are the same and any share fits equally well. The article says of SM3 and SM4 that they &ldquo;are associated to flat fitting landscapes&rdquo;. Its cross shows where the search stopped; run to the end, one search stops at a share of 0.001 and the other at 1.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -732,7 +732,7 @@ if __name__ == &quot;__main__&quot;:
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
   <details class="packs"><summary>The packs behind this figure (38)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>58fd48ffd85aebe6d25805428458b52d2c1d551f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.20um.rpk">packs/cylinder/d00.20um.rpk</a></td><td><code>ab76c71ab2af2c10c0c3970d474e7e0b57ae11c349c34c9b735ba61e87de07f8</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.40um.rpk">packs/cylinder/d00.40um.rpk</a></td><td><code>8cb29fdaa7b3c66f8fd93fc8f838a8ae9212f44255088396270e12f71bbb9032</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.60um.rpk">packs/cylinder/d00.60um.rpk</a></td><td><code>f697bac0d61eb34dc1e78011154bfc7a3cc9354beda84a1f29078a81109daeac</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d00.80um.rpk">packs/cylinder/d00.80um.rpk</a></td><td><code>aa4a18f7028e4ff8b9d65e9ce5073f86ce99bc5985c2418420f720cc3afd22bb</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.00um.rpk">packs/cylinder/d01.00um.rpk</a></td><td><code>5d688468c55fd428ed0134e8fc367b8030437901b9a885bf37f0e8a397e60979</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.20um.rpk">packs/cylinder/d01.20um.rpk</a></td><td><code>6652a3fe49d681e1590c07aa43bd6b13bc0cf25ab1fe86c2f194b486fffefac4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.40um.rpk">packs/cylinder/d01.40um.rpk</a></td><td><code>25de32c61c2aded0d76b25f9a3138ba7a990c4ef050f60166fea9e5423acb4e9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.60um.rpk">packs/cylinder/d01.60um.rpk</a></td><td><code>37ab8900d9cbf58c63d7386768203dd4d85abfdb0fc7815fa4721d9af4445f6b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d01.80um.rpk">packs/cylinder/d01.80um.rpk</a></td><td><code>4b64046273f56578c9a877b992a278a13734f06f81a9f150831887d1811b66e1</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.00um.rpk">packs/cylinder/d02.00um.rpk</a></td><td><code>a07e54b69f69a4331564cf981f3211ff3f4319872af9d04604523d5f8ad1dcbf</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.20um.rpk">packs/cylinder/d02.20um.rpk</a></td><td><code>296ac134179144f39979f1771c2dcc1260ace7d2f0542b044be76ce14ae7794a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.40um.rpk">packs/cylinder/d02.40um.rpk</a></td><td><code>9b0f5eb9a94c9de4867a130d2f91fa7f461dfb25941ce9499af39f483fe52673</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.60um.rpk">packs/cylinder/d02.60um.rpk</a></td><td><code>9d48711eda5c11f486f70a1f8c5cd8f0fa1e14e6e5bf34106719f56d8749dd4f</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d02.80um.rpk">packs/cylinder/d02.80um.rpk</a></td><td><code>236914f97af307903082eeacde943d9412b80442961e6f0e0bd47be3bf5c517d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.00um.rpk">packs/cylinder/d03.00um.rpk</a></td><td><code>1d7214a6bf9b8bb1231a77377c71566895300dfb7efa0d8c74267990d70ab7ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.20um.rpk">packs/cylinder/d03.20um.rpk</a></td><td><code>286f991920907c66b716fed35a462a38275483ce37e1ba6f88e3fb71055a93db</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.60um.rpk">packs/cylinder/d03.60um.rpk</a></td><td><code>f4d0e221115957fdc53bf3c362ab5bdf32d6cd4c04e11b0e301eedcff8f64d65</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d03.80um.rpk">packs/cylinder/d03.80um.rpk</a></td><td><code>f08b6255e27d0bbcbd3e000cfe522772efce2ed24fedbf041ac98915ca2f3e31</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.00um.rpk">packs/cylinder/d04.00um.rpk</a></td><td><code>f673aeb4dc9725cd594f74b087294505f43779fa31918e6a3deebb9d1a35a04a</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.20um.rpk">packs/cylinder/d04.20um.rpk</a></td><td><code>526e27cef2d7351cb33535807fff57c223158a26e3fb9468a3731246f6a46ab0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.40um.rpk">packs/cylinder/d04.40um.rpk</a></td><td><code>809bae9d16de0fc64dd7ef866555066d25acfbc075441426985b0595b5b2aee3</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.60um.rpk">packs/cylinder/d04.60um.rpk</a></td><td><code>dd1ff3a11682d0fb3afcebc118acd08e855d0b6b09f1aa94b1ef684e62a4a9bc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d04.80um.rpk">packs/cylinder/d04.80um.rpk</a></td><td><code>38a6ee30c211421c7393ec74304c2a8342fffbdc9f0521f800cb814f37e1c2a0</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.20um.rpk">packs/cylinder/d05.20um.rpk</a></td><td><code>0ced879925fbe5effc3048059507e3460538d29c671647c988b0297e350e7245</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.40um.rpk">packs/cylinder/d05.40um.rpk</a></td><td><code>b560e114f24b79bd0b861805498307a6689b5cfc0ef768075a57e6adc2b48351</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.60um.rpk">packs/cylinder/d05.60um.rpk</a></td><td><code>56d9d0986fdc43011a2a34b8f8927cb677a7aa0666240f250d10a160aaef04c2</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d05.80um.rpk">packs/cylinder/d05.80um.rpk</a></td><td><code>03f7a6247aed74e4e544b756b4ff898fc8712604d8d0909ad1e20806028b9437</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.00um.rpk">packs/cylinder/d06.00um.rpk</a></td><td><code>5d17bf1df674c8539b53cb4d47d86528e9323013ac6e4bbbb5af3ca6bc8fdb0d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.20um.rpk">packs/cylinder/d06.20um.rpk</a></td><td><code>00dd87caccae73cd057a35f5bd739c9fe4d2f6316f2d91a50e5d76d56457c878</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.40um.rpk">packs/cylinder/d06.40um.rpk</a></td><td><code>66a67c5fea4378b6d25f8e757b21c353a86c0fc8fad4695e6acdd3a7c8dbc315</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.60um.rpk">packs/cylinder/d06.60um.rpk</a></td><td><code>252f85fba326c8a3af56712dc30c36f4489947639d3dd98d9ea703b4ff0357ca</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d06.80um.rpk">packs/cylinder/d06.80um.rpk</a></td><td><code>bb1bca000e1c13c51626a73ddd0d127108a1de2d73d1037a1b656f6660b4ce93</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.00um.rpk">packs/cylinder/d07.00um.rpk</a></td><td><code>00ef1e3c834967af81b61095b734850821db4334bcee04511cd32e28f0b91e78</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.20um.rpk">packs/cylinder/d07.20um.rpk</a></td><td><code>d0a0e9ad170539bb8c8c17b7909fa7157f0435ea4cfdbfe5da95bf4170a6e1f6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.40um.rpk">packs/cylinder/d07.40um.rpk</a></td><td><code>5be028fe2bca1b275a4d803f2c6351f5b6ebea4144d151afb1538616ec2816d5</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/58fd48ffd85aebe6d25805428458b52d2c1d551f/packs/cylinder/d07.60um.rpk">packs/cylinder/d07.60um.rpk</a></td><td><code>2ee6d2433b655d08fb9256c7912ad96063703d709957235611fd8b145e0c16d3</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-14.avif" alt="Page 14 of the original article" loading="eager">
   <div class="figbox" id="fig9" style="left:9.7434%;top:5.3684%;width:82.3148%;height:35.3630%"><canvas></canvas></div>
@@ -791,7 +791,203 @@ def sizes(widths, shares, rect):
     data = {reading: dict(series=[dict(label=k, color=COLORS[k], dash=[], hollow=False, replay=dict(y=[round(v, 6) for v in s], sig=[0.0] * len(s)), diff=dict(y=[None] * len(s), sig=[0.0] * len(s))) for k, s in q.items()]) for reading, q in shares.items()}
     return dict(type=&quot;curves&quot;, ylabel_dx=58, rect=rect, xs=widths, by=&quot;sizes&quot;, data=data, x=dict(lo=0, hi=5, step=1, label=&quot;width (μm)&quot;), y=dict(lo=0, hi=round(1.1 * top, 2), step=0.05, label=&quot;share&quot;), title=&quot;sizes, by number&quot;,
                 legend=dict(x=rect[0] + 8, y=rect[2] - 108, w=78, row=19, cols=1, font=14))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/henriques-2019/figures/henriques.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;What the figures share. Henriques et al. 2019: water at 2.5 um^2/ms in closed cylinders with a spread of radii, one pair of pulses (1.5 ms, 12 ms apart) at eighteen b-values up to 9 ms/um^2, averaged over every direction, and the
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/henriques-2019/figures/exact.py</span><button type="button" data-copy="code-shared-1">Copy</button></div><pre id="code-shared-1"><code>&quot;&quot;&quot;Check Figures 5, 8 and 9 with public Gaussian and cylinder signals.
+
+The displayed model constraints and stopping rules are part of the comparison.
+The reference tables are read from the preceding figure runs.
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from scipy.integrate import quad_vec
+from scipy.optimize import least_squares
+from scipy.special import ndtr, roots_legendre
+
+import henriques as protocol
+from fig8 import replay as fig8
+from fig9 import replay as fig9
+from dmipy_analytic.gaussian import zeppelin_powder_average as powder  # noqa: E402 (the pinned code first)
+from dmipy_analytic.restricted.matrix_method import MatrixPore  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+B = protocol.B
+
+
+def read(figure, filename):
+    return json.loads((HERE / figure / filename).read_text())
+
+
+def record(first, second):
+    delta = np.abs(np.asarray(first) - second)
+    return dict(count=delta.size, largest=float(delta.max()), values=np.asarray(second).tolist())
+
+
+def anisotropy(along, across, shares):
+    along, across, shares = map(np.asarray, (along, across, shares))
+    mean = shares @ (along + 2 * across) / 3
+    variance = shares @ (along - across)**2 * (2 / 9)
+    return float(np.sqrt(1.5 * variance / (mean**2 + variance)))
+
+
+def spread_signal(modes, sd, fa):
+    ratio = fa / np.sqrt(3 - 2*fa**2)
+    a, c = 1 + 2*ratio, 1 - ratio
+    if sd == 0:
+        return np.mean([powder(B, mode*a, mode*c) for mode in modes], axis=0), np.mean(modes)
+    signals, means = [], []
+    for mode in modes:
+        left = -mode / sd
+        def integrand(z):
+            mean = mode + sd*z
+            density = np.exp(-z*z/2) / np.sqrt(2*np.pi)
+            return density * np.r_[powder(B, mean*a, mean*c), mean]
+
+        integral, _ = quad_vec(integrand, left, np.inf, epsabs=1e-10)
+        signals.append(integral[:-1] + ndtr(left))  # negative diffusivities are clipped to zero
+        means.append(integral[-1])
+    return np.mean(signals, axis=0), np.mean(means)
+
+
+def tensor_fit(signal):
+    def along_across(p):
+        across, share = p
+        return across + (3 - across)*share, across
+
+    def residual(p):
+        return 100 * (powder(B, *along_across(p)) - signal)
+
+    best = min((least_squares(residual, start, bounds=([0, 0], [3, 1]), ftol=1e-12, xtol=1e-12, gtol=1e-12)
+                for start in ((0.2, 0.6), (0.1, 0.3), (0.3, 0.08), (1.0, 0.75))), key=lambda fit: fit.cost)
+    a, c = along_across(best.x)
+    return [a, c, anisotropy([a], [c], [1])]
+
+
+def five():
+    raw = read(&quot;fig5&quot;, &quot;values.json&quot;)
+    rows = {}
+    for q in raw[&quot;curves&quot;]:
+        fitted, true = [], []
+        for fa in raw[&quot;anisotropy&quot;]:
+            signal, mean = spread_signal(q[&quot;modes&quot;], q[&quot;sd&quot;], fa)
+            fitted.append(tensor_fit(signal))
+            ratio = fa / np.sqrt(3 - 2*fa**2)
+            true.append([mean*(1 + 2*ratio), mean*(1 - ratio), fa])
+        rows[f&quot;{q[&#x27;modes&#x27;]}, sd={q[&#x27;sd&#x27;]}&quot;] = dict(fitted=record(q[&quot;fitted&quot;], fitted), true=record(q[&quot;true&quot;], true))
+    return rows
+
+
+def mixture(f, a, e, c):
+    return f * powder(B, a, 0) + (1 - f) * powder(B, e, c)
+
+
+def tied_fit(signal):
+    def residual(p):
+        f, d = p
+        return mixture(f, d, d, (1 - f)*d) - signal
+    return min((least_squares(residual, s, bounds=([0, 0], [1, 3])) for s in fig8.STARTS), key=lambda r: r.cost).x
+
+
+def printed_uf(f):
+    e = 1 - f
+    return float(np.sqrt(3 * (1 - 2*e**2 + e**3) / (3 + 2*e**2 + 4*e**4)))
+
+
+def eight():
+    raw = read(&quot;fig8&quot;, &quot;values.json&quot;)
+    shares = raw[&quot;shares&quot;]
+    tied = []
+    for f in shares:
+        c = (1 - f)*2
+        g, _ = tied_fit(mixture(f, 2, 2, c))
+        tied.append([g, printed_uf(g), anisotropy([2, 2], [0, c], [f, 1 - f])])
+    columns = (&quot;fitted_share&quot;, &quot;anisotropy&quot;, &quot;true&quot;)
+    rows = {&quot;tied&quot;: {k: record([r[k] for r in raw[&quot;tied&quot;]], v) for k, v in zip(columns, np.array(tied).T)}}
+    for case, a, e in ((&quot;B&quot;, 2, 2), (&quot;C&quot;, 2.3, 1.7)):
+        maps = []
+        for f in shares:
+            line = []
+            for c in raw[&quot;across&quot;]:
+                g, d = tied_fit(mixture(f, a, e, c))
+                truth = anisotropy([a, e], [0, c], [f, 1 - f])
+                line.append(100 * (np.array((g/f, d/(f*a + (1 - f)*e), printed_uf(g)/truth)) - 1))
+            maps.append(line)
+        rows[case] = {k: record(raw[&quot;maps&quot;][case][k], v) for k, v in
+                      zip((&quot;share&quot;, &quot;diffusivity&quot;, &quot;anisotropy&quot;), np.moveaxis(maps, -1, 0))}
+    return rows
+
+
+def cylinder_echo(raw, shares):
+    b = protocol.TABLE
+    gradients = protocol.strength(b)[:, None] * protocol.PULSES[:-1]
+    points, weights = roots_legendre(64)
+    cosine, weights = (points + 1) / 2, weights / 2
+    cross_b = B[:, None] * (1 - cosine*cosine)
+    parallel = np.exp(-B[:, None] * fig9.ALONG * cosine*cosine)
+    echoes, transverse = [], []
+    for stored in raw[&quot;stored_um&quot;]:
+        pore = MatrixPore(&quot;cylinder&quot;, stored * raw[&quot;view&quot;] * 1e-6, protocol.D, n_modes=(8, 6))
+        values = np.array([pore.signal(g, protocol.DT).real for g in gradients])
+        interpolant = np.polynomial.Chebyshev.fit(b, values, len(b) - 1, domain=[0, B[-1]])
+        echoes.append((parallel * interpolant(cross_b)) @ weights)
+        transverse.append(-np.log(np.interp(1, b[::-1], values[::-1])))
+    return shares @ echoes, np.array(transverse)
+
+
+def nine():
+    raw = read(&quot;fig9&quot;, &quot;signals.json&quot;)
+    shares = protocol.shares(&quot;CCb&quot;, &quot;diameters&quot;)
+    cylinder, across = cylinder_echo(raw, shares)
+    a = fig9.ALONG
+    outside = powder(B, *protocol.OUTSIDE)
+    inside = dict(A=powder(B, a, 0), B=shares @ powder(B[None, :], a, across[:, None]), C=cylinder, D=cylinder)
+    rows = {}
+    for case, reference in raw[&quot;cases&quot;].items():
+        f, outer, still = (0.56, 0.24, 0.2) if case == &quot;D&quot; else (0.7, 0.3, 0)
+        signal = f*inside[case] + outer*outside + still
+        axons = np.zeros_like(across) if case == &quot;A&quot; else across
+        rows[case] = {&quot;true&quot;: record(reference[&quot;true&quot;], [f, anisotropy(
+            np.r_[np.full(len(shares), a), protocol.OUTSIDE[0], 0], np.r_[axons, protocol.OUTSIDE[1], 0],
+            np.r_[f*shares, outer, still])])}
+        for name, upper in fig9.UPPER.items():
+            start = fig9.best_of_grid(name, signal)
+            for key, early in ((&quot;grid&quot;, True), (&quot;grid_to_the_end&quot;, False)):
+                def residual(p):
+                    r = mixture(*fig9.FULL[name](p)) - signal
+                    return np.r_[r, 1.] if early else r
+
+                fit = least_squares(residual, start, bounds=(np.zeros(len(upper)), upper), ftol=1e-6, xtol=1e-6, gtol=1e-6)
+                f_fit, inner, outer_a, outer_c = fig9.FULL[name](fit.x)
+                answer = [f_fit, anisotropy([inner, outer_a], [0, outer_c], [f_fit, 1 - f_fit])]
+                rows[case][f&quot;{key}/{name}&quot;] = record(reference[key][name], answer)
+        if case == &quot;D&quot;:
+            replayed_share = reference[&quot;grid_to_the_end&quot;][&quot;SM3&quot;][0]
+            second_share = rows[case][&quot;grid_to_the_end/SM3&quot;][&quot;values&quot;][0]
+            losses = []
+            for fixed in (replayed_share, second_share):
+                def sm3_residual(p):
+                    along, ratio = p
+                    return mixture(fixed, along, along, ratio * along) - signal
+
+                optimum = least_squares(sm3_residual, [1.5, 0.1], bounds=([0, 0], [3, 1]),
+                                        ftol=1e-12, xtol=1e-12, gtol=1e-12)
+                losses.append(dict(share=fixed, squared_residual=float(2 * optimum.cost)))
+            rows[case][&quot;SM3 fixed-share diagnostic&quot;] = dict(count=0, largest=0.0, fits=losses)
+    return rows
+
+
+if __name__ == &quot;__main__&quot;:
+    output = {}
+    for fig, run in ((&quot;fig5&quot;, five), (&quot;fig8&quot;, eight), (&quot;fig9&quot;, nine)):
+        start = perf_counter()
+        cases = run()
+        records = [row for entries in cases.values() for row in entries.values()]
+        output[fig] = dict(cases=cases, count=sum(r[&quot;count&quot;] for r in records),
+                           largest=max(r[&quot;largest&quot;] for r in records), seconds=round(perf_counter() - start, 3))
+        print(fig, {k: v for k, v in output[fig].items() if k != &quot;cases&quot;}, flush=True)
+    (HERE / &quot;exact.json&quot;).write_text(json.dumps(output, indent=1, allow_nan=False) + &quot;\n&quot;)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/henriques-2019/figures/henriques.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;What the figures share. Henriques et al. 2019: water at 2.5 um^2/ms in closed cylinders with a spread of radii, one pair of pulses (1.5 ms, 12 ms apart) at eighteen b-values up to 9 ms/um^2, averaged over every direction, and the
 one-tensor spherical mean fitted to it.
 
 Across a cylinder the water is walked. With one timing the signal across depends only on b times the square of the gradient&#x27;s share across, so one table per stored cylinder serves every b and every direction. Along it is the exact
@@ -901,7 +1097,7 @@ def one_error(E, se, first):
         p = fit(E + s * se, first)
         moved.append(np.abs(np.array([*p, anisotropy(*p)]) - best))
     return best, np.max(moved, 0)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1143,7 +1339,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1238,7 +1450,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1326,7 +1538,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-4">Copy</button></div><pre id="code-shared-4"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1410,7 +1622,7 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -1474,6 +1686,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1481,7 +1708,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1542,7 +1769,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
       ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
@@ -1574,7 +1802,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1588,6 +1816,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1607,7 +1841,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1622,7 +1856,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
@@ -1633,8 +1867,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1671,7 +1911,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
