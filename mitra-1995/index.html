@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">For each rectangular gradient pulse, the spin-echo phase depends on the water molecule’s average position during that pulse. In a closed pore, the average positions cluster more closely around the middle as the pulse lasts longer. Between plates, short pulses leave a dip at the walls and a small peak just inside each wall.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-2">Fig. 2</a>: At a pulse duration of 8 on the figure’s scale, the printed ordinate is about 0.21. We calculate 0.22 for the relative variance and 0.47 for the root-mean-square width indicated by the axis. The other sampled points also lie closer to the variance.</li><li><a href="#page-3">Fig. 3</a>: The narrow printed curve has a density of about 1.98 in gap units at 60% of the way across the slab, where the calculated density is 2.35. The calculated and walked curves are centred halfway across the gap, while the printed crest is left of centre. We do not know why.</li><li><a href="#page-4">Fig. 4</a>: Page 99 gives a finite first moment of 1/6 from the slab-width expansion. For the fitted curve shown in Fig. 4, we get about −0.31 when the moment integral is stopped at 100 on its distance scale, and the integral diverges as the cutoff grows. The printed fit therefore cannot be extended to infinity to obtain the stated moment.</li><li><a href="#page-5">Fig. 5</a>: At a pulse duration of 0.15 on the figure’s scale, the printed width is about 0.79. We calculate 0.80 relative to the zero-pulse width and 0.23 relative to the plate gap indicated by the axis. The other sampled points also agree more closely with the zero-pulse normalization.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Illustration from one stored path.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Calculated variance and root-mean-square width in a parabolic pore.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="no">Replayed; differs from print.</span> Three pulse lengths between plates, calculated and walked. The printed curve of the longest pulse sits a little to the left of the middle.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> The article's fitted curve, with our short-pulse choice calculated and walked.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Calculated width in two normalizations.</td></tr></tbody></table>
 </section>
 
@@ -186,7 +190,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> The distribution of average positions during one pulse between reflecting plates. The diffusion length during the pulse is 0.1, 0.5 or 1.0 times the plate gap.</p>
 <p><b>What to look for.</b> The short pulse has two peaks just inside the walls. The longest pulse has one peak in the middle.</p>
-<p><b>Check.</b> The open squares sample the three printed curves. The printed curve of the longest pulse sits a little to the left of the middle: its height is 2.0 at 0.35 of the gap and 1.34 at 0.65. Ours has the same height at both places, as the two walls are alike. Each histogram bin is 4% of the plate gap. Its height is the fraction of tracked molecules in the bin divided by that bin width in gap units. All bins for a given pulse duration use the same set of molecules. The two shorter pulses use the same 20 µm walk and the longest uses a 14.1 µm walk.</p>
+<p><b>Check.</b> The open squares sample the three printed curves. The printed curve of the longest pulse sits a little to the left of the middle: its height is 2.0 at 0.35 of the gap and 1.34 at 0.65. The calculated density has the same height at those two positions. Each histogram bin is 4% of the plate gap. Its height is the fraction of tracked molecules in the bin divided by that bin width in gap units. All bins for a given pulse duration use the same set of molecules. The two shorter pulses use the same 20 µm walk and the longest uses a 14.1 µm walk.</p>
 <p><b>Checked by two methods.</b> The calculated and walked bin heights differ by at most 0.052 in units of density times gap. In the signal itself, 26 certified comparisons are within 0.0052. Seven stronger probes on the shortest pulse were outside the walk's envelope.</p>
 
   <p>Illustrated with one stored plate walk and our choice of pulse timings.</p></details>
@@ -1467,6 +1471,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
