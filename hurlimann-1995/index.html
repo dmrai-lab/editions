@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water between two plates, a gradient held steady for most of the time, and an echo that fades much more slowly than free water's when the gradient is strong. In 1995 this article measured it. We calculate the echoes for its plates and its pulse shape, with times inferred from its plots, and compare them with readings from stored random walks. When the gradient is strong and the time long enough, most of the echo that survives comes from water near the plates. Rescaled for that (Figure 5), most measured points cluster along a common line, about a quarter below the calculated ones.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-2">Fig. 4</a>: In Figure 4 at 2 G/cm and the time labelled 60 ms, the printed echo is about 0.0108 with the gradient held fixed and 0.0124 with the time held fixed. Our calculation gives 0.0195 for that same setting either way, including the ramps. We do not know why the measurements differ.</li><li><a href="#page-3">Fig. 5</a>: In Figure 5 the fixed-gradient point at 2 G/cm near 60 ms gives an echo of about 0.0132 after dividing by the plotted scale factor. Our calculation for plates 160 µm apart gives 0.0195 with the article’s trapezoidal pulse, including the ramps. We do not know why the echo is lower.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="no">Replayed; differs from print.</span> Across the plates and along them. Walked, and exact; the measured points lie lower across.</td></tr><tr><td><a href="#page-2">Fig. 4</a></td><td><span class="no">Replayed; differs from print.</span> Nine series of echoes. Walked, and exact; the measured points lie lower.</td></tr><tr><td><a href="#page-3">Fig. 5</a></td><td><span class="no">Replayed; differs from print.</span> The rescaled echoes cluster along a common line. Walked, and exact; the measured points lie lower.</td></tr><tr><td><a href="#page-4">Fig. 6</a></td><td><span class="no">Replayed; differs from print.</span> The same echoes against another variable: the series stay apart. Walked, and exact; the measured points lie lower.</td></tr></tbody></table>
 </section>
 
@@ -1314,6 +1318,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
