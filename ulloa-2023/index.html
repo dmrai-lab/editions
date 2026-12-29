@@ -94,8 +94,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Checked by two methods:</b> the water of the player and the exact signal of the same cylinders by our public library: the four echoes agree within 0.003, 1.05 standard errors at the most.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig1/replay.py</code> then <code>papers/ulloa-2023/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, played, part 1 of 2: the article&#x27;s two pairs of gradient pulses in the times of its scans (10 ms, 62 ms apart, the third right after the second), the second pair along the first or against it, on water in cylinders of
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig1/replay.py</code> then <code>papers/ulloa-2023/figures/fig1/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, played, part 1 of 2: the article&#x27;s two pairs of gradient pulses in the times of its scans (10 ms, 62 ms apart, the third right after the second), the second pair along the first or against it, on water in cylinders of
 10 and 20 um seen end on. A picture to learn from; its numbers are held to the exact signal. Every molecule walks on its own recorded path, the same paths under both: walks in cylinders of 6 and 10 um, seen larger and in
 water of 3 um2/ms. Arrows: the sum over pores spread evenly over the view. Output: spins.npz and illustration.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig1/replay.py
@@ -232,7 +231,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
 </section>
 <section class="page" id="page-9">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under CC BY 4.0. Original: Ulloa P, Methot V, Wottschel V, Koch MA. Magn Reson Mater Phy 2023;36:589-612, <a href='https://doi.org/10.1007/s10334-022-01058-8'>doi:10.1007/s10334-022-01058-8</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Stored cylinder walks and exact signal</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">true size</th><th colspan="3">inside: 1</th><th colspan="3">inside: 0.7</th><th colspan="3">inside: 0.5</th><th colspan="3">inside: 0.3</th><th colspan="3">inside: 0</th></tr><tr><th>printed</th><th>settings of the text</th><th>10 ms, 24.5&deg;</th><th>printed</th><th>settings of the text</th><th>10 ms, 24.5&deg;</th><th>printed</th><th>settings of the text</th><th>10 ms, 24.5&deg;</th><th>printed</th><th>settings of the text</th><th>10 ms, 24.5&deg;</th><th>printed</th><th>settings of the text</th><th>10 ms, 24.5&deg;</th></tr></thead><tbody><tr><th>1 &micro;m</th><td>n/a</td><td>none</td><td><b>none</b></td><td>n/a</td><td>none</td><td><b>none</b></td><td>n/a</td><td>none</td><td><b>none</b></td><td>n/a</td><td>none</td><td><b>none</b></td><td>n/a</td><td>none</td><td><b>none</b></td></tr><tr><th>walked</th><td></td><td>0.00 [0.00, 1.26]</td><td>0.00 [0.00, 1.36]</td><td></td><td>0.00 [0.00, 1.04]</td><td>0.00 [0.00, 1.12]</td><td></td><td>0.00 [0.00, 0.87]</td><td>0.00 [0.00, 0.94]</td><td></td><td>0.00 [0.00, 0.66]</td><td>0.00 [0.00, 0.72]</td><td></td><td>&mdash;</td><td>&mdash;</td></tr><tr><th>5 &micro;m</th><td>0.24</td><td>0.11</td><td><b>0.24</b></td><td>n/a</td><td>0.09</td><td><b>0.20</b></td><td>n/a</td><td>0.08</td><td><b>0.17</b></td><td>n/a</td><td>0.06</td><td><b>0.13</b></td><td>n/a</td><td>none</td><td><b>none</b></td></tr><tr><th>walked</th><td></td><td>0.00 [0.00, 0.70]</td><td>0.00 [0.00, 0.79]</td><td></td><td>0.00 [0.00, 0.58]</td><td>0.00 [0.00, 0.65]</td><td></td><td>0.00 [0.00, 0.48]</td><td>0.00 [0.00, 0.55]</td><td></td><td>0.00 [0.00, 0.37]</td><td>0.00 [0.00, 0.42]</td><td></td><td>&mdash;</td><td>&mdash;</td></tr><tr><th>10 &micro;m</th><td>1.81</td><td>1.50</td><td><b>1.81</b></td><td>1.52</td><td>1.25</td><td><b>1.52</b></td><td>1.27</td><td>1.06</td><td><b>1.29</b></td><td>1.02</td><td>0.82</td><td><b>1.00</b></td><td>n/a</td><td>none</td><td><b>none</b></td></tr><tr><th>walked</th><td></td><td>1.48 [0.65, 1.99]</td><td>1.83 [1.26, 2.26]</td><td></td><td>1.24 [0.58, 1.66]</td><td>1.53 [1.08, 1.88]</td><td></td><td>1.05 [0.52, 1.40]</td><td>1.30 [0.92, 1.59]</td><td></td><td>0.82 [0.42, 1.08]</td><td>1.01 [0.73, 1.23]</td><td></td><td>&mdash;</td><td>&mdash;</td></tr></tbody></table>
@@ -245,8 +244,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
 
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/table1/replay.py</code> then <code>papers/ulloa-2023/figures/table1/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the sizes read from the signals of Fig. 5, for the settings of the text and for those that return the print; fig5/replay.py runs first. Output: values.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/table1/replay.py</code> then <code>papers/ulloa-2023/figures/table1/table.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1, part 1 of 2: the sizes read from the signals of Fig. 5, for the settings of the text and for those that return the print; fig5/replay.py runs first. Output: values.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/table1/replay.py
 &quot;&quot;&quot;
 import json
@@ -309,15 +307,14 @@ columns = &quot;&lt;th&gt;printed&lt;/th&gt;&lt;th&gt;settings of the text&lt;/t
   <span class="note">Beside the cylinders: the bundle's diffusion tensor.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal of water in a bundle of tilted cylinders, and of the water beside them, against the angle between the two pairs of pulses. From left to right less water is inside. Below, each panel closer.</p>
-  <p><b>What to look for:</b> cylinders alone give one broad valley, deeper for wider ones. With water beside them a second pattern comes in, two valleys: it comes from the mixture of the two waters.</p>
+  <p><b>What to look for:</b> cylinders alone give one broad valley, deeper for wider ones. For the smaller cylinders, adding extra-axonal water can produce two valleys. The 10 µm cylinders still show one broad valley in Figure 5.</p>
   <p><b>The switches:</b> the text gives 10.9 ms from the second to the third pulse, and a tilt of 25&deg;. With 10 ms and 24.5&deg;, which is 25 in whole degrees, the printed values come back.</p>
   <p><b>Check:</b> exact signals in the cylinders. With 10 ms and 24.5&deg; the 25 printed marks of the 10 &micro;m cylinders alone (drawn again in Figure 12) lie within 0.0002 of ours.</p>
   <p><b>Checked by two methods:</b> water walked in stored cylinders, seen at just these widths, and the exact signal of the same cylinders by our public library: at 624 points within 0.0033, 0.72 standard errors at the most. All points of one width share their molecules. The tensor beside the cylinders is calculated in both.</p>
 
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig5/replay.py</code> then <code>papers/ulloa-2023/figures/fig5/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5 and Table 1, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. With 10.9 ms between the starts of the second and third pulse, as the text says, and with 10 ms. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig5/replay.py</code> then <code>papers/ulloa-2023/figures/fig5/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5 and Table 1, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. With 10.9 ms between the starts of the second and third pulse, as the text says, and with 10 ms. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig5/replay.py
 &quot;&quot;&quot;
 import json
@@ -424,8 +421,7 @@ d.write_figure(HERE, &quot;fig5&quot;, [1700, 1188], panels, dict(tick=21, label
 
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig8/replay.py</code> then <code>papers/ulloa-2023/figures/fig8/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8 D to G, part 1 of 2: one cylinder, tilted by 30 degrees (D, E), and two that lie 13 degrees apart (F, G), for three directions of the first gradient and every angle between the two. D and F: each direction; E
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig8/replay.py</code> then <code>papers/ulloa-2023/figures/fig8/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8 D to G, part 1 of 2: one cylinder, tilted by 30 degrees (D, E), and two that lie 13 degrees apart (F, G), for three directions of the first gradient and every angle between the two. D and F: each direction; E
 and G: the mean of two directions at a right angle; the level: the mean of psi = 0 and 180 degrees, taken the same way. The second pair turns clockwise: so the printed curves run. For the width the text names and for twice that. Exact; the article uses a published series. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig8/replay.py
 &quot;&quot;&quot;
@@ -530,8 +526,7 @@ d.write_figure(HERE, &quot;fig8&quot;, [1500, 1090], panels, dict(tick=23, label
 
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig10/replay.py</code> then <code>papers/ulloa-2023/figures/fig10/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig10/replay.py</span><button type="button" data-copy="code-fig10-0">Copy</button></div><pre id="code-fig10-0"><code>&quot;&quot;&quot;Fig. 10, part 1 of 2. A cylinder of 10 um with the diffusion tensor beside it, for three times between the pairs (10, 20 and 100 ms). Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig10/replay.py</code> then <code>papers/ulloa-2023/figures/fig10/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig10/replay.py</span><button type="button" data-copy="code-fig10-0">Copy</button></div><pre id="code-fig10-0"><code>&quot;&quot;&quot;Fig. 10, part 1 of 2. A cylinder of 10 um with the diffusion tensor beside it, for three times between the pairs (10, 20 and 100 ms). Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig10/replay.py
 &quot;&quot;&quot;
 import json
@@ -609,8 +604,7 @@ d.write_figure(HERE, &quot;fig10&quot;, [1700, 588], panels, dict(tick=21, label
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig11/replay.py</code> then <code>papers/ulloa-2023/figures/fig11/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig11/replay.py</span><button type="button" data-copy="code-fig11-0">Copy</button></div><pre id="code-fig11-0"><code>&quot;&quot;&quot;Fig. 11, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig11/replay.py</code> then <code>papers/ulloa-2023/figures/fig11/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig11/replay.py</span><button type="button" data-copy="code-fig11-0">Copy</button></div><pre id="code-fig11-0"><code>&quot;&quot;&quot;Fig. 11, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them water with the bundle&#x27;s diffusion tensor, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig11/replay.py
 &quot;&quot;&quot;
 import json
@@ -666,8 +660,7 @@ d.sizes(HERE, &quot;fig11&quot;, {&quot;1&quot;: (0.968, 0.972, 0.001), &quot;0.
 
   <p>Checked against the marks in the article&#x27;s own drawings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig12/replay.py</code> then <code>papers/ulloa-2023/figures/fig12/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig12/replay.py</span><button type="button" data-copy="code-fig12-0">Copy</button></div><pre id="code-fig12-0"><code>&quot;&quot;&quot;Fig. 12, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig12/replay.py</code> then <code>papers/ulloa-2023/figures/fig12/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/ulloa-2023/figures/fig12/replay.py</span><button type="button" data-copy="code-fig12-0">Copy</button></div><pre id="code-fig12-0"><code>&quot;&quot;&quot;Fig. 12, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, in the times of the scans. For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig12/replay.py
 &quot;&quot;&quot;
 import json
@@ -718,8 +711,7 @@ d.sizes(HERE, &quot;fig12&quot;, {&quot;1&quot;: (0.60, 0.66, 0.01), &quot;0.7&q
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig13/replay.py</code> then <code>papers/ulloa-2023/figures/fig13/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig13/replay.py</span><button type="button" data-copy="code-fig13-0">Copy</button></div><pre id="code-fig13-0"><code>&quot;&quot;&quot;Fig. 13, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ulloa-2023/figures/fig13/replay.py</code> then <code>papers/ulloa-2023/figures/fig13/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ulloa-2023/figures/fig13/replay.py</span><button type="button" data-copy="code-fig13-0">Copy</button></div><pre id="code-fig13-0"><code>&quot;&quot;&quot;Fig. 13, part 1 of 2. Cylinders of 1, 5 and 10 um that lie off the bore&#x27;s axis, exact, and beside them a wider cylinder of 20 um, for five shares of water; two pairs of pulses at an angle psi, the mean of two first directions, with nearly ideal pulses (0.1 ms, 400 ms apart, 0.44 T/m). For the tilt the article prints, and for 24.5 degrees. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/ulloa-2023/figures/fig13/replay.py
 &quot;&quot;&quot;
 import json
@@ -1035,7 +1027,7 @@ def read(width, frames, lobes, D, refusals):
         basis = np.stack((up, flat, along), axis=1)
         waves.extend(X.lines(pulse, DT) @ basis for pulse in lobes)
     try:
-        values, _, _, replicates = shelf.many(np.stack(waves), DT, width, D, &quot;cylinder&quot;, groups=GROUPS)
+        values, _, _, replicates = shelf.many(np.stack(waves), DT, width, D, &quot;cylinder&quot;, groups=GROUPS, bear=2e-5)   # each dot is a mean over directions
     except ValueError as exc:
         if &quot;no stored walk takes this waveform&quot; not in str(exc):
             raise
@@ -1148,10 +1140,7 @@ os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
-if not _code.use():                          # RTF_CODE names a snapshot of main; without it the checkouts of today&#x27;s environment
-    for p in (Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-fit&quot;, Path.home() / &quot;dmrai-ws&quot; / &quot;dmipy-analytic&quot;):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+_code.use()
 warnings.filterwarnings(&quot;ignore&quot;, category=UserWarning)
 
 import dmipy_replay as dr  # noqa: E402
@@ -1361,15 +1350,19 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
 
 
-def size_error(pk, seq, read, orientation=None):
+def size_error(pk, seq, read, orientation=None, *, plain_walkers=None):
     &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
     (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
-    own signals along the direction of the mean.&quot;&quot;&quot;
-    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
-    if how != &quot;naive&quot;:
-        return se
-    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
-    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    own signals along the direction of the mean. For a plain mean assembled from several waveforms on the same
+    molecules, pass their combined contributions as plain_walkers (walkers by measurements).&quot;&quot;&quot;
+    if plain_walkers is None:
+        if getattr(read, &quot;estimator&quot;, None) != &quot;naive&quot;:
+            return np.asarray(read.se, float).ravel()
+        w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+        w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    else:
+        one = np.asarray(plain_walkers)
+        w = np.ones(one.shape[0])
     mean = one.sum(0) / w.sum()
     if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
         raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
@@ -1485,7 +1478,7 @@ import sys
 from pathlib import Path
 
 PACKAGES = {&quot;dmipy_replay&quot;: &quot;dmipy-replay&quot;, &quot;dmipy_sim&quot;: &quot;dmipy-sim&quot;, &quot;dmipy_fit&quot;: &quot;dmipy-fit&quot;, &quot;dmipy_analytic&quot;: &quot;dmipy-analytic&quot;}
-CLONES = Path.home() / &quot;dmrai-ws&quot;
+CLONES = Path.cwd()
 OWNER = &quot;https://github.com/dmrai-lab/&quot;
 
 
@@ -1641,6 +1634,22 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
+
+
+def jackknife(mean, less, reducer):
+    &quot;&quot;&quot;Propagate a nonlinear observable, omitting one group of walkers at a time.
+
+    Each set in less pertains to one independent pack and holds the changes
+    to the reducer&#x27;s input when the same group of walkers is left out of
+    every read of that pack.
+    &quot;&quot;&quot;
+    value = reducer(mean)
+    variance = 0.0
+    for changes in less.values():
+        drawn = np.asarray([reducer(mean + row) for row in changes])
+        n = len(drawn)
+        variance += (n - 1) / n * np.sum((drawn - drawn.mean(axis=0))**2, axis=0)
+    return value, np.sqrt(variance)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
@@ -1720,15 +1729,16 @@ def broken(rows):
     return out
 
 
-def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
+def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None, windows=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
-    calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
+    calculated and not walked has no exact twin: ``difference=False`` leaves that view out. ``windows``: [[left, right, top, bottom], ...] in the units
+    of ``frame``: places where the printed page shows through, for a measured panel that stands among calculated ones.&quot;&quot;&quot;
     here = Path(here)
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
         panels[int(k)][&quot;printed&quot;] = broken(rows)
-    json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
+    json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(windows=windows) if windows else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/shelf.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;The signal of water in one closed pore under any waveform, read from a stored random walk: canonical-pores holds plates, cylinders and spheres of every width from 0.1 to 20 um in steps of 0.1. The nearest that is
 long enough and certified for the gradient is seen at the size asked (a length-scale view).
@@ -1750,11 +1760,12 @@ P.WHOLE_PACK_ONLY.add(DATASET)                                                  
 read = {}                                                                                             # {(shape, stored size): pack}, for the page&#x27;s list of packs
 
 
-def many(waves, dt, size_um, D, shape=&quot;cylinder&quot;, free_decay=False, stored=None, groups=0, signed=False):
+def many(waves, dt, size_um, D, shape=&quot;cylinder&quot;, free_decay=False, stored=None, groups=0, signed=False, bear=0.0):
     &quot;&quot;&quot;(signals, their standard errors, the stored size) of several waveforms of one length, all read from one walk: the same molecules, so that differences between them are far surer than each. The first pack that
     takes all of them, from the nearest size outwards; or the one named by ``stored`` (um), when another set must be read from the same molecules. ``groups``: a fourth
     thing comes back, the same read with one of so many groups of the molecules left out, each in turn (groups, waveforms): what is worked out from signals gets its error by leaving out one group after the other (jackknife).
-    ``signed``: the real part in place of the size, for a decay that passes through nought.&quot;&quot;&quot;
+    ``signed``: the real part in place of the size, for a decay that passes through nought. ``bear``: how much of a signal may be left out by what the walk does not store, when the figure draws a mean of several waveforms and
+    its own error is far larger; without it every waveform is held to its own loss.&quot;&quot;&quot;
     waves = np.asarray(waves, float)
     G = np.zeros((len(waves), waves.shape[1] + 1, 3))
     if waves.ndim == 2:
@@ -1763,6 +1774,7 @@ def many(waves, dt, size_um, D, shape=&quot;cylinder&quot;, free_decay=False, st
         G[:, :-1, :waves.shape[2]] = waves
     along = np.abs(G).max(1)
     r, why = from_waveform(G, dt, along / np.linalg.norm(along, axis=1)[:, None], allow_unrefocused=free_decay), []
+    asked = [from_waveform(G[i:i + 1], dt, along[i:i + 1] / np.linalg.norm(along[i]), allow_unrefocused=free_decay) for i in range(len(waves))] if len(waves) &gt; 1 else [r]
     if free_decay:
         r = replace(r, voxel_scale=&quot;substrate&quot;)                                                       # one pore by itself: no voxel around it that would wind the rest away
     tried = [round(float(np.clip(np.round(size_um * q, 1), SMALLEST, LARGEST)), 1) for q in STRIDES]
@@ -1773,6 +1785,9 @@ def many(waves, dt, size_um, D, shape=&quot;cylinder&quot;, free_decay=False, st
             pack = P.view(uri, D, size_um / float(s))
             middle = np.exp(-1j * GAMMA * waves.sum(1) * dt * size_um * .5e-6) if signed and shape == &quot;plane&quot; else 1.0      # stored plates begin at one wall: the phase is counted from the middle
             y, e = signed_read(pack, r, middle) if signed else P.replay_with_error(pack, r, (0, 0, 1))
+            lost, most = pack.waveform_band(r)[2], np.maximum(np.maximum(e / 3, np.minimum(2e-5, .02 * np.abs(1 - np.abs(y)))), bear)                             # what the fast part of the waveform would cost that the walk does not store: the reader serves it without a word
+            if lost &gt; most.min() and any(pack.waveform_band(asked[i])[2] &gt; most[i] for i in range(len(waves))):      # (dmipy-replay#151, 28 December 2026)
+                raise ValueError(f&quot;the walk stores too few bands for this waveform: up to {lost:.1e} of the signal would be left out&quot;)
             if groups:
                 n = pack.n_walkers
                 part = np.stack([np.asarray(type(pack)({k: a[i::groups] if np.shape(a)[:1] == (n,) else a for k, a in dict(pack.arrays).items()}, pack.meta)
@@ -1842,7 +1857,12 @@ def packs():
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1861,6 +1881,7 @@ def packs():
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1873,8 +1894,9 @@ def packs():
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1883,7 +1905,8 @@ def packs():
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1891,7 +1914,7 @@ def packs():
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1908,6 +1931,21 @@ def packs():
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1919,6 +1957,12 @@ def packs():
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1938,7 +1982,7 @@ def packs():
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1954,7 +1998,7 @@ def packs():
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1964,8 +2008,14 @@ def packs():
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -2001,8 +2051,8 @@ def packs():
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
@@ -2140,6 +2190,7 @@ def packs():
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
