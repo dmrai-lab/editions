@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water shut in a small space loses signal in two ways: at the walls, and because it moves through a gradient. The article works out how the two act together in a slab, a cylinder and a sphere, for a weak gradient: exact formulas, and short ones for very slow and very fast water. All of its calculated figures and its table are calculated again; for the closed cylinder in Figure 2 the water is walked too. Slow water hardly moves along the gradient, fast water averages it out: in between, where the water gets about as far as the middle is from the wall, the gradient costs the most.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-30">Table A.1</a>: For the strong-wall quantities in Table A.1, Eq. A.14 prints a remainder of order h² for both ζ terms. Both strong-wall series retain terms through 1/h. The next power in an expansion in 1/h is 1/h².</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A drawing of the gradient.</td></tr><tr><td><a href="#page-19">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> How far the gradient spreads the phases. Exact; without loss at the wall also walked.</td></tr><tr><td><a href="#page-21">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Two numbers for water that moves fast.</td></tr><tr><td><a href="#page-22">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> The slowest rate of loss, and two series for it.</td></tr><tr><td><a href="#page-30">Table A.1</a></td><td><span class="ok">Calculated and checked.</span> Fifty-four coefficients, beside ours.</td></tr></tbody></table>
 </section>
 
@@ -480,14 +484,14 @@ d.draw(HERE, &quot;fig4&quot;, [d.line(&quot;exact&quot;, &quot;#1a3fd0&quot;, h
 </section>
 <section class="page" id="page-30">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures 2 to 4 and Table A.1 calculated again, Figure 2 walked too; text and layout as published under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>. Original: Grebenkov DS. Diffusion Fundamentals 2007;5:1.1-1.34, <a href='https://doi.org/10.62721/diffusion-fundamentals.5.50'>doi:10.62721/diffusion-fundamentals.5.50</a>. Not the journal's edition; not endorsed by the author or the journal.</div>
-<div class="ctrl" id="ctrl-tableA1">
+<div class="ctrl" id="table-tableA1">
   <span class="figname">Table A.1</span>
   <span class="cert">Calculated; the closed cylinder walked too</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th></th><th>slab: printed</th><th>its value</th><th>ours</th><th>cylinder: printed</th><th>its value</th><th>ours</th><th>sphere: printed</th><th>its value</th><th>ours</th></tr></thead><tbody><tr><th>weak wall: &lambda;<sub>00</sub>, h</th><td>1</td><td>1</td><td><b>1</b></td><td>2</td><td>2</td><td><b>2</b></td><td>3</td><td>3</td><td><b>3</b></td></tr><tr><th>weak wall: &lambda;<sub>00</sub>, h&sup2;</th><td>&minus;1/3</td><td>-0.33333</td><td><b>-0.33333</b></td><td>&minus;1/2</td><td>-0.5</td><td><b>-0.5</b></td><td>&minus;3/5</td><td>-0.6</td><td><b>-0.6</b></td></tr><tr><th>weak wall: &lambda;<sub>00</sub>, h&sup3;</th><td>4/45</td><td>0.088889</td><td><b>0.088889</b></td><td>1/12</td><td>0.083333</td><td><b>0.083333</b></td><td>12/175</td><td>0.068571</td><td><b>0.068571</b></td></tr><tr><th>weak wall: &lambda;<sub>00</sub>, h<sup>4</sup></th><td>&minus;16/945</td><td>-0.016931</td><td><b>-0.016931</b></td><td>&minus;1/192</td><td>-0.0052083</td><td><b>-0.0052083</b></td><td>0</td><td>0</td><td><b>0</b></td></tr><tr><th>weak wall: &lambda;<sub>00</sub>, h<sup>5</sup></th><td>16/14175</td><td>0.0011287</td><td><b>0.0011287</b></td><td>&minus;1/640</td><td>-0.0015625</td><td><b>-0.0015625</b></td><td>&minus;432/336875</td><td>-0.0012824</td><td><b>-0.0012824</b></td></tr><tr><th>weak wall: &lambda;<sub>00</sub>, h<sup>6</sup></th><td>64/93555</td><td>0.00068409</td><td><b>0.00068409</b></td><td>31/69120</td><td>0.0004485</td><td><b>0.0004485</b></td><td>1728/21896875</td><td>7.8915e-05</td><td><b>7.8915e-05</b></td></tr><tr><th>weak wall: &zeta;<sub>&minus;1</sub></th><td>2/15</td><td>0.13333</td><td><b>0.13333</b></td><td>7/96</td><td>0.072917</td><td><b>0.072917</b></td><td>8/175</td><td>0.045714</td><td><b>0.045714</b></td></tr><tr><th>weak wall: &zeta;<sub>&minus;1</sub>, h</th><td>&minus;4/45</td><td>-0.088889</td><td><b>-0.088889</b></td><td>&minus;23/768</td><td>-0.029948</td><td><b>-0.029948</b></td><td>&minus;4/315</td><td>-0.012698</td><td><b>-0.012698</b></td></tr><tr><th>weak wall: &zeta;<sub>&minus;2</sub></th><td>17/315</td><td>0.053968</td><td><b>0.053968</b></td><td>11/512</td><td>0.021484</td><td><b>0.021484</b></td><td>83/7875</td><td>0.01054</td><td><b>0.01054</b></td></tr><tr><th>weak wall: &zeta;<sub>&minus;2</sub>, h</th><td>&minus;2504/42525</td><td>-0.058883</td><td><b>-0.058883</b></td><td>&minus;31/2160</td><td>-0.014352</td><td><b>-0.014352</b></td><td>&minus;43048/9095625</td><td>-0.0047328</td><td><b>-0.0047328</b></td></tr><tr><th>strong wall: &lambda;<sub>00</sub></th><td>&pi;&sup2;/4</td><td>2.4674</td><td><b>2.4674</b></td><td>5.783185963</td><td>5.7832</td><td><b>5.7832</b></td><td>&pi;&sup2;</td><td>9.8696</td><td><b>9.8696</b></td></tr><tr><th>strong wall: &lambda;<sub>00</sub>, 1/h</th><td>&minus;2</td><td>-2</td><td><b>-2</b></td><td>&minus;2</td><td>-2</td><td><b>-2</b></td><td>&minus;2</td><td>-2</td><td><b>-2</b></td></tr><tr><th>strong wall: &lambda;<sub>00</sub>, 1/h&sup2;</th><td>3</td><td>3</td><td><b>3</b></td><td>2</td><td>2</td><td><b>2</b></td><td>1</td><td>1</td><td><b>1</b></td></tr><tr><th>strong wall: &lambda;<sub>00</sub>, 1/h&sup3;</th><td>&pi;&sup2;/6&minus;4</td><td>-2.3551</td><td><b>-2.3551</b></td><td>2(&lambda;&minus;2)/3</td><td>2.5221</td><td><b>2.5221</b></td><td>2&pi;&sup2;/3</td><td>6.5797</td><td><b>6.5797</b></td></tr><tr><th>strong wall: &zeta;<sub>&minus;1</sub></th><td>8(15&minus;&pi;&sup2;)/(3&pi;<sup>6</sup>)</td><td>0.014231</td><td><b>0.014231</b></td><td>(4+&lambda;)/(6&lambda;&sup3;)</td><td>0.00843</td><td><b>0.00843</b></td><td>(3+4&pi;&sup2;)/(8&pi;<sup>6</sup>)</td><td>0.0055231</td><td><b>0.0055231</b></td></tr><tr><th>strong wall: &zeta;<sub>&minus;1</sub>, 1/h</th><td>5</td><td>5</td><td><b>5</b></td><td>6</td><td>6</td><td><b>6</b></td><td>7</td><td>7</td><td><b>7</b></td></tr><tr><th>strong wall: &zeta;<sub>&minus;2</sub></th><td>8(4&pi;<sup>4</sup>&minus;255&pi;&sup2;+2220)/(45&pi;<sup>8</sup>)</td><td>0.0017403</td><td><b>0.0017403</b></td><td>4(&lambda;&sup2;&minus;73&lambda;+376)/(90&lambda;<sup>4</sup>)</td><td>-0.00050569</td><td><b>0.00087023</b></td><td>(16&pi;<sup>4</sup>&minus;255&pi;&sup2;+2655)/(360&pi;<sup>8</sup>)</td><td>0.00049674</td><td><b>0.00049674</b></td></tr><tr><th>strong wall: &zeta;<sub>&minus;2</sub>, 1/h</th><td>7</td><td>7</td><td><b>7</b></td><td>8</td><td>8</td><td><b>8</b></td><td>9</td><td>9</td><td><b>9</b></td></tr></tbody></table>
 </div></details>
   <details><summary>How this table was replayed</summary>
   <p><b>What you see:</b> the article&rsquo;s table, entry by entry: as printed, what that comes to, and ours in bold. It says how the slowest rate of loss &lambda;₀₀ and the two numbers of Figure 3 begin for a wall that takes little signal and for one that takes nearly all. In the cylinder&rsquo;s column &lambda; stands for 5.783185963. For strong walls the rows with 1/h are shares of the row without: the rate, for one, is its limit times (1 &minus; 2/h + ...).</p>
-  <p><b>Check:</b> 53 of the 54 entries come back, within 0.001 per cent. For weak walls our eighteen numbers for the rate are the same whole fractions as printed. One differs: for a cylinder with a strong wall ζ₋₂ is &minus;0.00051 as printed, and 0.00087 here. With the 4 inside the bracket, (4&lambda;&sup2; &minus; 73&lambda; + 376)/(90&lambda;<sup>4</sup>), the printed formula gives 0.00087 as well, and the article&rsquo;s own Figure 2 follows that value.</p>
+  <p><b>Check:</b> 53 of the 54 entries come back, within 0.001 per cent. For weak walls our eighteen numbers for the rate are the same whole fractions as printed. One differs: for a cylinder with a strong wall ζ₋₂ is &minus;0.00051 as printed, and 0.00087 here. Putting the factor of 4 on λ² alone gives 0.00087. This agrees with the strong-wall curve in Figure 2.</p>
   <p><b>Checked by two methods:</b> the fifteen entries without a power of h, among them the one that differs, by sums over the waves of the pore and from the pore cut into thin cells by numpy and scipy: within 0.000001 per cent. The other 39 have the first method only.</p>
 
   <p>The article&#x27;s modes, the pore cut into cells, and stored walks in Fig. 2.</p></details>
@@ -1670,6 +1674,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
