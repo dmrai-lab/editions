@@ -102,8 +102,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/table1/replay.py</code> then <code>papers/brabec-2019/figures/table1/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: how much a plain wave is tilted (Eq. 8), for all fifteen.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/table1/replay.py</code> then <code>papers/brabec-2019/figures/table1/table.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: how much a plain wave is tilted (Eq. 8), for all fifteen.
     PYTHONPATH=tools python papers/brabec-2019/figures/table1/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -191,8 +190,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig2/replay.py</code> then <code>papers/brabec-2019/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the spectra of nine plain waves, exact.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig2/replay.py</code> then <code>papers/brabec-2019/figures/fig2/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the spectra of nine plain waves, exact.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig2/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -256,8 +254,7 @@ write_figure(HERE, &quot;fig2&quot;, [1003, 968], panels, dict(tick=25, label=28
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig3/replay.py</code> then <code>papers/brabec-2019/figures/fig3/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3 and Table 4, part 1 of 2: four spectra, the one Lorentzian nearest to each, and how far the signals of the two lie apart.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig3/replay.py</code> then <code>papers/brabec-2019/figures/fig3/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3 and Table 4, part 1 of 2: four spectra, the one Lorentzian nearest to each, and how far the signals of the two lie apart.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig3/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -349,8 +346,7 @@ write_figure(HERE, &quot;fig3&quot;, [2012, 826], panels, dict(tick=26, label=28
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/table4/replay.py</code> then <code>papers/brabec-2019/figures/table4/table.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/table4/replay.py</span><button type="button" data-copy="code-table4-0">Copy</button></div><pre id="code-table4-0"><code>&quot;&quot;&quot;Table 4, part 1 of 2: how far the four signals of a spectrum and of the one simple curve nearest to it lie apart (mean square). The curve is fitted from 0 to 150 Hz or over all frequencies, and the mixture is that of the
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/table4/replay.py</code> then <code>papers/brabec-2019/figures/table4/table.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/table4/replay.py</span><button type="button" data-copy="code-table4-0">Copy</button></div><pre id="code-table4-0"><code>&quot;&quot;&quot;Table 4, part 1 of 2: how far the four signals of a spectrum and of the one simple curve nearest to it lie apart (mean square). The curve is fitted from 0 to 150 Hz or over all frequencies, and the mixture is that of the
 authors&#x27; program for this table, a wider one than that of Fig. 3.
     PYTHONPATH=tools python papers/brabec-2019/figures/table4/replay.py&quot;&quot;&quot;
 import json
@@ -430,8 +426,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig4/replay.py</code> then <code>papers/brabec-2019/figures/fig4/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: height and width of the spectra of all fibres, exact, against what the article predicts from their shape (its Eqs. 9, 10, 15 to 17).
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig4/replay.py</code> then <code>papers/brabec-2019/figures/fig4/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: height and width of the spectra of all fibres, exact, against what the article predicts from their shape (its Eqs. 9, 10, 15 to 17).
     PYTHONPATH=tools python papers/brabec-2019/figures/fig4/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -515,7 +510,7 @@ write_figure(HERE, &quot;fig4&quot;, [1003, 770], panels, dict(tick=24, label=25
   <span class="note">Tubes with a wave of amplitude 1 μm and wavelength 50 μm. Above each panel: the diameter of the tube.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how fast water moves sideways, frequency by frequency, in a wavy tube with a thickness (dots, walked), beside a wave without thickness and a straight cylinder as thick as the tube (both without random walks).</p>
-  <p><b>What to look for:</b> in equal water (second position of the switch) a tube of 1 &micro;m follows the thin wave. At 2 &micro;m the thickness shows above 30 Hz, at 3 &micro;m above 10 Hz, at 5 and 10 &micro;m already at 5 Hz, the lowest we read. At 10 &micro;m only the dot at 5 Hz fits under the axis, which ends where the article&rsquo;s does: it lies some 40 per cent above the straight cylinder, by the wave. From 20 Hz on, out of sight, the two differ by no more than about 5 per cent.</p>
+  <p><b>What to look for:</b> in equal water (second position of the switch) a tube of 1 &micro;m follows the thin wave. At 2 &micro;m the thickness shows above 30 Hz, at 3 &micro;m above 10 Hz, at 5 and 10 &micro;m already at 5 Hz, the lowest we read. At 10 µm only the 5 Hz dot fits on the article’s vertical scale. With equal diffusivity, it lies about 40 per cent above the straight-cylinder curve. From 20 Hz on, out of sight, the two differ by no more than about 5 per cent.</p>
   <p><b>The switch:</b> the authors&rsquo; public program lets water in the tubes run at 2.0 &micro;m&sup2;/ms, while the thin wave beside them has 1.7. The second position gives both 1.7. The straight cylinder has the same water as the tube.</p>
   <p><b>How:</b> each dot is a gradient that swings at one frequency for 0.4 s, played on a stored walk of 22,000 molecules; the authors&rsquo; program gets its dots from the mean square displacement. Bars: one standard error. At 5 Hz the reading itself is up to 4 per cent off, from 10 Hz on within 1 per cent. The article does not say how its tubes end; for the method it points to an earlier study (Nilsson 2012). Ours are closed at both ends, at crests of the wave, where the ends of a thin line change nothing; the round caps hold less than 2 per cent of the water.</p>
   <p><b>Check:</b> with the water at 2.0 the dots lie within 5 per cent of the spectra we calculate from the authors&rsquo; own walks in the same tubes, which are public, at 34 of 35 places from 5 to 50 Hz, and within 9 per cent at the last (2 &micro;m, 40 Hz). Those spectra themselves move by up to 10 per cent with the place where we cut the authors&rsquo; curves.</p>
@@ -523,8 +518,7 @@ write_figure(HERE, &quot;fig4&quot;, [1003, 770], panels, dict(tick=24, label=25
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig5/replay.py</code> then <code>papers/brabec-2019/figures/fig5/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the spectrum of water in wavy tubes of five diameters, walked, beside that of the endlessly thin wave and of straight cylinders (both exact). The tubes in water of 2.0 um2/ms, as in the article&#x27;s program, and of
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig5/replay.py</code> then <code>papers/brabec-2019/figures/fig5/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the spectrum of water in wavy tubes of five diameters, walked, beside that of the endlessly thin wave and of straight cylinders (both exact). The tubes in water of 2.0 um2/ms, as in the article&#x27;s program, and of
 1.7 as on the thin wave.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig5/replay.py&quot;&quot;&quot;
 import json
@@ -611,7 +605,7 @@ write_figure(HERE, &quot;fig5&quot;, [2012, 468], panels, dict(tick=25, label=28
   <span class="note">The wave: amplitude 1 μm, wavelength 50 μm. (B) One panel for each diameter; the dots show four different pairs of pulses.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> (A) which frequencies the four pairs of pulses in Table 3 ask for. (B) Their signals in wavy tubes (red, walked), in straight cylinders and on the wave without thickness (black, by Eq. 4).</p>
-  <p><b>What to look for:</b> hardly anything of what the pulses ask for lies above 50 Hz, at most a hundredth of b. So for tubes of 1 and 3 &micro;m the loss of signal comes mostly from the wave; at 10 &micro;m it comes mostly from the thickness.</p>
+  <p><b>What to look for:</b> At most one per cent of the encoding weight lies above 50 Hz. At the 2.0 µm²/ms tube setting, the echoes for the 1 and 3 µm wavy tubes lie closer to those of the thin wave. At 10 µm they lie closer to those of the straight cylinder.</p>
   <p><b>The switch</b> sets the water in the tubes and in the straight cylinders, as in Fig. 5.</p>
   <p><b>Our choice:</b> the walked signals are read from the pulses themselves, with ramps of 43 T/m/s and the same area; the article builds them from its spectra (Eq. 4). Each b is calculated from its own pulses: 2.63, 2.45, 0.50 and 0.68 ms/&micro;m&sup2; for the four rows of Table 3.</p>
   <p><b>Check:</b> with the water at 2.0 the walked signals lie within 0.002 of the printed ones, those of the straight cylinders and of the thin wave within 0.0005.</p>
@@ -619,8 +613,7 @@ write_figure(HERE, &quot;fig5&quot;, [2012, 468], panels, dict(tick=25, label=28
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig6/replay.py</code> then <code>papers/brabec-2019/figures/fig6/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: what the four pairs of pulses ask for (A), and their signals in wavy tubes (walked), straight cylinders and the endlessly thin wave (both by Eq. 4) (B).
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig6/replay.py</code> then <code>papers/brabec-2019/figures/fig6/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: what the four pairs of pulses ask for (A), and their signals in wavy tubes (walked), straight cylinders and the endlessly thin wave (both by Eq. 4) (B).
     PYTHONPATH=tools python papers/brabec-2019/figures/fig6/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -730,8 +723,7 @@ write_figure(HERE, &quot;fig6&quot;, [2012, 893], panels, dict(tick=26, label=29
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig7/replay.py</code> then <code>papers/brabec-2019/figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: how far the first step (Eq. 4) holds at strong gradients. Exact: the state of the water along the line in its own waves, moved through both pulses without steps in time.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig7/replay.py</code> then <code>papers/brabec-2019/figures/fig7/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: how far the first step (Eq. 4) holds at strong gradients. Exact: the state of the water along the line in its own waves, moved through both pulses without steps in time.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig7/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -815,8 +807,7 @@ write_figure(HERE, &quot;fig7&quot;, [710, 670], panels, dict(tick=25, label=27,
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig8/replay.py</code> then <code>papers/brabec-2019/figures/fig8/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: how the spectra start. Four of them, the exponent at each frequency (Eq. 31) and the exponents of all fibres by a straight line in powers of ten (Eq. 30), up to 20 Hz and below half of the height, as in the authors&#x27; program: from 1 Hz for plain waves and random fibres, from 0.005 Hz for mixtures.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig8/replay.py</code> then <code>papers/brabec-2019/figures/fig8/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: how the spectra start. Four of them, the exponent at each frequency (Eq. 31) and the exponents of all fibres by a straight line in powers of ten (Eq. 30), up to 20 Hz and below half of the height, as in the authors&#x27; program: from 1 Hz for plain waves and random fibres, from 0.005 Hz for mixtures.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig8/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -917,8 +908,7 @@ write_figure(HERE, &quot;fig8&quot;, [1302, 1231], panels, dict(tick=26, label=2
 
   <p>The straight cylinder was checked against an exact solution, the wavy lines against a second calculation, the wavy tubes against the authors&#x27; own walks.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig9/replay.py</code> then <code>papers/brabec-2019/figures/fig9/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: a straight cylinder fitted to the four signals of each plain wave, against the thickness Eq. 26 predicts.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brabec-2019/figures/fig9/replay.py</code> then <code>papers/brabec-2019/figures/fig9/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brabec-2019/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: a straight cylinder fitted to the four signals of each plain wave, against the thickness Eq. 26 predicts.
     PYTHONPATH=tools python papers/brabec-2019/figures/fig9/replay.py&quot;&quot;&quot;
 import json
 import sys
@@ -2716,7 +2706,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -2735,6 +2730,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -2749,7 +2745,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -2758,7 +2754,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -2766,7 +2763,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -2782,6 +2779,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -2888,7 +2900,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -3027,6 +3039,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
