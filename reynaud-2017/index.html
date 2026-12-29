@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Can a scan tell how large the cells of a tumour are, without a needle? Water inside a cell meets its wall sooner or later, depending on the size, and a scan can watch it over short and long times. This review sets three ways of doing so beside each other and tests two of them on made-up measurements with noise. Here its calculated curves are calculated again, and its four sets of 2,500 noisy fits are made again with noise of our own. From the author's public program come the pulses of two of the schemes, the parameters of SW620, some of those of GL261, and what is held fixed in the fits. The radius and the speeds of one tumour, LS174T, are not printed; we found them from the drawn points, with a simpler model that leaves out the blood vessels.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-6">Fig. 4</a>: In panel A at 50 Hz and b = 2 ms/µm², the printed signal is about 0.188. The long-train limit gives 0.188. In a separate calculation with two 20 ms trains starting 25 ms apart, we get about 0.206. A train of that length does not reproduce the printed point.</li><li><a href="#page-7">Fig. 5</a>: For SW620 at nominally 50, 100 and 150 Hz, panel A shows about 0.865, 1.058 and 1.218 µm²/ms, and panel B shows 0.835, 0.995 and 1.158. The same calculation gives 0.836, 0.997 and 1.159 on both axes. We do not know why the panels differ.</li><li><a href="#page-9">Fig. 6</a>: With the printed colour scale topping out at 1.5 per cent in panel A, the coloured cells add up to about 190 per cent. Our visible cells add up to 90.5 per cent of the fits, and even including every fit would only give 100 per cent. We do not know why the printed scale gives a higher total.</li><li><a href="#page-9">Fig. 6</a>: For panel A the text gives a range of 60 to 225 Hz and the caption gives 65 to 225 Hz. Our reconstruction starts at the caption’s 65 Hz.</li><li><a href="#page-6">Fig. 4</a>: For the LS174T mixture in panel C at the highest b and the 40 ms spacing, the open circle in the article reads about 0.264. The same mixture gives 0.242 with the exact signal inside the cells and 0.265 with the article’s approximation. The cell and pulse settings were held fixed for those two calculations.</li><li><a href="#page-7">Fig. 5</a>: At 75 Hz the printed GL261 point is about 1.21 µm²/ms. We get 1.13 from the exact signal with the finite trains and 1.20 with the article’s formula, at the same nominal b-value. The replay holds the cell mixture fixed across the two calculations.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The two sequences, played: an illustration.</td></tr><tr><td><a href="#page-5">Fig. 2 C</a></td><td><span class="ok">Calculated and checked.</span> Finite-train dots from stored spheres beside the equation.</td></tr><tr><td><a href="#page-5">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Finite-train dots from stored spheres beside the equation.</td></tr><tr><td><a href="#page-6">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Walked cells and matrix signals for three tumours.</td></tr><tr><td><a href="#page-7">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Walked cells and matrix diffusivities against frequency and time.</td></tr><tr><td><a href="#page-9">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> The noise is drawn anew; in the lower row the point where the fits start matters.</td></tr><tr><td><a href="#page-10">Table 1</a></td><td><span class="ok">Calculated and checked.</span> GL261 comes back but for one scatter; DiFi and HCT116, started at the truth, come out a little different from the print, and there the starting point matters.</td></tr></tbody></table>
 </section>
 
@@ -730,7 +734,7 @@ write_figure(HERE, &quot;fig6&quot;, [1440, 1220], panels, dict(tick=23, label=2
 </section>
 <section class="page" id="page-10">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figure 1 played, figures 2C and 3 to 6 and Table 1 recomputed; text and layout as published under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY</a>. Original: Reynaud O. Frontiers in Physics 5:58 (2017), <a href='https://doi.org/10.3389/fphy.2017.00058'>doi:10.3389/fphy.2017.00058</a>. Not the author's edition; not endorsed by the author or Frontiers.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th></th><th></th><th>share (%)</th><th>radius (&micro;m)</th><th>D inside</th><th>D outside</th><th>its growth with frequency</th></tr></thead><tbody><tr><th>GL261, POMACE</th><td>true</td><td>56</td><td>4.8</td><td>0.95</td><td>2.06</td><td>&ndash;</td></tr><tr><th></th><td>printed</td><td>57 &plusmn; 3</td><td>5.0 &plusmn; 1.0</td><td>0.98 &plusmn; 0.11</td><td>2.09 &plusmn; 0.23</td><td>&ndash;</td></tr><tr><th></th><td>ours</td><td><b>57 &plusmn; 3</b></td><td><b>5.0 &plusmn; 0.9</b></td><td><b>0.98 &plusmn; 0.06</b></td><td><b>2.08 &plusmn; 0.21</b></td><td><b>&ndash;</b></td></tr><tr><th>DiFi, IMPULSED</th><td>true</td><td>86</td><td>9.5</td><td>1.15</td><td>0.44</td><td>2.1</td></tr><tr><th></th><td>printed</td><td>87 &plusmn; 8</td><td>9.3 &plusmn; 0.6</td><td>1.12 &plusmn; 0.09</td><td>0.58 &plusmn; 0.38</td><td>5.2 &plusmn; 5.3</td></tr><tr><th></th><td>ours, started at the truth</td><td><b>85 &plusmn; 10</b></td><td><b>9.3 &plusmn; 0.8</b></td><td><b>1.16 &plusmn; 0.10</b></td><td><b>0.43 &plusmn; 0.24</b></td><td><b>3.6 &plusmn; 4.4</b></td></tr><tr><th></th><td>ours, started at one other point</td><td><b>87 &plusmn; 8</b></td><td><b>9.4 &plusmn; 0.6</b></td><td><b>1.12 &plusmn; 0.09</b></td><td><b>0.55 &plusmn; 0.45</b></td><td><b>5.0 &plusmn; 5.5</b></td></tr><tr><th>HCT116, IMPULSED</th><td>true</td><td>46</td><td>6.8</td><td>1.53</td><td>0.75</td><td>2.4</td></tr><tr><th></th><td>printed</td><td>52 &plusmn; 8</td><td>7.2 &plusmn; 0.8</td><td>1.34 &plusmn; 0.27</td><td>0.81 &plusmn; 0.13</td><td>3.6 &plusmn; 1.8</td></tr><tr><th></th><td>ours, started at the truth</td><td><b>48 &plusmn; 5</b></td><td><b>7.0 &plusmn; 0.7</b></td><td><b>1.52 &plusmn; 0.29</b></td><td><b>0.77 &plusmn; 0.07</b></td><td><b>2.6 &plusmn; 1.3</b></td></tr><tr><th></th><td>ours, started at one other point</td><td><b>52 &plusmn; 8</b></td><td><b>7.2 &plusmn; 0.8</b></td><td><b>1.34 &plusmn; 0.26</b></td><td><b>0.81 &plusmn; 0.09</b></td><td><b>3.6 &plusmn; 1.8</b></td></tr></tbody></table>
@@ -2668,7 +2672,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2696,7 +2700,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2710,14 +2722,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
