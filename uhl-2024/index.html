@@ -106,7 +106,7 @@ header.top p{margin:4px 0;color:#444}
   <details><summary>How this table was replayed</summary>
   <p><b>What you see:</b> how far four versions of the model miss the truth in 10,000 synthetic voxels. The plain model; with a share of water that stands still ("dot"); with the mean that noise gives a magnitude; with both.</p>
   <p><b>What to look for:</b> the time water needs to cross. The version that knows the noise's mean is off by 22 ms in the middle, the others by about 30.</p>
-  <p><b>As described:</b> one search by least squares from the best point of a grid. The article does not print the grid. It stands in the authors' public code, which also moves the grid's best point at random by up to one step. For the dot neither says where the search begins: we took four points, with which the printed errors come back; with three or five they do not. Where the dot begins moves the middle error between 27 and 41 ms.</p>
+  <p><b>As described:</b> one search by least squares from the best point of a grid. The article does not print the grid. It stands in the authors' public code, which also moves the grid's best point at random by up to one step. For the dot neither says where the search begins. We used four starting dot fractions. In a check on 3,000 voxels, the median absolute exchange-time error was 31.0 ms with four candidates, 33.3 ms with three and 29.2 ms with five. A fixed start at 0.06 also gave 31.0 ms. The printed value is 31.2 ms. Where the dot begins moves the middle error between 27 and 41 ms.</p>
   <p><b>Lowest:</b> the same voxels searched from three places, the best end kept. That lowers the root mean square error of the outer diffusivity by up to a third.</p>
   <p><b>Check:</b> the error beside each value is how much it would change with another 10,000 voxels. The printed ones have the same. The noise is 0.03, as in the captions; the text has a signal-to-noise ratio of 34, which is 0.029. As described, all 32 values lie within 2.3 errors of the print, its own error counted too.</p>
   <p><b>Checked by two methods:</b> the exchange between the two waters solved by its two decay rates, as in the article, and by the matrix of the exchange, which our public library&rsquo;s solver gives as well. Both use the same 10,000 noisy voxels, grid of directions and search. The errors in the table agree within 0.06 ms for the exchange time, 0.0017 &micro;m&sup2;/ms for the diffusivities and 0.0004 for the share of neurites.</p>
@@ -1611,6 +1611,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
