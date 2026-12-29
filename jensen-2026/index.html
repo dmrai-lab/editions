@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">Diffusion and fading in white matter</h2>
 <p class="lede">Water inside and outside an axon can exchange while their signals fade at different rates. These calculations show how that affects the signal and the exchange rate inferred from it. Eleven figures and a table show how different fading times change the signal, diffusion measurements and estimated exchange rate.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-11">Table 1</a>: For Case 8 the table gives an effective exchange rate of 7.02 s⁻¹, and we calculate 7.23 s⁻¹. The matrix formula and time integration give the same initial-slope estimate at the precision shown. The 30 ms curve in Figure 8 reads about 7.2 s⁻¹ at a true rate of 5 s⁻¹. We do not know why the table differs.</li><li><a href="#page-10">Fig. 10</a>: The echo-time axis runs to 200 and is labelled in seconds. The caption and text both give 0 to 200 ms, the range used here, with the marked cases at 100 ms.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Three signal curves for each of nine settings.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> How far the ideal signal falls below the exact signal.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> How far the effective signal rises above the exact signal.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Signal differences as exchange varies.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Signal differences as the extra-axonal fading time varies.</td></tr><tr><td><a href="#page-6">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> How easily the water spreads, as inferred from weak diffusion weighting.</td></tr><tr><td><a href="#page-7">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Kurtosis, which describes a departure from Gaussian spreading.</td></tr><tr><td><a href="#page-8">Fig. 8</a></td><td><span class="ok">Calculated and checked.</span> Effective exchange rates for seven extra-axonal fading times.</td></tr><tr><td><a href="#page-9">Fig. 9</a></td><td><span class="ok">Calculated and checked.</span> Effective exchange divided by true exchange across water fractions and diffusivity ratios.</td></tr><tr><td><a href="#page-10">Fig. 10</a></td><td><span class="ok">Calculated and checked.</span> Effective exchange divided by true exchange across echo times and exchange rates.</td></tr><tr><td><a href="#page-11">Fig. 11</a></td><td><span class="ok">Calculated and checked.</span> Effective exchange divided by true exchange as both populations' fading times vary.</td></tr><tr><td><a href="#page-11">Table 1</a></td><td><span class="ok">Calculated and checked.</span> All nine cases with their input and effective quantities.</td></tr></tbody></table>
 </section>
 
@@ -528,7 +532,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section class="page" id="page-11">
   <div class="banner"><b>Our own figures, by dmrai-lab.</b> Calculated from the settings stated in: Jensen JH. NeuroImage 2026, journal pre-proof, <a href='https://doi.org/10.1016/j.neuroimage.2026.122374'>doi:10.1016/j.neuroimage.2026.122374</a>, under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>. Not the journal's edition; not endorsed by the author or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed" style="min-width:52rem"><caption>Printed / calculated (bold)</caption><thead><tr><th scope="col">Case</th><th scope="col">Echo (ms)</th><th scope="col">Water fraction</th><th scope="col">Effective fraction</th><th scope="col">Extra T₂ (ms)</th><th scope="col">Intra T₂ (ms)</th><th scope="col">Diffusivity ratio</th><th scope="col">Initial kurtosis ratio</th><th scope="col">True rate (s⁻¹)</th><th scope="col">Effective rate (s⁻¹)</th></tr></thead><tbody><tr><th scope="row">1</th><td>100</td><td>0.5</td><td>0.40 / <b>0.40</b></td><td>60</td><td>80</td><td>0.88 / <b>0.88</b></td><td>1.23 / <b>1.23</b></td><td>2</td><td>2.04 / <b>2.04</b></td></tr><tr><th scope="row">2</th><td>100</td><td>0.5</td><td>0.40 / <b>0.40</b></td><td>60</td><td>80</td><td>0.88 / <b>0.88</b></td><td>1.23 / <b>1.23</b></td><td>5</td><td>5.09 / <b>5.09</b></td></tr><tr><th scope="row">3</th><td>100</td><td>0.5</td><td>0.40 / <b>0.40</b></td><td>60</td><td>80</td><td>0.88 / <b>0.88</b></td><td>1.23 / <b>1.23</b></td><td>10</td><td>10.14 / <b>10.13</b></td></tr><tr><th scope="row">4</th><td>100</td><td>0.5</td><td>0.22 / <b>0.22</b></td><td>40</td><td>80</td><td>0.68 / <b>0.68</b></td><td>1.50 / <b>1.50</b></td><td>2</td><td>2.36 / <b>2.36</b></td></tr><tr><th scope="row">5</th><td>100</td><td>0.5</td><td>0.22 / <b>0.22</b></td><td>40</td><td>80</td><td>0.68 / <b>0.68</b></td><td>1.50 / <b>1.50</b></td><td>5</td><td>5.78 / <b>5.78</b></td></tr><tr><th scope="row">6</th><td>100</td><td>0.5</td><td>0.22 / <b>0.22</b></td><td>40</td><td>80</td><td>0.68 / <b>0.68</b></td><td>1.50 / <b>1.50</b></td><td>10</td><td>11.22 / <b>11.22</b></td></tr><tr><th scope="row">7</th><td>100</td><td>0.5</td><td>0.11 / <b>0.11</b></td><td>30</td><td>80</td><td>0.55 / <b>0.55</b></td><td>1.30 / <b>1.30</b></td><td>2</td><td>3.04 / <b>3.06</b></td></tr><tr><th scope="row">8</th><td>100</td><td>0.5</td><td>0.11 / <b>0.11</b></td><td>30</td><td>80</td><td>0.55 / <b>0.55</b></td><td>1.30 / <b>1.30</b></td><td>5</td><td>7.02 / <b>7.23</b></td></tr><tr><th scope="row">9</th><td>100</td><td>0.5</td><td>0.11 / <b>0.11</b></td><td>30</td><td>80</td><td>0.55 / <b>0.55</b></td><td>1.30 / <b>1.30</b></td><td>10</td><td>13.41 / <b>13.44</b></td></tr></tbody></table>
@@ -1821,6 +1825,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
