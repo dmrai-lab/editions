@@ -67,7 +67,7 @@ header.top p{margin:4px 0;color:#444}
 <h3>Where the numbers differ</h3>
 <ul class="differ"><li><a href="#page-1">Fig. 4</a>: In Fig. 4, for the 50 ms Octree GPU case along the longest side of the box, the printed markers near b = 45 ms/µm² are around −3.85 on the natural log scale. The printed reference line and our calculation are both near −4.16, and the stored walk agrees with the calculation within its uncertainty. We do not know why the printed markers lie higher.</li><li><a href="#page-1">Fig. 4</a>: In Fig. 4, along the longest side at 250 ms and b = 29 ms/µm², the printed reference reads about −2.57 on the natural log scale and ours gives −2.49. The line is hard to distinguish from the nearby markers in the printed image. We do not know how much of the difference comes from reading the line.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Illustration of a path.</td></tr><tr><td>Fig. 2</td><td>Box mesh illustration.</td></tr><tr><td>Fig. 3</td><td>Cylinder orientations and meshes.</td></tr><tr><td><a href="#page-1">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Closed box at 50 and 250 ms, with stored walk estimates on all six curves.</td></tr><tr><td><a href="#page-2">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 131072-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td><a href="#page-3">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 1048576-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td>Table 1</td><td><span class="ok">Reproduced.</span> Finest-grid entries from the paper with an ideal-wall sampling calculation.</td></tr><tr><td>Fig. 7</td><td>Timings of the authors’ programs.</td></tr><tr><td>Table 2</td><td>Ratios of the Fig. 7 timings.</td></tr><tr><td>Fig. 8</td><td>Runtime and signal error for the authors’ mesh and voxel simulations</td></tr><tr><td>Fig. 9</td><td>Signal errors as the simulation time step changes in three voxelized cylinders.</td></tr><tr><td>Fig. 10</td><td>The two cell surfaces.</td></tr><tr><td>Fig. 11</td><td>We will gladly replay Fig. 11 when the two astrocyte shapes the article promises are out; they were not yet in its repository on 28 December 2026.</td></tr><tr><td>Fig. 12</td><td>For the two cell models</td></tr><tr><td>Fig. 13</td><td>Timings for the authors’ cell simulations.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Illustration of a path.</td></tr><tr><td>Fig. 2</td><td>Box mesh illustration.</td></tr><tr><td>Fig. 3</td><td>Cylinder orientations and meshes.</td></tr><tr><td><a href="#page-1">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Closed box at 50 and 250 ms, with stored walk estimates on all six curves.</td></tr><tr><td><a href="#page-2">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 131072-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td><a href="#page-3">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 1048576-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td>Table 1</td><td><span class="ok">Reproduced.</span> Finest-grid entries from the paper with an ideal-wall sampling calculation.</td></tr><tr><td>Fig. 7</td><td>Timings of the authors’ programs.</td></tr><tr><td>Table 2</td><td>Ratios of the Fig. 7 timings.</td></tr><tr><td>Fig. 8</td><td>Runtime and signal error for the authors’ mesh and voxel simulations, with Camino as a reference.</td></tr><tr><td>Fig. 9</td><td>Signal errors as the simulation time step changes in three voxelized cylinders.</td></tr><tr><td>Fig. 10</td><td>The two cell surfaces.</td></tr><tr><td>Fig. 11</td><td>We will gladly replay Fig. 11 when the two astrocyte shapes the article promises are out; they were not yet in its repository on 28 December 2026.</td></tr><tr><td>Fig. 12</td><td>For the two cell models, Fig. 12 compares voxel and mesh signals as the voxel simulation time step changes.</td></tr><tr><td>Fig. 13</td><td>Timings for the authors’ cell simulations.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -166,6 +166,53 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section class="page" id="page-3">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Our own figures, calculated from the settings stated in: Nguyen K-V, Hernández-Garzón E, Valette J. J Magn Reson 2018;296:188–199, <a href='https://doi.org/10.1016/j.jmr.2018.09.013'>doi:10.1016/j.jmr.2018.09.013</a>. Not the authors' edition; not endorsed by the authors or the journal.</div>
+<div class="ctrl" id="ctrl-fig6">
+  <span class="figname">Fig. 6</span>
+  <span class="seg" role="group" aria-label="view">
+    <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
+  </span>
+  <span class="cert">Reflecting pores</span>
+  <span class="note">Lines are calculated, solid dots are walked and open symbols are print readings. <b>Printed</b>: Open symbols show readings of the printed reference lines between the article’s simulation markers.</span>
+  <details><summary>How this figure was replayed</summary>
+<p><b>What you see.</b> The same closed cylinder and pulse settings as in Fig. 5, with readings of the analytic lines printed in Fig. 6. We reuse the same walks as Fig. 5. Their dot errors reflect the stored samples.</p>
+<p><b>What to look for.</b> The calculated lines are the same in Figs. 5 and 6. The printed reference readings come from each figure separately.</p>
+<p><b>Check.</b> The sampled printed reference lines lie within 0.012 on the natural log scale.</p>
+<p><b>Checked by two methods.</b> The same cross-cylinder walks and exact signal differ by at most 0.0046 in normalized echo, within 1.84 standard errors. All points from a given pack share its molecules. The same axial walk estimates appear in Fig. 5. Along the 20 µm axis the walk differs from the exact echo by at most 0.0021 at 50 ms and 0.0009 at 250 ms, within 2.2 and 0.9 standard errors.</p>
+
+  <p>Stored walks read at the pulse instants and finite-time short-pulse formulas.</p></details>
+  <details class="code"><summary>The code behind this figure</summary>
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/astrocytes-2018/figures/fig6/replay.py</code> then <code>papers/astrocytes-2018/figures/fig6/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/astrocytes-2018/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Calculate the reference lines and read their covered walk dots.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from run_curves import replay_astrocytes  # noqa: E402
+
+if __name__ == &quot;__main__&quot;:
+    replay_astrocytes(HERE)
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/astrocytes-2018/figures/fig6/figure.py</span><button type="button" data-copy="code-fig6-1">Copy</button></div><pre id="code-fig6-1"><code>&quot;&quot;&quot;Draw the saved values on the article&#x27;s natural log scale.&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from draw_closed_pores import draw_astrocytes  # noqa: E402
+
+if __name__ == &quot;__main__&quot;:
+    draw_astrocytes(HERE)
+</code></pre></div>
+  <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
+  </details>
+  <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>bf34fc6bbc32d36bc350dc0cddebcdee55fb349f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d11.30um.rpk">packs/cylinder/d11.30um.rpk</a></td><td><code>f6fefa8b323c3adafb5034c23ebde982e37e6b97a632a4b987d43ceeab16097c</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d11.40um.rpk">packs/cylinder/d11.40um.rpk</a></td><td><code>51ee505eb790f0442ef4a35f60e3f42784a66abe58ffa01245c8d8652275b4ba</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/plane/d20.00um-T250.00ms-fixed-pulses.rpk">packs/plane/d20.00um-T250.00ms-fixed-pulses.rpk</a></td><td><code>0d95191d0286f54b854cbe22e271d1bb79a0b02e07908c74bd02355ba9abb26b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d05.10um.rpk">packs/cylinder/d05.10um.rpk</a></td><td><code>ff5317f2ae271c7109886717fe00749ddaad59fb44bee29b42f493cdab506106</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+</div>
+  <div class="sheet" style="aspect-ratio:1020/470">
+  <div class="figbox" id="fig6" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
+  </div>
+</section>
+<section class="page" id="page-4">
+  <div class="banner"><b>Replayed edition by dmrai-lab.</b> Our own figures, calculated from the settings stated in: Nguyen K-V, Hernández-Garzón E, Valette J. J Magn Reson 2018;296:188–199, <a href='https://doi.org/10.1016/j.jmr.2018.09.013'>doi:10.1016/j.jmr.2018.09.013</a>. Not the authors' edition; not endorsed by the authors or the journal.</div>
 <div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Reflecting pores</span>
@@ -232,49 +279,7 @@ for row in rows:
   </details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
-<div class="ctrl" id="ctrl-fig6">
-  <span class="figname">Fig. 6</span>
-  <span class="seg" role="group" aria-label="view">
-    <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
-  </span>
-  <span class="cert">Reflecting pores</span>
-  <span class="note">Lines are calculated, solid dots are walked and open symbols are print readings. <b>Printed</b>: Open symbols show readings of the printed reference lines between the article’s simulation markers.</span>
-  <details><summary>How this figure was replayed</summary>
-<p><b>What you see.</b> The same closed cylinder and pulse settings as in Fig. 5, with readings of the analytic lines printed in Fig. 6. We reuse the same walks as Fig. 5. Their dot errors reflect the stored samples.</p>
-<p><b>What to look for.</b> The calculated lines are the same in Figs. 5 and 6. The printed reference readings come from each figure separately.</p>
-<p><b>Check.</b> The sampled printed reference lines lie within 0.012 on the natural log scale.</p>
-<p><b>Checked by two methods.</b> The same cross-cylinder walks and exact signal differ by at most 0.0046 in normalized echo, within 1.84 standard errors. All points from a given pack share its molecules. The same axial walk estimates appear in Fig. 5. Along the 20 µm axis the walk differs from the exact echo by at most 0.0021 at 50 ms and 0.0009 at 250 ms, within 2.2 and 0.9 standard errors.</p>
-
-  <p>Stored walks read at the pulse instants and finite-time short-pulse formulas.</p></details>
-  <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/astrocytes-2018/figures/fig6/replay.py</code> then <code>papers/astrocytes-2018/figures/fig6/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/astrocytes-2018/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Calculate the reference lines and read their covered walk dots.&quot;&quot;&quot;
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from run_curves import replay_astrocytes  # noqa: E402
-
-if __name__ == &quot;__main__&quot;:
-    replay_astrocytes(HERE)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/astrocytes-2018/figures/fig6/figure.py</span><button type="button" data-copy="code-fig6-1">Copy</button></div><pre id="code-fig6-1"><code>&quot;&quot;&quot;Draw the saved values on the article&#x27;s natural log scale.&quot;&quot;&quot;
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from draw_closed_pores import draw_astrocytes  # noqa: E402
-
-if __name__ == &quot;__main__&quot;:
-    draw_astrocytes(HERE)
-</code></pre></div>
-  <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
-  </details>
-  <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>bf34fc6bbc32d36bc350dc0cddebcdee55fb349f</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d11.30um.rpk">packs/cylinder/d11.30um.rpk</a></td><td><code>f6fefa8b323c3adafb5034c23ebde982e37e6b97a632a4b987d43ceeab16097c</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d11.40um.rpk">packs/cylinder/d11.40um.rpk</a></td><td><code>51ee505eb790f0442ef4a35f60e3f42784a66abe58ffa01245c8d8652275b4ba</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/plane/d20.00um-T250.00ms-fixed-pulses.rpk">packs/plane/d20.00um-T250.00ms-fixed-pulses.rpk</a></td><td><code>0d95191d0286f54b854cbe22e271d1bb79a0b02e07908c74bd02355ba9abb26b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d05.00um.rpk">packs/cylinder/d05.00um.rpk</a></td><td><code>7bf66a37a6819a95cb467c05ee2056540c2e225d630dbb94586cdf3479edd6e4</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/bf34fc6bbc32d36bc350dc0cddebcdee55fb349f/packs/cylinder/d05.10um.rpk">packs/cylinder/d05.10um.rpk</a></td><td><code>ff5317f2ae271c7109886717fe00749ddaad59fb44bee29b42f493cdab506106</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
-</div>
-  <div class="sheet" style="aspect-ratio:1020/470">
-  <div class="figbox" id="fig6" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
+  <div class="sheet" style="display:none">
   </div>
 </section>
 <section class="page" id="shared-code"><div class="ctrl"><details class="code"><summary>The code that every figure on this page shares: the paper’s conventions and the lab wiring</summary><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/astrocytes-2018/figures/closed_pores.py</span><button type="button" data-copy="code-shared-0">Copy</button></div><pre id="code-shared-0"><code>&quot;&quot;&quot;Signal settings from Nguyen et al., pp. 190–194.
@@ -1497,9 +1502,19 @@ def packs():
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
