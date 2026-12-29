@@ -393,7 +393,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Calculated, no packs</span>
   <span class="note">We read the plotted points from the article. We fitted the straight lines to those points. <b>Printed</b>: The printed line is drawn from the equation the article prints on each panel.</span>
   <details><summary>How this figure was replayed</summary>
-<p><b>What you see.</b> The panels show the ordinate as plotted in one tumour volume. The article labels it ln(M/M₀), although its fitted values at b = 0 are near one. A and B use 50 and 35 Hz, followed by PG1 and PG2. We read the orange points from the article and fit a dashed straight line in each panel.</p>
+<p><b>What you see.</b> The panels show the ordinate as plotted in one tumour volume. The article labels it ln(M/M₀), although its fitted values at b = 0 are near one. A and B use 50 and 35 Hz, followed by PG1 and PG2. We plot the article’s points in orange and fit a dashed straight line in each panel.</p>
 <p><b>What to look for.</b> In each panel the points fall along a straight line. The line is steepest in the 50 Hz scan, with a slope of −0.172, and shallowest in the second pulsed sequence, −0.112; the other two are −0.134 and −0.134.</p>
 <p><b>Check.</b> We fitted the lines to points read from the print. The article prints an equation on each panel. Our slopes lie within 0.003 of the printed ones (the largest difference is in panel A: −0.1717 against −0.1692), and our intercepts within 0.001. There are 4, 4, 5 and 5 points. Half a pixel in the extracted image is about 0.002 in b and 0.0002 vertically. In PG1 our two readings differ by up to 0.003 in b and 0.0004 vertically.</p>
 <p><b>Checked by two methods:</b> The line by numpy's fit and the same line by the normal equations in whole fractions: within 0.00000000000001 (relative) at 8 values. The article's own fit is not repeated: we have no scan.</p>
@@ -1646,6 +1646,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
