@@ -83,8 +83,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig2/replay.py</code> then <code>papers/stoller-1991/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the poles for one wall, Eq. 3.19: s = i l + a&#x27; e^(-i pi / 3) for spins right of a wall at l = -(200)^(1/3), and mirrored for spins left of one at +(200)^(1/3); a&#x27; are the zeros of the slope of the Airy function. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig2/replay.py</code> then <code>papers/stoller-1991/figures/fig2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the poles for one wall, Eq. 3.19: s = i l + a&#x27; e^(-i pi / 3) for spins right of a wall at l = -(200)^(1/3), and mirrored for spins left of one at +(200)^(1/3); a&#x27; are the zeros of the slope of the Airy function. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig2/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -141,8 +140,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1000, 700], [d.panel([110, 960, 40, 610]
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig3/replay.py</code> then <code>papers/stoller-1991/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the first rates against the strength b of the field: real part, imaginary part, and for an imaginary b, where all are real. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig3/replay.py</code> then <code>papers/stoller-1991/figures/fig3/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the first rates against the strength b of the field: real part, imaginary part, and for an imaginary b, where all are real. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig3/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -201,8 +199,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1520, 990], panels, d.FONTS, &quot;b = 0
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig4/replay.py</code> then <code>papers/stoller-1991/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: what circles and rays of b become as rates, near the first branch point off the axis. The two rates that meet there are followed along each line. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig4/replay.py</code> then <code>papers/stoller-1991/figures/fig4/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: what circles and rays of b become as rates, near the first branch point off the axis. The two rates that meet there are followed along each line. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig4/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -283,8 +280,7 @@ d.write_figure(HERE, &quot;fig4&quot;, [1100, 760], [d.panel([100, 1060, 40, 660
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig5/replay.py</code> then <code>papers/stoller-1991/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the first rates for b = 200, beside those of a single wall (Eq. 4.20) and of a gap without a field (Eq. 4.11). Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig5/replay.py</code> then <code>papers/stoller-1991/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the first rates for b = 200, beside those of a single wall (Eq. 4.20) and of a gap without a field (Eq. 4.11). Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig5/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -340,14 +336,13 @@ d.write_figure(HERE, &quot;fig5&quot;, [1000, 700], [d.panel([110, 960, 40, 610]
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> four of the ways of fading as shapes: how the signal lies between the two walls. Up is its real part, to the back its imaginary part, to the front right the way from one wall to the other.</p>
   <p><b>What to look for:</b> a, in a very uneven field, sits at one wall. b, in the same field, lies to the same side of the middle and winds like a screw. c, still in the same field, sits in the middle and winds too. d, in a nearly even field, is almost a plain wave through the whole gap.</p>
-  <p><b>How:</b> the article gives these shapes as sketches without a scale. Ours are calculated, each drawn to its own largest size, in a view of our own; so the print is not laid over them.</p>
+  <p><b>How:</b> The numerical eigenfunctions are scaled to φ(−1) = 1 (Eq. 4.18), and Fig. 6 sketches their shapes without graduated amplitude axes. Ours are calculated, each drawn to its own largest size, in a view of our own; so the print is not laid over them.</p>
   <p><b>Check:</b> the rates the article gives return: 27.6 + 352i, 167 + 110i, 321 and 247; ours are 27.7 + 352i, 167 + 110i, 321 and 247.</p>
   <p><b>Checked by two methods:</b> the matrix and the Chebyshev points: the same shapes within 0.0007 of their largest size.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig6/replay.py</code> then <code>papers/stoller-1991/figures/fig6/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: four of the shapes phi, a complex number at every place between the walls: n = 0, 6 and 12 for b = 400, and n = 10 for b = 2. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig6/replay.py</code> then <code>papers/stoller-1991/figures/fig6/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: four of the shapes phi, a complex number at every place between the walls: n = 0, 6 and 12 for b = 400, and n = 10 for b = 2. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig6/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -411,8 +406,7 @@ d.write_figure(HERE, &quot;fig6&quot;, [1520, 1080], panels, d.FONTS, &quot;Up: 
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig7/replay.py</code> then <code>papers/stoller-1991/figures/fig7/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: what the circle |b| = 28.67 becomes as rates, and Eq. 4.20 beside it. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig7/replay.py</code> then <code>papers/stoller-1991/figures/fig7/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: what the circle |b| = 28.67 becomes as rates, and Eq. 4.20 beside it. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig7/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -476,8 +470,7 @@ d.write_figure(HERE, &quot;fig7&quot;, [1100, 760], [d.panel([100, 1060, 40, 660
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig8/replay.py</code> then <code>papers/stoller-1991/figures/fig8/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: the a of Mathieu&#x27;s equation for its even solutions ce0, ce2, ce4 ..., for imaginary and for real q. Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig8/replay.py</code> then <code>papers/stoller-1991/figures/fig8/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: the a of Mathieu&#x27;s equation for its even solutions ce0, ce2, ce4 ..., for imaginary and for real q. Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig8/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -534,8 +527,7 @@ d.write_figure(HERE, &quot;fig8&quot;, [1520, 990], panels, d.FONTS, &quot;The s
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig9/replay.py</code> then <code>papers/stoller-1991/figures/fig9/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: what is left of the signal in the middle of the gap, from the same signal everywhere at the start, b = 200: the sum over the first 14 shapes (Eq. 4.24), over all of them, and without walls (Eq. 2.34). Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/fig9/replay.py</code> then <code>papers/stoller-1991/figures/fig9/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: what is left of the signal in the middle of the gap, from the same signal everywhere at the start, b = 200: the sum over the first 14 shapes (Eq. 4.24), over all of them, and without walls (Eq. 2.34). Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/fig9/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -599,8 +591,7 @@ d.write_figure(HERE, &quot;fig9&quot;, [1520, 640], [d.panel([110, 730, 50, 540]
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/table2/replay.py</code> then <code>papers/stoller-1991/figures/table2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II: the strengths b at which two rates of a pair meet, from the zeros j of the Bessel function J of order -2/3 (Eq. 6.20: B = 27 sqrt(3) j^2 / 32). Writes values.json.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/stoller-1991/figures/table2/replay.py</code> then <code>papers/stoller-1991/figures/table2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/stoller-1991/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II: the strengths b at which two rates of a pair meet, from the zeros j of the Bessel function J of order -2/3 (Eq. 6.20: B = 27 sqrt(3) j^2 / 32). Writes values.json.
     PYTHONPATH=tools python papers/stoller-1991/figures/table2/replay.py&quot;&quot;&quot;
 import sys
 from pathlib import Path
@@ -1515,7 +1506,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1534,6 +1530,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1548,7 +1545,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1557,7 +1554,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1565,7 +1563,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1581,6 +1579,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1687,7 +1700,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -1826,6 +1839,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
