@@ -89,7 +89,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> (A) take each molecule's mean position during the pulse. How stiff must a spring be for these to spread as widely as between two plates? The article calls this stiffness the confinement value. Circles: each matched to the plates. Blue: the article's formula for them. (B) How far the signals of the two lie apart when one spring, the one for long pulses, stands for the plates at every length of pulse.</p>
   <p><b>What to look for:</b> the stiffness hardly changes, from 12 for short pulses to 10.95 for long ones. And the two signals differ by more than 0.01 only for pulses shorter than about 2 L&sup2;/D and q L below 5. The article's own example, a pore of 4 &micro;m, water at 2 &micro;m&sup2;/ms and a pulse of 20 ms, lies at 2.5, just outside.</p>
   <p><b>How:</b> (A) sets the article's Eqs. 9 and 10 equal. (B) solves the plates as a matrix, one step for each pulse and one for the wait, as the article's method does; the signal of the spring is a formula, from dmipy-analytic. The pulses start 100 L&sup2;/D apart. Here q L is counted in turns, that is &gamma;G&delta;L/2&pi;. The article defines q as &gamma;G&delta;, but its map, and the peaks it names at q L = 3/2 and 5/2, count in turns.</p>
-  <p><b>Check:</b> the article says its formula is off by less than 0.12 per cent; we find 0.12 at most. The largest difference in (B) is 0.083, at q L of 1.6 and a pulse of 0.07; the article's colours put it between 0.07 and 0.09.</p>
+  <p><b>Check:</b> The article gives an error below 0.12 per cent; ours is 0.12 per cent. The largest difference in (B) is 0.083, at q L of 1.6 and a pulse of 0.07; the article's colours put it between 0.07 and 0.09.</p>
   <p><b>Checked by two methods:</b> our own waves between the plates, and in their place our library&rsquo;s exact signal of a slab; the spring by a formula, and from how alike its places are at two moments: every circle of A within 0.00004, all 3,969 places of B within 0.000001.</p>
   <p><b>Walked as well:</b> 3,235 places of the map (dots), taken from 25 walks, within 0.0065 and 2.6 standard errors of the exact map. 685 further places are calculated and not walked yet; along the edge q L = 0 there is nothing to walk. The two pulses are so far apart that the water has forgotten where it was: so one pulse is walked, and its signal multiplied with itself. 35 places in the lower right corner were walked with both pulses too, on four other walks: within 0.00007 and 1.4 standard errors.</p>
   <p><b>One walk for many pulses:</b> Made <i>s</i> times wider with water <i>r</i> times as quick, a gap gives the same echo when time is multiplied by <i>s</i>&sup2;/<i>r</i> and gradient by <i>r</i>/<i>s</i>&sup3;. Each error bar is the larger of two estimates.</p>
@@ -426,7 +426,7 @@ write_figure(HERE, &quot;fig1&quot;, [1260, 1819], [A, B], dict(tick=29, label=3
   <p><b>What you see:</b> above, where water between two plates was on average during 1, 4, 16 and 64 ms, and how often. Below, how hard the plates pushed it on average, for each of those places: up is a push to the right. Left, plain plates; right, plates that hold on to the water for a while, so that each molecule is stuck for a quarter of the time on average.</p>
   <p><b>What to look for:</b> the longer the time, the narrower the hill above, and the straighter the line below. A straight line is what a spring does. Seen long enough, two walls act on the mean position of the water much as a spring would.</p>
   <p><b>How:</b> the article lets particles walk. We follow the water as a whole. In place of counting contacts we take the density of free water at each plate, to which they are proportional; so the curves have no noise. The dots are walked, and have. A mean position that hardly ever occurs has no push drawn.</p>
-  <p><b>Our choice:</b> The article does not say how long a molecule stays at a sticky plate. We take 0.17 ms on average, which comes nearest to the printed curves; from 0.15 to 0.19 ms they fit nearly as well. The article gives the push without a unit, so we fitted its scale, one number for each panel. The one for sticky plates came out 1.19 times the one for plain plates, and we do not know why.</p>
+  <p><b>Our choice:</b> The article does not say how long a molecule stays at a sticky plate. We use an average stay of 0.17 ms. It gives the smallest error among the times tried for the 4, 16 and 64 ms histograms, with 0.15 and 0.19 ms close behind. The article gives the push in arbitrary units. We fitted one scale per panel. The one for sticky plates came out 1.19 times the one for plain plates, and we do not know why.</p>
   <p><b>Check:</b> the printed curves were read off the picture by their colours, some 260 to 670 places each. The article gives no unit for the heights of the hills; four times the share of the water per &micro;m gives them. With plain plates all four hills then agree within 0.04, where the highest is 6.2. With sticky plates they agree within 0.05, but for the last 0.1 &micro;m at 1 ms, where the printed curve ends at 4.4 and 4.0 and ours at 4.1. With plain plates the spread of the mean positions is that of the article's Eq. 10.</p>
   <p><b>Checked by two methods:</b> the hills between plain plates from our own waves, and from our library&rsquo;s exact signal of a slab at every strength: within 0.00001. Those between sticky plates from our own waves, and from our library&rsquo;s solver for layers, whose walls take water up and let it go: within 0.002, those at 1 and 4 ms made from the same 2,400 strengths in both. The four hills between plain plates are walked too: 160 heights, taken from 5 walks, within 0.14 and 2.7 standard errors. The hills between sticky plates and the eight push curves are calculated and not walked yet. The pushes have the calculation above, which you can run, and a second program of ours, which is not released: every push within 0.002.</p>
 
@@ -1556,6 +1556,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
