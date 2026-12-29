@@ -551,7 +551,7 @@ write_figure(HERE, &quot;fig3&quot;, [W, 850], panels, dict(tick=22, label=24, y
   <p><b>What you see:</b> three waveforms that encode along x, then y, then z, each around one frequency; in the two faster ones this order comes twice. Below, at which frequencies they encode.</p>
   <p><b>What to look for:</b> the three axes encode alike, so no direction differs from another in frequency; each waveform covers a band around its mean. The formulas behind Figs. 2 and 3 take D and V at the three frequencies from these; the rest comes from the waveforms of Fig. 1.</p>
   <p><b>How:</b> read off the preprint's drawing, which shows each axis at the full b-value; in the calculation each axis gets a third of it.</p>
-  <p><b>Check:</b> the mean frequencies come out at 8.9, 47.5 and 98.5 Hz; the printed lines stand at 9.1, 47.6 and 98.6. The three waveforms hold 4.2, 4.5 and 4.5 ms/&micro;m&sup2; on each axis, as drawn.</p>
+  <p><b>Check:</b> The replay gives 8.9, 47.5 and 98.5 Hz. The figure labels the three centroids 9, 48 and 99 Hz. The three waveforms hold 4.2, 4.5 and 4.5 ms/&micro;m&sup2; on each axis, as drawn.</p>
   <p><b>Checked by two methods:</b> the spectra are summed in small steps over the frequencies; numpy&rsquo;s own Fourier transform of the same waveforms gives the same mean frequencies within 0.0013 Hz.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
@@ -1941,6 +1941,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
