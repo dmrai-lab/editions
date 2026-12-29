@@ -67,7 +67,7 @@ header.top p{margin:4px 0;color:#444}
 <h3>Where the numbers differ</h3>
 <ul class="differ"><li><a href="#page-13">Fig. 6</a>: The caption gives a fibre relaxation time of 0.76 ± 0.10 s, which the replay uses. Section 4.4 gives 0.77 ± 0.08 s. Using 0.77 s reduces the largest offset across both phantom curves, but the 500 ms line still differs by up to 0.0010.</li><li><a href="#page-13">Fig. 6</a>: At a free-water fraction of 0.037 the in vivo curve reads about 0.1059 and Equation 5 gives 0.1105. A separate calculation of the two water signals gives the same value as Equation 5. We do not know why the printed curve is lower.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Phantom photographs and schematics.</td></tr><tr><td>Fig. 2</td><td>Scans and profiles for Phantom 1.</td></tr><tr><td>Fig. 3</td><td>Scans and profiles for Phantom 2.</td></tr><tr><td>Fig. 4</td><td>Scan-derived proton density and fraction profiles</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Three packing formulas, and two lattices with nothing cut off.</td></tr><tr><td><a href="#page-13">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated free-water signal fraction for three echo and relaxation settings.</td></tr><tr><td>Fig. 7</td><td>Session and site variability in scans.</td></tr><tr><td>Fig. 8</td><td>Qualitative diagram of water near interfaces.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Phantom photographs and schematics.</td></tr><tr><td>Fig. 2</td><td>Scans and profiles for Phantom 1.</td></tr><tr><td>Fig. 3</td><td>Scans and profiles for Phantom 2.</td></tr><tr><td>Fig. 4</td><td>Scan-derived proton density and fraction profiles, with a diagram of what the fractions mean.</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Three packing formulas, and two lattices with nothing cut off.</td></tr><tr><td><a href="#page-13">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated free-water signal fraction for three echo and relaxation settings.</td></tr><tr><td>Fig. 7</td><td>Session and site variability in scans.</td></tr><tr><td>Fig. 8</td><td>Qualitative diagram of water near interfaces.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -1347,9 +1347,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
