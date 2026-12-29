@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">For gradients that swing back and forth, the article gives a simple formula for the signal of water inside a cylinder, and tests it against a simulation. Here the same test runs on stored random walks, with an exact solution beside both. The article finds the formula within 0.035 of the simulation in every case it considered; in the cases drawn here the largest difference from the exact signal is 0.033.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-9">Fig. 7</a>: At 16 half-periods in panel B, the printed square-wave diffusivities for radii of 5 and 10 µm are about 1.32 and 1.37 µm²/ms. We calculate 1.36 and 1.46 µm²/ms, and two ways of calculating them agree within 0.001 µm²/ms. We do not know why the printed curves end lower.</li><li><a href="#page-4">Fig. 4a</a>: For the square wave, the printed averages for I and III are about 0.029 and 0.0075, and we get 0.0084 and 0.0026 over both slew rates. Using only 200 T/m/s brings them to 0.0249 and 0.0057, and III still has the smallest average difference. We do not know why the averages differ.</li><li><a href="#page-6">Fig. 5a</a>: For a radius of 10 µm, the printed square-wave average at α = 0.2 is about 0.010 and the sine-wave average at α = 0.8 is about 0.016. We get 0.0040 and 0.0043 over both slew rates, and 0.0079 and 0.0088 using only the lower rate. We do not know why the averages differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The three waves, played on closed cylinders: an illustration.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> Ten further points are calculated and not walked yet.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> Ten further points are calculated and not walked yet. The spacing in b is our choice.</td></tr><tr><td><a href="#page-4">Fig. 4a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as it states: all eight of ours come out lower than the printed ones. The order of the four ways is the same.</td></tr><tr><td><a href="#page-5">Fig. 4b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula, from the stated settings.</td></tr><tr><td><a href="#page-6">Fig. 5a</a></td><td><span class="no">Calculated; differs from print.</span> By the article's formula, averaged as Fig. 4a: ours come out mostly lower than the printed ones. How a stopped wave ends is our choice.</td></tr><tr><td><a href="#page-7">Fig. 5b</a></td><td><span class="ok">Calculated and checked.</span> By the article's formula; the slew rate and the end of a stopped wave are our choice.</td></tr><tr><td><a href="#page-8">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> The waves from the stated settings; the scale of the spectra is our choice.</td></tr><tr><td><a href="#page-9">Fig. 7</a></td><td><span class="no">Replayed; differs from print.</span> At radius 5 and 10 &micro;m our curves end higher; at 1 and 2 &micro;m they agree. The trapezoid's ramps are our choice.</td></tr></tbody></table>
 </section>
 
@@ -78,7 +82,7 @@ header.top p{margin:4px 0;color:#444}
   <canvas role="img" aria-label="Spins in cylinders under a pair of constant pulses, a square wave and a trapezoidal wave. In the wide cylinders the constant pulses cost the most signal."></canvas></details>
   <details><summary>How this figure was made</summary>
   <p><b>What you see:</b> three gradients on the same water: a pair of constant pulses, a square wave, and the same wave as a real scanner plays it, with ramps. Strength 100 mT/m, pulses of 35 ms, 40 ms apart, three half periods in each, ramps of 0.5 ms. The water is inside closed cylinders 10 and 4 &micro;m wide, seen along their axis; the spins and their paths are the same all three times. Each dot is a spin; its colour is its phase. The red line is the moment shown. The gradient points from left to right.</p>
-  <p><b>What to look for:</b> a wave that swings back undoes part of its own work, so the wide cylinders keep 0.57 of their signal and not 0.35. The ramps make hardly a difference.</p>
+  <p>At the same gradient amplitude, the wide cylinders retain about 0.57 of their signal with the square wave and about 0.35 with the constant pulses. The ramps make hardly a difference.</p>
   <p><b>An illustration, not a measurement:</b> the article's drawing is a scheme; the numbers played here are those of its later figures. Three wide cylinders with 40 spins each and five narrow ones with 16 are drawn. The arrows and numbers are sums over all the spins of a stored walk, spread over the view. The paths are stored walks (canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
   <p><b>Checked by two methods:</b> water walked in stored cylinders, and the exact signal of the same pores by our public library: the six signals at the end within 0.0023, 1.3 standard errors at the most. Points from one stored cylinder share their molecules.</p>
 </details>
@@ -240,7 +244,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Walked dots: stored cylinders. Dashed lines give the Gaussian phase approximation. Dotted lines give the matrix calculation at high gradient strengths. a: 0.1 T/m, radius 5 μm. b: pulses 25 ms apart, 5 μm. c: 45 ms apart, 5 μm. d: 45 ms apart, 0.1 T/m. <b>Printed</b>: open squares, their simulation, and pale bands, their approximation, read from the article&#x27;s Fig. 2 to about 0.002 in the signal, 0.005 for curves where several run together near 1; squares that lie under others there are left out.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed on stored walks:</b> water inside closed cylinders, under gradients that swing back and forth as square waves, in two blocks 5 ms apart. Four views: against the frequency for four spacings of the blocks (a) and five strengths (b), against the strength (c), and against the cylinder's radius (d). The bars are one standard error.</p>
+  <p>The stored walks replay square-wave gradient blocks in closed cylinders. The gap between blocks varies in panel A and is 5 ms in panels B to D. Four views: against the frequency for four spacings of the blocks (a) and five strengths (b), against the strength (c), and against the cylinder's radius (d). The bars are one standard error.</p>
   <p><b>Broken lines:</b> the article's formula, which assumes that the spins' phases follow a bell curve (the Gaussian phase approximation). It is good where little signal is lost, and furthest off at 0.2 T/m and low frequency in (b): 0.033.</p>
   <p><b>What to look for:</b> the steps in (a) and (b). The signal rises quickly where the block does not end on a whole or half period, and stays flat before it does.</p>
   <p><b>Checked by two methods:</b> water walked in stored cylinders, and the exact signal of the same pores by our public library: 260 signals, taken from 6 walks, within 0.0055. 99 of them differ by no more than 0.00025, about the accuracy the walks state for themselves; the others lie within 3.6 standard errors. Points from one stored cylinder share their molecules. Ten further points in (c) are calculated and not walked yet; there the dotted line is the exact signal.</p>
@@ -484,7 +488,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Calculated, no packs</span>
   <span class="note">Each dot is one strength (20 to 400 mT/m) and one number of half periods. Radius 5 μm, pulses of 35 ms, 40 ms apart, 200 T/m/s. <b>Printed</b>: open squares, the dots that can be told apart, read from the article&#x27;s Fig. 4b to about 0.0001 in the difference and 0.001 in n; the many more that run into one another along the foot are left out.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Calculated by the article's formula, not walked:</b> a real scanner cannot switch its gradient at once, so its waves are trapezoids. How well does a simpler square or sine wave stand in? Each dot compares the signal under a trapezoid with that under its stand-in, which has the same area under its square.</p>
+  <p>The article compares finite-ramp trapezoids with square and sine approximations. The comparison here uses its formula. How well does a simpler square or sine wave stand in? Each dot compares the signal under a trapezoid with that under its stand-in, which has the same area under its square.</p>
   <p><b>What to look for:</b> few half periods (left) make a trapezoid almost square, many (right) almost a triangle. So the square wave is the better stand-in up to n of about 0.15, and the sine wave beyond.</p>
   <p><b>Checked by two methods:</b> the article&rsquo;s formula as the page sums it, and the same integral by scipy: all 1,240 differences within 0.000005.</p>
 
@@ -563,7 +567,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">The stand-ins have the same area of the square as the trapezoid (III). <b>Printed</b>: open squares, read from the article&#x27;s Fig. 5a to about 0.00005 in the average difference.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated by the article's formula, not walked:</b> the averages of Figure 4a, way III, when the pulse ends within a half period, for cylinders of 2 and 10 &micro;m radius.</p>
-  <p><b>Beside the printed figure: the printed averages (squares) are mostly higher than ours, as in Figure 4a, by up to 0.012; the shapes are alike, but for the square wave at 10 &micro;m, whose printed average rises a second time, between 0.6 and 0.9, before it falls.</p>
+  <p><b>Beside the printed figure:</b> the printed averages (squares) are mostly higher than ours, as in Figure 4a, by up to 0.012; the shapes are alike, but for the square wave at 10 &micro;m, whose printed average rises a second time, between 0.6 and 0.9, before it falls.</p>
   <p><b>Our choice:</b> a trapezoid that stops within a half period ramps down to zero there, as in Figure 5b. The article's Eq. 11 cuts the wave off at that moment.</p>
   <p><b>The switch:</b> the average over both slew rates, as the article states it, or over 200 T/m/s alone.</p>
   <p><b>Checked by two methods:</b> the article&rsquo;s formula as the page sums it, and the same integral by scipy: all 88 averages within 0.000006.</p>
@@ -744,7 +748,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Pulses of 35 ms with eight half periods, 40 ms apart. <b>Printed</b>: pale bands, read from the article&#x27;s Fig. 6 to about 0.1 ms, 0.01 of the square wave&#x27;s height, 2 rad/s and 0.005 of its largest power; the time axis is set by the marked 35 and 40 ms, and below about 0.8 the square wave and the trapezoid are one line in the spectra.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Calculated, no water in it:</b> three waves of eight half periods, and at which frequencies each weighs motion: the square of the Fourier transform of the gradient's sum over time.</p>
-  <p><b>The three waves: a square wave that starts at 90 degrees; a cosine whose first and last quarter period are bent to zero; a trapezoid whose first and last lobe carry half the area of the others. None of them weighs the frequency zero.</p>
+  <p><b>The three waves:</b> a square wave that starts at 90 degrees; a cosine whose first and last quarter period are bent to zero; a trapezoid whose first and last lobe carry half the area of the others. None of them weighs the frequency zero.</p>
   <p><b>Our choice:</b> the spectra are drawn over the square wave's largest value, and the ramps take 0.5 ms. The pulses start 40 ms apart, as the article has them for Figure 7.</p>
   <p><b>What to look for:</b> all three peak near 710 rad/s, just below their own frequency of 718. The cosine's peak is 0.59 of the square wave's, the trapezoid's 0.96.</p>
   <p><b>Checked by two methods:</b> the spectra added up step by step, and the same Fourier integral by scipy: all 603 values within 0.0000072.</p>
@@ -846,7 +850,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Replayed on stored walks:</b> 0.7 of the water is inside closed cylinders and is walked, at 1.7 &micro;m&sup2;/ms. The other 0.3 lies between them and diffuses freely at 1.2 &micro;m&sup2;/ms, as the article sets it. It names 1.7 as the diffusivity along the water between them; we take it inside too. The apparent diffusivity is the loss of signal, as a logarithm, over the b-value. The bars are one standard error.</p>
   <p><b>The three waves:</b> a square wave that starts at 90 degrees, and, by the switch, a cosine whose first and last quarter are bent to zero, or a trapezoid whose first and last lobe carry half the area of the others. The trapezoid's ramps of 0.5 ms (200 T/m/s) are our choice.</p>
   <p><b>The article says</b> that the trapezoid falls on the square wave. It does: they differ by at most 0.005 in the signal and 0.0064 in the diffusivity.</p>
-  <p><b>What to look for:</b> the faster the gradient swings, the less the water notices the walls: the apparent diffusivity rises with the frequency, first in the wide cylinders.</p>
+  <p>The apparent diffusivity rises with oscillation frequency and levels off first in the wide cylinders.</p>
   <p><b>Beside the printed figure:</b> at radius 5 and 10 &micro;m our curves of the diffusivity end higher than the printed ones (squares), by up to 0.03 and 0.08; ours lie on the exact solution.</p>
   <p><b>Checked by two methods:</b> water walked in stored cylinders, and the exact signal of the same pores by our public library: 192 signals within 0.0027. 156 of them differ by no more than 0.00025, about the accuracy the walks state for themselves; the others lie within 2.8 standard errors. The apparent diffusivity follows within 0.014 &micro;m&sup2;/ms. The free water is the same in both. Points from one stored cylinder share their molecules.</p>
 
@@ -2050,6 +2054,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -2393,7 +2412,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2421,7 +2440,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2435,14 +2462,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
