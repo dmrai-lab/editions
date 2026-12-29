@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -85,8 +86,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/wharton-2012/figures/fig2/replay.py</code> then <code>papers/wharton-2012/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/wharton-2012/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the model&#x27;s lines: the signal of a gradient echo at 7 T and its frequency against the echo time, for fibres at five angles to the field. The article&#x27;s three fitted models (Table 2), for water that
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/wharton-2012/figures/fig2/replay.py</code> then <code>papers/wharton-2012/figures/fig2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/wharton-2012/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the model&#x27;s lines: the signal of a gradient echo at 7 T and its frequency against the echo time, for fibres at five angles to the field. The article&#x27;s three fitted models (Table 2), for water that
 stands still, as there, and for the other end: water that moves so fast that every molecule feels the mean field of its own space. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/wharton-2012/figures/fig2/replay.py
@@ -163,15 +163,14 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Offsets in ppb for one ppb of each cause; the grey scales end at 0.3, 1 and 0.3, as in print. Below, the field points upwards.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> a nerve fibre cut across; the ring is its myelin sheath, the inner radius 0.8 of the outer one. Grey is the main frequency; lighter and darker is a shift, in ppb for one ppb of each cause. Above, the fibre lies along the main field, below across it.</p>
-  <p><b>Three causes: the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges protons with the myelin's own molecules, which shifts it by the same amount everywhere in the sheath and nowhere else (middle); the sheath is magnetic along its radius other than across it, most likely because the chains of its fats lie along the radius (right).</p>
+  <p><b>Three causes:</b> the sheath is more or less magnetic than its surroundings, equally in all directions (left); its water exchanges protons with the myelin's own molecules, which shifts it by the same amount everywhere in the sheath and nowhere else (middle); the sheath is magnetic along its radius other than across it, most likely because the chains of its fats lie along the radius (right).</p>
   <p><b>What to look for:</b> only the third cause shifts the water enclosed by the sheath, and not when the fibre lies along the field.</p>
   <p><b>Check:</b> the maps are the article's formulas (its Table 1). A plain sum over small magnets, without any formula, gives the same at 54 places and angles within 0.00006 ppb.</p>
   <p><b>Checked by two methods:</b> the article&rsquo;s formulas for the field, and its equation solved by scipy along the radius: within 0.000051 ppb at 106,134 places in all six maps.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/wharton-2012/figures/fig4/replay.py</code> then <code>papers/wharton-2012/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/wharton-2012/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the frequency offset in and around a myelin sheath (inner radius 0.8 of the outer one) for one ppb of each of three causes, along and across the main field. From the article&#x27;s Table 1, which a
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/wharton-2012/figures/fig4/replay.py</code> then <code>papers/wharton-2012/figures/fig4/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/wharton-2012/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the frequency offset in and around a myelin sheath (inner radius 0.8 of the outer one) for one ppb of each of three causes, along and across the main field. From the article&#x27;s Table 1, which a
 plain sum over dipoles confirms (../../checks/dipoles.py). Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/wharton-2012/figures/fig4/replay.py
@@ -1065,7 +1064,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1084,6 +1088,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1096,8 +1101,9 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1106,7 +1112,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1114,7 +1121,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1131,6 +1138,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1142,6 +1164,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1161,7 +1189,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1177,7 +1205,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1187,8 +1215,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1224,8 +1258,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
@@ -1363,6 +1397,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
