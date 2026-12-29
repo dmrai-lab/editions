@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">How thin can a nerve fibre be before a scan can no longer tell it from a line? The article calls this the resolution limit, and gives a formula for it that takes any shape of the gradient, as long as it does not switch too fast. Its figures and its table are calculated again here. Where the article let water walk, stored random walks are read, in Fig. 6 at six diameters only: its cloud of points is made from the exact signal. That signal of a cylinder also stands beside the article's formulas. Most of the article's numbers come back; the notes say where one does not. Switches change the noise, the gradient, and whether the formula or the exact signal is used.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-9">Fig. 5</a>: Table 1 gives 3.4 µm at 80 mT/m and 3 T for cylinders pointing in all directions. The Figure 5 switch gives 3.45 µm and 7½ periods by Equation 40, and 3.91 µm and 4½ periods from the full signal. Keeping radial diffusion in the average over directions raises the limit even before replacing the low-frequency approximation.</li><li><a href="#page-9">Table 1</a>: At 7 T, Table 1 prints limits of 3.5 and 3.0 µm for parallel cylinders. Its caption specifies a signal difference of 1%, the level the article uses as its reference throughout. With 1% the formula gives about 4.3 and 3.7 µm. Using 3/7 of 1% in the formula gives 3.49 and 3.03 µm, as shown in the table replay.</li><li><a href="#page-4">Fig. 1</a>: In Figure 1A the inset gives a b-value of 0.54 ms/µm² and the caption gives 0.5 ms/µm². We calculate 0.534 ms/µm² from the pulse waveform. The inset labels gradient strength in mT/ms, and we use mT/m.</li><li><a href="#page-8">Fig. 2</a>: For a 3 µm cylinder in Figure 2, the printed simulation circles read about 0.0037, 0.0048 and 0.018 µm²/ms in panels A, B and C. Our exact values are 0.0031, 0.0041 and 0.0151 µm²/ms, and the walks agree with the exact values within two standard errors across the figure. We do not know why the circles are higher.</li><li><a href="#page-9">Table 1</a>: The text gives a resolution limit 20% higher for dispersed than for parallel cylinders at 80 mT/m and 40% higher at 300 mT/m. The printed 3 T entries in Table 1 give increases of about 3% and 53%, and our exact limits give 17% and 35%. We do not know why the text and table differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-4">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> The article's own formulas.</td></tr><tr><td><a href="#page-8">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> Every simulated circle has its walked dot.</td></tr><tr><td><a href="#page-8">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> By the formula and exactly.</td></tr><tr><td><a href="#page-9">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> The formula and the full calculation next to each other, as in the article. Stored walk readings accompany them.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Every number of half periods was tried.</td></tr><tr><td>Fig. 5, player</td><td><span class="ok">Replayed and checked.</span> Play three of the waveforms beside Fig. 5.</td></tr><tr><td><a href="#page-9">Table 1</a></td><td><span class="ok">Calculated and checked.</span> By the formula and exactly.</td></tr><tr><td><a href="#page-9">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> The noise drawn again; dots walked.</td></tr></tbody></table>
 </section>
 
@@ -374,7 +378,7 @@ write_figure(HERE, &quot;fig3&quot;, [1112, 675], [panel, *small], dict(tick=25,
 </section>
 <section class="page" id="page-9">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under <a href='https://creativecommons.org/licenses/by-nc/4.0/'>CC BY-NC 4.0</a>. Original: Nilsson M, Lasič S, Drobnjak I, Topgaard D, Westin CF. NMR Biomed 2017;30:e3711, <a href='https://doi.org/10.1002/nbm.3711'>doi:10.1002/nbm.3711</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">scanner</th><th colspan="5">side by side</th><th colspan="5">in every direction</th></tr><tr><th>printed, &micro;m</th><th>formula</th><th>exact</th><th>b printed</th><th>b</th><th>printed, &micro;m</th><th>formula</th><th>exact</th><th>b printed</th><th>b</th></tr></thead><tbody><tr><th>80 mT/m, 3 T</th><td>3.3</td><td><b>3.32</b></td><td><b>3.33</b></td><td>20</td><td>19.2</td><td>3.4</td><td><b>3.45</b></td><td><b>3.91</b></td><td>0.1</td><td>0.0852</td></tr><tr><th>300 mT/m, 3 T</th><td>1.7</td><td><b>1.73</b></td><td><b>1.73</b></td><td>260</td><td>259</td><td>2.6</td><td><b>2.18</b></td><td><b>2.34</b></td><td>1.4</td><td>0.602</td></tr><tr><th>60 mT/m, 7 T</th><td>3.5</td><td><b>3.49</b></td><td><b>3.51</b></td><td>2.4</td><td>2.64</td><td>3.7</td><td><b>3.57</b></td><td><b>4.04</b></td><td>0.1</td><td>0.0537</td></tr><tr><th>80 mT/m, 7 T</th><td>3.0</td><td><b>3.03</b></td><td><b>3.04</b></td><td>4.5</td><td>4.66</td><td>3.2</td><td><b>3.12</b></td><td><b>3.51</b></td><td>0.1</td><td>0.0719</td></tr></tbody></table>
@@ -383,7 +387,7 @@ write_figure(HERE, &quot;fig3&quot;, [1112, 675], [panel, *small], dict(tick=25,
   <p><b>What you see:</b> the thinnest cylinder that four scanners can tell from a line, with 80 ms of gradients at 3 T and 50 ms at 7 T. Beside the printed numbers stand ours, by the article's formula and from the exact signal.</p>
   <p><b>What to look for:</b> for cylinders side by side our limits agree with the printed ones to a tenth of a micrometre. For cylinders in every direction the exact signal asks for thicker ones than the formula. Near the limit the formula neglects radial diffusivity when calculating the orientation factor, making that factor independent of diameter. The exact signal does not. The strength b belongs to the best wave by the formula.</p>
   <p><b>Check:</b> the strength b of the two long pulses at 300 mT/m comes out at 259 ms/&micro;m&sup2;; printed is 260.</p>
-  <p><b>Our choices:</b> ramps of 200 T/m/s, and a square wave with the best number of half periods. At 300 mT/m the print has a triangle wave, and a higher limit. The noise is one per cent at 3 T; at 7 T the printed limits side by side come back when it is lower by the ratio of the fields, 3 to 7, so that is what we use. The caption says one per cent for the whole table, and the text only that there is less noise at 7 T.</p>
+  <p><b>Our choices:</b> ramps of 200 T/m/s, and a square wave with the best number of half periods. At 300 mT/m the print has a triangle wave, and a higher limit. We ask for a signal difference of one per cent at 3 T, the article's reference level. At 7 T the printed limits side by side come back when it is lower by the ratio of the fields, 3 to 7, so that is what we use. The caption says one per cent for the whole table, and the text only that the signal-to-noise ratio is higher at 7 T.</p>
   <p><b>Checked by two methods:</b> the water walked in a stored cylinder, seen at just that width, and the exact signal of the same cylinder by the matrix method of our public library: the eight limits agree within 0.008 &micro;m, two standard errors at the most.</p>
 
   <p>Checked against an exact solution.</p></details>
@@ -756,7 +760,7 @@ write_figure(HERE, &quot;fig5&quot;, [1110, 870], panels, dict(tick=24, label=26
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Two pulses of 40 ms at 80 mT/m; cylinders side by side.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> cylinders of up to 7 &micro;m, out of 3,000 up to 10, each measured once with noise. Across: how thick it is. Up: how thick the measurement says it is. One in ten lies above the upper orange line, one in ten below the lower one. The blue line is the limit of Table 1, 3.3 &micro;m; it stands for one per cent of noise and does not move with the switch.</p>
+  <p><b>What you see:</b> cylinders of up to 7 &micro;m, out of 3,000 up to 10, each measured once with noise. Across: how thick it is. Up: how thick the measurement says it is. One in ten lies above the upper orange line, one in ten below the lower one. The blue line is the limit of Table 1, 3.3 &micro;m; it stands for the article’s detection threshold, a signal difference of one per cent, and does not move with the switch.</p>
   <p><b>What to look for:</b> right of the blue line the answer soon gets good. Left of it every cylinder looks alike, however thin it is.</p>
   <p><b>The switch</b> sets the noise; the article has a signal 200 times as strong as the noise. The noise is drawn anew, so single points differ from the print. Where noise made the signal grow, no diameter can be found and no point is drawn. Red dots: walked, without noise.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: all six dots lie within two standard errors.</p>
@@ -2340,7 +2344,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2368,7 +2372,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2382,14 +2394,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
