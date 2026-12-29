@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">How tightly solid fibres are packed affects how easily water spreads through the gaps across the bundle. The time before an MRI echo affects how much of the remaining signal comes from free water. In these models, tighter packing slows water spreading across the bundle. With the phantom’s relaxation times, a later echo gives free water a larger share of the signal.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-13">Fig. 6</a>: The caption gives a fibre relaxation time of 0.76 ± 0.10 s, which the replay uses. Section 4.4 gives 0.77 ± 0.08 s. Using 0.77 s reduces the largest offset across both phantom curves, but the 500 ms line still differs by up to 0.0010.</li><li><a href="#page-13">Fig. 6</a>: At a free-water fraction of 0.037 the in vivo curve reads about 0.1059 and Equation 5 gives 0.1105. A separate calculation of the two water signals gives the same value as Equation 5. We do not know why the printed curve is lower.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Phantom photographs and schematics.</td></tr><tr><td>Fig. 2</td><td>Scans and profiles for Phantom 1.</td></tr><tr><td>Fig. 3</td><td>Scans and profiles for Phantom 2.</td></tr><tr><td>Fig. 4</td><td>Scan-derived proton density and fraction profiles</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Three packing formulas, and two lattices with nothing cut off.</td></tr><tr><td><a href="#page-13">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated free-water signal fraction for three echo and relaxation settings.</td></tr><tr><td>Fig. 7</td><td>Session and site variability in scans.</td></tr><tr><td>Fig. 8</td><td>Qualitative diagram of water near interfaces.</td></tr></tbody></table>
 </section>
 
