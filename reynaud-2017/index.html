@@ -371,9 +371,9 @@ write_figure(HERE, &quot;fig3&quot;, [1470, 640], panels, dict(tick=24, label=27
   <span class="cert">Calculated, and 72 signals walked</span>
   <span class="note">Right: length of a pulse, then the time from the start of the first to the start of the second.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> the signal of three tumours, each under its own scheme of measurement; the article names them only in Fig. 5. Broken lines: the article&rsquo;s equation at the settings of the scheme. Dots: the same mixtures with the water inside the cells walked; solid lines: with its exact signal.</p>
+  <p><b>What you see:</b> The plots show three tumours under three measurement schemes. Figure 4 labels the schemes, and Figure 5 identifies the cell line for each. Broken lines: the article&rsquo;s equation at the settings of the scheme. Dots: the same mixtures with the water inside the cells walked; solid lines: with its exact signal.</p>
   <p><b>What to look for:</b> each scheme spreads its lines in another way: one pulsed pair and three frequencies, four waits and ten frequencies, or four waits and two pulse lengths. The spread comes from the walls of the cells and, on the left, also from the water outside, which is taken to move faster at higher frequency.</p>
-  <p><b>How:</b> closed cells of one radius beside water outside. The numbers of SW620 and GL261, and the pulses and trains of these two, come from the author's public program. As there, the trains on the left count as endless, and the two pulses start 48 ms apart; the article prints 52. For GL261 the law of short times, Eq. 2, holds from 88 Hz on.</p>
+  <p><b>How:</b> closed cells of one radius beside water outside. The numbers of SW620 and GL261, and the pulses and trains of these two, come from the author's public program. As there, the trains on the left count as endless, and the two pulses start 48 ms apart; the article prints 52. For GL261 the replay uses the short-time law, Eq. 2, from 88 to 225 Hz, the range tested in the study the article cites.</p>
   <p><b>LS174T:</b> the article prints 12 per cent of vessels and less than 5 per cent of water outside the cells, but no radius and no speeds. In our simpler model, without vessels, the drawn points are met best by 84 per cent of cells of 8.2 &micro;m radius, with water of 0.89 &micro;m&sup2;/ms inside and 3.0 in the rest.</p>
   <p><b>Check:</b> left and in the middle the signal at the drawn points comes back within 0.01. On the right it does within 0.02, but there our numbers were fitted to these same points. At the highest b, on the right, the formula gives a signal 0.02 higher than the exact one.</p>
   <p><b>Beside the equations:</b> the article&rsquo;s equations, and the exact signal of the same spheres under each train and pair of pulses as it is played, by our public library: within 0.002 for SW620 and GL261, but for the trains at 65 and 75 Hz, which differ by up to 0.017; within 0.023 for LS174T, at the highest b.</p>
@@ -738,7 +738,7 @@ write_figure(HERE, &quot;fig6&quot;, [1440, 1220], panels, dict(tick=23, label=2
   <details><summary>How this table was calculated</summary>
   <p><b>What you see:</b> for three tumours the true numbers, the printed mean and scatter of the fits, and ours. D in &micro;m&sup2;/ms; its growth in &micro;m&sup2;/ms per 1,000 Hz, as in the author's program.</p>
   <p><b>What to look for:</b> the growth of D outside is the least certain number: for DiFi its scatter is as large as its mean.</p>
-  <p><b>Where the fits start:</b> at the truth, says the article for GL261, and the author's program for DiFi and HCT116. So do ours, but for the rows marked 'at one other point'. For DiFi and HCT116 some measurements have two answers that are nearly as good. From another point (60 per cent, 8 &micro;m, D 1 inside and 1 outside, growth 5) the printed row of HCT116 comes back and that of DiFi nearly, but for the scatter of D outside. We tried twenty more, drawn at random, on 200 measurements each. For HCT116 fourteen of them give the printed 52 per cent, three give 48 as the truth does, and three lie between. For DiFi, printed 87, they give anything from 84 to 89. The start can thus make the difference between the printed rows and ours from the truth; whether it does, we do not know.</p>
+  <p><b>Where the fits start:</b> at the truth, says the article for GL261, and the author's program for DiFi and HCT116. So do ours, but for the rows marked 'at one other point'. For DiFi and HCT116 some measurements have two answers that are nearly as good. Starting from 60 per cent, 8 µm, D of 1 inside and outside, and growth of 5 brings both rows closer. The outside-D scatters are 0.09 and 0.45 for HCT116 and DiFi, against 0.13 and 0.38 in print. We tried twenty more, drawn at random, on 200 measurements each. For HCT116 fourteen of them give the printed 52 per cent, three give 48 as the truth does, and three lie between. For DiFi, printed 87, they give anything from 84 to 89. The start can thus make the difference between the printed rows and ours from the truth; whether it does, we do not know.</p>
   <p><b>Check:</b> GL261 comes back but for the scatter of D inside, 0.06 where 0.11 is printed. HCT116 started at the truth gives 48 &plusmn; 5 per cent where 52 &plusmn; 8 is printed, and 1.52 &plusmn; 0.29 inside where 1.34 &plusmn; 0.27 is printed; started at the other point it gives 52 &plusmn; 8 and 1.34 &plusmn; 0.26.</p>
   <p><b>Checked by two methods:</b> the same fits to signals from the second method of Fig. 4, with the same noise: the mean radii within 0.42 &micro;m, their scatter within 0.29; for GL261 4.8 &plusmn; 1.2 where 5.0 &plusmn; 0.9 stands here.</p>
 
@@ -2309,6 +2309,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
