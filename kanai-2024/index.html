@@ -61,7 +61,7 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">Droplet sizes from restricted diffusion</h2>
-<p class="lede">The article uses the oil signal to estimate the distribution of droplet sizes. The replay starts from the published fit parameters. The oil cannot leave its droplet, so its signal falls much more slowly than that of free oil as the gradient becomes stronger, and the larger the droplets, the faster it falls.</p>
+<p class="lede">The article uses the oil signal to estimate the distribution of droplet sizes. The replay starts from the published fit parameters. Restricted diffusion makes the oil signal fall more slowly than for bulk oil. At the same diffusivity, the model predicts faster decay in larger droplets.</p>
 <ol class="finds"></ol>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-3">Fig. 1c</a></td><td><span class="ok">Calculated and checked.</span> The signal panels show measured points, an independent matrix curve and walk markers at 11 dodecane and 10 octane settings.</td></tr><tr><td><a href="#page-5">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> The signal panels show measured points, an independent matrix curve and walk markers at 11 dodecane and 10 octane settings.</td></tr><tr><td><a href="#page-6">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> The signal panels show measured points, an independent matrix curve and walk markers at 11 dodecane and 10 octane settings.</td></tr><tr><td><a href="#page-7">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> The signal panels show measured points, an independent matrix curve and walk markers at 11 dodecane and 10 octane settings.</td></tr></tbody></table>
 </section>
@@ -87,7 +87,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="note">Calculated panels. Original view shows the article's version of these calculated panels. <b>Printed</b>: The original calculated lines and points, read from the print.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> The calculated signal for dodecane droplets stabilized by 1% cellulose nanofibers (CNF). In Full mixture, black points mark the dodecane measurements. The reading uncertainty is ±0.005 × 10⁶ m⁻¹ in qₛᵢₙₑ and ±0.0063 in signal.</p>
-<p><b>What to look for.</b> The oil cannot leave its droplet, so its signal falls much more slowly than that of free oil as the gradient becomes stronger, and the larger the droplets, the faster it falls. The article&rsquo;s line rests on an approximation; the exact signal of the same droplets lies below it by at most 0.012.</p>
+<p><b>What to look for.</b> Restricted diffusion makes the oil signal fall more slowly than for bulk oil. At the same diffusivity, the model predicts faster decay in larger droplets. The article&rsquo;s curve uses an approximation, the Gaussian phase distribution (GPD). At the sampled settings the exact signal for dodecane is up to 0.012 below the GPD curve as we recalculate it, which itself lies within 0.0066 of the printed one.</p>
 <p><b>Check.</b> The displayed curve uses the volume distribution and a rectangular pulse with the same area as the experimental half sine.</p>
 <p><b>Checked by two methods.</b> Direct calculation and the public spherical Gaussian-phase library agree within 0.000000001 in signal. The full-phase sphere calculation is also compared with stored walks. Estimates that reuse a stored sphere size can share simulated trajectories, so their errors can be correlated.</p>
 <p>Under Covered radii, walks and matrix calculation use the same radius weights at all 11 settings; they agree within 0.00193, 2.3 standard errors at the most. Full mixture shows 11 walked points beside the matrix curve. The readings in both views are taken from 17 walks. Each error bar is the larger of two estimates; in the full mixture it also counts the radii left out.</p>
@@ -186,7 +186,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Calculated panels. Original view shows the article's version of these calculated panels. <b>Printed</b>: The original calculated lines and points, read from the print.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> The calculated octane signal and the droplet size distributions and spreads for five oils. Panel a shows the original plot. In Full mixture, black points in panel b mark the octane measurements. The reading uncertainty is ±0.0066 × 10⁶ m⁻¹ in qₛᵢₙₑ and ±0.0082 in signal.</p>
-<p><b>What to look for.</b> The longer the oil molecule, the smaller the droplets: counted by oil volume, the median radius goes from 3.48 &micro;m with 8 carbon atoms to 0.69 &micro;m with 16. The lower and upper points span about 68% of each distribution. In panel b the article&rsquo;s line rests on an approximation; the exact signal of the same droplets lies below it by at most 0.014.</p>
+<p><b>What to look for.</b> The longer the oil molecule, the smaller the droplets: counted by oil volume, the median radius goes from 3.48 &micro;m with 8 carbon atoms to 0.69 &micro;m with 16. The lower and upper points span about 68% of each distribution. The article&rsquo;s curve uses an approximation, the Gaussian phase distribution (GPD). At the sampled settings the exact signal for octane is up to 0.014 below the GPD curve as we recalculate it, which itself lies within 0.0043 of the printed one.</p>
 <p><b>Check.</b> For Fig. 3b the replay uses the Table 3 octane volume fit and the Section 4 calculation settings. The caption leaves the fit basis unspecified. Median bars use Table 3. Bound bars are drawn where both printed caps could be read separately.</p>
 <p><b>Checked by two methods.</b> The direct and library checks agree within 0.000000004 in signal and within 0.000000000001 in the reported density and radius units. The full-phase sphere calculation is also compared with stored walks. Estimates that reuse a stored sphere size can share simulated trajectories, so their errors can be correlated.</p>
 <p>Under Covered radii, walks and matrix calculation use the same radius weights at all 11 settings; they agree within 0.00180, 1.7 standard errors at the most. Full mixture shows 10 walked points beside the matrix curve. The readings in both views are taken from 15 walks. Each error bar is the larger of two estimates; in the full mixture it also counts the radii left out.</p>
@@ -1740,6 +1740,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
