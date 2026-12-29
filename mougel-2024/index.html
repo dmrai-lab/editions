@@ -124,7 +124,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Blue lines are calculated, hollow circles are measurements, and grey strokes are read from the print. <b>Printed</b>: Grey curves are samples of the printed fits. Hollow circles reproduce measured markers and visible error bars.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see:</b> four models for water diffusivity and kurtosis. The first pair uses waiting time along the bottom. The other pairs transform time so their model curves are straight.</p>
-<p><b>What to look for:</b> follow the labelled axes when moving between panels. The axes transform the same six diffusion times. Our lines are calculated from the printed tables. In panel B the printed line for D lies about 0.01 above ours. The other three lines in panels B and C lie within 0.005 of ours. In panel A the printed lines lie up to 0.034 below ours in D and up to 0.031 to either side in K: they are straight against the logarithm of time, an exponent near 0, while the table gives 0.35. The table states an error of 0.78 on that exponent, so both values lie within it. In panel D the printed positions imply a time constant near 8 ms, while the table gives 1.65 ms.</p>
+<p><b>What to look for:</b> follow the labelled axes when moving between panels. The axes transform the same six diffusion times. Our lines are calculated from the printed tables. In panel B the printed line for D lies about 0.01 above ours. The other three lines in panels B and C lie within 0.005 of ours. In panel A, at sampled times from 30 to 500 ms, the printed fits are up to 0.034 below ours in D and up to 0.031 to either side in K. Over this range they are approximately straight against log time, consistent with an exponent near zero. The table gives 0.35. The table states an error of 0.78 on that exponent, so both values lie within it. In panel D the printed positions imply a time constant near 8 ms, while the table gives 1.65 ms.</p>
 <p><b>Check:</b> We calculate on a time grid and keep the measured markers at the positions read from the figure. The grey strokes show the sampled fits from the print.</p>
 <p><b>Checked by two methods:</b> direct evaluation of the four laws and a second evaluation with decimal arithmetic, agreeing within 0.000000000000001. The laws describe how the fitted values change with time and give no pore or gradient signal to replay.</p>
 <p>The ratio <abbr title="xi">ξ</abbr> compares the size of the kurtosis tail with the diffusivity tail relative to its late-time value.</p>
@@ -1506,6 +1506,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
