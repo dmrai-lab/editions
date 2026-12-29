@@ -79,7 +79,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>What you see:</b> a thin slab of marked water in the middle of layer 0, and where that water is later. T is the time counted in D t / a&sup2;: at T = 1 free water has come a little further than one layer. Four strengths of the walls, P = a p / D: none (&infin;), leaking (2 and 0.5) and nearly closed (0.001).</p>
   <p><b>What to look for:</b> a wall that leaks makes a step. The water first evens out inside a layer and then trickles on.</p>
   <p><b>Check:</b> without walls the curves are the bell of the article's Eq. 10 within 0.0005 of the density. The article's lines (pale) lie within 0.03 of ours at T = 0.1 and later, away from the steps.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0009.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D and the Gaussian of Eq. 10, averaged over the starting slab and the plotted bins, give 246 free-water comparisons at T = 0.01, 0.1 and 1. The largest density difference is 0.00085 at T = 0.01 near the center (2.74810 against 2.74726). At T = 0.1 and 1 the difference is at most 0.000032. Doubling the solver resolution leaves a largest difference of 0.00087 at T = 0.01 in the central bin. The full finite-element check, including the leaking walls and the finite row at T = 10, is not released.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -141,7 +141,7 @@ d.write(HERE, &quot;fig2&quot;, [1560, 1170], panels, &quot;From a thin slab in 
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same as Figure 2, walls of P = 2, for marked water a quarter layer beside the middle. The right wall is nearer, so more water has passed it at T = 0.1.</p>
   <p><b>Check:</b> the same equation as in Figure 2. The article's lines (pale) lie within 0.01 of ours at T = 1 and within 0.005 at T = 10, away from the steps.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.001.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D, which you can run, and a finite-element program of ours, which is not released. They agree within 0.001 across the 568 density values. The open free-water formula covers the row without walls.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -199,7 +199,7 @@ d.write(HERE, &quot;fig3&quot;, [1100, 660], [d.panel([110, 1060, 40, 560], [d.l
   <p><b>What to look for:</b> behind leaking walls the line bends at first and then falls straight again, more slowly: slow diffusion through the walls.</p>
   <p><b>Beside the print:</b> in b, without walls, our line leaves 1 at a time of 2, when the echo is down to a millionth and the ends of the nineteen layers count. The article draws a level line.</p>
   <p><b>Check:</b> behind closed walls the echo ends at 2(1 &minus; cos &theta;)/&theta;&sup2; = 0.576, as in the article; ours within 0.001.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0014.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D and the free-water formula give 29 echoes and 29 apparent diffusivities through T = 1.35. The largest differences are 0.00033 in echo at T = 0.2 and 0.00091 in D(T)/D(0) at T = 1.25. The public slab series also checks 52 exactly closed-wall control echoes, with a largest gap of 0.00065. The finite-element check for the curves with leaking walls and the late free-water points is not released.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -264,7 +264,7 @@ d.write(HERE, &quot;fig4&quot;, [1560, 660], [
   <p><b>What to look for:</b> the ends of the upper two lines. The article's row has nineteen layers, and at the longest times the water falls off its ends. Dotted: a row of 101 layers, which stays level.</p>
   <p><b>Beside the print:</b> without walls the article's line leaves 1 at a time of 2, ours of nineteen layers at 4. The other lines agree within 0.02 up to T = 8.</p>
   <p><b>Check:</b> in a row of 61 layers the long-time values are those of Eq. 11: 0.8334, 0.6671 and 0.3351 for 0.8333, 0.6667 and 0.3333.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0012, in the short row and in the long one.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D and free diffusion give 111 comparisons across the two free-water lines, with a largest difference of 0.00012 in D(T)/D(0) at T = 0.215443. At weak winding in a separate calculation with 61 layers at T = 20, the largest difference from the Eq. 11 limit is 0.00173 at P = 0.5 (0.335060 against 0.333333). Doubling resolution changes that value by only 0.0000027. The finite-element check for the full transients is not released.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -332,7 +332,7 @@ d.write(HERE, &quot;fig5&quot;, [1100, 700], [d.panel([120, 1060, 40, 600], [d.l
   <p><b>The ends of the row:</b> as in the article, the outermost wall is as strong as the others and what passes it is gone, and the echo is the ratio with and without the pulses. Only the end of the line for &theta; = 2.5 depends on it: there the print lies between such a wall and one three times as open. Beyond a time of 8 our echo changes its sign, and the line stops.</p>
   <p><b>The dashed line</b> is what one would do in the laboratory: change the pulses at each time, and take the mean slope until the echo has lost a factor of ten.</p>
   <p><b>Check:</b> the decay in a row of 61 layers agrees with this rule within 0.02 per cent for P = 0.5, in all four lines. For the irregular rows of 41 layers at a time of 2 we get 0.253 and 0.047, for a regular one by the same road 0.254 and 0.043.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0034, the irregular rows too.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D and the endless regular-row formula give four late decay rate comparisons over T = 6 to 12 in a row of 61 layers. The largest difference is 0.0000223 at &theta; = 2.5 (0.23796678 against 0.23798908). The finite-element check for the time curves, the dashed slope and the irregular rows is not released.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -408,7 +408,7 @@ d.write(HERE, &quot;fig6&quot;, [1100, 700], [d.panel([120, 1060, 40, 600], [d.l
   <p><b>What you see:</b> the time at which the drop of the diffusion coefficient is half done, against the strength of the walls. The more the walls leak, the sooner it comes, for weak pulses. For strong pulses (&theta; = 8) it comes later.</p>
   <p><b>What to look for:</b> the red line that rises. It is the open question of Figure 6 once more. Take for each line the end that its own pulses give (full lines), and it lies on the article's; take Eq. 11 for all (dotted), and it falls.</p>
   <p><b>Check:</b> at P = 5 we get 0.0084, 0.0128 and 0.196.</p>
-  <p><b>Checked by two methods:</b> the lines come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0007.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D, which you can run, and a finite-element program of ours, which is not released. They agree within 0.0007 across the 96 half-way times. The open long-time formulas supply the levels used in the search.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -483,7 +483,7 @@ d.write(HERE, &quot;fig7&quot;, [1100, 700], [d.panel([130, 1060, 40, 600], [d.l
   <p><b>What to look for:</b> the share outside. Unless the walls are nearly closed it is 5 to 10 per cent, whatever the time. That is the article's best rule: the walls are felt when some water has passed them.</p>
   <p><b>Our choice:</b> pulses that wind 0.1 radian over a layer.</p>
   <p><b>Check:</b> the times at the arithmetic mean are within 2 per cent of the article's, those at the geometric mean within 4, but for P = 5: 0.0094 against 0.0105.</p>
-  <p><b>Checked by two methods:</b> the times come from layers divided into small cells, solved for all times at once; finite elements, stepped in time by a program of their own, give them within 0.0048. At P = 5 they give 0.0094 too, not the printed 0.0105.</p>
+  <p><b>Checked by two methods:</b> BlochTorrey1D, which you can run, and a finite-element program of ours, which is not released. The twelve times and shares agree within 0.0048. At P = 5 both programs give a geometric crossing time of 0.0094. Eq. 11 supplies the levels used in the search.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -677,164 +677,204 @@ def long_time(theta, strength):
     v = f(g)
     i = np.flatnonzero(v[1:] * v[:-1] &lt; 0)[0]
     return float(brentq(f, g[i], g[i + 1], xtol=1e-13)**2 / theta**2)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tanner-1978/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Independent linear finite elements for the Tanner diffusion and pulse-pair observables.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/tanner-1978/figures/second.py</span><button type="button" data-copy="code-shared-2">Copy</button></div><pre id="code-shared-2"><code>&quot;&quot;&quot;Public checks of the free, closed and long-time limits of Tanner&#x27;s layer calculation.
+
+Run with PYTHONPATH=tools and one BLAS thread. Reads the plotted values and writes second.json.
+&quot;&quot;&quot;
 import json
-import sys
 from pathlib import Path
 from time import perf_counter
+
 import numpy as np
-from scipy.linalg import eigh
-from scipy.linalg.lapack import zgttrf, zgttrs
-from scipy.optimize import brentq
+from scipy.special import erfc, ndtr
+
+import leaking as L
+from dmipy_analytic.restricted.plane import sgp
+
 HERE = Path(__file__).resolve().parent
-FIGURES = (&quot;fig2&quot;, &quot;fig3&quot;, &quot;fig4&quot;, &quot;fig5&quot;, &quot;fig6&quot;, &quot;fig7&quot;, &quot;table2&quot;)
-RESOLUTIONS = ((120, 48), (240, 96))
-def mesh(edges, p, cells, sink):
-    x = np.concatenate([np.linspace(a, b, cells + 1) for a, b in zip(edges, edges[1:])])
-    if np.isinf(p):
-        x = np.unique(x)
-    h = np.diff(x)
-    conductance = np.full(h.shape, p)
-    np.divide(1, h, out=conductance, where=h &gt; 0)
-    diag = np.r_[conductance, 0] + np.r_[0, conductance]
-    diag[[0, -1]] += sink
-    return x, (np.r_[h, 0] / 3 + np.r_[0, h] / 3, h / 6), diag, conductance
-def multiply(mass, u):
-    diag, side = mass
-    v = diag[:, None] * u
-    v[:-1] += side[:, None] * u[1:]
-    v[1:] += side[:, None] * u[:-1]
-    return v
-def evolve(domain, t, steps, load):
-    _, mass, diag, conductance = domain
-    # R(z) = 1 / (1 - z + z²/2).
-    shift = (1 + 1j) * t / (2 * steps)
-    side = mass[1] - shift * conductance
-    *factors, info = zgttrf(side, mass[0] + shift * diag, side)
-    assert info == 0, f&quot;Tridiagonal factorization failed: {info}&quot;
-    for _ in range(steps):
-        v, info = zgttrs(*factors, load.astype(complex, order=&quot;F&quot;), overwrite_b=1)
-        assert info == 0, f&quot;Tridiagonal solve failed: {info}&quot;
-        u = v.real + v.imag
-        load = multiply(mass, u)
-    return u
-def weights(x, left, right):
-    a, b = x[:-1, None], x[1:, None]
-    h, lo, hi = b - a, np.clip(left, a, b), np.clip(right, a, b)
-    area = hi - lo
-    upper = np.divide(area * ((hi + lo) / 2 - a), h, out=np.zeros_like(area), where=h &gt; 0)
-    return np.pad(area - upper, ((0, 1), (0, 0))) + np.pad(upper, ((1, 0), (0, 0)))
-def row(t, p, cells, n):
-    n = min(n, 2 * int(np.ceil(9 * np.sqrt(2 * t))) + 3)
-    return mesh(np.arange(n + 1) - n / 2, p, cells, min(p, 1000))
-def echo(domain, t, steps, theta, *, uniform):
-    x, mass, _, _ = domain
-    phase = x[:, None] * np.atleast_1d(theta)
-    pulse = np.column_stack((np.ones(x.size), np.cos(phase), np.sin(phase)))
-    initial = observed = pulse[:, :1]
-    if not uniform:
-        # Each pulse lies half a waveform step from its outer endpoint.
-        load = np.column_stack((weights(x, -0.5, 0.5), multiply(mass, observed)))
-        initial, observed = evolve(domain, t / 78, steps // 6, load).T[:, :, None]
-    readout = multiply(mass, observed * pulse)
-    overlap = np.sum(readout * evolve(domain, t, steps, multiply(mass, initial * pulse)), axis=0)
-    cosine, sine = np.split(overlap[1:], 2)
-    return (cosine + sine) / overlap[0]
-def endpoint(theta, p, cells):
-    _, (diag, side), stiffness, conductance = mesh([0, 1], p, cells, 0)
-    mass = np.diag(diag) + np.diag(side, 1) + np.diag(side, -1)
-    k = (np.diag(stiffness) - np.diag(conductance, 1) - np.diag(conductance, -1)).astype(complex)
-    k[[0, -1], [0, -1]] += p
-    k[-1, 0] = -p * np.exp(1j * theta)  # eigh reads the lower triangle.
-    return eigh(k, mass, subset_by_index=[0, 0], eigvals_only=True)[0] / theta**2
-def calculate(figure, q, cells, steps):
-    if figure in (&quot;fig2&quot;, &quot;fig3&quot;):
-        at = 0 if figure == &quot;fig2&quot; else 0.25
-        edges = np.sort(np.r_[np.linspace(-9.5, 9.5, 381), at - 0.01, at + 0.01])
-        for c in q[&quot;curves&quot;]:
-            p = float(c[&quot;P&quot;].replace(&quot;∞&quot;, &quot;inf&quot;))
-            indices = np.searchsorted(edges, c[&quot;x&quot;]) - 1
-            domain = mesh(np.arange(20) - 9.5, p, cells, min(p, 1000))
-            load = weights(domain[0], at - 0.01, at + 0.01) / 0.02
-            bins = weights(domain[0], edges[indices], edges[indices + 1]) / np.diff(edges)[indices]
-            for t, first in c[&quot;density&quot;].items():
-                u = evolve(domain, float(t), steps, load)[:, 0]
-                yield f&quot;P={c[&#x27;P&#x27;]}, T={t}&quot;, c[&quot;x&quot;], first, u @ bins
-    elif figure in (&quot;fig4&quot;, &quot;fig5&quot;):
-        theta, times = q[&quot;theta&quot;], np.array(q[&quot;T&quot;])
-        for key, c in q[&quot;curves&quot;].items():
-            for n in ((19,) if figure == &quot;fig4&quot; else (19, 101)):
-                r = np.array([echo(row(t, float(key.replace(&quot;∞&quot;, &quot;inf&quot;)), cells, n), t, steps, theta, uniform=False)[0] for t in times])
+END_BUDGET = 0.0001  # maximum permitted finite-row effect in the free-water comparison
+
+
+def shown(figure):
+    &quot;&quot;&quot;Use the figure data, including in an unpacked download.&quot;&quot;&quot;
+    folder = HERE / figure
+    data = folder / &quot;values.json&quot;
+    if not data.exists():
+        data = folder / &quot;values-as-shown.json&quot;
+    return json.loads(data.read_text())
+
+
+def edges(middle):
+    &quot;&quot;&quot;Recover slice edges from the midpoints and the known left end of the row.&quot;&quot;&quot;
+    cuts = [-L.LAYERS / 2]
+    for x in middle:
+        cuts.append(2 * x - cuts[-1])
+    return np.array(cuts)
+
+
+def free_density(cuts, time, width):
+    &quot;&quot;&quot;Eq. 10 convolved with the initial uniform slab and averaged over each shown bin.&quot;&quot;&quot;
+    sigma = np.sqrt(2 * time)
+
+    def integral(x):
+        z = x / sigma
+        return x * ndtr(z) + sigma * np.exp(-z**2 / 2) / np.sqrt(2 * np.pi)
+
+    cdf = (integral(cuts + width / 2) - integral(cuts - width / 2)) / width
+    return np.diff(cdf) / np.diff(cuts)
+
+
+def density_points():
+    &quot;&quot;&quot;Compare the plotted density wherever the free-space approximation is safe.&quot;&quot;&quot;
+    free = shown(&quot;fig2&quot;)[&quot;curves&quot;][0]
+    assert free[&quot;P&quot;] == &quot;∞&quot;
+    times = (0.01, 0.1, 1.0)  # at T=10 the free tails reach the ends of the 19 layers
+    width = 0.02
+    x, coarse = L.spread(np.inf, times, thin=width, fine=20)
+    fine_x, fine = L.spread(np.inf, times, thin=width, fine=40)
+    cuts, fine_cuts = edges(x), edges(fine_x)
+    keep = abs(x - 1.5) &lt; 2.01
+    np.testing.assert_array_equal(x[keep].round(4), free[&quot;x&quot;])
+    bins = np.searchsorted(cuts, fine_x) - 1
+    for time in times:
+        mass = np.bincount(bins, weights=fine[time] * np.diff(fine_cuts), minlength=len(x))
+        refined = mass / np.diff(cuts)
+        exact = free_density(cuts, time, width)
+        for i, first in zip(np.flatnonzero(keep), free[&quot;density&quot;][f&quot;{time:g}&quot;], strict=True):
+            where = dict(T=time, x=float(x[i]))
+            yield point(where, first, coarse[time][i], refined[i], exact[i])
+
+
+def echo_pair(theta, strength, time, layers, cells=None):
+    &quot;&quot;&quot;Double the cell count and halve the time between the instantaneous phase turns.&quot;&quot;&quot;
+    if cells is None:
+        cells = max(24, 2**int(np.ceil(np.log2(10 / np.sqrt(2 * time)))))
+    return (
+        L.echo(theta, strength, time, n=layers, cells=cells, steps=40),
+        L.echo(theta, strength, time, n=layers, cells=2 * cells, steps=79),
+    )
+
+
+def free_echo_checks(figure):
+    &quot;&quot;&quot;Compare every eligible plotted point and refine the extrema and decade endpoints.&quot;&quot;&quot;
+    data = shown(figure)
+    theta = data[&quot;theta&quot;]
+    curves = data[&quot;curves&quot;][&quot;∞&quot;]
+    rows = {19: &quot;slowed&quot;} if figure == &quot;fig4&quot; else {19: &quot;slowed&quot;, 101: &quot;slowed_long_row&quot;}
+    times = np.logspace(-3, 1, len(data[&quot;T&quot;])) if figure == &quot;fig5&quot; else np.asarray(data[&quot;T&quot;])
+    fields = {}
+    for layers, field in rows.items():
+        eligible = []
+        for i, time in enumerate(times):
+            exponent = theta**2 * time
+            exact = np.exp(-exponent)
+            # Union bound for hitting either end from the middle layer. Conditioning on
+            # survival can change a mean cosine by at most twice the killed fraction.
+            echo_bound = 4 * erfc((layers / 2 - 0.5) / np.sqrt(4 * time))
+            if echo_bound &lt; exact and -np.log1p(-echo_bound / exact) / exponent &lt;= END_BUDGET:
+                eligible.append(i)
+        quantities = {&quot;slowed&quot;: (np.asarray(curves[field]), np.ones(len(times)))}
+        if figure == &quot;fig4&quot;:
+            quantities[&quot;echo&quot;] = (np.asarray(curves[&quot;echo&quot;]), np.exp(-theta**2 * times))
+        sampled = {eligible[0], eligible[-1]}
+        for edge in (0.01, 0.1, 1.0):
+            if times[eligible[0]] &lt;= edge &lt;= times[eligible[-1]]:
+                sampled.add(eligible[np.argmin(abs(np.log(times[eligible] / edge)))])
+        for published, exact in quantities.values():
+            sampled.add(eligible[np.argmax(abs(published[eligible] - exact[eligible]))])
+        for i in eligible:
+            time = times[i]
+            where = dict(T=data[&quot;T&quot;][i], layers=layers)
+            for name, (published, exact) in quantities.items():
+                fields.setdefault(name, []).append(point(where, published[i], None, None, exact[i]))
+            if i in sampled:
+                a, b = echo_pair(theta, np.inf, time, layers)
+                L.layers.cache_clear()
+                p = fields[&quot;slowed&quot;][-1]
+                p[&quot;coarse&quot;], p[&quot;refined&quot;] = map(float, -np.log([a[0], b[0]]) / (theta**2 * time))
                 if figure == &quot;fig4&quot;:
-                    yield f&quot;P={key}, echo&quot;, [0] + q[&quot;T&quot;], [1] + c[&quot;echo&quot;], np.r_[1, r]
-                kind = &quot;slowed&quot; if n == 19 else &quot;slowed_long_row&quot;
-                yield f&quot;P={key}, {kind}&quot;, q[&quot;T&quot;], c[kind], -np.log(r) / (theta**2 * times)
-    else:
-        yield from windings(q, cells, steps) if figure == &quot;fig6&quot; else halfway(figure, q, cells, steps)
+                    fields[&quot;echo&quot;][-1].update(coarse=float(a[0]), refined=float(b[0]))
+    return {name: summary(points) for name, points in fields.items()}
 
-def windings(q, cells, steps):
-    p, times, keys = q[&quot;P&quot;], np.array(q[&quot;T&quot;]), list(q[&quot;curves&quot;])
-    regular, dashed = [], []
-    for t in times:
-        domain = row(t, p, cells, 19)
-        regular.append(echo(domain, t, steps, np.array(keys, float), uniform=False))
-        grid = np.linspace(0.2, 9.0, 89) if t &gt; 0.06 else np.linspace(1, 2, 21) / np.sqrt(t)
-        hits = np.flatnonzero(echo(domain, t, steps, grid, uniform=False) &lt; 0.1)
-        w = brentq(lambda w: echo(domain, t, steps, w, uniform=False)[0] - 0.1, grid[hits[0] - 1], grid[hits[0]]) if hits.size else np.nan
-        dashed.append(np.log(10) / (w*w*t))
-    for k, w, signal in zip(keys, map(float, keys), np.array(regular).T):
-        yield f&quot;theta={k}&quot;, q[&quot;T&quot;], q[&quot;curves&quot;][k], -np.log(np.where(signal &gt; 0, signal, np.nan)) / (w*w*times)
-        yield f&quot;theta={k}, endless rate&quot;, [k], [q[&quot;long_time&quot;][k]], [endpoint(w, p, cells)]
-    yield &quot;mean slope&quot;, q[&quot;T&quot;], q[&quot;dashed&quot;], dashed
-    for s in q[&quot;irregular&quot;][&quot;2.5&quot;]:
-        rng, sample = np.random.default_rng(1978), []
-        for _ in range(8 if float(s) else 1):
-            widths = 1 + float(s) * np.sqrt(3) * rng.uniform(-1, 1, 41)
-            domain = mesh(np.r_[0, np.cumsum(widths / widths.mean())], p, cells, 0)
-            sample.append(-np.log(echo(domain, 2, steps, [2.5, 8], uniform=True)) / (2 * np.array([2.5, 8])**2))
-        stats = zip(np.mean(sample, axis=0), np.std(sample, axis=0) / np.sqrt(len(sample)))
-        for (k, series), pair in zip(q[&quot;irregular&quot;].items(), stats):
-            yield f&quot;theta={k}, irregular spread={s}&quot;, [&quot;mean&quot;, &quot;standard error&quot;], series[s], pair
 
-def halfway(figure, q, cells, steps):
-    def when(w, p, level, upper):
-        return brentq(lambda t: echo(row(t, p, cells, 19), t, steps, w, uniform=False)[0] - np.exp(-w*w*t*level), 0.004, upper, xtol=1e-11)
-    for kind in (&quot;by_eq11&quot;, &quot;by_own_end&quot;) if figure == &quot;fig7&quot; else ():
-        for k, first in q[kind].items():
-            w = float(k)
-            ends = [p / (1 + p) if kind == &quot;by_eq11&quot; else endpoint(w, p, cells) for p in q[&quot;P&quot;]]
-            yield f&quot;{kind}, theta={k}&quot;, q[&quot;P&quot;], first, [when(w, p, (1 + end)/2, 0.6) for p, end in zip(q[&quot;P&quot;], ends)]
-    for r in q[&quot;rows&quot;] if figure == &quot;table2&quot; else ():
-        p = r[&quot;P&quot;]
-        end = p / (1 + p)
-        a, g = [when(0.1, p, level, 1 if p &gt; 0.1 else 8) for level in ((1 + end)/2, np.sqrt(end))]
-        domain = mesh(np.arange(20) - 9.5, p, cells, p)
-        start = weights(domain[0], -0.5, 0.5)
-        share = 1 - np.sum(start * evolve(domain, g, steps, start))
-        keys = [&quot;T_arithmetic&quot;, &quot;T_geometric&quot;, &quot;outside&quot;]
-        yield f&quot;P={p}&quot;, keys, [r[k] for k in keys], [a, g, share]
+def closed_echo_points():
+    &quot;&quot;&quot;Fig. 4&#x27;s closed-wall control at all the plotted times, using the public plate modes.&quot;&quot;&quot;
+    data = shown(&quot;fig4&quot;)
+    theta = data[&quot;theta&quot;]
+    q = theta / (2 * np.pi * L.A)
+    for time in data[&quot;T&quot;]:
+        a, b = echo_pair(theta, 0.0, time, layers=1)  # all the water stays in the starting layer
+        L.layers.cache_clear()
+        tau = time * L.A**2 / L.D
+        coarse = sgp(q, tau, L.A, L.D, n_roots=40)
+        fine = sgp(q, tau, L.A, L.D, n_roots=80)
+        yield point(dict(T=time), a[0], a[0], b[0], fine, coarse)
+
+
+def eq11_points():
+    &quot;&quot;&quot;The small-winding control described on Fig. 5, at its own settings.&quot;&quot;&quot;
+    theta, time, layers = 0.1, 20.0, 61
+    for strength in (5.0, 2.0, 0.5):
+        a, b = echo_pair(theta, strength, time, layers)
+        L.layers.cache_clear()
+        exponent = theta**2 * time
+        first, refined = -np.log([a[0], b[0]]) / exponent
+        yield point(dict(P=strength, T=time, theta=theta, layers=layers),
+                    first, first, refined, strength / (1 + strength))
+
+
+def rate_points():
+    &quot;&quot;&quot;Fig. 6&#x27;s slow-mode check as a decay rate, measured over the page&#x27;s late window.&quot;&quot;&quot;
+    data = shown(&quot;fig6&quot;)
+    theta = np.array([float(w) for w in data[&quot;long_time&quot;]])
+    lo, hi, layers = 6.0, 12.0, 61
+    early, early_fine = echo_pair(theta, data[&quot;P&quot;], lo, layers, cells=48)
+    late, late_fine = echo_pair(theta, data[&quot;P&quot;], hi, layers, cells=48)
+    L.layers.cache_clear()
+    first = -np.log(late / early) / ((hi - lo) * theta**2)
+    refined = -np.log(late_fine / early_fine) / ((hi - lo) * theta**2)
+    for winding, a, b in zip(theta, first, refined, strict=True):
+        exact = L.long_time(winding, data[&quot;P&quot;])
+        where = dict(theta=float(winding), T=[lo, hi], layers=layers)
+        yield point(where, a, a, b, exact)
+
+
+def point(where, first, coarse, refined, exact, exact_coarse=None):
+    return dict(where=where, first=float(first), coarse=None if coarse is None else float(coarse),
+                refined=None if refined is None else float(refined), exact=float(exact),
+                mode_change=0.0 if exact_coarse is None else float(abs(exact - exact_coarse)))
+
+
+def peak(points, difference):
+    p = max(points, key=difference)
+    return dict(delta=difference(p), **p)
+
+
+def summary(points):
+    sampled = [p for p in points if p[&quot;refined&quot;] is not None]
+    return dict(count=len(points), refined_count=len(sampled),
+                largest=peak(points, lambda p: abs(p[&quot;first&quot;] - p[&quot;exact&quot;])),
+                largest_refined=peak(sampled, lambda p: abs(p[&quot;refined&quot;] - p[&quot;exact&quot;])),
+                grid_change=peak(sampled, lambda p: abs(p[&quot;coarse&quot;] - p[&quot;refined&quot;])),
+                mode_change=max(p[&quot;mode_change&quot;] for p in points))
+
 
 def main():
-    path = HERE / &quot;second.json&quot;
-    result = json.loads(path.read_text()) if path.exists() and &quot;--fresh&quot; not in sys.argv else {}
-    for figure in FIGURES:
-        if figure in result:
-            continue
-        start = perf_counter()
-        q = json.loads((HERE / figure / &quot;values.json&quot;).read_text())
-        levels = (calculate(figure, q, *resolution) for resolution in RESOLUTIONS)
-        result[figure] = {}
-        for (name, points, first, a), (other, _, _, b) in zip(*levels, strict=True):
-            assert name == other
-            moved = (np.asarray(b) - a) / 3
-            second = b + moved
-            largest = max(abs(x - y) for x, y in zip(first, second) if x is not None and np.isfinite(y))
-            arrays = {k: [round(float(v), 12) if np.isfinite(v) else None for v in data]
-                      for k, data in zip((&quot;coarse&quot;, &quot;fine&quot;, &quot;second&quot;, &quot;moved&quot;), (a, b, second, moved))}
-            result[figure][name] = dict(points=points, first=first, largest=round(largest, 12), **arrays)
-            print(f&quot;{figure} {name}: {len(points)} points, largest {largest:.6g}&quot;, flush=True)
-        path.write_text(json.dumps(result, indent=1, ensure_ascii=False, allow_nan=False) + &quot;\n&quot;)
-        print(f&quot;{figure}: {(perf_counter() - start) / 60:.3f} minutes&quot;, flush=True)
+    start = perf_counter()
+    result = {}
+    checks = (
+        (&quot;fig6&quot;, lambda: {&quot;late_decay&quot;: summary(list(rate_points()))}),
+        (&quot;fig5&quot;, lambda: {**free_echo_checks(&quot;fig5&quot;), &quot;eq11_control&quot;: summary(list(eq11_points()))}),
+        (&quot;fig4&quot;, lambda: {**free_echo_checks(&quot;fig4&quot;), &quot;closed_wall_control&quot;: summary(list(closed_echo_points()))}),
+        (&quot;fig2&quot;, lambda: {&quot;free_density&quot;: summary(list(density_points()))}),
+    )
+    for figure, check in checks:
+        result[figure] = check()
+        print(f&quot;{figure} finished after {perf_counter() - start:.1f} s&quot;, flush=True)
+    (HERE / &quot;second.json&quot;).write_text(json.dumps(result, indent=2, allow_nan=False) + &quot;\n&quot;)
+    print(f&quot;Checks finished in {perf_counter() - start:.1f} s&quot;)
+
+
 if __name__ == &quot;__main__&quot;:
     main()
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-3">Copy</button></div><pre id="code-shared-3"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
@@ -1079,7 +1119,23 @@ def replay_with_error(pk, seq, axis, watson_kappa=None, lmax=24):
     its own angular order and holds it to a proved bound (``lmax`` is the order of the Watson density itself: 24 and 32 agree to 1e-6 at kappa 16).&quot;&quot;&quot;
     kw = dict(orientation=tuple(axis)) if watson_kappa is None else dict(orientation=FOD.watson(watson_kappa, mu=tuple(axis), lmax=lmax), estimator=&quot;odf&quot;)
     r = pk.replay(seq, tol=None, **kw)
-    return np.real(np.asarray(r)).ravel(), np.asarray(r.se, float).ravel()
+    return np.real(np.asarray(r)).ravel(), size_error(pk, seq, r, kw[&quot;orientation&quot;])
+
+
+def size_error(pk, seq, read, orientation=None):
+    &quot;&quot;&quot;One standard error of a read&#x27;s size. The reader&#x27;s own ``.se`` is that of the complex signal, also when it returns the size: right where it averages every molecule over the turns of a round pore
+    (the imaginary part is then nearly gone), but two to six times too large where it takes the plain mean, as between plates (measured 28 December 2026). There it is worked out from the molecules&#x27;
+    own signals along the direction of the mean.&quot;&quot;&quot;
+    se, how = np.asarray(read.se, float).ravel(), getattr(read, &quot;estimator&quot;, None)
+    if how != &quot;naive&quot;:
+        return se
+    w, ew, one = pk.walker_signals(seq, tol=None, orientation=orientation)
+    w, one = np.asarray(w, float), np.asarray(ew, float)[:, None] * np.asarray(one)
+    mean = one.sum(0) / w.sum()
+    if np.abs(np.abs(mean) - np.abs(np.asarray(read)).ravel()).max() &gt; 1e-6:
+        raise RuntimeError(&quot;the molecules&#x27; own signals do not add up to the read&quot;)
+    along = np.real(one * np.exp(-1j * np.angle(mean)))
+    return np.sqrt(((along - w[:, None] * np.abs(mean))**2).sum(0)) / w.sum()
 
 
 # ── tissue: the paper&#x27;s two compartments with T2 ──────────────────────────────────────────────────────────────────
@@ -1209,6 +1265,8 @@ def snapshot(folder):
         clone = CLONES / repo
         git(clone, &quot;fetch&quot;, &quot;-q&quot;, &quot;origin&quot;, &quot;main&quot;)
         commit = git(clone, &quot;rev-parse&quot;, &quot;origin/main&quot;).decode().strip()
+        if not git(clone, &quot;remote&quot;, &quot;get-url&quot;, &quot;origin&quot;).decode().strip().removesuffix(&quot;.git&quot;).endswith(&quot;/&quot; + repo):
+            raise SystemExit(f&quot;{clone} is a clone of another repository than {OWNER + repo}: a page is made on the public one only&quot;)
         tar = git(clone, &quot;archive&quot;, commit, package)
         subprocess.run([&quot;tar&quot;, &quot;-x&quot;, &quot;-C&quot;, str(folder)], input=tar, check=True)
         project = git(clone, &quot;show&quot;, f&quot;{commit}:pyproject.toml&quot;).decode()
@@ -1408,6 +1466,21 @@ def idle_switches_off(panels):
     return panels
 
 
+def broken(rows):
+    &quot;&quot;&quot;The lines read off a print, with a break wherever the reader left a stretch out (``left_out``): a band that runs on there shows a line the article did not draw.&quot;&quot;&quot;
+    out = []
+    for q in rows:
+        if q.get(&quot;line&quot;) and q.get(&quot;left_out&quot;) and q[&quot;points&quot;]:
+            pts, span = [q[&quot;points&quot;][0]], max(a for a, _ in q[&quot;points&quot;]) - min(a for a, _ in q[&quot;points&quot;])
+            for a, b in zip(q[&quot;points&quot;], q[&quot;points&quot;][1:]):
+                if b[0] - a[0] &gt; .02 * span and any(u &lt; b[0] and v &gt; a[0] and v &gt; u for u, v in q[&quot;left_out&quot;]):
+                    pts.append([round((a[0] + b[0]) / 2, 5), None])
+                pts.append(b)
+            q = dict(q, points=pts)
+        out.append(q)
+    return out
+
+
 def write_figure(here, fid, frame, panels, fonts, note, difference=True, selectors=None):
     &quot;&quot;&quot;figure.json, the file the page draws, beside a figure&#x27;s script. Its place on the page, as fractions, is paper.yaml&#x27;s ``places``. A figure that is
     calculated and not walked has no exact twin: ``difference=False`` leaves that view out.&quot;&quot;&quot;
@@ -1415,7 +1488,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     box = (yaml.safe_load(open(here.parents[1] / &quot;paper.yaml&quot;)).get(&quot;places&quot;) or {}).get(fid) or dict(x=0.1, y=0.1, w=0.8, h=0.8 * frame[1] / frame[0])
     read = json.load(open(here / &quot;printed.json&quot;)) if (here / &quot;printed.json&quot;).exists() else None        # the article&#x27;s own numbers, read from its figure (tools/read_print.py)
     for k, rows in (read[&quot;panels&quot;] if read else {}).items():
-        panels[int(k)][&quot;printed&quot;] = rows
+        panels[int(k)][&quot;printed&quot;] = broken(rows)
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
@@ -1508,7 +1581,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
@@ -1556,7 +1629,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
         const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
