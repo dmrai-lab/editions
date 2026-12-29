@@ -228,7 +228,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the echo of water between two walls against q a, the area of a gradient pulse times the gap, for pulses that last an eighth, a quarter, a half or the whole of the time between their starts.</p>
   <p><b>What to look for:</b> the dips tell how wide the gap is. With pulses without length (dotted) they stand at whole numbers. The longer the pulse, the further out they move: with the longest pulse the first dip stands at 2.4 instead of 1. The article&rsquo;s line has it there too; its text says about 2.5.</p>
-  <p><b>How:</b> the article cuts the gradient into a row of kicks and lets the water spread between them; the echo is then a product of tables of fifteen by fifteen numbers (dashed; here with a hundred steps from the start of the first pulse to that of the second). The exact echo (full line) needs no cutting. The article names a hundred steps for the whole row as an example; from sixty between the two starts upwards the print cannot tell them apart.</p>
+  <p><b>How:</b> the article cuts the gradient into a row of kicks and lets the water spread between them; the echo is then a product of tables of fifteen by fifteen numbers (dashed; here with a hundred steps from the start of the first pulse to that of the second). The exact echo (full line) needs no cutting. The article gives 100 steps as an example. We use 100 between pulse starts, and 60 visibly changes some dips.</p>
   <p><b>Check:</b> the article&rsquo;s lines lie within 0.06 of the dashed ones along q a and within 17 per cent up; the largest differences are at the dips. The open squares are an older random walk that the article sets beside its lines.</p>
   <p><b>Checked by two methods:</b> the exact echo by the matrix method and by cells in small steps: the same within 0.000001. The hundred kicks come within 0.006 of it. The 72 walked dots lie within 0.009 and 2.5 standard errors (canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
 
@@ -1765,6 +1765,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
