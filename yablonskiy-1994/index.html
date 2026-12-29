@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,12 +64,15 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water spins at different positions turn at different rates near magnetic objects. In this limit, diffusion is slow enough that the calculation treats each water molecule as fixed. This page shows how spin dephasing enters the signal decay for three arrangements of magnetic objects. At first, the exponent grows with time squared. At late times it grows at a constant rate.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-1">Fig. 1</a>: The straight guides in panels a and b start at about −1 in the print and in our redraw. Extending the absolute values in Eqs. A5 and A13 to that point gives +1 instead. The signs make no difference on the positive tail where those approximations apply.</li><li><a href="#page-1">Table 2</a>: For the vessel network at 10 T, the paragraph after Eq. 31 gives a short-time cutoff of 0.896 ms divided by one minus the oxygen saturation. The frequency there is 896 per second times the same factor, and with it the preceding criterion gives 1.67 ms divided by that factor. Table 2 also labels both vessel rows as short-time results, although the formulas there match the long-time network result and the intermediate-time single-vessel result.</li><li><a href="#page-1">Table 2</a>: At 10 T the vessel-network example gives 14.5 s⁻¹ in the article and 14.34 s⁻¹ here, even using its rounded coefficient. The contrast-agent relaxation coefficient agrees within 0.01 s⁻¹ per mG. The article gives a frequency offset of −18.43 rad/s per mG and we get −17.90. We do not know why the first two numbers differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Three static decay functions and their limiting forms.</td></tr><tr><td><a href="#page-1">Table 1</a></td><td><span class="ok">Calculated and checked.</span> Frequency, decay and phase coefficients.</td></tr><tr><td><a href="#page-1">Table 2</a></td><td><span class="no">Calculated; differs from print.</span> Vessels, bone marrow, and contrast agents. Five of the eleven printed numbers we compare lie more than 1 per cent from our calculation.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
   <div class="banner"><b>Our own figures, by dmrai-lab.</b> Calculated from the settings stated in: Yablonskiy DA, Haacke EM. Magn Reson Med 1994;32:749&ndash;763, <a href='https://doi.org/10.1002/mrm.1910320610'>doi:10.1002/mrm.1910320610</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed" style="white-space:normal"><thead><tr><th scope="col">Quantity</th><th scope="col">Printed</th><th scope="col">Calculated</th></tr></thead><tbody>
@@ -149,7 +153,7 @@ if __name__ == &quot;__main__&quot;:
   </details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>; <a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 pyyaml==6.0.5</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
-<div class="ctrl" id="ctrl-table2">
+<div class="ctrl" id="table-table2">
   <span class="figname">Table 2</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed" style="white-space:normal"><thead><tr><th scope="col">Quantity</th><th scope="col">Printed</th><th scope="col">Calculated</th></tr></thead><tbody>
@@ -1283,6 +1287,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
