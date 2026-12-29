@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">A steady-state scan never waits for the water to recover: pulse follows pulse, and each signal is a mixture of many echoes, some old, some new. It gives much signal in tissue where the signal dies fast. But what does it see when the water meets walls? This article takes the mixture apart, echo by echo. In a wide closed cylinder, with a constant gradient, the steady state loses far more signal than an ordinary scan with the same gradients, because some of its echoes have watched the water much longer.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-3">Fig. 2</a>: In Fig. 2a, at a gradient length of 10 ms, the printed signal fraction is about 0.709 and ours is 0.491 with T1 held at 600 ms. The switch lets T1 vary from 1 to 100 ms along the curve and gives 0.703 at the same point.</li><li><a href="#page-15">Fig. 10</a>: In Fig. 10c at T2 = 6.25 ms, the printed steady-state efficiency is about 1.32% and ours is 1.19% under the stated assumption about relaxation. Holding T2* at 26.8 ms instead gives 1.29%, as the switch shows.</li><li><a href="#page-15">Fig. 10</a>: Eqs. A16 and A17 of Appendix 4 multiply the signal by a free-diffusion factor, about 0.25 at the target weighting and the stated diffusivity of Fig. 10a–c. The plotted efficiencies and our replay use a factor of 1. At exactly the same diffusion weighting, multiplying by that factor scales all three efficiencies equally.</li><li><a href="#page-13">Fig. 8</a>: In Fig. 8d at 4.25 µm, the printed spin-echo signal fraction is about 0.869. The axis is labelled as a diameter, but the numbers are radii. Our exact curve gives about 0.862 there with the gradient times of the author’s published walks, and about 0.879 with the 20 ms gradient given in the text. With the times of the walks, the calculation with one term of the cylinder series and 100 steps per repetition gives about 0.868 at the same radius by interpolation.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The three sequences, played.</td></tr><tr><td><a href="#page-3">Fig. 2</a></td><td><span class="no">Calculated; differs from print.</span> Free water, seven settings; the line for the length of the gradient differs.</td></tr><tr><td>Fig. 3</td><td>Two histories, drawn.</td></tr><tr><td><a href="#page-7">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Three kinds of echo and their b.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> The signal taken apart by b.</td></tr><tr><td><a href="#page-10">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> The frequencies the scans watch.</td></tr><tr><td><a href="#page-12">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> The same with an oscillating gradient.</td></tr><tr><td><a href="#page-13">Fig. 8</a></td><td><span class="no">Calculated; differs from print.</span> Free water and cylinders, two gradients; the two lines of d differ.</td></tr><tr><td>Fig. 9</td><td>Measured in a brain after death.</td></tr><tr><td><a href="#page-15">Fig. 10</a></td><td><span class="no">Calculated; differs from print.</span> The most signal for the time; b and c differ as described.</td></tr></tbody></table>
 </section>
 
@@ -2543,7 +2547,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2571,7 +2575,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2585,14 +2597,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
