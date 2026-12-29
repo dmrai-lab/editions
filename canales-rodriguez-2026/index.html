@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon. It can hardly move across the gap, so it walks on a curved surface. This article gives the exact signal of such water. Its two figures and the errors in three of its tables are recomputed here with our own code. The numbers agree with the printed ones, and our own molecules, walked on the surface, with the exact lines.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-13">Fig. 2</a>: For the simulations in Figure 2 the text gives 500 T/m/s, a 1 ms ramp at 500 mT/m. The authors’ accompanying timing file lists a ramp of 0.83 ms, equivalent to about 600 T/m/s at 500 mT/m. Our plotted walk readings use the 1 ms ramp implied by the article’s gradient and slew rate.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-12">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Exact signal and Gaussian approximation, with 38 dots from stored walks.</td></tr><tr><td><a href="#page-13">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> Exact lines, and our own walk beside them as dots. The points on the page are the authors' own walk.</td></tr><tr><td>Table 1</td><td>The settings of the simulation.</td></tr><tr><td><a href="#page-14">Table 2</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer. Stored walks check 61 reference signals.</td></tr><tr><td><a href="#page-14">Table 3</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer. Stored walks check 61 reference signals.</td></tr><tr><td><a href="#page-15">Table 4</a></td><td><span class="ok">Calculated and checked.</span> The errors; not the computing times, which belong to the authors' computer. Stored walks check 61 reference signals.</td></tr></tbody></table>
 </section>
 
@@ -342,7 +346,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section class="page" id="page-14">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under CC BY 4.0. Original: Canales-Rodr&iacute;guez EJ, Tax CMW, G&oacute;rriz JM, Jones DK, Thiran J-P, Rafael-Pati&ntilde;o J. Phys Med Biol 2026;71:215006, <a href='https://doi.org/10.1088/1361-6560/aeb2a0'>doi:10.1088/1361-6560/aeb2a0</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table2">
+<div class="ctrl" id="table-table2">
   <span class="figname">Table 2</span>
   <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Order M</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>3</th><td>4.1&middot;10<sup>-3</sup></td><td><b>4.12&middot;10<sup>-3</sup></b></td><td>6.2&middot;10<sup>-2</sup></td><td><b>6.17&middot;10<sup>-2</sup></b></td><td>4.5</td><td><b>4.51</b></td></tr><tr><th>5</th><td>2.8&middot;10<sup>-7</sup></td><td><b>2.76&middot;10<sup>-7</sup></b></td><td>2.4&middot;10<sup>-5</sup></td><td><b>2.43&middot;10<sup>-5</sup></b></td><td>5.1&middot;10<sup>-2</sup></td><td><b>5.08&middot;10<sup>-2</sup></b></td></tr><tr><th>10</th><td>3.8&middot;10<sup>-11</sup></td><td><b>7.76&middot;10<sup>-12</sup></b></td><td>1.8&middot;10<sup>-11</sup></td><td><b>9.86&middot;10<sup>-12</sup></b></td><td>2.5&middot;10<sup>-10</sup></td><td><b>2.19&middot;10<sup>-10</sup></b></td></tr><tr><th>20</th><td>3.4&middot;10<sup>-11</sup></td><td><b>8.35&middot;10<sup>-12</sup></b></td><td>2.4&middot;10<sup>-11</sup></td><td><b>8.77&middot;10<sup>-12</sup></b></td><td>3.2&middot;10<sup>-11</sup></td><td><b>7.39&middot;10<sup>-12</sup></b></td></tr><tr><th>Gaussian</th><td>3.05</td><td><b>3.049</b></td><td>14.6</td><td><b>14.59</b></td><td>61.0</td><td><b>60.99</b></td></tr></tbody></table>
@@ -410,7 +414,7 @@ if __name__ == &quot;__main__&quot;:
   <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>c03f4303fd8812a6b2db022491d117b3c023327d</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d0.30um-T125.00ms.rpk">packs/cylinder-surface/d0.30um-T125.00ms.rpk</a></td><td><code>bd335001770888fbb88310db4c6231d7710b8bcff294693e8ef9eaa831c3f1ec</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d0.80um-T125.00ms.rpk">packs/cylinder-surface/d0.80um-T125.00ms.rpk</a></td><td><code>b6c4234c515dc85d16a8f430a04de7ff0936da99438b727040e3c7f38b72fe0b</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d2.10um-T125.00ms.rpk">packs/cylinder-surface/d2.10um-T125.00ms.rpk</a></td><td><code>b83496f6a4a38ea662732a5f5c2f5ef7a051428f9dbc684f37bff67325e9c566</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d5.60um-T125.00ms.rpk">packs/cylinder-surface/d5.60um-T125.00ms.rpk</a></td><td><code>827429fc9d5d5efc3f802056094474a1cfd206ceab5962c97fce289c4c7e067e</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/c03f4303fd8812a6b2db022491d117b3c023327d/packs/cylinder-surface/d15.00um-T125.00ms.rpk">packs/cylinder-surface/d15.00um-T125.00ms.rpk</a></td><td><code>181d572e1377f7bb9ef386ac15ad3f7ce4916703c24597dd753fffc4ac2d1c65</code></td></tr></tbody></table></details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
-<div class="ctrl" id="ctrl-table3">
+<div class="ctrl" id="table-table3">
   <span class="figname">Table 3</span>
   <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Substeps p</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>5</th><td>0.55</td><td><b>0.553</b></td><td>1.01</td><td><b>1.009</b></td><td>2.0</td><td><b>2.01</b></td></tr><tr><th>10</th><td>0.14</td><td><b>0.141</b></td><td>0.26</td><td><b>0.258</b></td><td>0.53</td><td><b>0.527</b></td></tr><tr><th>20</th><td>0.036</td><td><b>0.0355</b></td><td>0.065</td><td><b>0.0652</b></td><td>0.135</td><td><b>0.1348</b></td></tr><tr><th>40</th><td>0.009</td><td><b>0.0089</b></td><td>0.016</td><td><b>0.0164</b></td><td>0.034</td><td><b>0.0342</b></td></tr><tr><th>80</th><td>0.002</td><td><b>0.0022</b></td><td>0.004</td><td><b>0.0041</b></td><td>0.009</td><td><b>0.0086</b></td></tr></tbody></table>
@@ -515,7 +519,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section class="page" id="page-15">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as published under CC BY 4.0. Original: Canales-Rodr&iacute;guez EJ, Tax CMW, G&oacute;rriz JM, Jones DK, Thiran J-P, Rafael-Pati&ntilde;o J. Phys Med Biol 2026;71:215006, <a href='https://doi.org/10.1088/1361-6560/aeb2a0'>doi:10.1088/1361-6560/aeb2a0</a>. Not the journal's edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table4">
+<div class="ctrl" id="table-table4">
   <span class="figname">Table 4</span>
   <span class="cert">Calculated cells with stored-walk checks of the reference</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th rowspan="2">Angles</th><th colspan="2">b = 3 ms/&mu;m&sup2;</th><th colspan="2">b = 6 ms/&mu;m&sup2;</th><th colspan="2">b = 20 ms/&mu;m&sup2;</th></tr><tr><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th><th>printed</th><th>calculated</th></tr></thead><tbody><tr><th>5</th><td>4.93&middot;10<sup>-5</sup></td><td><b>4.93&middot;10<sup>-5</sup></b></td><td>1.37&middot;10<sup>-4</sup></td><td><b>1.37&middot;10<sup>-4</sup></b></td><td>6.23&middot;10<sup>-2</sup></td><td><b>6.23&middot;10<sup>-2</sup></b></td></tr><tr><th>6</th><td>1.02&middot;10<sup>-6</sup></td><td><b>1.02&middot;10<sup>-6</sup></b></td><td>3.10&middot;10<sup>-5</sup></td><td><b>3.10&middot;10<sup>-5</sup></b></td><td>2.05&middot;10<sup>-2</sup></td><td><b>2.05&middot;10<sup>-2</sup></b></td></tr><tr><th>7</th><td>1.60&middot;10<sup>-8</sup></td><td><b>1.60&middot;10<sup>-8</sup></b></td><td>2.39&middot;10<sup>-6</sup></td><td><b>2.39&middot;10<sup>-6</sup></b></td><td>4.42&middot;10<sup>-3</sup></td><td><b>4.42&middot;10<sup>-3</sup></b></td></tr><tr><th>8</th><td>1.81&middot;10<sup>-10</sup></td><td><b>1.83&middot;10<sup>-10</sup></b></td><td>1.09&middot;10<sup>-7</sup></td><td><b>1.09&middot;10<sup>-7</sup></b></td><td>4.05&middot;10<sup>-4</sup></td><td><b>4.05&middot;10<sup>-4</sup></b></td></tr><tr><th>20</th><td>1.80&middot;10<sup>-12</sup></td><td><b>9.56&middot;10<sup>-13</sup></b></td><td>2.09&middot;10<sup>-12</sup></td><td><b>4.31&middot;10<sup>-13</sup></b></td><td>3.21&middot;10<sup>-12</sup></td><td><b>1.19&middot;10<sup>-12</sup></b></td></tr></tbody></table>
@@ -1701,6 +1705,21 @@ def jackknife(mean, less, reducer):
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
