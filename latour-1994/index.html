@@ -80,7 +80,7 @@ header.top p{margin:4px 0;color:#444}
   <p>At low membrane permeabilities, below 0.01 cm/s, the share of outside fluid has the larger effect. At an outside share of 0.2 the line for κ = 0.01 stands at 0.245, about twice its value of 0.117 with no outside fluid, and the line for κ = 0 rises from 0 to 0.116. The lines for different κ part most where the outside share is small, and all meet at 1.</p>
   <p><b>How:</b> the settings are those of the article&rsquo;s caption: water in the cells spreads at 1.56, outside at 2.12 (both in 10<sup>-5</sup> cm²/s), a cell radius of 2.1 µm, and 0.71 and 1 for the water content of the cells and of the outside fluid. We solve Eq. 2 for spheres. Eq. 8 uses a different exponent for diffusion across cylinders.</p>
   <p><b>Check:</b> we read the article&rsquo;s five lines off its printed figure, where two lines lie apart. Our lines pass within 0.005 of them, up, at 166 points.</p>
-  <p><b>Checked by two methods:</b> the formulas solved (Eq. 7 for spheres and the corresponding equation for cylinders), and their differential forms integrated step by step. The two agree within 0.00000000003 on all five lines. These curves are calculated for connected water around cells. The stored walks used on this page are for water inside a closed sphere. The sphere calculation agrees with the article&rsquo;s separate formulas for no outside fluid and for a shut membrane.</p>
+  <p><b>Checked by two methods:</b> We solve Eqs. 2 and 8 and independently integrate their differential forms. The two agree within 0.00000000003 on all five lines. These curves are calculated for connected water around cells. The stored walks used on this page are for water inside a closed sphere. The sphere calculation agrees with the article&rsquo;s separate formulas for no outside fluid and for a shut membrane.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -154,7 +154,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1000, 640], [d.panel([120, 960, 40, 550]
   <span class="note">Lines and blue dots: ours. Orange dots: the article's points, read off its figure. <b>Printed</b>: The article’s fitted curve, read from the scan to about 0.003 across and 0.004 up. Where a printed square covers the stroke it is read from both sides of the square; at 0.105 a second reading, at 200 dpi, is within 0.001 of this one.</span>
   <details><summary>How this figure was replayed</summary>
   <p>Diffusivity is shown relative to its bulk value. The horizontal axis uses the square root of the time corrected for each pulse sequence. The orange dots are the article&rsquo;s own points for human cells, read off its figure. The black and grey lines use volume divided by surface area, 0.72 µm from the fitted slope and 0.90 µm from microscopy. The blue line and dots use the same pulses in a closed sphere with volume divided by surface area of 0.72 µm.</p>
-  <p>At very short times the leading drop is linear in the square root of time. Its slope depends on bulk diffusivity and surface area per volume. The two initial slopes have magnitudes 14.1 and 11.3 per √s. Extending the first straight line to zero gives 0.071 √s, beyond the range of the short-time law. The first measured point is at about 0.057 &radic;s of corrected time. The article says the experiment did not reach short enough times to observe the linear regime directly. The sphere leaves the line at longer times: at 0.024 it stands at 0.57, the line at 0.66. At 0.080 &radic;s the sphere stands at 0.075. Red blood cells are flat discs, and those of the article are packed and let water through; the sphere is closed. So its curve falls below the measured points, 0.17 for 0.33 at 0.056.</p>
+  <p>At very short times the leading drop is linear in the square root of time. Its slope depends on bulk diffusivity and surface area per volume. The two initial slopes have magnitudes 14.1 and 11.3 per √s. Extending the first straight line to zero gives 0.071 √s, beyond the range of the short-time law. The first measured point is at about 0.057 &radic;s of corrected time. The article says the experiment did not reach short enough times to observe the linear regime directly. The sphere leaves the line at longer times: at 0.024 it stands at 0.57, the line at 0.66. At 0.080 &radic;s the sphere stands at 0.075. The measured human red cells are packed and have water-permeable membranes. Our comparison uses a closed sphere. Its curve lies below the measured points, 0.17 for 0.33 at 0.056.</p>
   <p><b>How:</b> the leading terms of Eq. 4. The article does not give the diffusivity inside these human cells; we borrow that of its swollen cow cells, 1.64 &times; 10<sup>-5</sup> cm²/s (Table 1, sample C). The closed sphere matches the volume-to-surface ratio. The article gives the leading short-time law for piecewise smooth surfaces of arbitrary shape. For the sphere we use two weak rectangular pulses of opposite sign. Each lasts one twentieth of the time from one start to the next. The plotted time for the sphere subtracts one third of the pulse duration from that spacing. The article corrects its times by a rule of its own.</p>
   <p><b>Check:</b> the orange dots are read off the printed figure; the same points, read a second time from the inset on its finer scale, lie within 0.0005 across and 0.0014 up of the first reading.</p>
   <p><b>Checked by two methods:</b> water walked in stored spheres, and the exact echo of the same pulses by our public library. The 15 readings, taken from two stored walks, agree with the exact curve within 0.0034. The largest echo difference is 1.7 standard errors, and none is beyond 2. Each error bar is the larger of two estimates, one of them from leaving out each thousandth of the molecules in turn. The exact curve runs from 0.008 to 0.080. Below 0.024 the curve is calculated and not walked yet (the walks: canonical-pores, CC BY-NC-SA 4.0 or commercial).</p>
@@ -1214,6 +1214,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
