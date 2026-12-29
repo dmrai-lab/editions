@@ -67,7 +67,7 @@ header.top p{margin:4px 0;color:#444}
 <h3>Where the numbers differ</h3>
 <ul class="differ"><li><a href="#page-10">Fig. 7</a>: At 224 mT/m and about −79°, the printed line gives 15.20 and our curve gives 15.95 in the same signal units. Integrating the Gaussian phase model separately gives the same replay curve. We do not know why the printed and calculated lines differ.</li><li>Fig. 2: The Figure 2 caption and Table 2 give a fitted diameter of 8.38 µm, while Section 4.4 gives 8.58 µm. The methods describe the angular sweep in the plane of restriction, and Section 4.4 describes an axial first gradient. The supplement gives angle ranges, and we do not know which ordered pairs were used for the plotted points.</li><li><a href="#page-9">Table 3</a>: Table 3 defines the contrast as water minus PMMA, and the replay uses that order. Section 4.3 gives inner and outer radii of 10 and 12 µm, which we use. Section 2.1 gives 10 µm as a target diameter for the design.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Electron micrographs of blocks and pore openings.</td></tr><tr><td>Fig. 2</td><td>The plotted index has no published gradient-pair mapping. Table S3 lists the angle range and the q range.</td></tr><tr><td>Fig. 3</td><td>Scan-derived maps and spectra.</td></tr><tr><td>Fig. 4</td><td>Measured images and voxelwise relaxation estimates.</td></tr><tr><td>Fig. 5</td><td>Measured images at different numbers of EPI segments. The caption says 2</td></tr><tr><td>Fig. 6</td><td>Axial maps of fractional anisotropy and estimated diameter for the randomly oriented blocks.</td></tr><tr><td><a href="#page-10">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Calculated angular curves with a fitted amplitude, measured points and stored cylinder walks.</td></tr><tr><td>Table 1</td><td>Printing settings and times.</td></tr><tr><td>Table 2</td><td>Parameters estimated from measurements.</td></tr><tr><td><a href="#page-9">Table 3</a></td><td><span class="ok">Calculated and checked.</span> Calculated frequency shifts for an infinite hollow cylinder.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Electron micrographs of blocks and pore openings.</td></tr><tr><td>Fig. 2</td><td>The plotted index has no published gradient-pair mapping. Table S3 lists the angle range and the q range.</td></tr><tr><td>Fig. 3</td><td>Scan-derived maps and spectra.</td></tr><tr><td>Fig. 4</td><td>Measured images and voxelwise relaxation estimates.</td></tr><tr><td>Fig. 5</td><td>Measured images at different numbers of EPI segments. The caption says 2, 4 and 6; the text says 2, 4 and 8.</td></tr><tr><td>Fig. 6</td><td>Axial maps of fractional anisotropy and estimated diameter for the randomly oriented blocks.</td></tr><tr><td><a href="#page-10">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Calculated angular curves with a fitted amplitude, measured points and stored cylinder walks.</td></tr><tr><td>Table 1</td><td>Printing settings and times.</td></tr><tr><td>Table 2</td><td>Parameters estimated from measurements.</td></tr><tr><td><a href="#page-9">Table 3</a></td><td><span class="ok">Calculated and checked.</span> Calculated frequency shifts for an infinite hollow cylinder.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -1450,9 +1450,19 @@ def packs():
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
