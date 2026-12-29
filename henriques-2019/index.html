@@ -129,8 +129,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig5/replay.py</code> then <code>papers/henriques-2019/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2019/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: ten thousand tensors with one anisotropy and different sizes, in every direction, and what the one-tensor spherical mean makes of them. No walls, so no walk: every signal is a formula.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig5/replay.py</code> then <code>papers/henriques-2019/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2019/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: ten thousand tensors with one anisotropy and different sizes, in every direction, and what the one-tensor spherical mean makes of them. No walls, so no walk: every signal is a formula.
 
 The mean diffusivities follow a normal distribution around 0.8 um^2/ms (upper row), or half around 0.8 and half around 1.7 (lower row), standard deviation 0 to 0.3, negative values set to zero, as in the article. The article draws 10,000 of
 them; here the average is taken over the distribution itself, so there is no scatter.
@@ -231,7 +230,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">Every width up to 5 μm. Broken lines: the truth. It opens with diameters, fitted from 0.5.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Replayed:</b> each axon width gets a diffusivity across, read from the canonical-pores packs (CC BY-NC-SA 4.0) at b = 1 ms/&micro;m&sup2; with pulses of 1.5 ms, 12 ms apart, and water at 2.5 &micro;m&sup2;/ms. Tensors with those values and one diffusivity along, in every direction, make the signal; one tensor is fitted to it. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, by plain least squares, diffusivities between 0 and 3 &micro;m&sup2;/ms.</p>
-  <p><b>Sizes:</b> log-normal, by number, every width up to 5 &micro;m. The article's methods call these numbers radii, adjusted to known diameters; the caption speaks of diameter measures. Read as diameters the printed curves return. In Figure 7 they return with radii: the two figures do not show the same axons.</p>
+  <p><b>Sizes:</b> log-normal, by number, every width up to 5 &micro;m. The article's methods call these numbers radii, adjusted to known diameters; the caption speaks of diameter measures. Reading the sizes as diameters brings the upper radial ground-truth curves close to the print. The lower axial fits still differ near the right edge. </p>
   <p><b>Directions and starts:</b> the article's synthetic signals have the 72 directions of its scan; ours are averaged over all. Its fits start at the best point of a grid of 30 values, ours at four points, the best end kept.</p>
   <p><b>Lower row:</b> 30 % of the water outside, one tensor of 1.7 &micro;m&sup2;/ms along and 0.4 across. The article's text takes the truth from a tensor fitted to the signal of parallel axons; the broken lines here are the mean by share and, for the anisotropy, the article's Equation 4 over the waters.</p>
   <p><b>The switches:</b> read the article's sizes as diameters or as radii, a factor of two in every width; and fit from a higher b-value on, up to 9 ms/&micro;m&sup2;. The article fits from 0.5, and Figure 5 comes out that way. With strong weighting alone the water outside has decayed, and the diffusivity along comes out higher still.</p>
@@ -239,8 +238,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig6/replay.py</code> then <code>papers/henriques-2019/figures/fig6/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: many tensors in place of the cylinders. Every cylinder width gets a diffusivity across, read from the packs (-ln S / b at b = 1 ms/um^2 with the article&#x27;s pulses); all share one diffusivity along, 0.13 to 1.56 um^2/ms;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig6/replay.py</code> then <code>papers/henriques-2019/figures/fig6/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, part 1 of 2: many tensors in place of the cylinders. Every cylinder width gets a diffusivity across, read from the packs (-ln S / b at b = 1 ms/um^2 with the article&#x27;s pulses); all share one diffusivity along, 0.13 to 1.56 um^2/ms;
 each points in every direction. The one-tensor spherical mean is fitted to their average signal, alone and with 30 % of water outside.
 
 Three spreads of sizes, by number, every width up to 5 um. The article&#x27;s sizes are read here as DIAMETERS, as its panel A calls them and its curves for this figure show;
@@ -344,7 +342,7 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>Replayed:</b> closed cylinders 5 to 39 &micro;m long, in every direction. Across them the water is walked: read from the canonical-pores packs (CC BY-NC-SA 4.0), each seen at 0.65 times its width, where its walk holds the 2.2 T/m asked. Along them it is the exact solution between two plates. Pulses of 1.5 ms, 12 ms apart, water at 2.5 &micro;m&sup2;/ms.
   One tensor is fitted to the average signal. Fitted to eighteen b-values, 0.5 to 9 ms/&micro;m&sup2;, by plain least squares, diffusivities between 0 and 3 &micro;m&sup2;/ms.</p>
-  <p><b>Sizes:</b> log-normal, by number, every width up to 5 &micro;m. The article's methods call these numbers radii, the panel and its caption diameters. Read as radii the printed curves return; in Figure 6 they return with diameters: the two figures do not show the same axons. The panel ends at 5 &micro;m, and so do our widths. Read as radii, that drops 1.5, 8.5 and 79 of every 100 axons of the three sets, most from the spinal cord.</p>
+  <p><b>Sizes:</b> log-normal, by number, every width up to 5 &micro;m. The article's methods call these numbers radii, the panel and its caption diameters. Our replay comes closer to the radial ground-truth levels with radii in Fig. 7 and diameters in Fig. 6. The article describes the underlying distributions as identical. The panel ends at 5 &micro;m, and so do our widths. Read as radii, that drops 1.5, 8.5 and 79 of every 100 axons of the three sets, most from the spinal cord.</p>
   <p><b>Directions and starts:</b> the article's synthetic signals have the 72 directions of its scan; ours are averaged over all. Its fits start at the best point of a grid of 30 values, ours at four points, the best end kept.</p>
   <p><b>Lower row:</b> 30 % of the water outside, one tensor of 1.7 &micro;m&sup2;/ms along and 0.4 across. Broken lines, upper row: the tensor of the same cylinders lying parallel, at low b. Lower row: the article's text takes the truth from a tensor fitted to the signal of parallel axons; the broken lines here are the mean by share and, for the anisotropy, the article's Equation 4 over the waters.</p>
   <p><b>The switches:</b> read the article's sizes as diameters or as radii, a factor of two in every width; and fit from a higher b-value on, up to 9 ms/&micro;m&sup2;. The article fits from 0.5, and Figure 5 comes out that way. With strong weighting alone the water outside has decayed, and the diffusivity along comes out higher still.</p>
@@ -353,8 +351,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig7/replay.py</code> then <code>papers/henriques-2019/figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: from the packs to the fitted diffusivities and anisotropy of closed cylinders 5 to 39 um long, alone and with water outside them.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig7/replay.py</code> then <code>papers/henriques-2019/figures/fig7/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: from the packs to the fitted diffusivities and anisotropy of closed cylinders 5 to 39 um long, alone and with water outside them.
 
 Three spreads of sizes, by number, every width up to 5 um. The article&#x27;s sizes are read here as RADII, which is what its curves for this figure show; a
 switch on the page shows them read as diameters, as in Fig. 6, and another the fit from a higher b-value on.
@@ -472,8 +469,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig8/replay.py</code> then <code>papers/henriques-2019/figures/fig8/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2019/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: a stick and a tensor outside it, and the two-parameter model that ties them together (SMT2: one diffusivity for both along the axis, and across, outside, that times the share outside). No walls, so no walk.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig8/replay.py</code> then <code>papers/henriques-2019/figures/fig8/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/henriques-2019/figures/fig8/replay.py</span><button type="button" data-copy="code-fig8-0">Copy</button></div><pre id="code-fig8-0"><code>&quot;&quot;&quot;Fig. 8, part 1 of 2: a stick and a tensor outside it, and the two-parameter model that ties them together (SMT2: one diffusivity for both along the axis, and across, outside, that times the share outside). No walls, so no walk.
 
 A: when the ties hold. B: the diffusivity across, outside, is free (0 to 2 um^2/ms) while both along are 2. C: the same with 2.3 along inside and 1.7 outside. Shown: the relative error of the share, of the diffusivity and of the anisotropy.
 The truth of the anisotropy is the article&#x27;s Eq. 4; the truth of the diffusivity in C is the mean of the two, weighted by share.
@@ -586,7 +582,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Small dots: 100 random starts for each model. Crosses: from the best point of a grid. The sizes read as diameters.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed:</b> C and D. The water across the axons is walked, read from the canonical-pores packs (CC BY-NC-SA 4.0); along them it is free at 2.3 &micro;m&sup2;/ms. A and B are calculated. Shares: 0.7 inside and 0.3 outside; in D 0.56, 0.24 and 0.2 that stands still. Sizes: log-normal, 1.5 &plusmn; 0.7 &micro;m by number, taken as diameters, every width up to 5 &micro;m. The caption calls it a radius distribution; read as diameters the printed fits return.</p>
+  <p><b>Replayed:</b> C and D. The water across the axons is walked, read from the canonical-pores packs (CC BY-NC-SA 4.0); along them it is free at 2.3 &micro;m&sup2;/ms. A and B are calculated. Shares: 0.7 inside and 0.3 outside; in D 0.56, 0.24 and 0.2 that stands still. Sizes: log-normal, 1.5 &plusmn; 0.7 &micro;m by number, taken as diameters, every width up to 5 &micro;m. The caption calls it a radius distribution. Our replay uses the sizes as diameters. In panel D, the red grid fit is at f = 0.87 and µFA = 1.02, compared with about 0.44 and 0.53 in print.</p>
   <p><b>The black cross:</b> the article takes the truth from a fit to the signal of each water, we from its signal at b = 1 across the axons and 2.3 &micro;m&sup2;/ms along. Axons this thin have about 0.003 across either way.</p>
   <p><b>The fits:</b> three models, with four, three and two free parameters. The water outside is never wider than long; that bound is ours, the article states none. Crosses: started at the best point of a grid of 30 values for each parameter. Dots: 100 random starts. The random starts are ours.</p>
   <p><b>Where a fit stops</b> decides much of this picture. Here it stops when a step lowers the sum of squares by less than one in a million, a common setting: on a flat valley floor it is then still on its way, and the dots lie strung along the valley. Let run to the end, the same starts gather in a handful of points; those are in the
@@ -596,8 +592,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig9/replay.py</code> then <code>papers/henriques-2019/figures/fig9/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: axons and water outside them, fitted with the standard model under three sets of constraints, from the best point of a grid and from 100 random starts.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/henriques-2019/figures/fig9/replay.py</code> then <code>papers/henriques-2019/figures/fig9/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/henriques-2019/figures/fig9/replay.py</span><button type="button" data-copy="code-fig9-0">Copy</button></div><pre id="code-fig9-0"><code>&quot;&quot;&quot;Fig. 9, part 1 of 2: axons and water outside them, fitted with the standard model under three sets of constraints, from the best point of a grid and from 100 random starts.
 
 A: one stick (2.3 um^2/ms along) and the tensor outside (1.7 along, 0.4 across), shares 0.7 and 0.3. B: the stick replaced by one tensor for each axon width. C: by cylinders, the water across them walked (packs), along them free at 2.3.
 D: as C with a fifth of the water standing still, shares 0.56, 0.24 and 0.2. Widths: the body of the corpus callosum, 1.5 +- 0.7 um by number, read as diameters, every width up to 5 um.
@@ -1738,7 +1733,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1757,6 +1757,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1771,7 +1772,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1780,7 +1781,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1788,7 +1790,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1804,6 +1806,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1857,7 +1874,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1910,7 +1927,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -2049,6 +2066,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
