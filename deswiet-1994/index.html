@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -61,8 +62,11 @@ header.top p{margin:4px 0;color:#444}
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
-<p class="lede">Leave a strong magnetic gradient on, and water loses its signal fast. All but the water right beside a wall that stands across the gradient: it is thrown back, strays less far, and is the last to be heard. In 1994 de Swiet and Sen worked out how slowly that last signal fades, in any space large enough. Here it is solved, drawn and walked again. The planes come back. For the cylinder the caption and the theory use the same letter for two things, the width and half of it; we draw both, and the printed points lie on the wider one. Figure 1 is a sketch in the article; here the signal left in the cylinder is calculated, and at late times the two caps of the sketch come out.</p>
+<p class="lede">Leave a strong magnetic gradient on, and water loses its signal fast. All but the water right beside a wall that stands across the gradient: it is thrown back, strays less far, and is the last to be heard. In 1994 de Swiet and Sen worked out the late decay when the pore is large and its walls are smooth on the scale set by the gradient and diffusion. Here it is solved, drawn and walked again. The planes come back. The caption gives 17.1 critical lengths for the cylinder diameter, and the theory uses the same symbol for radius. The printed points are closer to the calculation for a radius of 17.1. Figure 1 is a sketch in the article; here the signal left in the cylinder is calculated, and at late times the two caps of the sketch come out.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-3">Fig. 3</a>: The caption gives a cylinder diameter of 17.1 critical lengths. The printed points are closer to our cylinder of radius 17.1, with a root-mean-square gap of 0.14 in the log echo, against 0.60 for a diameter of 17.1. We do not know why the caption and points differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Where signal is left in a cylinder: solved, a sketch in the article.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> The echo between planes and its two laws, the late one with a fitted start.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> Planes against a cylinder of 17.1 critical lengths, as diameter and as radius.</td></tr></tbody></table>
 </section>
 
@@ -77,13 +81,12 @@ header.top p{margin:4px 0;color:#444}
   <span class="note">The magnetisation left at every place of the cylinder at the echo, over the largest in the picture.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> a gradient that never stops, across a cylinder of water. The colour is the signal left at each place when the echo comes, for three waiting times. The article sketches the end of this story: two caps, where the wall stands across the gradient. Here they are solved.</p>
-  <p><b>What to look for:</b> at &tau; = 1 all the water still gives signal, the water at the walls a little more. At &tau; = 4 only the caps are left, about one critical length deep: there a molecule is thrown back by the wall and strays less far along the gradient.</p>
+  <p><b>What to look for:</b> at &tau; = 1 all the water still gives signal, the water at the walls a little more. At τ = 4 the signal is concentrated in two caps near the walls, each about one critical length deep.</p>
   <p><b>Checked by two methods:</b> the signal built from the cylinder&rsquo;s own waves by our public library, and the disk cut into small cells by scipy, carried on to infinitely fine ones: at 5,025 places on each of the three maps within 0.0002 of the strongest place. Not walked: the stored walks do not keep where a molecule stands at these three times.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig1/replay.py</code> then <code>papers/deswiet-1994/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/deswiet-1994/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: where in the cylinder signal is left at the echo. The article sketches two caps; here is the magnetisation itself, solved: its size at every place, at three times. Output: values.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig1/replay.py</code> then <code>papers/deswiet-1994/figures/fig1/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/deswiet-1994/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: where in the cylinder signal is left at the echo. The article sketches two caps; here is the magnetisation itself, solved: its size at every place, at three times. Output: values.json beside this script.
 
 The library&#x27;s matrix method gives the weight of every free mode of the cylinder at the echo; the modes, J_m(a r) cos(m angle), are laid out in space here.
 The complex magnetisation averages to the echo. Compare its local magnitude with a finer mode reconstruction before rescaling the maps.
@@ -199,8 +202,7 @@ d.write_figure(HERE, &quot;fig1&quot;, [1620, 560], panels, dict(tick=17, label=
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig2/replay.py</code> then <code>papers/deswiet-1994/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/deswiet-1994/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: ln of the echo between planes, exact and walked; the law of short times; and the slowest decay beside a wall, its start fitted, as in the article. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig2/replay.py</code> then <code>papers/deswiet-1994/figures/fig2/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/deswiet-1994/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: ln of the echo between planes, exact and walked; the law of short times; and the slowest decay beside a wall, its start fitted, as in the article. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/deswiet-1994/figures/fig2/replay.py
 &quot;&quot;&quot;
 import json
@@ -256,14 +258,13 @@ d.draw(HERE, &quot;fig2&quot;, [d.line(&quot;between planes&quot;, d.BLACK, q[&q
   <span class="note">Lengths in critical lengths, (D/g)¹ᐟ³. Lines exact, dots walked. <b>Printed</b>: open squares, the article&#x27;s simulated points, read from its Fig. 3 to about 0.02 in the logarithm; four of its first five points for the cylinder lie under those for the slab and are left out.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> planes against a cylinder. In the cylinder far less water lies where the wall stands across the gradient.</p>
-  <p><b>Two cylinders:</b> the caption takes the 17.1 critical lengths as the cylinder's diameter, the article's theory uses the same letter for its radius. We draw both. The printed points lie on the one with that radius.</p>
+  <p><b>Two cylinders:</b> the caption takes the 17.1 critical lengths as the cylinder's diameter, the article's theory uses the same letter for its radius. We draw both. The printed points are closer to the calculation for the wider cylinder.</p>
   <p><b>What the article could not reach:</b> its simulation could not follow the echo low enough to see the cylinder's own straight line. The exact solution can: 17.1 across, the slowest decay is 0.635, against 0.509 between planes, and the echo comes within 2 per cent of that slope near &tau; = 5, at an echo of 0.0003.</p>
   <p><b>Checked by two methods:</b> water walked between stored plates and in stored cylinders (dots), and the exact signal of the same pores by our public library: 16 echoes within 0.39 in the logarithm, 2.3 standard errors at the most. The dots of one curve share their molecules. Later echoes, no more than four times their own error, are left out.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig3/replay.py</code> then <code>papers/deswiet-1994/figures/fig3/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/deswiet-1994/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: ln of the echo between planes and across a cylinder, its diameter or its radius as large as the planes are apart, exact and walked. Output: signals.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/deswiet-1994/figures/fig3/replay.py</code> then <code>papers/deswiet-1994/figures/fig3/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/deswiet-1994/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: ln of the echo between planes and across a cylinder, its diameter or its radius as large as the planes are apart, exact and walked. Output: signals.json beside this script.
     PYTHONPATH=tools python papers/deswiet-1994/figures/fig3/replay.py
 &quot;&quot;&quot;
 import json
@@ -1112,7 +1113,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1131,6 +1137,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1145,7 +1152,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1154,7 +1161,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1162,7 +1170,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1178,6 +1186,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1231,7 +1254,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1284,7 +1307,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -1423,6 +1446,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
