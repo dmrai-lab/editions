@@ -148,7 +148,7 @@ draw_echoes(HERE, values,
 <p><b>What you see:</b> the echo from randomly oriented tubes after two pairs of pulses. The angle is between the gradient directions of the two pairs. Each pulse lasts 10 ms and has a strength of 14 G/cm. The starts within each pair are 25 ms apart.</p>
 <p><b>What to look for:</b> the echo is about 0.25 when the directions are aligned or opposite, and about 0.09 at a right angle. In a mixture whose water spreads equally easily in every direction within each component, turning the second pair leaves the echo unchanged.</p>
 <p><b>Check:</b> the readings from the printed tube curve lie within 0.0035 of our line. The print is lower at both ends. The largest sampled gap is 0.00348 at the right end. We use the proton gyromagnetic ratio. We chose 15 ms between the starts of the middle two pulses, within the condition of more than 10 ms.</p>
-<p><b>Checked by two methods:</b> the formula for tubes and stored cylinder walks differ by at most 0.0058 in echo at 17 points, within 0.60 standard errors. The article does not print a formula for two pairs of pulses in a tube. Ours extends its Eq. 12 to two pairs. The article does not print the two-pair tube formula; ours is a two-pair extension of its Eq. 12. All points share the same 8,000 molecules. The formula uses a tube of zero radius. The walked tube has a diameter of 0.6 µm.</p>
+<p><b>Checked by two methods:</b> the formula for tubes and stored cylinder walks differ by at most 0.0058 in echo at 17 points, within 0.60 standard errors. The article does not print the two-pair tube formula; ours is a two-pair extension of its Eq. 12. All points share the same 8,000 molecules. The formula uses a tube of zero radius. The walked tube has a diameter of 0.6 µm.</p>
 
   <p>Formulas, walks and readings of the printed graphs.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1284,9 +1284,19 @@ def packs():
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
