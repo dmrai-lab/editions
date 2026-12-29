@@ -563,7 +563,7 @@ def wide_sequence(amplitudes, dt):
 
     gradients = np.zeros((len(amplitudes), 121, 3))
     gradients[:, :-1, 0] = amplitudes[:, None]
-    rf = [RFEvent(0, 90, &quot;excite&quot;), RFEvent(60 * dt, 180, &quot;refocus&quot;)]
+    rf = [RFEvent(0, 90, &quot;Mz→Mxy&quot;), RFEvent(60 * dt, 180, &quot;refocus&quot;)]
     return ScannerSequence(gradients, dt, rf=rf, voxel_scale=&quot;substrate&quot;)
 
 
