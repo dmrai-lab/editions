@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">To measure how water spreads, one divides a weighted image by one that should have no weighting. When water is watched for long, with a stimulated echo, that second image has some weighting of its own. This article shows what that does: when that weighting grows with time, a mixture of two kinds of free water can look as if it had met walls. The figure behind it is calculated again here. The left half comes back as printed. In the right half the printed curves lie a little lower than ours; the notes say by how much, and what would meet them.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-4">Fig. 3</a>: In Figure 3A the black line is about 0.546 µm²/ms. We calculate 0.546 when 0.33 is the slow fraction, and 0.334 when it is the fast fraction as stated in the text. The caption gives a fraction of 0.3.</li><li><a href="#page-4">Fig. 3</a>: In Figure 3C at 50 ms the black curve reads about 0.165 µm²/ms, and we get 0.186 using the stated weighting of 4 ms/µm² and 5 µm radius. Our curve with a 4.7 µm radius and weighting of 4.6 ms/µm² gives 0.164 at that time. We do not know why the printed curve is lower.</li><li><a href="#page-4">Fig. 3</a>: Figure 3B and D show the difference between the ADCs of the two reference schemes, fixed q₀ and fixed b₀. The caption gives it as a percentage of the “true” ADC at b₀ = 0. An ADC at b₀ = 0 still depends on the second, stronger diffusion weighting b. The printed colours agree with our calculation when this b is held at one value across each map, about 0.83 ms/µm² in B and 0.67 in D. Taking the b of each place in the map instead does not reproduce the colours.</li><li><a href="#page-4">Fig. 3</a>: Equation 3 as printed gives an apparent diffusion coefficient of about −0.546 µm²/ms for the black line in Figure 3A. With a minus sign before the logarithm our calculation gives +0.546 µm²/ms, in agreement with the plotted line.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The sequence, played: an illustration.</td></tr><tr><td>Fig. 2</td><td>Two ways of taking the reference: a plan of pulses and a sketch.</td></tr><tr><td><a href="#page-4">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Exact curves and maps with 1,027 readings from stored walks.</td></tr><tr><td>Fig. 4</td><td>Measured in samples of two brains after death.</td></tr></tbody></table>
 </section>
 
@@ -1423,6 +1427,21 @@ def packs():
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1766,7 +1785,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -1794,7 +1813,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -1808,14 +1835,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
