@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">In cancer the ducts of the prostate shrink. Water in them then has less room, and diffusion MRI can feel that. In 2016 the authors let water walk in ducts of many sizes, spheres and short cylinders, to see what a scanner would read. Here the same ducts are walked again, beside an exact solution. The apparent diffusivity comes back, and with it the reason why it falls with the grade. The kurtosis agrees in the smallest spheres; in wide ducts print and calculation differ in sign. The pulse length is our choice, because the article gives none.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-1">Fig. 1</a>: The abstract and the results give −1.2 as the limit of the kurtosis in small ducts. For the displacement of water along one direction in a sphere the limit is −3/7, about −0.43. A value of −1.2 belongs to places spread evenly along a line. The article does not state the length of its pulses. With pulses of 6 ms, for a radius of 10 µm and a diffusion time of 100 ms, our fit gives −1.1, as the caption of Figure 3 does, when it includes b-values as high as the article’s. The same fit gives −0.5 when it is kept to low b-values. The conclusion, that restriction may lower the measured diffusivity, is not affected.</li><li><a href="#page-1">Fig. 1</a>: For spherical ducts Figure 1b shows a kurtosis of about −0.42, −0.25 and −0.05 at α of 10, 25 and 90 µm²/ms, where α is the radius squared over the diffusion time. The article does not name its largest b-value at each α. We calculate −0.21, 0.03 and 0.08 from low b-values, and −0.09, 0.12 and 0.13 from a wider range that we chose ourselves. In small ducts the kurtosis is negative in both. We do not know why the printed values are lower.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="no">Replayed; differs from print.</span> D agrees, but for the longest small cylinders; the kurtosis does so in small ducts only.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="no">Replayed; differs from print.</span> By Gleason score, in three shapes, our choice. D falls alike, the kurtosis differs.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="no">Replayed; differs from print.</span> The small duct agrees, alpha = 10 does not.</td></tr><tr><td><a href="#page-4">Table 1</a></td><td><span class="no">Calculated; differs from print.</span> The time water stays in a duct; printed 4 to 21 per cent shorter.</td></tr></tbody></table>
 </section>
 
