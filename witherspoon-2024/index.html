@@ -124,7 +124,7 @@ header.top p{margin:4px 0;color:#444}
   <details><summary>How this table was calculated</summary>
 <p><b>What you see:</b> the three expressions for the frequency shift in and around one hollow cylinder. We chose seven examples to evaluate the formulas.</p>
 <p><b>What to look for:</b> the water inside has zero shift. With the field across the cylinder, 1 µm outside the wall (13 µm from the axis, taking the article's radii), the shift is +0.00469 parts per million on the side along the field and −0.00469 on the side across it.</p>
-<p><b>Check:</b> the three expressions are from Table 3. The article gives the radii as 10 and 12 &micro;m; the shifts depend only on distance over radius. It gives the water-minus-polymer susceptibility difference as 0.036 parts per million. Wall values follow from Table 3, but the article neglects the wall's own signal, so they matter only for the field.</p>
+<p><b>Check:</b> the three expressions are from Table 3. The article gives inner and outer radii of 10 and 12 µm. At fixed angles and susceptibility contrast, the shifts are unchanged if all radii and distances are scaled together. It gives the water-minus-polymer susceptibility difference as 0.036 parts per million. Wall values follow from Table 3, but the article neglects the wall's own signal, so they matter only for the field.</p>
 <p><b>Checked by two methods:</b> the printed expressions and an integral of the magnetic surface charges. They agree within 0.0000000000000004 parts per million at all seven points.</p>
 
   <p>Printed field expressions and a surface-charge integral.</p></details>
@@ -1380,6 +1380,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
