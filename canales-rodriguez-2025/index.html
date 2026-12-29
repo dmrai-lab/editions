@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Myelin water sits in gaps a few nanometres thin between the layers around an axon, so it walks on a curved surface. This article asked whether its signal can tell the size of the sheath. The same group solved this signal exactly for rectangular pulses in 2026. The exact signal, calculated with our own code, is laid over this article's figures here. The authors' walks, our own and the exact solution agree.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-15">Fig. 7</a>: Section 4.4 describes a trend in Figure 7: the estimated effective radius tends to decrease with increasing diffusivity, most of all where the axons are thin. For the prefrontal region the radii drawn there are 0.601, 0.522 and 0.395 µm at 0.3, 0.5 and 0.8 µm²/ms, by the authors’ public script. The article’s simulated signals are averages over 92 directions, while its Equation 17 is averaged over all directions. The article’s own equation, averaged over the same 92 directions, gives 0.664, 0.631 and 0.592 µm. If we fit the exact signal, averaged over the same 92 directions, we find 0.697, 0.741 and 0.786 µm. The radius then grows with diffusivity in all four regions. If we replace only the equation and keep the average over all directions, we find 0.653, 0.660 and 0.626 µm. The radius then grows in the motor and visual regions only. The authors themselves say that their equation is less accurate at high diffusivity and that the radius then probably comes out too small. Their 2026 article gives an exact equation for rectangular pulses. The closing section of the article does not use this trend.</li><li><a href="#page-15">Fig. 7</a>: The text says that the simulated signals behind Figures 6 and 7 are made from the radii of the myelin sheaths, by Equation 25. The radii drawn in Figure 7 come back when the inner radii of the axons are used instead. For the prefrontal region the article’s own fit then gives 0.601, 0.519 and 0.390 µm, beside 0.601, 0.522 and 0.395 µm drawn. If we spread the same measured radii over the sheaths, with the range of Equation 25, it gives about 0.69, 0.63 and 0.53 µm. With the gamma distribution that the article fits to the radii first, Equation 25 as printed gives 0.647, 0.549 and 0.402 µm. The averages on the horizontal axis of Figure 7 are those of the axons too. The authors’ public script for this figure also reads the inner radii of the axons. The correlation with the histology that the article reports holds with each of these three sets. For the average that the article finds best, ⟨a²⟩/⟨a⟩, the correlation coefficient is above 0.995 in all three. These are correlations over four regions only.</li><li><a href="#page-10">Fig. 3</a>: Figure 3 labels the diffusivity 0.3 µm²/ms in the plot and 0.8 in the caption. At b = 100 ms/µm² the printed signals are about 0.119, 0.002 and 0.017 for radii of 0.3, 1 and 3 µm. Evaluating the article’s Equation 17 at a diffusivity of 0.3 µm²/ms gives those values. At 0.8 µm²/ms, Equation 17 gives about 0.0725, 0.0008 and 0.007 for the same three radii. The caption reverses the legend’s colours for the 1 and 3 µm radii.</li><li><a href="#page-15">Fig. 7</a>: In Figure 7 at a diffusivity of 0.5 µm²/ms the printed effective radius for the prefrontal region is about 0.52 µm. We get about 0.63 µm when the fit averages over the 92 directions used for the simulated signals. Averaging the same formula over all directions gives about 0.52 µm.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Drawing of a myelinated axon.</td></tr><tr><td>Fig. 2</td><td>A drawing, and radii measured in a brain; nothing is simulated.</td></tr><tr><td>Table 1</td><td>The settings of the simulation.</td></tr><tr><td><a href="#page-10">Fig. 3</a></td><td><span class="no">Replayed; differs from print.</span> The article's formula as drawn, and beside it the exact signal, walked at 300 points.</td></tr><tr><td><a href="#page-11">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Exact lines, and our own walk beside them as dots. The points on the page are the authors' own walk.</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> Exact curves for the spiral, forty rings and single cylinders, with 29 dots from stored walks.</td></tr><tr><td><a href="#page-14">Fig. 6</a></td><td><span class="no">Calculated; differs from print.</span> The radii as the article finds them, and with the exact signal.</td></tr><tr><td><a href="#page-15">Fig. 7</a></td><td><span class="no">Calculated; differs from print.</span> The radii as the article finds them, and with the exact signal.</td></tr></tbody></table>
 </section>
 
@@ -281,7 +285,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="note">500 mT/m, 600 T/m/s; timings of Table 1.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal averaged over all directions against the radius of the cylinder, for three diffusivities and six b-values. Long strokes: exact. Dotted: the article's formula. Dashes and dots: its Gaussian approximation. Round dots: our own walk of molecules on the surface. The dots on the article's page are the authors' own walk.</p>
-  <p><b>All directions: the article's walk averages over 92, its formulas and our drawn values over all. For the check against the authors' walk below, ours are averaged over the same 92.</p>
+  <p><b>All directions:</b> the article's walk averages over 92, its formulas and our drawn values over all. For the check against the authors' walk below, ours are averaged over the same 92.</p>
   <p><b>What to look for:</b> formula and exact signal part most between 1 and 3 &micro;m and where water moves fastest.</p>
   <p><b>Check:</b> the authors published their walks. All 900 of their points agree with our exact values within 0.0041; the article's formula is up to 0.020 off. Our own molecules, 62,504 on each of five cylinders that serve every radius and all three diffusivities, give 198 dots; they lie within 2.6 standard errors and 0.004 of the exact lines.</p>
   <p><b>Checked by two methods:</b> water walked on stored cylinder surfaces (dots), and the exact signal of the same cylinders by our public library: 198 points within 0.0038, 2.7 standard errors at the most. Points read from one stored walk share their molecules.</p>
@@ -1930,6 +1934,21 @@ def jackknife(mean, less, reducer):
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
