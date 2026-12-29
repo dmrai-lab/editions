@@ -494,7 +494,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Many experiments for one:</b> the article shows one noisy experiment for each point, with its confidence interval. Here each point is the middle of 200, and the bar holds 95 % of them. The maps show the middle p-value of 20.</p>
   <p><b>Our settings:</b> plain least squares on the averaged signals; radius between 0.1 and 12 &micro;m, diffusivities between 0.05 and 3 &micro;m&sup2;/ms; the best of five starts.</p>
   <p><b>Check:</b> without noise, and with the article's formula in the signal, the fit returns every value it was given. The difference shown is the fitted radius minus the true one.</p>
-  <p><b>Checked by two methods:</b> the random walk and the exact solution of the same eighteen measurements, with the same noise and the same fit. The middle radius moves by 0.007 to 0.014 &micro;m at a typical point and by 0.13 &micro;m at most: 0.088 in our first run, 0.127 in a second with newer versions of Python, NumPy and SciPy, because a few of the noisy experiments are fitted equally well by two radii.</p>
+  <p><b>Checked by two methods:</b> the random walk and the exact solution of the same eighteen measurements, with the same noise and the same fit. The middle radius moves by 0.007 to 0.014 µm at a typical point. The largest change in the median radius was 0.088 µm in the first run and 0.127 µm in the second, which had newer versions of Python, NumPy and SciPy.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -784,7 +784,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
   <span class="note">Ball and stick 2 μm²/ms, b 6 to 10.5 ms/μm².</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>Replayed:</b> the sphere is read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial) at b = 6, 7.5, 9 and 10.5 ms/&micro;m&sup2;; stick and ball are exact expressions. The article gives the ball 1 &micro;m&sup2;/ms; it has 2 here, for with this value all curves cross at one radius, as in the printed figure. The exponent is the slope of a straight line through the logarithms, with its sign turned round. The article does not say how it fitted it.</p>
+  <p><b>Replayed:</b> the sphere is read from the canonical-pores packs (CC BY-NC-SA 4.0 or commercial) at b = 6, 7.5, 9 and 10.5 ms/&micro;m&sup2;; stick and ball are exact expressions. The article gives the ball 1 µm²/ms. We use 2 µm²/ms, and our curves meet near an exponent of 0.5. The exponent is the slope of a straight line through the logarithms, with its sign turned round. The article does not say how it fitted it.</p>
   <p><b>Check:</b> against the exact solution at every point, at most half an error bar away. The difference shown is the replay minus the exact solution.</p>
   <p><b>Checked by two methods:</b> a random walk and the exact solution at every point, never more than half an error bar apart.</p>
 
@@ -2004,6 +2004,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
