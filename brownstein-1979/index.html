@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Why does the signal of water in a cell fade in several steps? In 1979 some theories called for special kinds of water. These authors needed only two things: ordinary water that diffuses, and a wall that takes signal away. Here their figures and tables are calculated again, and for weak walls real random walks stand beside their law. The article's figures and tables come back from its own equations. The walks lie within half a per cent of its law.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-5">Fig. 5</a>: Page 2452 says that the outer radius of the ring must be more than 2.37 times the inner one. Otherwise the slowest part of the decay cannot carry 88.4 per cent of the signal of the water inside the cell, as the measurements ask. We find nearly the same limit, 2.39, when the outer wall takes almost no signal. With a stronger outer wall we find the same share at smaller ratios too. At a ratio of 2.0 it is reached at Ma/D of 0.37 and of 8.6. The article’s own choice, a ratio of 3, remains possible. We know the measured points only as Figure 5 draws them, and we have not fitted them.</li><li><a href="#page-6">Table II</a>: Table II gives the first mode 88.39% of the signal. At the outer-wall strength used in Fig. 5, integration as in Eq. 11 gives 88.39%, matching Table II. Eq. 36c gives the same share once three missing squares are put back, on R, on uH(u) and on u. Using the first root calculated at the printed wall strength, the formula in Eq. 36c as printed gives a negative share of about −7936%.</li><li><a href="#page-6">Table II</a>: The first two roots in Table II are 1.401 and 2.856. At the printed outer-wall strength, the boundary condition gives 1.402 and 2.856. The sign printed in Eq. 36f gives no root within 0.05 of either.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Decay times of the modes, three shapes. Exact.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> How much each mode carries. Exact.</td></tr><tr><td>Fig. 3</td><td>A sketch of a decay.</td></tr><tr><td><a href="#page-3">Table I</a></td><td><span class="ok">Replayed and checked.</span> Its laws, exact, and walked where the wall is weak.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Water in rat muscle, a solid cell. Exact.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> The same for a ring; the article's choice of ratios. Exact.</td></tr><tr><td><a href="#page-6">Table II</a></td><td><span class="ok">Calculated and checked.</span> Six modes of the ring. Exact.</td></tr></tbody></table>
 </section>
 
@@ -76,7 +80,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="cert">Calculated, no packs</span>
   <span class="note">Calculated, as in the article. <b>Printed</b>: lines, read from the article&#x27;s Fig. 1 to about 3 % of the value.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>The idea of the article: water diffuses in its cell and loses its signal where it meets a sink; in this figure the wall is the only sink. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
+  <p><b>The idea of the article:</b> water diffuses in its cell and loses its signal where it meets a sink; in this figure the wall is the only sink. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
   <p><b>What you see:</b> how much faster the second (full) and third mode (broken) fade than the first, for water between plates, in a cylinder and in a sphere. Along the axis M a / D, one number for everything: M is how fast the wall takes signal away, a the size, D the diffusivity.</p>
   <p><b>What to look for:</b> for a weak wall (left) the higher modes are gone long before the first. For a strong one (right) the second lasts a ninth as long between plates and a quarter as long in a sphere, and then it can be seen.</p>
   <p><b>Check:</b> calculated from the article's equations 13 to 15. The weights of the modes add up to one, and every number the article names in its text for these shapes comes back. The article's lines (pale) lie within 6 per cent of ours, at the left edge within 13.</p>
@@ -84,8 +88,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig1/replay.py</code> then <code>papers/brownstein-1979/figures/fig1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the decay times of the second and third mode over that of the first, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own equations, as there. Output:
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig1/replay.py</code> then <code>papers/brownstein-1979/figures/fig1/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the decay times of the second and third mode over that of the first, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own equations, as there. Output:
 values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig1/replay.py
@@ -162,8 +165,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig2/replay.py</code> then <code>papers/brownstein-1979/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: how much of the signal the first three modes carry, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig2/replay.py</code> then <code>papers/brownstein-1979/figures/fig2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: how much of the signal the first three modes carry, against M a / D for plates, a cylinder and a sphere. Calculated from the article&#x27;s own
 equations, as there. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig2/replay.py
@@ -242,8 +244,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table1/replay.py</code> then <code>papers/brownstein-1979/figures/table1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table I, drawn, part 1 of 2: the decay times of the first three modes between plates against M a / D, exact, beside the article&#x27;s laws for a weak and a strong wall. Times in units of a^2 / D.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table1/replay.py</code> then <code>papers/brownstein-1979/figures/table1/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/brownstein-1979/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table I, drawn, part 1 of 2: the decay times of the first three modes between plates against M a / D, exact, beside the article&#x27;s laws for a weak and a strong wall. Times in units of a^2 / D.
 Where the wall is weak the first mode is also walked: stored water between plates 20 um apart (half of it is the article&#x27;s plate, a = 10 um), the walls&#x27; relaxivity turned up to what the walk is certified for. Output:
 values.json beside this script.
 
@@ -386,8 +387,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig4/replay.py</code> then <code>papers/brownstein-1979/figures/fig4/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a solid cylinder (the figure), a pair of plates or a sphere (its text). The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig4/replay.py</code> then <code>papers/brownstein-1979/figures/fig4/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Fig. 4, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a solid cylinder (the figure), a pair of plates or a sphere (its text). The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig4/replay.py
 &quot;&quot;&quot;
@@ -460,8 +460,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig5/replay.py</code> then <code>papers/brownstein-1979/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a ring between two walls, the inner one taking everything. The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/fig5/replay.py</code> then <code>papers/brownstein-1979/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: the decay of water in rat muscle by the article&#x27;s theory: a cell that is a ring between two walls, the inner one taking everything. The wall&#x27;s strength follows from two numbers of the measured decay, no more is free. Calculated from the article&#x27;s own equations. Output: values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/fig5/replay.py
 &quot;&quot;&quot;
@@ -534,8 +533,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table2/replay.py</code> then <code>papers/brownstein-1979/figures/table2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, drawn, part 1 of 2: the first six modes of the ring-shaped cell, outer over inner radius 3: how long each lasts and how much of the signal it carries. Calculated from the article&#x27;s own equations. Output:
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/brownstein-1979/figures/table2/replay.py</code> then <code>papers/brownstein-1979/figures/table2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/brownstein-1979/figures/table2/replay.py</span><button type="button" data-copy="code-table2-0">Copy</button></div><pre id="code-table2-0"><code>&quot;&quot;&quot;Table II, drawn, part 1 of 2: the first six modes of the ring-shaped cell, outer over inner radius 3: how long each lasts and how much of the signal it carries. Calculated from the article&#x27;s own equations. Output:
 values.json beside this script.
 
     PYTHONPATH=tools python papers/brownstein-1979/figures/table2/replay.py
@@ -1492,7 +1490,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1511,6 +1514,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1525,7 +1529,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1534,7 +1538,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1542,7 +1547,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1558,6 +1563,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1611,7 +1631,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
         const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
       });
     }
 
@@ -1664,7 +1684,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -1803,6 +1823,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
