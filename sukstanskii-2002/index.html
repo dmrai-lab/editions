@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water that bumps into walls gives a signal that no simple formula describes, so many studies use a shortcut. In 2002 these authors worked out the exact signal between walls, in circles and in spheres, and printed how far the shortcut is off. Here their figures and tables are calculated anew. The page shows calculated replays of all seven figures and four tables alongside readings of the printed figures and values transcribed from the printed tables.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-4">Fig. 4</a>: For p = 0.1 in Figure 4, the printed log echo is about −9.0 at an axis reading of 19.9. Our log echo is −4.66 at a full echo time of 19.9 in the article’s dimensionless units and −9.10 at twice that time. None of the 256 readings lie within one reading error of the curves at the full echo times shown on the axis. At twice those times, 251 readings do.</li><li><a href="#page-9">Table 3</a>: Table 3 gives a time of 9.8 for the echo to reach 1/e² between walls at p = 0.2, and 22.4 to reach 1/e in a sphere at p = 0.9. We get 7.68 and 20.30, respectively, using the full echo time as in the other rows. We do not know why the two times differ.</li><li><a href="#page-9">Table 3</a>: For a sphere at p = 1, Table 3 gives 0% for the difference between the approximate and full echoes at 1/e². Our echoes differ by 1.31% at the same decay level, at a time of 44.16 on the table’s scale, beside the printed 44.4. We do not know why the percentages differ.</li><li><a href="#page-10">Fig. 7</a>: The Figure 7 caption gives one diffusion time for curves 2. At the stated p = 1 and dimensionless time of 10 the article’s definitions give ten diffusion times, which is the time used here.</li><li><a href="#page-6">Fig. 6</a>: At the times on the printed axis, 32% of the 188 readings for spheres with p = 0.05 to 0.5 lie within one reading error of our curves. With the printed times multiplied by 1.05, 97% do. We do not know why the printed axis and curves differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> After one pulse, between two walls. Exact.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> The same as logarithms, beside the shortcut. Exact.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> When the signal first passes through zero, calculated and walked.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> The spin echo between two walls, calculated and walked.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> After one pulse, in a circle. Exact.</td></tr><tr><td><a href="#page-6">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> After one pulse, in a sphere. Exact.</td></tr><tr><td><a href="#page-7">Table 1</a></td><td><span class="ok">Calculated and checked.</span> The ten lowest roots for a round pore, drawn. Exact.</td></tr><tr><td><a href="#page-8">Table 2</a></td><td><span class="ok">Calculated and checked.</span> How far the shortcut is off after one pulse, drawn. Calculated.</td></tr><tr><td><a href="#page-9">Table 3</a></td><td><span class="ok">Calculated and checked.</span> How far it is off at a spin echo, drawn. Calculated.</td></tr><tr><td><a href="#page-10">Fig. 7</a></td><td><span class="ok">Calculated and checked.</span> Which water still gives signal. Exact.</td></tr><tr><td><a href="#page-11">Table 4</a></td><td><span class="ok">Calculated and checked.</span> Two exponentials fitted to the echo, drawn. Calculated.</td></tr></tbody></table>
 </section>
 
@@ -137,7 +141,7 @@ W.write_figure(HERE, &quot;fig1&quot;, [1120, 730], [p], W.FONTS, &quot;Free dec
   <p><b>What you see:</b> the same signal as a logarithm, one picture for each p. Full: exact. Broken: the Gaussian approximation, the shortcut most often used.</p>
   <p><b>What to look for:</b> the dips are the times at which the signal passes through nought. The shortcut knows no dips at all. At p = 1 the two nearly fall together.</p>
   <p><b>Check:</b> the approximation is the article’s Eq. 30, a sum over the odd modes between the walls.</p>
-  <p><b>First picture:</b> calculated for p = 0, as it says there. The article’s curve in it is the one we get for p = 0.01.</p>
+  <p><b>First picture:</b> calculated for p = 0, as it says there. The first panel is labelled p = 0. Of its 20 readings, seven agree within one reading error with the p = 0 curve and all 20 agree with the p = 0.01 curve.</p>
   <p><b>Checked by two methods:</b> water walked between stored plates (dots), and the exact sum: 45 points within 0.0082, 2.4 standard errors at the most. Points read from one stored walk share their molecules. All curves, the approximation too, once more by our public library&rsquo;s solver that cuts the gap into cells: within 0.0000002. At p = 0 nobody moves and there is nothing to walk.</p>
 
   <p>Calculated from the article&#x27;s equations.</p></details>
@@ -2121,6 +2125,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
