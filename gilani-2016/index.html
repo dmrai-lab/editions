@@ -78,7 +78,7 @@ header.top p{margin:4px 0;color:#444}
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water in closed ducts of the prostate, as spheres and as short cylinders. Two numbers describe how its signal falls: D, how fast water seems to spread, and the kurtosis K, how the fall bends: below zero it bends down, above zero it levels off. Both against &alpha;, the radius squared over the diffusion time.</p>
   <p><b>What to look for:</b> small ducts hold the water: D falls to nothing. And one curve serves every radius: a wide duct and a long time look like a narrow duct and a short one.</p>
-  <p><b>Settings:</b> water at 3.08 &mu;m&sup2;/ms, diffusion times of 40 to 200 ms (from the start of one pulse to that of the other, less a third of its length), fifty b-values. The article gives no pulse length; 6 ms from the start of one side to the start of the other, with sides of 1.5 ms, is ours: it gives the D of its Fig. 3 (0.14 for 0.15, 1.46 for 1.44). The article gives the largest b only for the smallest and the largest &alpha;; the switch shows two choices (the first ends where b D = 2.2: largest_b_ms_um2 in the data).</p>
+  <p><b>Settings:</b> water at 3.08 &mu;m&sup2;/ms, diffusion times of 40 to 200 ms (from the start of one pulse to that of the other, less a third of its length), fifty b-values. The article gives no pulse length. Our pulses have 1.5 ms ramps and a 6 ms half-height width. The calculated D values are 0.14 and 1.46, where Fig. 3 of the article has 0.15 and 1.44. The article gives the largest b only for the smallest and the largest &alpha;; the switch shows two choices (largest_b_ms_um2 in the data). The wide fit stops at bD = 2.2 or b = 15 ms/µm², whichever comes first.</p>
   <p><b>How the two numbers are taken:</b> a parabola through the logarithm of the signal. For the cylinders it is laid in each of fifteen directions and the numbers are averaged. The article averages over fifteen directions too, before or after the fit, it can be read both ways; before the fit, D of the longer cylinders falls from 0.61 to 0.50 at &alpha; = 1, where the print has 0.30. The spins start evenly through the duct; the article says 'randomly'.</p>
   <p><b>Beside the print:</b> D of the spheres agrees within 0.18, mostly 0.06; the longer cylinders are printed lower at small &alpha;. K agrees in the smallest ducts only, not in the cylinders four radii long, and only with the first choice of b. In wide ducts it is printed below zero and calculated above.</p>
   <p><b>Check:</b> the lines are an exact solution for a pore under the same pulses; the walks lie on it in all 42 ducts.</p>
@@ -86,8 +86,7 @@ header.top p{margin:4px 0;color:#444}
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig1/replay.py</code> then <code>papers/gilani-2016/figures/fig1/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the apparent diffusivity and kurtosis of water in closed ducts against alpha, the radius squared over the diffusion time, up to 100 um2/ms as in the figure. Spheres of six radii, short cylinders of five, walked and exact, fitted in
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig1/replay.py</code> then <code>papers/gilani-2016/figures/fig1/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Fig. 1, part 1 of 2: the apparent diffusivity and kurtosis of water in closed ducts against alpha, the radius squared over the diffusion time, up to 100 um2/ms as in the figure. Spheres of six radii, short cylinders of five, walked and exact, fitted in
 two ways: over the article&#x27;s kind of range (b D to 2.2) and at small b (b D to 0.3). Output: signals.json beside this script.
 
     PYTHONPATH=tools python papers/gilani-2016/figures/fig1/replay.py
@@ -194,8 +193,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig2/replay.py</code> then <code>papers/gilani-2016/figures/fig2/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the apparent diffusivity, as a share of the free one, and the kurtosis of the water in a duct against the Gleason score, by the mean duct radius of each grade (Table 1) at a diffusion time of 80 ms;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig2/replay.py</code> then <code>papers/gilani-2016/figures/fig2/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: the apparent diffusivity, as a share of the free one, and the kurtosis of the water in a duct against the Gleason score, by the mean duct radius of each grade (Table 1) at a diffusion time of 80 ms;
 for a sphere and for cylinders 2 and 4 radii long. The article does not name the shape. Fitted as in Fig. 1, until b D = 2.2. Output: signals.json beside this script.
 
     PYTHONPATH=tools python papers/gilani-2016/figures/fig2/replay.py
@@ -291,14 +289,13 @@ if __name__ == &quot;__main__&quot;:
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the logarithm of the signal against b times D. Free water gives a straight line; a kurtosis bends it.</p>
   <p><b>What to look for:</b> in the small duct (&alpha; = 1) the signal falls below the straight line. For &alpha; = 10 the calculated line stays close to it.</p>
-  <p><b>Beside the print:</b> &alpha; = 1 agrees within 0.03. For &alpha; = 10 the printed line lies lower, by 0.22 at b D = 2. The printed lines follow the article's formula with the D and K of its Figure 1 within 0.004, so they seem to be the fit and not signals: this is the distance in K of Figure 1 once more.</p>
+  <p><b>Beside the print:</b> At α = 1 the exact curve is about 0.03 from the print at most, and the walk about 0.06. For &alpha; = 10 the printed line lies lower, by 0.22 at b D = 2. The printed lines follow the article's formula with the D and K of its Figure 1 within 0.004, so they seem to be the fit and not signals: this is the distance in K of Figure 1 once more.</p>
   <p><b>Check:</b> the lines are exact, the dots walked.</p>
   <p><b>Checked by two methods:</b> the water walked in the duct, and the exact signal of the same pulses in the same duct: within 2.8 standard errors on both lines.</p>
 
   <p>Checked against an exact solution.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig3/replay.py</code> then <code>papers/gilani-2016/figures/fig3/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the logarithm of the signal against b D for alpha = 1, 10 and free water: spheres of 10 um radius at a diffusion time of 100 ms and of 30 um at 90 ms, walked and exact. D is each one&#x27;s own
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/fig3/replay.py</code> then <code>papers/gilani-2016/figures/fig3/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/gilani-2016/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the logarithm of the signal against b D for alpha = 1, 10 and free water: spheres of 10 um radius at a diffusion time of 100 ms and of 30 um at 90 ms, walked and exact. D is each one&#x27;s own
 apparent diffusivity (the fit of Fig. 1), b runs until b D = 2.2. Output: signals.json beside this script.
 
     PYTHONPATH=tools python papers/gilani-2016/figures/fig3/replay.py
@@ -383,8 +380,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/table1/replay.py</code> then <code>papers/gilani-2016/figures/table1/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/gilani-2016/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: the mean first-exit time of water from a sphere with a leaking wall.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/gilani-2016/figures/table1/replay.py</code> then <code>papers/gilani-2016/figures/table1/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/gilani-2016/figures/table1/replay.py</span><button type="button" data-copy="code-table1-0">Copy</button></div><pre id="code-table1-0"><code>&quot;&quot;&quot;Table 1: the mean first-exit time of water from a sphere with a leaking wall.
 
 Compare the closed form with the integrated excess inside occupancy from two
 fast, wide shells in dmipy-analytic. Output: values.json beside this script.
@@ -1332,7 +1328,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1351,6 +1352,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1365,7 +1367,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1374,7 +1376,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1382,7 +1385,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1398,6 +1401,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1504,7 +1522,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -1643,6 +1661,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
