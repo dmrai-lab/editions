@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,12 +64,15 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">How long the water is watched in each scan</h2>
 <p class="lede">The shape and timing of the gradient pulses affect how a diffusion scan measures the spread of water. The article derives three effective times for ideal square pulses and uses twice the b-value time to fit scans of mouth and throat tumours. We recompute the tabulated times, draw the pulse shapes and plot points read from the article. We compared the formulas with integration over the full pulsed and square oscillating waveforms. We fit lines and curves to points read from Figures 2 and 3.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-1">Table 1</a>: Eq. 7 counts the terms inside each pair of lobes and leaves out those between the pair before the 180° pulse and the pair after it. That does not change the b-value. For the square waveform of Fig. 1b at 50 Hz, with a wait of 10 ms, t¹ is 1.28 times t⁰ and t² is zero; Eq. 7 gives 2.36 and 2.25. The article gives no length for the gap between the pairs, and with a gap of 0 ms the full square waveform gives t¹ equal to 1.06 times t⁰.</li><li><a href="#page-4">Fig. 3</a>: The article fitted both model terms using about 2 t⁰. Fitting the four printed dots in each panel at the caption’s effective times gives 6 V/S of 14.5 µm for the primary tumour and 13.0 µm for the nodal tumour. Using the full square oscillating waveform of Fig. 1b and separate model times for the pulsed scans gives 15.0 and 14.7 µm with a 10 ms wait between oscillating pairs, and 14.4 and 13.9 µm with zero wait. The article acquired its oscillating scans with trapezoidal gradients.</li><li><a href="#page-1">Table 1</a>: For the pulsed scans, Table 1 puts the start-to-start pulse spacing to the third power in the numerator of t². Our calculation uses its square and gives 36.8 and 54.1 ms, as printed in Table 2.</li><li><a href="#page-3">Fig. 2</a>: The vertical axis says ln(M/M₀), but the fitted lines are near 1 at b = 0, where ln(M/M₀) should be 0. In scan order, the four diffusivities in Fig. 3e are numerically about 7 to 9 times the magnitudes of the four slopes in Fig. 2. The captions do not establish whether the two figures show the same tumour.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-1">Table 1</a></td><td><span class="ok">Calculated and checked.</span> Gradient integrals and effective diffusion times of the two pulse kinds.</td></tr><tr><td><a href="#page-1">Table 2</a></td><td><span class="ok">Calculated and checked.</span> Effective diffusion times of the two pulsed sequences.</td></tr><tr><td><a href="#page-1">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> The three gradient waveforms.</td></tr><tr><td>Fig. 1a</td><td><span class="ok">Replayed and checked.</span> Closed-sphere end echoes for all three pulse sequences.</td></tr><tr><td><a href="#page-3">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> The printed ordinate against b-value, with a straight line fitted to the points in each panel.</td></tr><tr><td><a href="#page-4">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Diffusivity against the square root of effective time, with a curve fitted to the points.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> We show our own drawings and calculations using the article’s settings and values read from its tables and plots. The original article is available under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/'>CC BY-NC-ND 4.0</a>. Original: Cao Y, Nejad Davarani S, You D, et al. J Magn Reson Imaging 2023, <a href='https://doi.org/10.1002/jmri.28831'>doi:10.1002/jmri.28831</a>. Not the authors' edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed" style="min-width:44rem"><caption>Calculated from Eq. 6 for PGSE and Eq. 7 for square OGSE. Bold numbers are our values beside the article’s ratios.</caption><thead><tr><th scope="col">Sequence</th><th scope="col">b / (γG)² (ms³)</th><th scope="col">t⁰ (ms)</th><th scope="col">t¹ (ms)</th><th scope="col">t² (ms)</th><th scope="col">t¹/t⁰</th><th scope="col">t²/t⁰</th></tr></thead><tbody><tr><th scope="row">PG1 (PGSE)</th><td>8573.3</td><td>21.43</td><td>38.68</td><td>36.84</td><td>1.804</td><td>1.719</td></tr><tr><th scope="row">PG2 (PGSE)</th><td>30047.0</td><td>28.10</td><td>56.77</td><td>54.13</td><td>2.020</td><td>1.926</td></tr><tr><th scope="row">OS50 (50 Hz, N = 2)</th><td>1333.3</td><td>6.67</td><td>15.72</td><td>15.00</td><td>2.36 / <b>2.36</b></td><td>2.25 / <b>2.25</b></td></tr><tr><th scope="row">OS35 (35 Hz, N = 2)</th><td>3887.3</td><td>9.52</td><td>22.46</td><td>21.43</td><td>2.36 / <b>2.36</b></td><td>2.25 / <b>2.25</b></td></tr></tbody></table>
@@ -106,7 +110,7 @@ if __name__ == &quot;__main__&quot;:
   </details>
   <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. Fig. 1a reads one public sphere walk. The tables and other figures use waveform calculations and points read from the print.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
-<div class="ctrl" id="ctrl-table2">
+<div class="ctrl" id="table-table2">
   <span class="figname">Table 2</span>
   <span class="cert">Calculated, no packs</span>
   <details class="tab"><summary>The calculated values beside the printed ones</summary><div class="scroll"><table class="replayed" style="min-width:44rem"><caption>Printed / calculated (bold)</caption><thead><tr><th scope="col">Sequence</th><th scope="col">δ (ms)</th><th scope="col">Δ (ms)</th><th scope="col">t⁰ (ms)</th><th scope="col">t¹ (ms)</th><th scope="col">t² (ms)</th><th scope="col">t¹/t⁰</th><th scope="col">t²/t⁰</th></tr></thead><tbody><tr><th scope="row">PG1</th><td>20</td><td>28.1</td><td>21.4 / <b>21.4</b></td><td>38.7 / <b>38.7</b></td><td>36.8 / <b>36.8</b></td><td>1.81 / <b>1.80</b></td><td>1.72 / <b>1.72</b></td></tr><tr><th scope="row">PG2</th><td>32.7</td><td>39</td><td>28.1 / <b>28.1</b></td><td>56.8 / <b>56.8</b></td><td>54.1 / <b>54.1</b></td><td>2.02 / <b>2.02</b></td><td>1.93 / <b>1.93</b></td></tr></tbody></table>
@@ -2005,7 +2009,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2033,7 +2037,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2047,14 +2059,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
