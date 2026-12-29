@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">How diffusion measurements change with waiting time</h2>
 <p class="lede">The figures track apparent diffusivity and kurtosis, a measure of one kind of departure from Gaussian spreading. The replay includes the four calculated figures and points read from their printed plots.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-2">Fig. 3</a>: In Figure 3A at 480 ms, the printed diffusivity curve reads about 0.664 µm²/ms and our curve from the table gives 0.697 µm²/ms. Rounding the tabulated coefficients accounts for at most 0.008 µm²/ms. We do not know why the curves differ.</li><li><a href="#page-2">Fig. 3</a>: In Figure 3D the plotted positions give a time constant near 8 ms, while our calculation uses the table’s 1.65 ms. The printed slopes are about 2.38 for diffusivity and 5.16 for kurtosis, against the table’s 0.48 and 1.25 in our calculation. The marker positions do not fit the tabulated time constant, and we do not know why.</li><li><a href="#page-1">Fig. 2</a>: In Figure 2 the printed inositol kurtosis curve reads about 1.54 near 149 ms, and our calculation gives 1.49. Two calculations of the sphere signal agree at the shortest and longest measurement times. We do not know why the fitted curves differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Spectra and their fitted components.</td></tr><tr><td><a href="#page-1">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Calculated curves using the stated parameters and our choice of fit.</td></tr><tr><td><a href="#page-2">Fig. 3</a></td><td><span class="no">Calculated; differs from print.</span> Calculated from the four printed tables of fitted coefficients. In panels A and D the tables and the plotted lines disagree.</td></tr><tr><td>Fig. 4</td><td>Measurements and exchange diagrams.</td></tr><tr><td><a href="#page-3">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Calculated three-compartment curves with our choice of fit.</td></tr><tr><td><a href="#page-4">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated two-compartment curves with our choice of fit.</td></tr></tbody></table>
 </section>
 
