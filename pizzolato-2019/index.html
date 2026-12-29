@@ -261,7 +261,7 @@ write_figure(HERE, &quot;fig2&quot;, [1370, 500], panels, dict(tick=20, label=22
   <span class="cert">Calculated, no packs</span>
   <span class="note">Diameters in μm. Grey: no voxel, or not read.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> a slice through the spinal cord of a cat. First the thickness of the axons under the microscope, then what two fits make of the magnetic resonance signal, and the spread that the second one finds. Every voxel that the article shows is fitted again here, from the public data.</p>
+  <p><b>What you see:</b> a slice through the spinal cord of a cat. First the thickness of the axons under the microscope, then what two fits make of the magnetic resonance signal, and the spread that the second one finds. We refitted 774 voxels from the public data in the region shown in the article.</p>
   <p><b>What to look for:</b> without spread the fit says too thick nearly everywhere. The switch sets how the spread is summed; with exact sums the axons come out a little thinner than with the program's.</p>
   <p><b>Our choice:</b> the article searches the whole range for the best fit; we use least squares from several starts. The third position of the switch shows the printed maps, read by their colours; the spread was not read.</p>
   <p><b>Check:</b> with ten angles half of our voxels lie within 0.03 &micro;m of the printed ones for the three stages, and within 0.09 without spread; one in ten lies more than 0.3 &micro;m off.</p>
@@ -343,7 +343,7 @@ write_figure(HERE, &quot;fig3&quot;, [1460, 310], panels, dict(tick=18, label=20
   <span class="cert">Calculated, no packs</span>
   <span class="note">Right: voxels of 2 to 5 μm under the microscope; above each cloud its correlation with the microscope; red without spread, blue in three stages.</span>
   <details><summary>How this figure was replayed</summary>
-  <p><b>What you see:</b> left, how far the fits lie from the microscope, by thickness: red without spread, blue in three stages. Right, every voxel of 2 to 5 &micro;m that the article&rsquo;s maps show, 725 in all, as a point: what the fit says against what the microscope says.</p>
+  <p><b>What you see:</b> left, how far the fits lie from the microscope, by thickness: red without spread, blue in three stages. Right, 725 voxels with histological diameters from 2 to 5 µm and values in both the printed maps and our fits. Each point compares a fit with the microscope.</p>
   <p><b>What to look for:</b> the blue boxes lie lower than the red ones: with spread in the model the thickness comes nearer to the microscope. The clouds are wide, and the two correlations above them lie closer together than their errors.</p>
   <p><b>The error</b> of a correlation comes from drawing the voxels again, 4,000 times, in blocks of 6 by 6, because neighbours are alike. The gain, the second correlation less the first, has an error of its own: -0.03 &plusmn; 0.08 with exact sums, -0.02 &plusmn; 0.06 with ten angles, and 0.042 &plusmn; 0.065 for the printed maps (gain and gain_error in the data file).</p>
   <p><b>The third position of the switch</b> does the same with the article&rsquo;s own maps, read by their colours.</p>
@@ -1872,6 +1872,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
