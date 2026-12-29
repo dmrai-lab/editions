@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">How closed walls change the echo</h2>
 <p class="lede">Two ideal gradient pulses make the echo sensitive to how far water moves along the gradient inside a sealed box or cylinder. The echo changes with the direction of the magnetic field gradient and the distance between the walls along that direction. The six box lines and four cylinder lines use the stated dimensions and pulse separations.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-1">Fig. 4</a>: In Fig. 4, for the 50 ms Octree GPU case along the longest side of the box, the printed markers near b = 45 ms/µm² are around −3.85 on the natural log scale. The printed reference line and our calculation are both near −4.16, and the stored walk agrees with the calculation within its uncertainty. We do not know why the printed markers lie higher.</li><li><a href="#page-1">Fig. 4</a>: In Fig. 4, along the longest side at 250 ms and b = 29 ms/µm², the printed reference reads about −2.57 on the natural log scale and ours gives −2.49. The line is hard to distinguish from the nearby markers in the printed image. We do not know how much of the difference comes from reading the line.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Illustration of a path.</td></tr><tr><td>Fig. 2</td><td>Box mesh illustration.</td></tr><tr><td>Fig. 3</td><td>Cylinder orientations and meshes.</td></tr><tr><td><a href="#page-1">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Closed box at 50 and 250 ms, with stored walk estimates on all six curves.</td></tr><tr><td><a href="#page-2">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 131072-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td><a href="#page-3">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> Ideal cylinder for comparison with the article’s 1048576-particle runs, with stored walk estimates on all four curves.</td></tr><tr><td>Table 1</td><td><span class="ok">Reproduced.</span> Finest-grid entries from the paper with an ideal-wall sampling calculation.</td></tr><tr><td>Fig. 7</td><td>Timings of the authors’ programs.</td></tr><tr><td>Table 2</td><td>Ratios of the Fig. 7 timings.</td></tr><tr><td>Fig. 8</td><td>Runtime and signal error for the authors’ mesh and voxel simulations</td></tr><tr><td>Fig. 9</td><td>Signal errors as the simulation time step changes in three voxelized cylinders.</td></tr><tr><td>Fig. 10</td><td>The two cell surfaces.</td></tr><tr><td>Fig. 11</td><td>We will gladly replay Fig. 11 when the two astrocyte shapes the article promises are out; they were not yet in its repository on 28 December 2026.</td></tr><tr><td>Fig. 12</td><td>For the two cell models</td></tr><tr><td>Fig. 13</td><td>Timings for the authors’ cell simulations.</td></tr></tbody></table>
 </section>
 
@@ -162,7 +166,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section class="page" id="page-3">
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Our own figures, calculated from the settings stated in: Nguyen K-V, Hernández-Garzón E, Valette J. J Magn Reson 2018;296:188–199, <a href='https://doi.org/10.1016/j.jmr.2018.09.013'>doi:10.1016/j.jmr.2018.09.013</a>. Not the authors' edition; not endorsed by the authors or the journal.</div>
-<div class="ctrl" id="ctrl-table1">
+<div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
   <span class="cert">Reflecting pores</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th>Direction</th><th>Wait</th><th>Print · Fig. 5 CPU</th><th>Print · Fig. 5 GPU</th><th>Print · Fig. 6 GPU</th><th>Sampling · Fig. 5 count</th><th>Sampling · Fig. 6 count</th></tr></thead><tbody><tr><th>Across</th><td>50 ms</td><td>0.167 ± 0.106%</td><td>0.166 ± 0.126%</td><td>0.086 ± 0.057%</td><td>0.217%</td><td>0.077%</td></tr><tr><th>Across</th><td>250 ms</td><td>0.048 ± 0.028%</td><td>0.038 ± 0.027%</td><td>0.017 ± 0.013%</td><td>0.047%</td><td>0.017%</td></tr><tr><th>Along</th><td>50 ms</td><td>1.456 ± 0.407%</td><td>1.175 ± 0.220%</td><td>1.057 ± 0.137%</td><td>0.992%</td><td>0.351%</td></tr><tr><th>Along</th><td>250 ms</td><td>0.776 ± 0.342%</td><td>0.848 ± 0.530%</td><td>0.494 ± 0.159%</td><td>0.714%</td><td>0.252%</td></tr></tbody></table>
@@ -1427,6 +1431,21 @@ def packs():
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
