@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Most scans prepare the water, measure once and wait. A steady-state scan never waits: pulse follows pulse, and each signal is a mixture of many echoes, some old, some new. So no single time says how long it watched the water move. This article finds the ordinary scan that would have given the same answer. Its simulated figures are calculated again here. The article's curves come back, those of Fig. 1 D with another setting than its caption gives. The flip angle does in the steady state what b does in an ordinary scan.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-2">Fig. 1 C, D</a>: In Fig. 1D, at a wall spacing of 20 µm on the strongest-weighting curve, the printed signal fraction is about 0.272 and ours is 0.096 with the 100 ms pulse separation given in the caption. Holding gradient strength fixed and varying pulse separation gives 0.274 there, with the pulses 390 ms apart.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1 A, B</td><td>The two sequences, played.</td></tr><tr><td><a href="#page-2">Fig. 1 C, D</a></td><td><span class="ok">Calculated and checked.</span> Water between two walls.</td></tr><tr><td><a href="#page-2">Fig. 1 E, F</a></td><td><span class="ok">Calculated and checked.</span> The pathways, one by one.</td></tr><tr><td><a href="#page-5">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Three spreads of diffusivity.</td></tr><tr><td><a href="#page-7">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Steady state and spin echo on the same water.</td></tr><tr><td>Fig. 4</td><td>Measured in a brain after death.</td></tr><tr><td><a href="#page-9">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Two formulas beside the exact signal, four T2.</td></tr><tr><td>Figs. S1, S2</td><td>The pathways drawn; the processing.</td></tr></tbody></table>
 </section>
 
@@ -89,8 +93,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Checked by two methods:</b> 4,000 arrows turned pulse by pulse, and the steady state solved: the same number in seven decimals.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py</code> then <code>papers/tendler-2020/figures/fig1a/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1a/replay.py</span><button type="button" data-copy="code-fig1a-0">Copy</button></div><pre id="code-fig1a-0"><code>&quot;&quot;&quot;Fig. 1 A and B, played, part 1 of 2: arrows of spins that lie side by side along the gradient. Steady state: a pulse of 60 degrees and one gradient every 28.2 ms, seen after 300 of them, four periods long. Spin echo: 90 and
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py</code> then <code>papers/tendler-2020/figures/fig1a/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1a/replay.py</span><button type="button" data-copy="code-fig1a-0">Copy</button></div><pre id="code-fig1a-0"><code>&quot;&quot;&quot;Fig. 1 A and B, played, part 1 of 2: arrows of spins that lie side by side along the gradient. Steady state: a pulse of 60 degrees and one gradient every 28.2 ms, seen after 300 of them, four periods long. Spin echo: 90 and
 180 degrees with the same gradient on each side. The article&#x27;s times (T1 600 ms, T2 20 ms); no diffusion, so that the arrows show the sequence alone. The arrows of the plane are drawn larger, as said on the page.
 Output: spins.npz and illustration.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1a/replay.py
@@ -217,8 +220,7 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py</code> then <code>papers/tendler-2020/figures/fig1c/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1c/replay.py</span><button type="button" data-copy="code-fig1c-0">Copy</button></div><pre id="code-fig1c-0"><code>&quot;&quot;&quot;Fig. 1 C and D, part 1 of 2. C: what diffusion between two walls leaves of the steady-state signal, for five flip angles; D: the same for a spin echo at five b (the pulses 100 ms apart and the strength setting b, or the strength of the steady state and the time setting b), D 0.35 um2/ms, T1 600 ms, T2 20 ms.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py</code> then <code>papers/tendler-2020/figures/fig1c/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1c/replay.py</span><button type="button" data-copy="code-fig1c-0">Copy</button></div><pre id="code-fig1c-0"><code>&quot;&quot;&quot;Fig. 1 C and D, part 1 of 2. C: what diffusion between two walls leaves of the steady-state signal, for five flip angles; D: the same for a spin echo at five b (the pulses 100 ms apart and the strength setting b, or the strength of the steady state and the time setting b), D 0.35 um2/ms, T1 600 ms, T2 20 ms.
 Both with the exact signal between two plates for short pulses; the steady state is the sum of its pathways by the article&#x27;s Eq. 1, each with its own diffusion time. Output: signals.json.
 The finite-volume check of C uses the same pathways and writes exact.json.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1c/replay.py
@@ -345,8 +347,7 @@ d.write_figure(HERE, &quot;fig1c&quot;, [1500, 700], [d.panel((110, 710, 50, 590
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1e/replay.py</code> then <code>papers/tendler-2020/figures/fig1e/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1e/replay.py</span><button type="button" data-copy="code-fig1e-0">Copy</button></div><pre id="code-fig1e-0"><code>&quot;&quot;&quot;Fig. 1 E and F, part 1 of 2: what each echo pathway of the steady state brings, by the article&#x27;s Eq. 1: E in thousandths of the full signal, F beside the shortest one. Free water, D 0.35 um2/ms, T1 600 ms, T2 20 ms.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig1e/replay.py</code> then <code>papers/tendler-2020/figures/fig1e/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig1e/replay.py</span><button type="button" data-copy="code-fig1e-0">Copy</button></div><pre id="code-fig1e-0"><code>&quot;&quot;&quot;Fig. 1 E and F, part 1 of 2: what each echo pathway of the steady state brings, by the article&#x27;s Eq. 1: E in thousandths of the full signal, F beside the shortest one. Free water, D 0.35 um2/ms, T1 600 ms, T2 20 ms.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig1e/replay.py
 &quot;&quot;&quot;
 import json
@@ -423,8 +424,7 @@ d.write_figure(HERE, &quot;fig1e&quot;, [900, 1272], [d.panel((130, 860, 50, 530
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig2/replay.py</code> then <code>papers/tendler-2020/figures/fig2/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: three gamma distributions of diffusivity (mean 0.3 um2/ms), the diffusivity one would read at each flip angle, the same against b in a spin echo, and the b that belongs to each flip angle.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig2/replay.py</code> then <code>papers/tendler-2020/figures/fig2/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig2/replay.py</span><button type="button" data-copy="code-fig2-0">Copy</button></div><pre id="code-fig2-0"><code>&quot;&quot;&quot;Fig. 2, part 1 of 2: three gamma distributions of diffusivity (mean 0.3 um2/ms), the diffusivity one would read at each flip angle, the same against b in a spin echo, and the b that belongs to each flip angle.
 By the article&#x27;s formulas (Eqs. 2 to 4), and with our exact signal read by the same formula. Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig2/replay.py
 &quot;&quot;&quot;
@@ -508,8 +508,7 @@ d.write_figure(HERE, &quot;fig2&quot;, [1500, 1494], [
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig3/replay.py</code> then <code>papers/tendler-2020/figures/fig3/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the steady state and a spin echo on the same water, a gamma distribution of diffusivities (0.15 and 0.21 um2/ms), T1 568 ms, T2 19.8 ms. A, B: what is left of the signal; the article&#x27;s formulas, a gamma
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig3/replay.py</code> then <code>papers/tendler-2020/figures/fig3/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, part 1 of 2: the steady state and a spin echo on the same water, a gamma distribution of diffusivities (0.15 and 0.21 um2/ms), T1 568 ms, T2 19.8 ms. A, B: what is left of the signal; the article&#x27;s formulas, a gamma
 distribution and one single diffusivity fitted to our exact values. C, D: the diffusivity read from each. E: the b of a spin echo that reads the same. F: both on one curve.
 Where the article walked molecules, one step a period, we solve exactly. Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig3/replay.py
@@ -610,8 +609,7 @@ d.write_figure(HERE, &quot;fig3&quot;, [1500, 2250], [
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig5/replay.py</code> then <code>papers/tendler-2020/figures/fig5/figure.py</code>. Step 1 calculates every value; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: what diffusion leaves of the signal against the flip angle, for four T2 and a gamma distribution of diffusivities (0.15 and 0.21 um2/ms, T1 568 ms): exact, by Buxton&#x27;s formula and by two periods.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/tendler-2020/figures/fig5/replay.py</code> then <code>papers/tendler-2020/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/tendler-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Fig. 5, part 1 of 2: what diffusion leaves of the signal against the flip angle, for four T2 and a gamma distribution of diffusivities (0.15 and 0.21 um2/ms, T1 568 ms): exact, by Buxton&#x27;s formula and by two periods.
 Output: values.json beside this script.
     PYTHONPATH=tools python papers/tendler-2020/figures/fig5/replay.py
 &quot;&quot;&quot;
@@ -1649,7 +1647,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1668,6 +1671,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1682,7 +1686,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
       const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
       xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1691,7 +1695,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1699,7 +1704,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1715,6 +1720,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1821,7 +1841,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
@@ -1960,6 +1980,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
@@ -2058,7 +2079,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -2086,7 +2107,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -2100,14 +2129,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
