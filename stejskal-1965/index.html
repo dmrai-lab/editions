@@ -79,7 +79,7 @@ header.top p{margin:4px 0;color:#444}
 <p><b>What you see.</b> Each measured series shows the water echo in a copper sulfate solution as one pulse setting changes. The horizontal axis combines pulse strength, duration, and spacing. Open squares are measured echoes. Filled dots are walked echoes, with bars showing one standard error.</p>
 <p><b>What to look for.</b> The three sets of measurements cluster around one line on the logarithmic echo scale.</p>
 <p><b>How.</b> The steady gradient is omitted, following the treatment of Figure 1 on page 292. The article gives no value for the steady gradient in Figure 1. The walks use ideal square pulses at selected plot positions. The walked spacing series covers only the lower part of the plot. We use the water diffusivity the authors report from the slope, (2.34 ± 0.08) × 10⁻⁵ cm²/s.</p>
-<p><b>Check.</b> The grey band tracks the line read from the print. The printed line is 1.9 per cent shallower than the formula with the authors' diffusivity, within the 3.4 per cent they state. The four spacing dots cover the lower part of the range. The figure omits six longer-spacing walk points because the pulses fall outside the tested limits of the stored walks. The measured squares and formula are still shown there.</p>
+<p><b>Check.</b> The grey band tracks the line read from the print. The endpoint slope read from the print is 1.9 per cent shallower than the formula, within the reported diffusivity uncertainty of about 3.4 per cent. The four spacing dots cover the lower part of the range. The figure omits six longer-spacing walk points because the pulses fall outside the tested limits of the stored walks. The measured squares and formula are still shown there.</p>
 <p><b>Checked by two methods.</b> The finite-pulse formula and a stored random walk of free water agree within 0.0054 in relative echo at 20 points, or 1.4 standard errors at most. All walked points reuse the same 22,000 simulated paths. The exact free-diffusion signal computed from the sampled waveforms also agrees with the formula within 0.00009.</p>
 
   <p>Formula and stored walks.</p></details>
@@ -978,6 +978,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
