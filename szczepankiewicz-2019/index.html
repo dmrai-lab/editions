@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Noise makes fitted measurements vary and can shift their average. The article simulates signals in three model tissues, adds noise using a model of scanner noise, and fits the results 10,000 times per tissue at each noise level. At higher signal-to-noise ratios the fits generally come closer to the noise-free values. At low ratios both measures of variation spread widely. Their averages rise in tissues I and III, while the anisotropic measure in tissue II stays near zero.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-10">Fig. 4</a>: In Fig. 4 the median printed bars that can be read clearly for isotropic kurtosis in tissues I, II and III are 91%, 93% and 89% as long as ours. In a check at four noise levels, changing the fit weights made our isotropic-kurtosis bars longer, by up to about 6%. It does not close the gap. We do not know why the bars differ.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>A drawing of the scanner timing.</td></tr><tr><td>Fig. 2</td><td>Maps of the volunteer's brain: measured.</td></tr><tr><td>Fig. 3</td><td>Signal-quality maps and distributions: measured.</td></tr><tr><td><a href="#page-10">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Fitted numbers from noisy signals of three model tissues.</td></tr><tr><td>Fig. 5</td><td>Maps at two other resolutions: measured.</td></tr><tr><td>Fig. 6</td><td>Repeat scans and their differences: measured.</td></tr></tbody></table>
 </section>
 
@@ -1285,6 +1289,21 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
