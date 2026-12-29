@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -63,6 +64,9 @@ header.top p{margin:4px 0;color:#444}
 <h2 id="audit-h">What this replay shows</h2>
 <p class="lede">Water between two plates leaves dips in the echo, and the dips tell how far apart the plates are. That holds for gradient pulses without length. Real pulses last. This article of 1994 calculated what then becomes of the dips. Here its figures are walked and calculated anew. The dips move outwards as the pulses last longer, and a gap read off them looks too narrow.</p>
 <ol class="finds"></ol>
+<h3>Where the numbers differ</h3>
+<ul class="differ"><li><a href="#page-4">Fig. 4</a>: At a gap times wavenumber of 2 the short-pulse curve is near −5.3 in print. Our echo gives a natural logarithm of −5.32 and a common logarithm of −2.31. Across the figure, 208 of 213 readings are within two reading errors of the natural logarithm, compared with one for the common logarithm.</li></ul>
+<p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>The pair of pulses, played between plates: an illustration.</td></tr><tr><td><a href="#page-2">Fig. 2</a></td><td><span class="ok">Replayed and checked.</span> A gradient that never stops, beside a formula. Walked, and exact.</td></tr><tr><td><a href="#page-3">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> Pulses of every length, a gap as wide as the walk. Walked, and exact.</td></tr><tr><td><a href="#page-4">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> A wider gap. Walked, and exact.</td></tr><tr><td><a href="#page-5">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> A still wider gap, with 69 walk readings beside the exact curves.</td></tr><tr><td><a href="#page-6">Fig. 6</a></td><td><span class="ok">Replayed and checked.</span> A narrower gap, with 66 walk readings beside the exact curves.</td></tr><tr><td><a href="#page-7">Fig. 7</a></td><td><span class="ok">Replayed and checked.</span> The narrowest gap. Walked, and exact.</td></tr></tbody></table>
 </section>
 
@@ -522,7 +526,7 @@ W.lengths(HERE, &quot;fig6&quot;, -6, 1, &quot;a² / 2 D Δ = 0.5. Each line: ho
   <p><b>What to look for:</b> at pulses of 0.12 of the time the first dip stands at 1.54 in the place of 1, at 0.2 it stands at 2. A width read off them would be a third too small, or half.</p>
   <p><b>Check:</b> half as many modes between the plates change no value by more than 0.000001.</p>
   <p><b>Checked by two methods:</b> water walked between plates, and the exact echo of the same plates by our public library. The 71 walk readings agree within 0.008 and 2.4 standard errors.</p>
-  <p>9 further points are calculated and not walked: their echo is too small for a walk of this size to tell.</p>
+  <p>Nine further points are calculated and not walked yet.</p>
   <p><b>Beside the print:</b> 265 of the 268 points read off the article&rsquo;s lines lie within two reading errors of ours.</p>
   <p><b>The pale bands:</b> taken point by point off the scan by a reader who had not seen our lines, to about 0.007 in q a and 0.027 in the logarithm. Where lines cross or lie on each other nothing was taken, and the bands have gaps.</p>
 
@@ -1581,6 +1585,21 @@ def packs():
         xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
       }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
+      }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
       xs.forEach((x, i) => { if (ys[i] === null) { on = false; return; } on ? cx.lineTo(A.X(x), A.Y(ys[i])) : cx.moveTo(A.X(x), A.Y(ys[i])); on = true; });
@@ -1924,7 +1943,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -1952,7 +1971,15 @@ document.addEventListener("click", e => {
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -1966,14 +1993,20 @@ document.addEventListener("click", e => {
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
       const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const footer = shown.some(r => r.echo) ? 4.4 : 2.4;
+        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * footer, [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
