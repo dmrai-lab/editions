@@ -102,13 +102,14 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="replay" class="on">Replayed</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">r is the diffusivity along the crossing fibres divided by the main fibres’ radial diffusivity.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> Adding crossing fibres can raise an ALPS index of 1 in the model. The right panel fixes the crossing fibres at 10% of the volume at one site and divides the resulting ALPS index by the index without crossings.</p>
 <p><b>What to look for.</b> Below the blue line, the crossings lower the index relative to its starting value. With the lowest ratio of diffusivities shown, that happens when the starting index is above 2.</p>
 <p><b>Check.</b> The replay uses 101 evenly spaced values per curve. A separate reading of the graph agrees within 0.001 on the left and 0.0007 on the right, at 21 locations per curve.</p>
 <p><b>Checked by two methods.</b> For each crossing site, the formula and a separate calculation using exact fractions agree within 0.000000000000001. Both methods work directly with diffusivity ratios.</p>
+<p><b>No walk.</b> The article averages diffusivities by volume. No signal is calculated, so there is no water to walk.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -195,7 +196,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. Both calculations use only the Python standard library. The figure script uses PyYAML through the shared page tools.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 pyyaml==6.0.5</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. Both calculations use only the Python standard library. The figure script uses PyYAML through the shared page tools.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 pyyaml==6.0.5</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-06.avif" alt="Page 6 of the original article" loading="eager">
   <div class="figbox" id="fig2" style="left:19.7454%;top:8.3557%;width:58.9388%;height:26.8788%"><canvas></canvas></div>
@@ -318,7 +319,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 # The pack reader looks for a Hub token under $HF_HOME. The packs are public, so it gets an empty folder of its own:
 # no one&#x27;s Hub credentials are read.
-os.environ[&quot;HF_HOME&quot;] = str(REPO / &quot;.cache&quot; / &quot;hf&quot;)
+os.environ[&quot;HF_HOME&quot;] = os.environ.get(&quot;REPLAY_TOOLS_HUB_HOME&quot;, str(REPO / &quot;.cache&quot; / &quot;hf&quot;))
 Path(os.environ[&quot;HF_HOME&quot;]).mkdir(parents=True, exist_ok=True)
 from replay_tools import code as _code  # noqa: E402
 
@@ -816,6 +817,22 @@ def error_of_difference(part, other, unknowns=4):
     &quot;&quot;&quot;One standard error of the difference of two slopes read from the same walks, from their lists of :func:`slope_scatter`.&quot;&quot;&quot;
     n = len(part)
     return np.sqrt(((part - other) ** 2).sum(0) * n / (n - unknowns))
+
+
+def jackknife(mean, less, reducer):
+    &quot;&quot;&quot;Propagate a nonlinear observable, omitting one group of walkers at a time.
+
+    Each set in less pertains to one independent pack and holds the changes
+    to the reducer&#x27;s input when the same group of walkers is left out of
+    every read of that pack.
+    &quot;&quot;&quot;
+    value = reducer(mean)
+    variance = 0.0
+    for changes in less.values():
+        drawn = np.asarray([reducer(mean + row) for row in changes])
+        n = len(drawn)
+        variance += (n - 1) / n * np.sum((drawn - drawn.mean(axis=0))**2, axis=0)
+    return value, np.sqrt(variance)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-5">Copy</button></div><pre id="code-shared-5"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
@@ -1072,9 +1089,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
