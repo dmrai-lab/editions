@@ -209,14 +209,14 @@ print(&quot;player.json written,&quot;, round((HERE / &quot;player.json&quot;).s
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="replay" class="on">Replayed</button>
   </span><label>D: b is set by <select id="fig1c-set"></select> </label>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Exact between two plates, short pulses.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> water shut in between two walls: how much signal diffusion leaves, against their distance. Left the steady state at five flip angles, right a spin echo at five values of b.</p>
   <p><b>What to look for:</b> on the left only the flip angle changes, yet the lines part as they do on the right, where b changes. That is the article's idea in one picture.</p>
   <p><b>The switch:</b> b can be set by the strength of the gradient or by the time between its two pulses. For water between walls that is not the same. By the caption the strength sets b, the pulses 100 ms apart; the printed lines come back when the time between the pulses sets it.</p>
   <p><b>Check:</b> exact between two plates for short pulses. On the left our lines end within 0.004 of the printed ones; on the right they do so when the time sets b.</p>
-  <p><b>Checked by two methods:</b> the echoes between the plates from the plates&rsquo; own waves, and from our public library&rsquo;s solver that cuts the gap into cells, both summed over the same 300 waits of the article&rsquo;s Eq. 1: all 205 points within 0.0000005. Eq. 1 counts the echoes over two periods; with every echo counted, by a program of our own, the lines on the left lie up to 0.013 lower. Not walked: the gradients are given at once here, which a stored walk cannot play.</p>
+  <p><b>Checked by two methods:</b> the echoes between the plates from the plates&rsquo; own waves, and from our public library&rsquo;s solver that cuts the gap into cells, both summed over the same 300 waits of the article&rsquo;s Eq. 1: all 205 points within 0.0000005. Eq. 1 counts the echoes over two periods; with every echo counted, by a program of our own, the lines on the left lie up to 0.013 lower. Calculated and not walked yet.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
