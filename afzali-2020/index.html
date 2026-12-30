@@ -65,9 +65,9 @@ header.top p{margin:4px 0;color:#444}
 <p class="lede">The paper compares diffusion weighting along a line, across a plane and equally in all directions. At strong diffusion weighting, the MRI signal from water in an ideal thin fibre fades at different rates for line, plane and spherical encoding.</p>
 <ol class="finds"></ol>
 <h3>Where the numbers differ</h3>
-<ul class="differ"><li>Table 1: Of the 108 entries, 28 differ from ours even when read as the last index kept: 23 need one term more, one needs one fewer, and for four no number of terms reaches the limit.</li><li><a href="#page-6">Fig. 3</a>: At a baseline signal-to-noise ratio of 150, the article gives bD limits of 15,625 for linear, 100 for planar and 16 for spherical encoding. The printed curves and our calculations put the corresponding limits near 2,813, 61 and 12.</li><li><a href="#page-7">Fig. 5</a>: At b = 10,000 s/mm², Figure 5A gives 45 planar and 79 linear directions as the minimum. We get 60 for both when the count goes up in steps of five. In steps of one the linear sets stay below the 1% criterion from about 60 directions on, and the planar ones from 59 on, with a first dip below it at 52. Between about 23 and 66 directions the planar signal spreads less than the linear one at the same count; with fewer or more it mostly spreads more. The article too needs fewer directions for planar encoding. We see a smaller gain than from 79 to 45. The article’s sets are not listed. The four ways of spreading the directions that we tried do not give 45 and 79.</li><li>Table C1: For a bias of 10 per cent the table prints 2.30; both our methods give 2.31.</li></ul>
+<ul class="differ"><li>Table 1: Of the 108 entries, 28 differ from ours even when read as the last index kept: 23 need one term more, one needs one fewer, and for four no number of terms reaches the limit.</li><li><a href="#page-6">Fig. 3</a>: At a baseline signal-to-noise ratio of 150, the article gives bD limits of 15,625 for linear, 100 for planar and 16 for spherical encoding. The printed curves and our calculations put the corresponding limits near 2,813, 61 and 12.</li><li><a href="#page-7">Fig. 5</a>: At b = 10,000 s/mm², Figure 5A gives 45 planar and 79 linear directions as the minimum. We get 60 for both when the count goes up in steps of five. In steps of one the linear sets stay below the 1% criterion from about 60 directions on, and the planar ones from 59 on, with a first dip below it at 52. Between about 23 and 66 directions the planar signal spreads less than the linear one at the same count; with fewer or more it mostly spreads more. The article too needs fewer directions for planar encoding. We see a smaller gain than from 79 to 45. The article’s sets are not listed. The four ways of spreading the directions that we tried do not give 45 and 79.</li><li>Table C1: For a bias of 10 per cent the table prints 2.30; both our methods give 2.31.</li><li><a href="#page-6">Fig. 4</a>: Water inside a fibre with a width loses signal across it too. Call L the loss when the whole of b points straight across (the signal falls by a factor exp(−L)), and c the cosine of the angle between the fibre and the normal of the encoding’s plane. The printed Figure 4 follows the count in the authors’ public code. Under planar encoding the code counts the loss across the fibre as L (1 + c²/2); for the stated b, half on each axis, we get L (1 + c²)/2, smaller by a factor between 1.5 and 2. Equation B3 as printed is right when G is the strength on each of the two axes. Only the row with radii times 1.5 decides whose count made the print. The exponents of that row change by up to 0.02, from 1.130, 1.023 and 0.986 with the code’s count to 1.113, 1.007 and 0.971 with ours. The article’s finding for planar encoding, an exponent near 1, stands.</li><li><a href="#page-7">Fig. 5</a>: The article says that for linear encoding the exponent changes by no more than two per cent while the share of still water grows to 0.02. Ours, walked and calculated, falls by 11 per cent, from 0.551 without still water to 0.490; the article’s printed points stand at 0.54 at the smallest share and 0.53 at 0.02. The article draws its noise at random, and one draw moves a linear exponent by about 0.02. At a share of 0.05 both have 0.41. For planar encoding ours falls by 22 per cent over the same range, from 0.972 to 0.758. So planar encoding stays the more sensitive, as the article says, by a factor of two in our calculation.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
-<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-3">Fig. 1</a></td><td><span class="ok">Calculated and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td>Table 1</td><td><span class="ok">Reproduced, with findings.</span> 28 entries differ even when read as truncation indices.</td></tr><tr><td>Fig. 2</td><td>The acquisition gradient drawn on page 1583.</td></tr><tr><td><a href="#page-6">Fig. 3</a></td><td><span class="ok">Calculated and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td><a href="#page-6">Fig. 4</a></td><td><span class="ok">Calculated and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td><a href="#page-7">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td>Fig. 6</td><td>Measured brain scans and their fits.</td></tr><tr><td>Table 2</td><td>Fit summaries from the brain scans.</td></tr><tr><td>Table C1</td><td><span class="ok">Reproduced.</span> Mean magnitude bias thresholds.</td></tr></tbody></table>
+<table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td><a href="#page-3">Fig. 1</a></td><td><span class="ok">Replayed and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td>Table 1</td><td><span class="ok">Reproduced, with findings.</span> 28 entries differ even when read as truncation indices.</td></tr><tr><td>Fig. 2</td><td>The acquisition gradient drawn on page 1583.</td></tr><tr><td><a href="#page-6">Fig. 3</a></td><td><span class="ok">Replayed and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td><a href="#page-6">Fig. 4</a></td><td><span class="ok">Replayed and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td><a href="#page-7">Fig. 5</a></td><td><span class="ok">Replayed and checked.</span> Switch between the journal plots and the recalculated curves.</td></tr><tr><td>Fig. 6</td><td>Measured brain scans and their fits.</td></tr><tr><td>Table 2</td><td>Fit summaries from the brain scans.</td></tr><tr><td>Table C1</td><td><span class="ok">Reproduced.</span> Mean magnitude bias thresholds.</td></tr></tbody></table>
 </section>
 
 <section class="page" id="page-1">
@@ -84,7 +84,7 @@ header.top p{margin:4px 0;color:#444}
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Article pages as published under CC BY 4.0, with our calculations overlaid on selected figures. Original: Afzali M, Aja-Fernández S and Jones DK. Magn Reson Med. 2020;84:1579–1591. <a href="https://doi.org/10.1002/mrm.28191">doi:10.1002/mrm.28191</a>. This edition is not endorsed by the authors or the journal.</div>
 <div class="ctrl" id="table-table1">
   <span class="figname">Table 1</span>
-  <span class="cert">Calculated</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th scope='col'>Relative error limit</th><th scope='col'>3</th><th scope='col'>4</th><th scope='col'>5</th><th scope='col'>6</th><th scope='col'>7</th><th scope='col'>8</th><th scope='col'>9</th><th scope='col'>10</th><th scope='col'>11</th><th scope='col'>12</th><th scope='col'>13</th><th scope='col'>14</th><th scope='col'>15</th><th scope='col'>16</th><th scope='col'>17</th><th scope='col'>18</th><th scope='col'>19</th><th scope='col'>20</th></tr></thead><tbody><tr><th scope='row'>0.06 · calculated terms</th><td>–</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr><tr><th scope='row'>0.06 · journal entry</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope='row'>0.05 · calculated terms</th><td>–</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope='row'>0.05 · journal entry</th><td>–</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope='row'>0.04 · calculated terms</th><td>–</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope='row'>0.04 · journal entry</th><td>–</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope='row'>0.03 · calculated terms</th><td>–</td><td>2</td><td>–</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope='row'>0.03 · journal entry</th><td>–</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope='row'>0.02 · calculated terms</th><td>–</td><td>–</td><td>–</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope='row'>0.02 · journal entry</th><td>–</td><td>1</td><td>–</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope='row'>0.01 · calculated terms</th><td>–</td><td>–</td><td>–</td><td>3</td><td>–</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><th scope='row'>0.01 · journal entry</th><td>–</td><td>–</td><td>–</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
 </div></details>
   <details><summary>How this table was replayed</summary>
@@ -174,23 +174,25 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
 <div class="ctrl" id="ctrl-fig1">
   <span class="figname">Fig. 1</span>
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
-  <span class="note">The dashed line means agreement with the exact planar signal. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
+  <span class="cert">Walked and calculated</span>
+  <span class="note">Lines: calculated. Dots: the same partial sums over the signal read from stored walks, with one standard error. The dashed line means agreement with the exact planar signal. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
   <details><summary>How this figure was replayed</summary>
 <p>Blue is the partial sum in Equation 3 divided by the exact planar signal in Equation 2. The horizontal line marks agreement. The plotted panels span bD from 3 to 20 inclusive. At the first point, N is 1 and the sum includes two terms.</p>
+<p><b>Dots, walked:</b> the water in an ideal thin fibre moves along a line. Its signal under planar encoding is read from the open axis of four stored cylinders, 22,000 molecules each (canonical-pores, CC BY-NC-SA 4.0). Only b times the diffusivity counts. Each dot is the same partial sum divided by this walked signal, so the dots of one panel err together.</p>
 <p><b>Check.</b> The recalculated values and the vector curves agree within 0.00015 in the plotted ratio.</p>
-<p><b>Checked by two methods.</b> Direct integration over fibre directions gives the same answer as the special-function formula to within 0.000000000001.</p>
+<p><b>Checked by two methods:</b> the walks and the formula. At the 18 weightings the walked signal lies within 0.0002 of the exact one, at most 0.4 standard errors. The 159 dots therefore lie within 0.0015 of the curves. One standard error is 0.1 to 0.7% of the signal.</p>
+<p><b>A second calculation:</b> direct integration over fibre directions gives the same answer as the special-function formula to within 0.000000000001.</p>
 
   <p>Planar stick signal and partial sums from Equations 2 and 3.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig1/replay.py</code> then <code>papers/afzali-2020/figures/fig1/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/afzali-2020/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Planar stick signal, Eqs. 2–3 on p. 1581, at the strengths drawn in Figure 1.&quot;&quot;&quot;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig1/replay.py</code> then <code>papers/afzali-2020/figures/fig1/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/afzali-2020/figures/fig1/replay.py</span><button type="button" data-copy="code-fig1-0">Copy</button></div><pre id="code-fig1-0"><code>&quot;&quot;&quot;Planar stick signal, Eqs. 2–3 on p. 1581, at the strengths drawn in Figure 1; the signal once more from stored walks along a line.&quot;&quot;&quot;
 import json
 import sys
 from pathlib import Path
@@ -199,13 +201,15 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import record_checks, save  # noqa: E402
+from drawing import record_checks, save, tally  # noqa: E402
 from exact import angle_average, rational_terms  # noqa: E402
 from sticks import STRENGTHS, planar_terms, stick_signal  # noqa: E402
+from walks import CYLINDERS, line_phases, one_error, packs, powder  # noqa: E402
 
 
 def figure1(vectors: list) -&gt; dict:
     panels = []
+    echo, error = one_error([powder(line_phases(2), STRENGTHS)], lambda s: s)
     for strength, points in zip(STRENGTHS, vectors, strict=True):
         printed_indices, printed_values = np.asarray(points).T
         indices = printed_indices.astype(int)
@@ -213,18 +217,25 @@ def figure1(vectors: list) -&gt; dict:
         exact_signal = stick_signal(strength, &quot;Planar&quot;)
         ratio = planar_terms(strength, last + 1) / exact_signal
         independent = rational_terms(strength, last + 1) / angle_average(strength, &quot;Planar&quot;)
+        at = np.unique(np.linspace(1, last, min(last, 10)).round().astype(int))
+        k = STRENGTHS.index(strength)
+        share = exact_signal / echo[k]                                          # the same partial sums over the walked signal
         panels.append(dict(
+            echo=[strength, float(echo[k]), float(error[k]), exact_signal],
+            walked=[[int(i), float(ratio[i] * share), float(ratio[i] * share * error[k] / echo[k]), float(ratio[i])] for i in at],
             strength=strength, index=list(range(1, last + 1)), ratio=ratio[1:].tolist(), print=points,
             largest_method_difference=float(np.max(abs(ratio[1:] - independent[1:]))),
             largest_print_difference=float(np.max(abs(ratio[indices] - printed_values))),
         ))
-    return dict(panels=panels)
+    return dict(packs=packs(CYLINDERS), panels=panels)
 
 
 if __name__ == &quot;__main__&quot;:
     data = figure1(json.loads((HERE / &quot;vectors.json&quot;).read_text()))
     for row in data[&quot;panels&quot;]:
         record_checks(row, &quot;largest_method_difference&quot;, &quot;largest_print_difference&quot;)
+    tally(&quot;the planar signal itself, 18 strengths&quot;, [q[&quot;echo&quot;] for q in data[&quot;panels&quot;]])
+    tally(&quot;the dots&quot;, [w for q in data[&quot;panels&quot;] for w in q[&quot;walked&quot;]])
     save(HERE, data)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/afzali-2020/figures/fig1/figure.py</span><button type="button" data-copy="code-fig1-1">Copy</button></div><pre id="code-fig1-1"><code>&quot;&quot;&quot;Draw the eighteen planar-stick comparisons.&quot;&quot;&quot;
 import sys
@@ -232,7 +243,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import BLUE, RED, axis, draw, load, panel, printed, series  # noqa: E402
+from drawing import BLUE, RED, axis, draw, load, panel, printed, series, walked  # noqa: E402
 
 
 def main():
@@ -243,14 +254,15 @@ def main():
         left, top = 88 + 237 * c, 50 + 226 * r
         x = row[&quot;index&quot;]
         traces = [series(&quot;Planar series&quot;, BLUE, x, row[&quot;ratio&quot;]),
-                  series(&quot;Exact signal / itself&quot;, RED, x, [1.0] * len(x), [5, 4])]
+                  series(&quot;Exact signal / itself&quot;, RED, x, [1.0] * len(x), [5, 4]),
+                  walked(&quot;Planar series, walked signal&quot;, BLUE, row[&quot;walked&quot;])]
         panels.append(panel(
             [left, left + 174, top, top + 157], traces,
             axis(0, x[-1], 2 if x[-1] &lt; 8 else 5, &quot;Truncation index&quot; if r == 2 else &quot;&quot;),
             axis(*bounds[r], &quot;Series / exact&quot; if c == 0 else &quot;&quot;),
             f&quot;bD∥ = {row[&#x27;strength&#x27;]}&quot;, [printed(&quot;Journal&quot;, BLUE, row[&quot;print&quot;])],
         ))
-    draw(HERE, [1500, 727], panels, &quot;The dashed line means agreement with the exact planar signal.&quot;)
+    draw(HERE, [1500, 727], panels, &quot;Lines: calculated. Dots: the same partial sums over the signal read from stored walks, with one standard error. The dashed line means agreement with the exact planar signal.&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -258,7 +270,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (4)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>f200c002aa45e4bd02fa60ce82a32f0fd1eac380</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d1.80um-T680.00ms.rpk">packs/cylinder/d1.80um-T680.00ms.rpk</a></td><td><code>6c228452a6bc1c6477b63a7c88c7ffcb3428f6bdcd88b71eadfb879f322393ce</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d3.50um-T680.00ms.rpk">packs/cylinder/d3.50um-T680.00ms.rpk</a></td><td><code>07929e572852dd6bab7ad12a0752733b604b28268ad92b18549f115774bb163d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d7.00um-T680.00ms.rpk">packs/cylinder/d7.00um-T680.00ms.rpk</a></td><td><code>0f90cd0a40acc8f82d6c4cebc34e4974d5a693313eea01cb8a0339bf61e6b324</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d14.00um-T680.00ms.rpk">packs/cylinder/d14.00um-T680.00ms.rpk</a></td><td><code>f60d41f1b83c0b7fb317cb15965b7f427e31111b06ff301ff95dfb26e2d3f9f9</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-03.avif" alt="Page 3 of the original article" loading="eager">
   <div class="figbox" id="fig1" style="left:8.8000%;top:5.4000%;width:82.0000%;height:37.5000%"><canvas></canvas></div>
@@ -281,29 +294,52 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
-  <span class="note">The axes separate the linear scale from the planar and spherical scales. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
+  <span class="cert">Walked and calculated</span>
+  <span class="note">Lines: calculated. Dots: read from stored walks, with one standard error. The linear limits have a scale of their own. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>Check.</b> At baseline SNR 200 the published linear curve reaches bD about 5000. The linear endpoint implies a threshold twice the mean background magnitude for all three curves. That noise floor also matches the planar and spherical curves. Across all three encodings the curve samples agree with the calculation within 0.24 in bD.</p>
 <p>At baseline SNR 150 the calculated limits are 2812.5 for linear, 60.88 for planar and 12.28 for spherical weighting.</p>
-<p><b>Checked by two methods.</b> Inverting the closed forms or the direct directional integral gives the same limits within 0.00000000001.</p>
+<p><b>Dots, walked:</b> water that moves along a line, read from the open axis of four stored cylinders, 22,000 molecules each (canonical-pores, CC BY-NC-SA 4.0). Linear, planar and spherical encoding are one, two and three pairs of pulses, one pair after the other, along axes at right angles. A dot is the bD at which the walked signal falls to the noise floor.</p>
+<p><b>Checked by two methods:</b> the walks and the formula. All 60 dots, 20 on each curve, lie within two standard errors of the lines, the largest at 1.8. They are off by at most 220 in bD for linear, 2.1 for planar and 0.02 for spherical encoding. The first two stand at SNR 200, where one standard error is 139 and 1.2. The dots share their molecules, so neighbours err together.</p>
+<p><b>A second calculation:</b> inverting the direct directional integral gives the same limits within 0.00000000001.</p>
 
   <p>Stick equations with a noise floor inferred from the plotted linear endpoint.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig3/replay.py</code> then <code>papers/afzali-2020/figures/fig3/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/afzali-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Invert the ideal-stick signals on pp. 1580–1581 for the noise floor on pp. 1583–1584.&quot;&quot;&quot;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig3/replay.py</code> then <code>papers/afzali-2020/figures/fig3/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/afzali-2020/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Invert the ideal-stick signals on pp. 1580–1581 for the noise floor on pp. 1583–1584; the same signals once more from stored walks along a line.&quot;&quot;&quot;
 import math
 import json
 import sys
 from pathlib import Path
 
+import numpy as np
+from scipy.optimize import brentq
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import record_checks, save  # noqa: E402
+from drawing import record_checks, save, tally  # noqa: E402
 from exact import angle_limit  # noqa: E402
 from sticks import ENCODINGS, limiting_strength  # noqa: E402
+from walks import CYLINDERS, line_phases, one_error, packs, powder  # noqa: E402
 
 # The LTE endpoint fixes the floor at twice the mean Rayleigh background.
 FLOOR = 2 * math.sqrt(math.pi / 2)
+
+
+PAIRS = {&quot;Linear&quot;: 1, &quot;Planar&quot;: 2, &quot;Spherical&quot;: 3}
+ONE_WINDOW = 850                                                                # beyond this b times diffusivity an encoding takes two stored windows, so that its gradient stays within the walk&#x27;s limit
+
+
+def walked_limit(encoding, level, near):
+    &quot;&quot;&quot;(b times diffusivity at which the walked signal falls to this level, one standard error). The error of the signal there, over the slope of the walked curve.&quot;&quot;&quot;
+    size = line_phases(PAIRS[encoding], span=2 if near &gt; ONE_WINDOW else 1)
+
+    def signal(x):
+        return float(np.sinc(size * math.sqrt(x) / math.pi).mean())
+
+    at = brentq(lambda x: signal(x) - level, near / 2, near * 2, xtol=near * 1e-6)
+    _, error = one_error([powder(size, [at])], lambda s: s)
+    slope = (signal(at * 1.02) - signal(at * .98)) / (.04 * at)
+    return at, float(error[0] / abs(slope))
 
 
 def figure3(vectors: dict) -&gt; dict:
@@ -314,17 +350,20 @@ def figure3(vectors: dict) -&gt; dict:
         strengths = [limiting_strength(snr, FLOOR, encoding) for snr in snrs]
         independent = [angle_limit(snr, FLOOR, encoding) for snr in snrs]
         deviation = [abs(limiting_strength(snr, FLOOR, encoding) - value) for snr, value in points]
+        walks = [[snr, *walked_limit(encoding, FLOOR / snr, x), x] for snr, x in zip(snrs, strengths)]
         by_encoding[encoding] = dict(
-            snr=snrs, strength=strengths, print=points, largest_print_difference=max(deviation),
+            walked=walks, snr=snrs, strength=strengths, print=points, largest_print_difference=max(deviation),
             largest_method_difference=max(abs(a - b) for a, b in zip(strengths, independent)),
         )
-    return dict(floor=FLOOR, encodings=by_encoding)
+    return dict(packs=packs(CYLINDERS), floor=FLOOR, encodings=by_encoding)
 
 
 if __name__ == &quot;__main__&quot;:
     data = figure3(json.loads((HERE / &quot;vectors.json&quot;).read_text()))
     for row in data[&quot;encodings&quot;].values():
         record_checks(row, &quot;largest_method_difference&quot;, &quot;largest_print_difference&quot;)
+    for name, row in data[&quot;encodings&quot;].items():
+        tally(name, row[&quot;walked&quot;])
     save(HERE, data)
 </code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/afzali-2020/figures/fig3/figure.py</span><button type="button" data-copy="code-fig3-1">Copy</button></div><pre id="code-fig3-1"><code>&quot;&quot;&quot;Draw the noise limits, with a separate axis for the larger linear values.&quot;&quot;&quot;
 import sys
@@ -332,23 +371,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import BLUE, GREEN, RED, axis, draw, load, panel, printed, series  # noqa: E402
+from drawing import BLUE, GREEN, RED, axis, draw, load, panel, printed, series, walked  # noqa: E402
 
 
 def main():
     data = load(HERE)[&quot;encodings&quot;]
     panels = []
     for rect, encodings, limits in [
-        ([105, 532, 50, 370], ((&quot;Planar&quot;, BLUE), (&quot;Spherical&quot;, GREEN)), (0, 90, 15)),
-        ([656, 1082, 50, 370], ((&quot;Linear&quot;, RED),), (0, 5000, 1000)),
+        ([74, 352, 22, 506], ((&quot;Planar&quot;, BLUE), (&quot;Spherical&quot;, GREEN)), (0, 90, 15)),
+        ([448, 726, 22, 506], ((&quot;Linear&quot;, RED),), (0, 5000, 1000)),
     ]:
         traces = [series(name, color, data[name][&quot;snr&quot;], data[name][&quot;strength&quot;]) for name, color in encodings]
+        traces += [walked(f&quot;{name}, walked&quot;, color, data[name][&quot;walked&quot;]) for name, color in encodings]
         samples = [printed(f&quot;{name} journal&quot;, color, data[name][&quot;print&quot;]) for name, color in encodings]
         panels.append(panel(rect, traces, axis(0, 200, 50, &quot;Baseline signal / noise&quot;),
                             axis(*limits, &quot;Weighting limit, bD∥&quot;),
-                            legend=dict(x=rect[0] + 30, y=75, w=155, row=25, font=15, cols=1),
+                            legend=dict(x=rect[0] + 10, y=32, w=176, row=20, font=14, cols=1),
                             samples=samples))
-    draw(HERE, [1130, 434], panels, &quot;The axes separate the linear scale from the planar and spherical scales.&quot;)
+    draw(HERE, [740, 565], panels, &quot;Lines: calculated. Dots: read from stored walks, with one standard error. The linear limits have a scale of their own.&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -356,20 +396,25 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (4)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>f200c002aa45e4bd02fa60ce82a32f0fd1eac380</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d1.80um-T680.00ms.rpk">packs/cylinder/d1.80um-T680.00ms.rpk</a></td><td><code>6c228452a6bc1c6477b63a7c88c7ffcb3428f6bdcd88b71eadfb879f322393ce</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d3.50um-T680.00ms.rpk">packs/cylinder/d3.50um-T680.00ms.rpk</a></td><td><code>07929e572852dd6bab7ad12a0752733b604b28268ad92b18549f115774bb163d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d7.00um-T680.00ms.rpk">packs/cylinder/d7.00um-T680.00ms.rpk</a></td><td><code>0f90cd0a40acc8f82d6c4cebc34e4974d5a693313eea01cb8a0339bf61e6b324</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d14.00um-T680.00ms.rpk">packs/cylinder/d14.00um-T680.00ms.rpk</a></td><td><code>f60d41f1b83c0b7fb317cb15965b7f427e31111b06ff301ff95dfb26e2d3f9f9</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
 <div class="ctrl" id="ctrl-fig4">
   <span class="figname">Fig. 4</span>
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated and fitted</span>
-  <span class="note">Blue shows the direction-averaged signal after averaging over possible noise values. Red shows the fitted power law. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
+  <span class="cert">Walked, calculated and fitted</span>
+  <span class="note">Blue line: the direction-averaged signal, calculated and averaged over possible noise values. Blue dots: the same from stored walks, with one standard error. Broken red line: the fitted power law. Thin grey line: the calculated signal with the loss across the fibre counted as in the authors’ public code. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
   <details><summary>How this figure was replayed</summary>
 <p>Rows show the three radius factors. The columns vary how easily water outside the fibres diffuses across them. Blue shows the direction-averaged signal after averaging over possible noise values. Red is the power-law fit. The journal specifies 60 directions and baseline SNR 150. The cited MATLAB example runs with 30 directions and SNR 250. We use its 60-direction set and the journal’s SNR, and average over possible noise values.</p>
-<p><b>Check.</b> The published panels include the two shell endpoints, 7000 and 10,000 s/mm². The replay agrees with the published mean signals within 0.0023 of baseline and with the plotted fits within 0.0012. The paper reports BIC values and describes the noise model. The particular noise draws and the BIC likelihood convention are unspecified. The example’s 60 directions are 30 and their opposites. With fibres in other directions the same set gives 0.054 to 0.068 in the first panel at b = 7 ms/µm²; the plot has 0.055.</p>
-<p><b>Checked by two methods.</b> Direct angular integration of the cylinder series and projection of the disk covariance onto Legendre modes agree within 0.0000006 of baseline.</p>
-<p>In 21 calculated mixture points, the fibres have zero radius and water outside the fibres still contributes to the signal. The 42 further points are calculated. A matching walk needs the pulse timings for the finite-pulse cylinder calculation, which Appendix B leaves unspecified. Figure 2 shows the planar gradient waveform used for the brain scans.</p>
+<p><b>Dots, walked:</b> the water inside the fibres is read from four stored cylinders, scaled to the radii of the figure, and the water outside from two stored walks of free water, 22,000 molecules each (canonical-pores, CC BY-NC-SA 4.0). Planar encoding is played as two pairs of pulses, one pair after the other, along two axes at right angles, each with half of b. The pulses last 35.1 ms and start 50.9 ms apart. These are the example’s timings, which Appendix B leaves unspecified. Three radii below 0.45 µm are read at 0.45 µm, where the loss across a fibre is below 0.0001.</p>
+<p><b>What is lost across the fibre.</b> Water inside a fibre with a width loses signal across it too. If the whole of b points straight across, the signal falls by a factor exp(−L), and L is that loss. Under planar encoding the loss also depends on c, the cosine of the angle between the fibre and the normal of the encoding’s plane. The printed Figure 4 follows the count in the authors’ public code. Under planar encoding the code counts the loss across the fibre as L (1 + c²/2). For the stated b, half on each axis, we get L (1 + c²)/2, smaller by a factor between 1.5 and 2. Equation B3 as printed is right when G is the strength on each of the two axes. The blue line uses our count, the thin grey line the code’s.</p>
+<p><b>Which count made the print:</b> only the row with radii times 1.5 decides. There the 21 printed signals lie 0.0006 from the grey line, root mean square, and 0.0011 from the blue one. In the row without radius the two lines are one, and the print lies 0.0006 from it. The exponents of the row with radii times 1.5 change by up to 0.02, from 1.130, 1.023 and 0.986 with the code’s count to 1.113, 1.007 and 0.971. The article’s finding for planar encoding, an exponent near 1, stands. A mistake of ours: until 30 December 2026 this page took this loss twice as large as it is, for both encodings, in the calculation and in its check alike.</p>
+<p><b>Check.</b> The published panels include the two shell endpoints, 7000 and 10,000 s/mm². The replay agrees with the published mean signals within 0.0025 of baseline and with the plotted fits within 0.0015. The paper reports BIC values and describes the noise model. The particular noise draws and the BIC likelihood convention are unspecified. The example’s 60 directions are 30 and their opposites. With fibres in other directions the same set gives 0.054 to 0.068 in the first panel at b = 7 ms/µm²; the plot has 0.055.</p>
+<p><b>Checked by two methods:</b> the walks and the calculation. All 63 signals agree within 0.00016 of baseline, at most 0.9 standard errors. One standard error is 0.00014 to 0.00031. In the row with radii times 1.5 the walks lie 3.6 to 5.0 standard errors above the grey line. The nine exponents fitted to the walks agree with ours within 0.0045, at most 1.6 standard errors. All dots share their molecules, so they err together.</p>
+<p><b>A second calculation</b> takes b and the strength on each axis from the pulses as they are played, and projects the signal onto Legendre modes. All 63 signals agree with the lines within 0.0000006 of baseline.</p>
+<p>In 21 calculated mixture points, the fibres have zero radius and water outside the fibres still contributes to the signal. Figure 2 shows the planar gradient waveform used for the brain scans.</p>
 <p>The cited MATLAB example supplies a scalar pulse pair, with pulses of 35.1 ms starting 50.9 ms apart. As a separate check, we read that pair across a cylinder. The 182 readings, taken from 26 walks, agree with the exact calculation for the same finite pulses within 0.00247 in signal. The largest disagreement is 2.41 errors. Each error bar is the larger of two estimates. At a radius of 0.20 µm the calculated loss is below one millionth of the baseline signal. Six of the seven readings there are smaller than twice their errors, and the plot shows the exact line alone for those six.</p>
 <figure id="scalar-cylinder-check"><svg viewBox="0 0 640 410" role="img" width="100%" aria-label="Signal loss against cylinder radius at seven weightings. Circles are readings from walks with error bars. Lines are exact for the same finite scalar pulses.">
 <text x="48" y="18" font-size="12">b = 7</text>
@@ -599,9 +644,9 @@ if __name__ == &quot;__main__&quot;:
 <text x="320" y="376" text-anchor="middle" font-size="13">Cylinder radius (µm)</text>
 </svg><figcaption>Fractional signal loss for the one-component pulse pair. Each weighting b is in ms/µm². Blue dots show readings from the walks, and black lines show the exact signal loss for the same finite pulses.</figcaption></figure>
 
-  <p>Journal settings and Appendix B</p></details>
+  <p>Journal settings and Appendix B, with scalar pulse timings, radius bins and 60 directions from the cited MATLAB example.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig4/replay.py</code> then <code>papers/afzali-2020/figures/fig4/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/afzali-2020/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;Recalculate the Fig. 4 simulation’s mean trends and fit each panel.&quot;&quot;&quot;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig4/replay.py</code> then <code>papers/afzali-2020/figures/fig4/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/afzali-2020/figures/fig4/replay.py</span><button type="button" data-copy="code-fig4-0">Copy</button></div><pre id="code-fig4-0"><code>&quot;&quot;&quot;The mean trends of the Fig. 4 simulation, from stored walks and calculated, and the power law fitted to each panel.&quot;&quot;&quot;
 import json
 import sys
 from pathlib import Path
@@ -610,41 +655,63 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from cylinders import EXTRA_RADIAL, SCALES, SHELLS, power_fit, signals  # noqa: E402
-from drawing import record_checks, save  # noqa: E402
+from cylinders import DIFFUSIVITY, EXTRA_RADIAL, FRACTION, SCALES, SHELLS, expected_magnitude, power_fit, signals  # noqa: E402
+from drawing import record_checks, save, tally  # noqa: E402
 from exact import independent_cylinder_signals  # noqa: E402
+from simulation_inputs import example_inputs  # noqa: E402
+from walks import CYLINDERS, FREE, fibres, one_error, packs, seen_from, water  # noqa: E402
+
+
+def walked():
+    &quot;&quot;&quot;The nine panels from the stored walks: ((signal, standard error), (exponent, standard error)) of each.&quot;&quot;&quot;
+    seen = seen_from(example_inputs()[2])
+    outside = [[(1 - FRACTION) * seen @ part for part in water(True, SHELLS, DIFFUSIVITY, extra)] for extra in EXTRA_RADIAL]
+    for scale in SCALES:
+        inside = [FRACTION * seen @ part for part in fibres(True, SHELLS, scale)]
+        for beside in outside:
+            parts = inside + beside
+            yield (one_error(parts, lambda s: expected_magnitude(s).mean(axis=0)),
+                   one_error(parts, lambda s: power_fit(SHELLS, expected_magnitude(s).mean(axis=0))[0]))
 
 
 def figure4(vectors: dict) -&gt; dict:
     own = signals()
+    theirs = signals(counted=&quot;the authors&#x27; code&quot;)
     independent = independent_cylinder_signals()
     panels = []
-    for i, (signal, other) in enumerate(zip(own, independent, strict=True)):
+    for i, (signal, other, coded, ((dots, errors), (slope, slope_error))) in enumerate(zip(own, independent, theirs, walked(), strict=True)):
         r, c = divmod(i, len(EXTRA_RADIAL))
         alpha, beta, fitted = power_fit(SHELLS, signal)
         printed, printed_fit = vectors[&quot;signal&quot;][i], vectors[&quot;fit&quot;][i]
         panels.append(dict(
             radius_scale=SCALES[r], radial_diffusivity=EXTRA_RADIAL[c], alpha=alpha, beta=beta,
-            signal=signal.tolist(), fit=fitted.tolist(), print_signal=printed, print_fit=printed_fit,
+            walked=[[1 / b, float(v), float(e), float(c)] for b, v, e, c in zip(SHELLS, dots, errors, signal)],
+            walked_alpha=[SCALES[r], float(slope), float(slope_error), alpha],
+            signal=signal.tolist(), fit=fitted.tolist(), authors_code=coded.tolist(), authors_code_alpha=power_fit(SHELLS, coded)[0], print_signal=printed, print_fit=printed_fit,
             largest_method_difference=max(abs(signal - other)),
             largest_print_difference=max(abs(signal - np.asarray(printed))),
             largest_print_fit_difference=max(abs(fitted - np.asarray(printed_fit))),
         ))
-    return dict(shells=SHELLS.tolist(), inverse=(1 / SHELLS).tolist(), panels=panels)
+    return dict(packs=packs(CYLINDERS + FREE), shells=SHELLS.tolist(), inverse=(1 / SHELLS).tolist(), panels=panels)
 
 
 if __name__ == &quot;__main__&quot;:
     data = figure4(json.loads((HERE / &quot;vectors.json&quot;).read_text()))
     for row in data[&quot;panels&quot;]:
         record_checks(row, &quot;largest_method_difference&quot;, &quot;largest_print_difference&quot;, &quot;largest_print_fit_difference&quot;)
+    tally(&quot;signals&quot;, [q for row in data[&quot;panels&quot;] for q in row[&quot;walked&quot;]])
+    tally(&quot;exponents&quot;, [row[&quot;walked_alpha&quot;] for row in data[&quot;panels&quot;]])
     save(HERE, data)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/afzali-2020/figures/fig4/figure.py</span><button type="button" data-copy="code-fig4-1">Copy</button></div><pre id="code-fig4-1"><code>&quot;&quot;&quot;Draw the nine reconstructed mean trends and power-law fits.&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="step">2</span><span class="what">Figure: arranged as the paper’s figure</span><span class="path">papers/afzali-2020/figures/fig4/figure.py</span><button type="button" data-copy="code-fig4-1">Copy</button></div><pre id="code-fig4-1"><code>&quot;&quot;&quot;Draw the nine mean trends, walked and calculated, and the power-law fits.
+
+values.json also holds what the notes tell of the exponents: walked_alpha (radius factor, exponent of the walked signals, its
+standard error, the calculated one) and authors_code_alpha (with the loss across the fibre counted as in the authors&#x27; code).&quot;&quot;&quot;
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import BLUE, RED, axis, draw, load, panel, printed, series  # noqa: E402
+from drawing import BLUE, GREY, RED, axis, draw, load, panel, printed, series, walked  # noqa: E402
 
 
 def main():
@@ -654,8 +721,11 @@ def main():
     for i, row in enumerate(data[&quot;panels&quot;]):
         r, c = divmod(i, 3)
         left, top = 96 + 377 * c, 49 + 234 * r
-        traces = [series(&quot;Mean signal&quot;, BLUE, x, row[&quot;signal&quot;]),
-                  series(&quot;Power-law fit&quot;, RED, x, row[&quot;fit&quot;], [5, 4])]
+        traces = [series(&quot;signal, calculated&quot;, BLUE, x, row[&quot;signal&quot;]),
+                  series(&quot;power-law fit&quot;, RED, x, row[&quot;fit&quot;], [5, 4])]
+        if row[&quot;radius_scale&quot;]:                                                 # without a radius both count the same
+            traces.append(series(&quot;as the authors’ code&quot;, GREY, x, row[&quot;authors_code&quot;]))
+        traces.append(walked(&quot;signal, walked&quot;, BLUE, row[&quot;walked&quot;]))
         panel_title = (f&quot;R × {row[&#x27;radius_scale&#x27;]:g} · D⊥ {row[&#x27;radial_diffusivity&#x27;]:g} · &quot;
                        f&quot;α {row[&#x27;alpha&#x27;]:.2f} · β {row[&#x27;beta&#x27;]:.2f}&quot;)
         samples = [printed(&quot;Journal signal&quot;, BLUE, list(zip(x, row[&quot;print_signal&quot;]))),
@@ -663,9 +733,10 @@ def main():
         panels.append(panel(
             [left, left + 298, top, top + 157], traces,
             axis(.10, .15, .01, &quot;Inverse weighting, 1/b (µm²/ms)&quot; if r == 2 else &quot;&quot;),
-            axis(.02, .07, .01, &quot;Signal / baseline&quot; if c == 0 else &quot;&quot;), panel_title, samples,
+            axis(.03, .06, .01, &quot;Signal / baseline&quot; if c == 0 else &quot;&quot;), panel_title, samples,
+            legend=dict(x=left + 122, y=top + 91, w=172, row=14, font=11, cols=1, border=False) if i == 3 else None,
         ))
-    draw(HERE, [1190, 743], panels, &quot;Blue shows the direction-averaged signal after averaging over possible noise values. Red shows the fitted power law.&quot;)
+    draw(HERE, [1190, 743], panels, &quot;Blue line: the direction-averaged signal, calculated and averaged over possible noise values. Blue dots: the same from stored walks, with one standard error. Broken red line: the fitted power law. Thin grey line: the calculated signal with the loss across the fibre counted as in the authors’ public code.&quot;)
 
 
 if __name__ == &quot;__main__&quot;:
@@ -673,11 +744,12 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (6)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>f200c002aa45e4bd02fa60ce82a32f0fd1eac380</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d1.80um-T680.00ms.rpk">packs/cylinder/d1.80um-T680.00ms.rpk</a></td><td><code>6c228452a6bc1c6477b63a7c88c7ffcb3428f6bdcd88b71eadfb879f322393ce</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d3.50um-T680.00ms.rpk">packs/cylinder/d3.50um-T680.00ms.rpk</a></td><td><code>07929e572852dd6bab7ad12a0752733b604b28268ad92b18549f115774bb163d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d7.00um-T680.00ms.rpk">packs/cylinder/d7.00um-T680.00ms.rpk</a></td><td><code>0f90cd0a40acc8f82d6c4cebc34e4974d5a693313eea01cb8a0339bf61e6b324</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d14.00um-T680.00ms.rpk">packs/cylinder/d14.00um-T680.00ms.rpk</a></td><td><code>f60d41f1b83c0b7fb317cb15965b7f427e31111b06ff301ff95dfb26e2d3f9f9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/free/T379.00ms.rpk">packs/free/T379.00ms.rpk</a></td><td><code>b4ca7ec6781745505b93efeaf0675160516e233d73cd6077bb816343ab3fc539</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-06.avif" alt="Page 6 of the original article" loading="eager">
   <div class="figbox" id="fig3" style="left:8.3000%;top:22.4000%;width:40.0000%;height:23.2000%"><canvas></canvas></div>
-  <div class="figbox" id="fig4" style="left:8.7000%;top:53.8000%;width:82.0000%;height:37.2000%"><canvas></canvas></div>
+  <div class="figbox" id="fig4" style="left:8.7000%;top:53.8000%;width:82.0000%;height:37.8000%"><canvas></canvas></div>
   </div>
 </section>
 <section class="page" id="page-7">
@@ -687,31 +759,34 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated with new direction sets</span>
-  <span class="note">Planar in blue and linear in red. Panel D shows the published result. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
+  <span class="cert">Walked and calculated with new direction sets</span>
+  <span class="note">Planar in blue and linear in red. Lines: calculated. Dots: read from stored walks, with one standard error. Panel D shows the published result. <b>Printed</b>: Open squares mark the values read from the journal article.</span>
   <details><summary>How this figure was replayed</summary>
-<p>In panel A, we find the first tested direction count whose standard deviation across the fibre orientations is less than 1% of the mean signal. We used the article’s mean diffusivity of 1 µm²/ms and fractional anisotropy of 0.95. Each count from 5 through 80 in steps of five uses its own electrostatically spaced directions. The fibre takes 8,192 orientations on a spiral. The article takes 512. </p>
+<p>In panel A, we find the first tested direction count whose standard deviation across the fibre orientations is less than 1% of the mean signal. We used the article’s mean diffusivity of 1 µm²/ms and fractional anisotropy of 0.95. Each count from 5 through 80 in steps of five uses its own electrostatically spaced directions. The fibre takes 8,192 orientations on a spiral. The article takes 512.</p>
 <p><b>Check.</b> At 10,000 s/mm² we get 60 directions for both encodings, in steps of five. In print Figure 5A has 45 for planar and 79 for linear encoding. In steps of one the linear sets stay below 1% from about 60 directions on, and the planar ones from 59 on, with a first dip below it at 52.</p>
 <p>For panels B and C, we used the radius bins and scalar pulse timings from the MATLAB example cited in the paper. For panels B and C, we multiply the radii by 1.5, use 0.75 µm²/ms for diffusion across the fibres outside them, and fit four shells from 7,000 to 10,000 s/mm² in steps of 1,000 s/mm². B uses six independently generated direction sets. In panel C, we use 60 directions and reduce both original signal fractions in proportion as the still-water signal fraction grows. From the smallest to the largest still-water fraction, the fitted exponent drops more for planar encoding in both the replay and the journal plot.</p>
+<p><b>Dots, walked:</b> panels B and C read the stored walks of Figure 4, with one pair of pulses for linear encoding and two pairs, one after the other, for planar encoding. Panel A reads the two stored walks of free water, stretched to the article’s tensor (canonical-pores, CC BY-NC-SA 4.0). The directions are those of the lines.</p>
+<p><b>What is lost across the fibre.</b> With the loss L and the cosine c of Figure 4, the lines in B and C use L (1 + c²)/2 for planar encoding, and for linear encoding L (1 − c²), c then being taken to the gradient. Linear encoding is counted alike in the authors’ public code. For planar encoding its count, L (1 + c²/2), raises the exponents in B by about 0.015. The printed points lie 0.02 to 0.04 from our lines, root mean square, too far to tell the two counts apart. A mistake of ours: until 30 December 2026 this page took this loss twice as large as it is, for both encodings, in the calculation and in its check alike. With 60 directions its exponents were 1.001 for planar and 0.592 for linear encoding. They are 0.972 and 0.551 now. The article’s finding for planar encoding, an exponent near 1, stands.</p>
 <p>Panel D shows the published result. The paper gives a sphere radius of 8 µm and a diffusivity of 1.7 µm²/ms. Repeating the curves requires the simulation waveforms and how the sphere signal fraction replaces the other fractions.</p>
 <p>The closest trial used the example’s pulse timings, the sphere formula in Appendix B for planar encoding and reduced both original fractions in proportion. Its exponents differed by up to 0.069. Using the brain-scan waveform from Figure 2 for planar encoding left a gap of up to 0.203.</p>
-<p><b>Checked by two methods.</b> Direct tensor contraction selects the same direction counts as the scalar formula. For the fitted exponents, angular quadrature and the Legendre expansion with an independent fit agree within 0.000034.</p>
+<p><b>Checked by two methods:</b> the walks and the calculation. All 34 exponents in B and C agree within 0.011, at most 1.6 standard errors. One standard error is 0.001 to 0.0101. In panel A the walks need the same number of directions as the lines at all 20 points. Drawing the molecules anew moves the count at b = 9 ms/µm² for planar encoding by about one step of five and hardly any other. The dots share their molecules, so they err together.</p>
+<p><b>A second calculation:</b> direct tensor contraction selects the same direction counts as the scalar formula. For the fitted exponents, a Legendre expansion that takes b and the strength on each axis from the pulses as they are played, with a fit of its own, agrees within 0.000031.</p>
 
   <p>Journal settings and independently generated directions for A–C. Panels B and C also use scalar pulse timings and radius bins from the cited MATLAB example.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig5/replay.py</code> then <code>papers/afzali-2020/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/afzali-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Repeat the directions and dot sweeps with independently generated directions.&quot;&quot;&quot;
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/afzali-2020/figures/fig5/replay.py</code> then <code>papers/afzali-2020/figures/fig5/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/afzali-2020/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;The sweeps over directions and still water with directions of our own, from stored walks and calculated.&quot;&quot;&quot;
 import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import i0e, i1e
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from cylinders import DIFFUSIVITY, FRACTION, SNR, WATSON, power_fit, restriction  # noqa: E402
-from drawing import save  # noqa: E402
+from cylinders import DIFFUSIVITY, FRACTION, WATSON, expected_magnitude, power_fit, restriction, share_across  # noqa: E402
+from drawing import save, tally  # noqa: E402
 from simulation_inputs import example_inputs  # noqa: E402
+from walks import CYLINDERS, FREE, at_angle, fibres, one_error, packs, seen_from, water  # noqa: E402
 
 COUNTS = np.arange(5, 81, 5)
 STRENGTHS = np.arange(1, 11)
@@ -783,7 +858,7 @@ def mixture(axes, planar):
     result = []
     for shell, losses in zip(FIT_SHELLS, across, strict=True):
         inner = np.exp(-shell * DIFFUSIVITY * projection)
-        inner *= sum(weight * np.exp(-loss * 2 * (1 - projection))
+        inner *= sum(weight * np.exp(-loss * share_across(sq, planar))
                      for weight, loss in zip(radii_weights, losses, strict=True))
         outer = np.exp(-shell * (extra + (DIFFUSIVITY - extra) * projection))
         result.append((FRACTION * inner + (1 - FRACTION) * outer).mean(axis=-1) @ weights)
@@ -791,10 +866,41 @@ def mixture(axes, planar):
 
 
 def exponent(mixed, dot):
-    signal = (1 - dot) * mixed + dot
-    scaled = (SNR * signal)**2 / 4
-    rician_mean = np.sqrt(np.pi / 2) / SNR * ((1 + 2 * scaled) * i0e(scaled) + 2 * scaled * i1e(scaled))
-    return float(power_fit(FIT_SHELLS, rician_mean.mean(axis=1))[0])
+    return float(power_fit(FIT_SHELLS, expected_magnitude((1 - dot) * mixed + dot).mean(axis=1))[0])
+
+
+def walked_exponents(directions, planar, counts, shares):
+    &quot;&quot;&quot;The exponents of panels B and C from the stored walks: [[count, exponent, standard error]], [[share, exponent, standard error]].&quot;&quot;&quot;
+    inside, outside = fibres(planar, FIT_SHELLS, 1.5), water(planar, FIT_SHELLS, DIFFUSIVITY, .75)
+    by_count, by_share = [], []
+    for n in counts:
+        seen = seen_from(directions[n][:, 2])
+        parts = [*(FRACTION * seen @ part for part in inside), *((1 - FRACTION) * seen @ part for part in outside)]
+        still = [0, *shares] if n == 60 else [0]
+        value, error = one_error(parts, lambda s: np.array([exponent(s.T, dot) for dot in still]))      # noqa: B023
+        by_count.append([n, float(value[0]), float(error[0])])
+        if n == 60:
+            by_share = [[float(x), float(v), float(e)] for x, v, e in zip(shares, value[1:], error[1:])]
+    return by_count, by_share
+
+
+def walked_counts(directions, rotations, planar):
+    &quot;&quot;&quot;Panel A from stored walks of free water, stretched to the tensor: [[b, directions needed, standard error]]. The error is the spread of the count when the 200 groups of molecules are drawn anew.&quot;&quot;&quot;
+    fa = .95
+    gap = fa * np.sqrt(3 / (1 - 2 * fa**2 / 3))
+    echo = water(planar, STRENGTHS, 1 + 2 * gap / 3, 1 - gap / 3)
+    random, drawn = np.random.default_rng(1), 0
+    for walk in echo:
+        groups = len(walk)
+        chosen = np.vstack([np.ones(groups), random.multinomial(groups, np.ones(groups) / groups, 300)]) / groups
+        drawn = drawn + np.einsum(&quot;dg,gab-&gt;dab&quot;, chosen, walk)
+    spread = []
+    for axes in directions.values():
+        weights = np.mean([at_angle(rotations @ axis) for axis in axes], axis=0)
+        powder = weights @ drawn
+        spread.append(powder.std(axis=1) / powder.mean(axis=1))
+    needed = np.array([minimum_counts(cv) for cv in np.array(spread).transpose(1, 0, 2)], float)
+    return [[int(b), float(n), float(e)] for b, n, e in zip(STRENGTHS, needed[0], np.nanstd(needed[1:], axis=0))]
 
 
 def main():
@@ -802,15 +908,21 @@ def main():
     rotations = spiral(8192, False)                                                                  # the article takes 512; the counts have settled at 8,192 (checks/how_many_directions.py)
     # The published dot sweep ends at .05, with its remaining values at .005 intervals.
     dot_shares = np.r_[.002, np.arange(.005, .051, .005)]
-    result = {}
+    result = dict(packs=packs(CYLINDERS + FREE))
     for label, planar in ((&quot;Planar&quot;, True), (&quot;Linear&quot;, False)):
         cv = np.array([rotation_cv(axes, rotations, planar) for axes in directions.values()])
         fit_counts = range(30, 81, 10)
         sweep = [exponent(mixture(directions[n], planar), 0) for n in fit_counts]
         # Independently designed 60-direction set for the dot sweep.
         mixed = mixture(directions[60], planar)
-        result[label] = dict(minimum=minimum_counts(cv), counts=list(fit_counts), exponent=sweep,
-                             shares=dot_shares.tolist(), dots=[exponent(mixed, dot) for dot in dot_shares])
+        by_count, by_share = walked_exponents(directions, planar, fit_counts, dot_shares)
+        needed = walked_counts(directions, rotations, planar)
+        dots = [exponent(mixed, dot) for dot in dot_shares]
+        tally(f&quot;{label}, panel A&quot;, [(*q, c) for q, c in zip(needed, minimum_counts(cv))])
+        tally(f&quot;{label}, panel B&quot;, [(*q, c) for q, c in zip(by_count, sweep)])
+        tally(f&quot;{label}, panel C&quot;, [(*q, c) for q, c in zip(by_share, dots)])
+        result[label] = dict(minimum=minimum_counts(cv), walked_minimum=needed, walked_exponent=by_count, walked_dots=by_share, counts=list(fit_counts), exponent=sweep,
+                             shares=dot_shares.tolist(), dots=dots)
     save(HERE, result)
 
 
@@ -823,7 +935,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from drawing import BLUE, RED, axis, draw, load, panel, printed, series  # noqa: E402
+from drawing import BLUE, RED, axis, draw, load, panel, printed, series, walked  # noqa: E402
 
 
 def main():
@@ -831,19 +943,20 @@ def main():
     original = json.loads((HERE / &quot;vectors.json&quot;).read_text())
     panels = []
     layouts = [
-        (&quot;A&quot;, &quot;minimum&quot;, None, [100, 455, 30, 174], axis(1, 10, 3, &quot;Diffusion weighting, b (ms/µm²)&quot;), axis(0, 85, 20, &quot;Directions&quot;)),
-        (&quot;B&quot;, &quot;exponent&quot;, &quot;counts&quot;, [578, 930, 30, 174], axis(30, 80, 10, &quot;Directions&quot;), axis(0, 1.15, .5, &quot;α&quot;)),
-        (&quot;C&quot;, &quot;dots&quot;, &quot;shares&quot;, [100, 455, 285, 429], axis(0, .05, .01, &quot;Still-water signal fraction&quot;), axis(.4, 1, .2, &quot;α&quot;)),
+        (&quot;A&quot;, &quot;minimum&quot;, &quot;walked_minimum&quot;, None, [100, 455, 30, 174], axis(1, 10, 3, &quot;Diffusion weighting, b (ms/µm²)&quot;), axis(0, 85, 20, &quot;Directions&quot;)),
+        (&quot;B&quot;, &quot;exponent&quot;, &quot;walked_exponent&quot;, &quot;counts&quot;, [578, 930, 30, 174], axis(30, 80, 10, &quot;Directions&quot;), axis(0, 1.15, .5, &quot;α&quot;)),
+        (&quot;C&quot;, &quot;dots&quot;, &quot;walked_dots&quot;, &quot;shares&quot;, [100, 455, 285, 429], axis(0, .05, .01, &quot;Still-water signal fraction&quot;), axis(.4, 1, .2, &quot;α&quot;)),
     ]
-    for tag, key, coordinates, rect, xaxis, yaxis in layouts:
+    for tag, key, dots, coordinates, rect, xaxis, yaxis in layouts:
         traces, samples = [], []
         for label, color in ((&quot;Planar&quot;, BLUE), (&quot;Linear&quot;, RED)):
             row = calculated[label]
             x = range(1, 11) if coordinates is None else row[coordinates]
             traces.append(series(label, color, x, row[key]))
+            traces.append(walked(f&quot;{label}, walked&quot;, color, row[dots]))
             samples.append(printed(f&quot;{label} journal&quot;, color, original[tag][label]))
         panels.append(panel(rect, traces, xaxis, yaxis, tag, samples))
-    draw(HERE, [990, 490], panels, &quot;Planar in blue and linear in red. Panel D shows the published result.&quot;,
+    draw(HERE, [990, 490], panels, &quot;Planar in blue and linear in red. Lines: calculated. Dots: read from stored walks, with one standard error. Panel D shows the published result.&quot;,
          windows=[[475, 990, 246, 490]])
 
 
@@ -852,7 +965,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (6)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>f200c002aa45e4bd02fa60ce82a32f0fd1eac380</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d1.80um-T680.00ms.rpk">packs/cylinder/d1.80um-T680.00ms.rpk</a></td><td><code>6c228452a6bc1c6477b63a7c88c7ffcb3428f6bdcd88b71eadfb879f322393ce</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d3.50um-T680.00ms.rpk">packs/cylinder/d3.50um-T680.00ms.rpk</a></td><td><code>07929e572852dd6bab7ad12a0752733b604b28268ad92b18549f115774bb163d</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d7.00um-T680.00ms.rpk">packs/cylinder/d7.00um-T680.00ms.rpk</a></td><td><code>0f90cd0a40acc8f82d6c4cebc34e4974d5a693313eea01cb8a0339bf61e6b324</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/cylinder/d14.00um-T680.00ms.rpk">packs/cylinder/d14.00um-T680.00ms.rpk</a></td><td><code>f60d41f1b83c0b7fb317cb15965b7f427e31111b06ff301ff95dfb26e2d3f9f9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/free/T379.00ms.rpk">packs/free/T379.00ms.rpk</a></td><td><code>b4ca7ec6781745505b93efeaf0675160516e233d73cd6077bb816343ab3fc539</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/f200c002aa45e4bd02fa60ce82a32f0fd1eac380/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-07.avif" alt="Page 7 of the original article" loading="eager">
   <div class="figbox" id="fig5" style="left:38.1000%;top:5.6000%;width:55.4000%;height:29.1000%"><canvas></canvas></div>
@@ -887,7 +1001,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Article pages as published under CC BY 4.0, with our calculations overlaid on selected figures. Original: Afzali M, Aja-Fernández S and Jones DK. Magn Reson Med. 2020;84:1579–1591. <a href="https://doi.org/10.1002/mrm.28191">doi:10.1002/mrm.28191</a>. This edition is not endorsed by the authors or the journal.</div>
 <div class="ctrl" id="table-tablec1">
   <span class="figname">Table C1</span>
-  <span class="cert">Calculated</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <details class="tab"><summary>The replayed values beside the printed ones</summary><div class="scroll"><table class="replayed"><thead><tr><th scope='col'>Mean bias limit</th><th scope='col'>Calculated SNR</th><th scope='col'>Journal SNR</th></tr></thead><tbody><tr><th scope='row'>0.5%</th><td>10.0127</td><td>10</td></tr><tr><th scope='row'>5%</th><td>3.2092</td><td>3.21</td></tr><tr><th scope='row'>10%</th><td>2.3100</td><td>2.3</td></tr><tr><th scope='row'>20%</th><td>1.6695</td><td>1.67</td></tr><tr><th scope='row'>50%</th><td>1.0521</td><td>1.05</td></tr></tbody></table>
 </div></details>
   <details><summary>How this table was replayed</summary>
@@ -952,7 +1066,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p>The libraries used are listed below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. Read again on the public main branch of 2026-12-27. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 PyYAML</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-13.avif" alt="Page 13 of the original article" loading="lazy">
   </div>
@@ -977,7 +1091,7 @@ DIFFUSIVITY, WATSON, FRACTION, SNR = 2.0, 11.0, .65, 150.0
 
 
 def restriction(shells, radii):
-    &quot;&quot;&quot;Positive coefficient of (1 + cos²) in the Appendix B cylinder exponent.&quot;&quot;&quot;
+    &quot;&quot;&quot;The loss L of a linear encoding that carries the whole of b straight across the cylinder: signal exp(-L), with phases spread as a bell curve, as in Appendix B.&quot;&quot;&quot;
     roots = jnp_zeros(1, 60)
     lam = DIFFUSIVITY * (roots / radii[:, None]) ** 2
     pulse = np.exp(-lam * PULSE_MS)
@@ -986,7 +1100,25 @@ def restriction(shells, radii):
     return shells[:, None] * radial / (PULSE_MS**2 * (SEPARATION_MS - PULSE_MS / 3))
 
 
-def signals():
+def share_across(cosine2, planar, counted=&quot;this b&quot;):
+    &quot;&quot;&quot;The part of L that is lost across a cylinder. cosine2: squared cosine between its axis and the gradient (linear) or the normal of the plane (planar).
+
+    A gradient at an angle to the axis has the part 1 - cos² of its b across it: linear, 1 - cos². In a plane with b / 2 on each of two axes at right angles
+    both parts add up to (1 + cos²) / 2. Equation B3 has 1 + cos² beside G², the same loss when G is what each axis carries.
+    counted=&quot;the authors&#x27; code&quot;: what the function for cylinders beside the cited example (b_tensor_R_SynthMeasWatsonSHCylNeuman_PGSE.m, same commit) has for planar encoding.
+    &quot;&quot;&quot;
+    if not planar:
+        return 1 - cosine2
+    return 1 + cosine2 / 2 if counted == &quot;the authors&#x27; code&quot; else (1 + cosine2) / 2
+
+
+def expected_magnitude(signal):
+    &quot;&quot;&quot;The mean of the signal&#x27;s size over the noise, at this signal-to-noise ratio.&quot;&quot;&quot;
+    z = (SNR * signal)**2 / 4
+    return np.sqrt(np.pi / 2) / SNR * ((1 + 2 * z) * i0e(z) + 2 * z * i1e(z))
+
+
+def signals(counted=&quot;this b&quot;):
     &quot;&quot;&quot;Average magnitude over 60 directions after mixing compartments per direction.&quot;&quot;&quot;
     radii, counts, direction_z = example_inputs()
     z, weights = np.polynomial.legendre.leggauss(80)
@@ -1011,7 +1143,7 @@ def signals():
         for i, b in enumerate(SHELLS):
             axial = np.exp(-b * DIFFUSIVITY * (1 - u2) / 2)
             if radial is not None:
-                transverse = sum(w * np.exp(-loss * (1 + u2)) for w, loss in zip(radial_weights, radial[i]))
+                transverse = sum(w * np.exp(-loss * share_across(u2, True, counted=counted)) for w, loss in zip(radial_weights, radial[i]))
                 axial *= transverse
             intra.append(watson_average(axial))
         for extra in EXTRA_RADIAL:
@@ -1020,9 +1152,7 @@ def signals():
                 for b in SHELLS
             ])
             magnitude = FRACTION * np.array(intra) + (1 - FRACTION) * outer
-            z_noise = (SNR * magnitude)**2 / 4
-            mean = np.sqrt(np.pi / 2) / SNR * ((1 + 2 * z_noise) * i0e(z_noise) + 2 * z_noise * i1e(z_noise))
-            rows.append(mean.mean(axis=1))
+            rows.append(expected_magnitude(magnitude).mean(axis=1))
     return np.array(rows)
 
 
@@ -1038,7 +1168,7 @@ from pathlib import Path
 from replay_tools.pages import write_figure
 
 FONTS = dict(tick=15, label=17, ylabel=17, title=18, inside=14, dot=3)
-BLUE, RED, GREEN = &quot;#1f5fbf&quot;, &quot;#a33931&quot;, &quot;#24734f&quot;
+BLUE, RED, GREEN, GREY = &quot;#1f5fbf&quot;, &quot;#a33931&quot;, &quot;#24734f&quot;, &quot;#8a8f98&quot;
 
 
 def save(here: Path, data: dict) -&gt; None:
@@ -1054,8 +1184,24 @@ def record_checks(row: dict, *keys: str) -&gt; None:
 
 
 def series(label, color, x, y, dash=()):
-    return dict(label=label, color=color, x=list(x), dash=list(dash),
+    &quot;&quot;&quot;A calculated line, without marks: marks are for what is walked.&quot;&quot;&quot;
+    return dict(label=label, color=color, x=list(x), dash=[], exact=True, stroke=list(dash) or [1, 0],
                 replay=dict(y=list(y), sig=[0] * len(x)))
+
+
+def walked(label, color, points):
+    &quot;&quot;&quot;Readings of a stored walk, (x, value, standard error, ...): dots with one standard error, no line; none where the value is below two errors.&quot;&quot;&quot;
+    shown = [p for p in points if p[1] &gt;= 2 * p[2]]
+    return dict(label=label, color=color, joined=False, x=[p[0] for p in shown],
+                replay=dict(y=[p[1] for p in shown], sig=[p[2] for p in shown]))
+
+
+def tally(name, points):
+    &quot;&quot;&quot;What the notes say of the readings. points: (x, value, standard error, calculated).&quot;&quot;&quot;
+    apart = [(abs(v - c), abs(v - c) / e if e else 0, x) for x, v, e, c in points]
+    print(f&quot;{name}: {len(points)} read, {sum(v &gt;= 2 * e for _, v, e, _ in points)} drawn; largest difference {max(apart)[0]:.6g} at {max(apart)[2]}; &quot;
+          f&quot;most errors {max(a[1] for a in apart):.2f} at {max(apart, key=lambda a: a[1])[2]}; beyond two {sum(a[1] &gt; 2 for a in apart)}, beyond three {sum(a[1] &gt; 3 for a in apart)}; &quot;
+          f&quot;errors {min(p[2] for p in points):.3g} to {max(p[2] for p in points):.3g}&quot;)
 
 
 def printed(label, color, points):
@@ -1148,37 +1294,71 @@ def gaussian_threshold(tolerance: float) -&gt; float:
     return brentq(lambda snr: rice_mean(snr) / snr - 1 - tolerance, 0.01, 50)
 
 
-def cylinder_covariance(shells, radii, modes=80):
-    &quot;&quot;&quot;Integrate the reflecting disk covariance during the two rectangular lobes.&quot;&quot;&quot;
+def played(planar):
+    &quot;&quot;&quot;The encoding as it is played: [(ms, gradient vector)], pulses of 35.1 ms that start 50.9 ms apart. Its axis is z: the gradient of the one pair (linear), the normal of the plane of two pairs along x and y (planar).&quot;&quot;&quot;
+    from cylinders import PULSE_MS, SEPARATION_MS
+
+    runs = []
+    for axis in ((1, 0, 0), (0, 1, 0)) if planar else ((0, 0, 1),):
+        axis = np.array(axis, float)
+        runs += [(PULSE_MS, axis), (SEPARATION_MS - PULSE_MS, 0 * axis), (PULSE_MS, -axis)]
+    return runs
+
+
+def own_tensor(runs):
+    &quot;&quot;&quot;The integral of q q^T over this waveform, q the integral of the gradient (Simpson&#x27;s rule, exact here). Its trace is the b of the waveform.&quot;&quot;&quot;
+    tensor, q = np.zeros((3, 3)), np.zeros(3)
+    for width, field in runs:
+        middle, end = q + field * width / 2, q + field * width
+        tensor += width / 6 * (np.outer(q, q) + 4 * np.outer(middle, middle) + np.outer(end, end))
+        q = end
+    return tensor
+
+
+def remembered(runs, rate):
+    &quot;&quot;&quot;The double integral of g(t) g(s)^T exp(-rate |t - s|) over this waveform, for each rate: (rate, 3, 3).&quot;&quot;&quot;
+    rate = np.asarray(rate, float)[:, None]
+    state, total = np.zeros((len(rate), 3)), np.zeros((len(rate), 3, 3))
+    for width, field in runs:
+        steady, decay = field / rate, -np.expm1(-rate * width)
+        total += field[:, None] * (steady * width + (state - steady) * decay / rate)[:, None, :]
+        state = state + (steady - state) * decay
+    return total + total.transpose(0, 2, 1)
+
+
+def inside_cylinders(planar, shells, radii, weights, cosines, modes=80, turns=24):
+    &quot;&quot;&quot;The echo of the water in cylinders of these radii (weights add up to 1), at each cosine between their axis and the axis of the encoding: (shell, cosine).
+
+    Everything follows from the waveform as it is played: its own tensor sets how strong it is for b and what is lost along the cylinder, the covariance of a place
+    in a disk with reflecting walls what is lost across it, axis by axis, with what the second pair remembers of the first. No factor for the angle is put in.&quot;&quot;&quot;
     from scipy.special import jvp
 
-    from cylinders import DIFFUSIVITY, PULSE_MS, SEPARATION_MS
+    from cylinders import DIFFUSIVITY
 
-    roots = np.array([brentq(lambda x: jvp(1, x), n * math.pi + .1, (n + 1) * math.pi)
-                      for n in range(modes)])
-    coefficients = []
-    for radius in radii:
-        rate = DIFFUSIVITY * (roots / radius)**2
-        state = np.zeros(modes)
-        integral = np.zeros(modes)
-        for width, field in [(PULSE_MS, 1), (SEPARATION_MS - PULSE_MS, 0), (PULSE_MS, -1)]:
-            steady = field / rate
-            decay = -np.expm1(-rate * width)
-            integral += field * (steady * width + (state - steady) * decay / rate)
-            state += (steady - state) * decay
-        covariance = radius**2 / (roots**2 * (roots**2 - 1))
-        coefficients.append(2 * covariance @ integral)
-    normalizer = quad(lambda t: t * t, 0, PULSE_MS)[0] * 2 + (SEPARATION_MS - PULSE_MS) * PULSE_MS**2
-    return np.outer(shells, coefficients) / normalizer
+    runs = played(planar)
+    tensor, cosines = own_tensor(runs), np.asarray(cosines, float)
+    strength = 1 / np.trace(tensor)
+    turn = 2 * np.pi * (np.arange(turns) + .5) / turns
+    sine = np.sqrt(1 - cosines**2)[:, None]
+    axis = np.stack([sine * np.cos(turn), sine * np.sin(turn), cosines[:, None] * np.ones(turns)], -1)
+    along = strength * DIFFUSIVITY * np.einsum(&quot;uti,ij,utj-&gt;ut&quot;, axis, tensor, axis)
+    roots = np.array([brentq(lambda x: jvp(1, x), n * math.pi + .1, (n + 1) * math.pi) for n in range(modes)])
+    out = 0
+    for radius, weight in zip(radii, weights, strict=True):
+        lost = along
+        if radius:
+            place = 2 * radius**2 / (roots**2 * (roots**2 - 1))                 # the covariance of the place along one axis, mode by mode
+            both = np.einsum(&quot;n,nij-&gt;ij&quot;, place, remembered(runs, DIFFUSIVITY * (roots / radius)**2))
+            lost = along + strength / 2 * (np.trace(both) - np.einsum(&quot;uti,ij,utj-&gt;ut&quot;, axis, both, axis))
+        out = out + weight * np.exp(-np.asarray(shells, float)[:, None, None] * lost).mean(axis=-1)
+    return out
 
 
 def independent_cylinder_signals():
     &quot;&quot;&quot;Project the directional attenuation onto Legendre polynomials, then convolve.&quot;&quot;&quot;
     from scipy.special import eval_legendre, roots_legendre
 
-    from cylinders import (
-        DIFFUSIVITY, EXTRA_RADIAL, FRACTION, SCALES, SHELLS, SNR, WATSON,
-    )
+    from cylinders import DIFFUSIVITY, EXTRA_RADIAL, FRACTION, SCALES, SHELLS, SNR, WATSON
     from simulation_inputs import example_inputs
 
     radii, counts, direction_z = example_inputs()
@@ -1198,10 +1378,7 @@ def independent_cylinder_signals():
     noise_weight /= math.sqrt(math.pi)
     result = []
     for scale in SCALES:
-        coefficients = cylinder_covariance(SHELLS, radii * scale) if scale else np.zeros((len(SHELLS), len(weights)))
-        transverse = np.einsum(&quot;sru,r-&gt;su&quot;, np.exp(-coefficients[:, :, None] * (1 + u**2)), weights)
-        axial = np.exp(-np.outer(SHELLS * DIFFUSIVITY, (1 - u**2) / 2))
-        inner = (transverse * axial) @ projection.T
+        inner = inside_cylinders(True, SHELLS, radii * scale, weights, u) @ projection.T
         for extra in EXTRA_RADIAL:
             outer = np.exp(-np.outer(SHELLS, extra + (DIFFUSIVITY - extra) * (1 - u**2) / 2)) @ projection.T
             mean = FRACTION * inner + (1 - FRACTION) * outer
@@ -1351,7 +1528,7 @@ import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.special import eval_legendre, roots_hermite, roots_legendre
 
-from exact import cylinder_covariance
+from exact import inside_cylinders
 from simulation_inputs import example_inputs
 
 
@@ -1380,9 +1557,7 @@ def mode_mixture(axes, planar, shells):
     project = (eval_legendre(l[:, None], axes[:, 2]) * moments[:, None]).T
     project = project @ ((2 * l + 1)[:, None] * legendre * weight / 2)
     parallel = (1 - u**2) / 2 if planar else u**2
-    loss = cylinder_covariance(shells, 1.5 * radii)
-    across = np.einsum(&quot;sru,r-&gt;su&quot;, np.exp(-2 * loss[:, :, None] * (1 - parallel)), radii_weights)
-    axon = across * np.exp(-np.outer(shells, 2 * parallel))
+    axon = inside_cylinders(planar, shells, 1.5 * radii, radii_weights, u)
     outer = np.exp(-np.outer(shells, .75 + 1.25 * parallel))
     return (.65 * axon + .35 * outer) @ project.T
 
@@ -1401,7 +1576,266 @@ def fitted_exponent(shells, mixed, dot):
         return np.sum((beta * template - signal)**2)
 
     return float(minimize_scalar(loss, bounds=(0, 2), method=&quot;bounded&quot;, options={&quot;xatol&quot;: 1e-12}).x)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">The paper’s conventions</span><span class="path">papers/afzali-2020/figures/walks.py</span><button type="button" data-copy="code-shared-6">Copy</button></div><pre id="code-shared-6"><code>&quot;&quot;&quot;The water of Figs. 1, 3, 4 and 5, read from stored walks.
+
+A tensor encoding is played as pairs of square pulses, one pair after the other, each pair along its own axis and each with its
+equal share of b: one pair for linear, two for planar, three for spherical encoding. The walk itself then decides what is lost
+along a fibre and across it; no formula of the page enters.
+
+    an ideal thin fibre   the open axis of a stored cylinder: water free along a line, only b times diffusivity counts
+    a fibre of radius R   a stored cylinder of radius R0, seen at R / R0 of its size: length x R / R0, time x (R / R0)^2, the
+                          gradient that belongs to both by the reader&#x27;s own rule, all inside its limits or the reader refuses.
+                          Diffusivity 2 um^2/ms as stored, pulses of 35.1 ms that start 50.9 ms apart, 172 ms for two pairs
+    water beside it       free water, each axis stretched to its diffusivity; only b times diffusivity counts
+
+Radii below 0.4535 um (three of them) are read at 0.4535 um, the smallest at which 680 ms of walk still last 172 ms. The loss
+across a fibre of that size is below 0.0001. Every molecule is turned about the fibre&#x27;s axis, which a Bessel function does, and about
+the axis of the encoding, in two turns; what remains is a function of one angle.
+The standard error comes from 200 groups of molecules, each left out in turn.
+&quot;&quot;&quot;
+import math
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from scipy.special import j0
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / &quot;tools&quot;))
+from replay_tools import physics as P  # noqa: E402
+from dmipy_replay.sequences import from_waveform  # noqa: E402
+
+from cylinders import DIFFUSIVITY, PULSE_MS, SEPARATION_MS, WATSON  # noqa: E402
+from simulation_inputs import example_inputs  # noqa: E402
+
+DATASET, COMMIT = &quot;canonical-pores&quot;, &quot;f200c002aa45e4bd02fa60ce82a32f0fd1eac380&quot;
+CYLINDERS = [                                                                   # file, radius in um, sha256; each 22,000 molecules, 680 ms
+    (&quot;cylinder/d1.80um-T680.00ms&quot;, 0.9, &quot;6c228452a6bc1c6477b63a7c88c7ffcb3428f6bdcd88b71eadfb879f322393ce&quot;),
+    (&quot;cylinder/d3.50um-T680.00ms&quot;, 1.75, &quot;07929e572852dd6bab7ad12a0752733b604b28268ad92b18549f115774bb163d&quot;),
+    (&quot;cylinder/d7.00um-T680.00ms&quot;, 3.5, &quot;0f90cd0a40acc8f82d6c4cebc34e4974d5a693313eea01cb8a0339bf61e6b324&quot;),
+    (&quot;cylinder/d14.00um-T680.00ms&quot;, 7.0, &quot;f60d41f1b83c0b7fb317cb15965b7f427e31111b06ff301ff95dfb26e2d3f9f9&quot;),
+]
+FREE = [                                                                        # file, gradient in T/m for two pairs over a stored window, sha256
+    (&quot;free/T379.00ms&quot;, 0.035, &quot;b4ca7ec6781745505b93efeaf0675160516e233d73cd6077bb816343ab3fc539&quot;),
+    (&quot;free/T1000.00ms&quot;, 0.0035, &quot;3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8&quot;),
+]
+P.WHOLE_PACK_ONLY.add(DATASET)
+GROUPS = 200
+ALONG = 0.29                                                                    # T/m along the open axis; the walks bear 0.3
+SMALLEST = 0.4535                                                               # um
+SCALES = (1, 1.5)
+WIDER = 1.13                                                                    # a stored cylinder is seen at most this much wider than it is
+STRONGEST = 10.0                                                                # ms/um^2 in one pair: the reader is asked at this strength
+HALF = 24                                                                       # nodes in the cosine of the angle, 0 to 1
+NODES = np.cos((np.arange(HALF) + .5) * np.pi / (2 * HALF))
+
+
+def stored(name, sha256, read):
+    &quot;&quot;&quot;``read`` of one stored walk at its commit and digest; one large walk in memory at a time.&quot;&quot;&quot;
+    uri = f&quot;hf://SubstrateCommons/{DATASET}/packs/{name}.rpk&quot;
+    P.REVISIONS[DATASET], P.SHA256[uri] = COMMIT, sha256
+    try:
+        return read(uri)
+    finally:
+        P._fetched.cache_clear()
+
+
+def packs(files):
+    return [stored(name, sha, lambda uri: {k: v for k, v in P.pack_meta(uri).items() if k != &quot;reader&quot;}) for name, _, sha in files]
+
+
+# ── along a line ────────────────────────────────────────────────────────────────────────────────────────────────────
+def long_pairs(n, seconds, steps):
+    &quot;&quot;&quot;n pairs of pulses without a pause over this time, each closed, with ramps of 1 ms: (n, steps + 1) at full strength 1, and the step in s.&quot;&quot;&quot;
+    dt, part = seconds / steps, seconds / n
+    t = (np.arange(steps) + .5) * dt
+    out = np.zeros((n, steps + 1))
+    for i in range(n):
+        u = t - i * part
+        lobe = lambda v: np.where((v &gt;= 0) &amp; (v &lt; part / 2), np.clip(np.minimum(v, part / 2 - v) / 1e-3, 0, 1), 0)   # noqa: E731
+        out[i, :-1] = lobe(u) - lobe(u - part / 2)
+        on = out[i] != 0
+        out[i, on] -= out[i, on].mean()
+    return out, dt
+
+
+@lru_cache(maxsize=None)
+def line_phases(n, span=1):
+    &quot;&quot;&quot;The phase of each molecule along the open axis after each of n pairs, taken as one length, over sqrt(b D) of all pairs: (molecule, stretch of the walk). ``span``: stored windows of 97 ms that one encoding takes.&quot;&quot;&quot;
+    out = []
+    for name, _, sha in CYLINDERS:
+        whole = stored(name, sha, P.loaded_pack)
+        g, dt = long_pairs(n, whole.T_window * span, 970 * span if span &gt; 1 else 1940)
+        each = []
+        for i in range(whole.n_windows // span):
+            wait = 0 if span == 1 else 970 * span * i
+            G = np.zeros((n, wait + g.shape[1], 3))
+            G[:, wait:, 2] = g * ALONG
+            seq = from_waveform(G, dt, np.tile([0., 0, 1], (n, 1)))
+            _, _, phi = (whole.window(i) if span == 1 else whole).walker_phases(seq, tol=None)
+            each.append(np.linalg.norm(np.asarray(phi), axis=1) / math.sqrt(float(np.sum(seq.b())) * whole.diffusivity))
+        out.append(np.stack(each, 1))
+    return np.concatenate(out)
+
+
+def grouped(one):
+    &quot;&quot;&quot;Means of 200 equal groups of molecules (molecules first).&quot;&quot;&quot;
+    one = np.asarray(one, float)
+    return one.reshape(-1, GROUPS, *one.shape[1:]).mean(0)
+
+
+def powder(size, strengths):
+    &quot;&quot;&quot;Group means of the echo averaged over every direction, at each b times diffusivity: a phase of length k gives sin(k) / k.&quot;&quot;&quot;
+    return np.stack([grouped(np.sinc(size * math.sqrt(x) / np.pi).mean(1)) for x in strengths], 1)
+
+
+def one_error(parts, finish):
+    &quot;&quot;&quot;(finish(echo), one standard error). parts: group means (group first) of independent walks, whose sum is the echo; each walk&#x27;s groups are left out one by one.&quot;&quot;&quot;
+    total, var = sum(p.mean(0) for p in parts), 0
+    for p in parts:
+        left = np.array([finish(total + (p.mean(0) - one) / (GROUPS - 1)) for one in p])
+        var = var + (GROUPS - 1) * np.mean((left - left.mean(0))**2, 0)
+    return finish(total), np.sqrt(var)
+
+
+# ── fibres with a width, and the water beside them ──────────────────────────────────────────────────────────────────
+def pulse_pairs(dt, n):
+    &quot;&quot;&quot;n pairs of the page&#x27;s pulses, each right after the one before: (n, steps + 1) at strength 1.&quot;&quot;&quot;
+    pulse, start = round(PULSE_MS * 1e-3 / dt), round(SEPARATION_MS * 1e-3 / dt)
+    whole = pulse + start
+    g = np.zeros((n, n * whole + 1))
+    for i in range(n):
+        g[i, i * whole:i * whole + pulse] = 1
+        g[i, i * whole + start:(i + 1) * whole] = -1
+    return g
+
+
+def read_pairs(pack, g, dt, strength, axes=(0, 1, 2)):
+    &quot;&quot;&quot;Each molecule&#x27;s phase after each pair with the gradient along these axes of the pack, for 1 ms/um^2 in that pair by the sequence&#x27;s own b: (molecule, pair, axis).&quot;&quot;&quot;
+    G = np.zeros((len(g) * len(axes), g.shape[1], 3))
+    for pair in range(len(g)):
+        for i, axis in enumerate(axes):
+            G[len(axes) * pair + i, :, axis] = g[pair] * strength
+    seq = from_waveform(G, dt, np.tile(np.eye(3)[list(axes)], (len(g), 1)))
+    _, _, phi = pack.walker_phases(seq, tol=None)
+    return (np.asarray(phi) / np.sqrt(np.asarray(seq.b(), float) * 1e-9)).reshape(-1, len(g), len(axes))
+
+
+def cylinder_for(R):
+    &quot;&quot;&quot;(file, radius, sha256, how many times two pairs fit) of the narrowest stored cylinder that serves this radius. A cylinder made wider than it was stored is refused by the reader for its steeper pulses, but for a small step.&quot;&quot;&quot;
+    seconds = 2 * (PULSE_MS + SEPARATION_MS) * 1e-3
+    for name, R0, sha in CYLINDERS:
+        times = int((max(R, SMALLEST) / R0)**2 * .680 / seconds + 1e-9)
+        if times and max(R, SMALLEST) &lt;= WIDER * R0:
+            return name, R0, sha, times
+    raise ValueError(f&quot;no stored cylinder serves a radius of {R} um&quot;)
+
+
+def seen_as(pack, R, R0):
+    &quot;&quot;&quot;A stored cylinder of radius R0 as a fibre of radius R, its water at 2 um^2/ms.&quot;&quot;&quot;
+    return pack.at_length_scale(max(R, SMALLEST) / R0).at_diffusivity(DIFFUSIVITY * 1e-9)
+
+
+@lru_cache(maxsize=1)
+def fibre_phases():
+    &quot;&quot;&quot;One entry a stored cylinder: {radius in um: phases}. Two pairs take 172 ms; as many as fit are played one after the other, and each two are a reading.&quot;&quot;&quot;
+    dt, out = 1e-4, []
+    one = pulse_pairs(dt, 1)
+    b_of_one = P.b_value(from_waveform(one[:, :, None] * [1., 0, 0], dt, [[1., 0, 0]]))[0]
+    strength = math.sqrt(STRONGEST * 1e9 / b_of_one)
+    radii = sorted({round(float(r * s), 4) for r in example_inputs()[0] for s in SCALES})
+    for name, R0, sha in CYLINDERS:
+        whole, here = stored(name, sha, P.loaded_pack), {}
+        for R in radii:
+            serves, _, _, times = cylinder_for(R)
+            if serves == name:
+                here[R] = read_pairs(seen_as(whole, R, R0), pulse_pairs(dt, 2 * times), dt, strength)
+        out.append(here)
+    return out
+
+
+@lru_cache(maxsize=1)
+def thin_phases():
+    &quot;&quot;&quot;The open axis of each stored cylinder at 2 um^2/ms, two pairs over each stored window of 97 ms: one entry a cylinder, (molecule, pair, axis), nothing across.&quot;&quot;&quot;
+    out = []
+    for name, _, sha in CYLINDERS:
+        whole = stored(name, sha, P.loaded_pack)
+        g, dt = long_pairs(2, whole.T_window, 1940)
+        z = np.concatenate([read_pairs(whole.window(i), g, dt, ALONG, axes=(2,)) for i in range(whole.n_windows)], 1) * math.sqrt(DIFFUSIVITY / (whole.diffusivity * 1e9))
+        out.append(np.concatenate([0 * z, 0 * z, z], 2))
+    return out
+
+
+@lru_cache(maxsize=1)
+def water_phases():
+    &quot;&quot;&quot;Free water at 1 um^2/ms, two pairs over each stored window of 95 or 100 ms: one entry a walk, (molecule, pair, axis).&quot;&quot;&quot;
+    out = []
+    for name, strength, sha in FREE:
+        pack = stored(name, sha, P.loaded_pack)
+        g, dt = long_pairs(2, pack.T_window, 2000)
+        out.append(np.concatenate([read_pairs(pack.window(i), g, dt, strength) for i in range(pack.n_windows)], 1) / math.sqrt(pack.diffusivity * 1e9))
+    return out
+
+
+def by_angle(phases, planar, shells):
+    &quot;&quot;&quot;Group means (group, angle, shell) of the echo of these molecules, at each cosine of NODES between the fibre and the encoding&#x27;s axis: the gradient (linear) or the normal of the plane (planar).&quot;&quot;&quot;
+    out = np.zeros((GROUPS, HALF, len(shells)))
+    if planar:                                                                  # each axis of the plane carries half of b; the two pairs once on one and the other axis, once with the axes a quarter circle further
+        first, second = phases[:, 0::2], phases[:, 1::2]
+        ways = [(first, second), (-second, first)]
+    for k, c in enumerate(NODES):
+        s = math.sqrt(1 - c * c)
+        if planar:
+            turns = [(s * u[..., 2], np.hypot(c * u[..., 0] + v[..., 1], v[..., 0] - c * u[..., 1])) for u, v in ways]
+        else:                                                                   # one axis carries b: every pair is a reading
+            turns = [(c * phases[..., 2], s * np.hypot(phases[..., 0], phases[..., 1]))]
+        for along, across in turns:
+            for n, b in enumerate(shells):
+                q = math.sqrt(b / 2 if planar else b)
+                out[:, k, n] += grouped((np.cos(q * along) * j0(q * across)).mean(1)) / len(turns)
+    return out
+
+
+def water(planar, shells, along, across):
+    &quot;&quot;&quot;Free water of these two diffusivities (um^2/ms) from both walks, weighted by their stored windows: a list whose sum is the echo. Water has no axis of its own, so each molecule serves three times.&quot;&quot;&quot;
+    size, walks = np.sqrt([across, across, along]), water_phases()
+    windows = sum(w.shape[1] for w in walks)
+    return [w.shape[1] / windows * sum(by_angle(np.roll(w, i, axis=2) * size, planar, shells) for i in range(3)) / 3 for w in walks]
+
+
+def fibres(planar, shells, scale):
+    &quot;&quot;&quot;The water inside the fibres, their radii times ``scale``, weighted by their area: a list, one entry a stored cylinder, whose sum is the echo.&quot;&quot;&quot;
+    if scale == 0:                                                              # no width: the way along the axis alone, from all four alike
+        return [by_angle(phases, planar, shells) / len(CYLINDERS) for phases in thin_phases()]
+    radii, counts, _ = example_inputs()
+    share = counts * radii**2 / np.sum(counts * radii**2)
+    out = []
+    for read in fibre_phases():
+        mine = [(read[R], q) for R, q in zip(np.round(radii * scale, 4), share) if R in read]
+        if mine:
+            out.append(sum(q * by_angle(phases, planar, shells) for phases, q in mine))
+    return out
+
+
+def at_angle(cosine):
+    &quot;&quot;&quot;Weights (..., angle) that carry values at NODES to any cosine: a series of even Chebyshev polynomials.&quot;&quot;&quot;
+    order = 2 * np.arange(HALF)
+    there = np.cos(order * np.arccos(np.clip(np.asarray(cosine), -1, 1))[..., None])
+    series = np.cos(order[:, None] * np.arccos(NODES)) * 2 / HALF
+    series[0] /= 2
+    return there @ series
+
+
+def seen_from(directions_z):
+    &quot;&quot;&quot;Weights (direction, angle): fibres spread about z as a Watson distribution, seen from directions with these z.&quot;&quot;&quot;
+    z, weights = np.polynomial.legendre.leggauss(80)
+    weights = weights * np.exp(WATSON * (z**2 - 1))
+    weights /= weights.sum()
+    turn = np.cos(2 * np.pi * np.arange(120) / 120)
+    d = np.asarray(directions_z)[:, None, None]
+    cosine = d * z[:, None] + np.sqrt(1 - d**2) * np.sqrt(1 - z[:, None]**2) * turn
+    return np.einsum(&quot;dzta,z-&gt;da&quot;, at_angle(cosine), weights) / 120
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Lab wiring</span><span class="path">tools/replay_tools/physics.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;The only module that calls the lab&#x27;s implementations (PROTOCOL.md section 5). Everything here is wiring:
 which validated function computes which quantity, with which arguments. No formula of physics is written here.
 
 Sources (each validated in its own repository):
@@ -1755,7 +2189,7 @@ def two_compartment_model(restricted, sch, TE, *, D, f_intra, D_perp_extra, T2, 
     &quot;&quot;&quot;S* of the paper&#x27;s model for one fibre: the given restricted signal (GPD or exact) and the G2 zeppelin,
     weighted by the fractions and the T2 decay at ``TE``.&quot;&quot;&quot;
     return t2_decay(TE, T2) * (f_intra * np.asarray(restricted) + (1 - f_intra) * zeppelin(sch, D, D_perp_extra, axis))
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-7">Copy</button></div><pre id="code-shared-7"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/code.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;Which package commits a figure runs on: public main, fixed by commit, so that anyone can install the same today.
 
     python -m replay_tools.code FOLDER        # today&#x27;s main of the lab&#x27;s four public packages, put into FOLDER with a CODE.json that names each commit
     RTF_CODE=FOLDER python papers/...         # any script here then runs on exactly that code
@@ -1843,7 +2277,7 @@ def record():
 if __name__ == &quot;__main__&quot;:
     for k, v in snapshot(sys.argv[1]).items():
         print(k, v[&quot;version&quot;], v[&quot;commit&quot;], v[&quot;date&quot;])
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-8">Copy</button></div><pre id="code-shared-8"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/uncertainty.py</span><button type="button" data-copy="code-shared-9">Copy</button></div><pre id="code-shared-9"><code>&quot;&quot;&quot;Uncertainty of replayed values, and the comparison that turns differences into candidate findings.
 
 The packs state a Monte Carlo floor per pack (``fidelity.floor_max``, one standard error, the certificate&#x27;s).
 Until the reader returns each value&#x27;s own standard error, a replayed value&#x27;s bar is the bound
@@ -1943,7 +2377,7 @@ def jackknife(mean, less, reducer):
         n = len(drawn)
         variance += (n - 1) / n * np.sum((drawn - drawn.mean(axis=0))**2, axis=0)
     return value, np.sqrt(variance)
-</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-9">Copy</button></div><pre id="code-shared-9"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
+</code></pre></div><div class="codefile"><div class="codehead"><span class="what">Shared tool</span><span class="path">tools/replay_tools/pages.py</span><button type="button" data-copy="code-shared-10">Copy</button></div><pre id="code-shared-10"><code>&quot;&quot;&quot;The paper&#x27;s own pages: rendered images, and where each figure sits on its page (from the PDF itself).&quot;&quot;&quot;
 import json
 import re
 import subprocess
@@ -2034,7 +2468,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     json.dump(dict(id=fid, frame=frame, box=box, panels=panels, fonts=fonts, note=note, **({} if difference else dict(no_difference=True)), **(dict(selectors=selectors) if selectors else {}), **(dict(windows=windows) if windows else {}), **(dict(printed_note=read[&quot;note&quot;]) if read else {})), open(here / &quot;figure.json&quot;, &quot;w&quot;), separators=(&quot;,&quot;, &quot;:&quot;))
     print(&quot;figure.json written,&quot;, len(panels), &quot;panels&quot;)
 </code></pre></div></details></div></section>
-<script>window.REPLAY_FIGURES = [{"id":"fig1","frame":[1500,727],"box":{"x":0.088,"y":0.054,"w":0.82,"h":0.375},"panels":[{"type":"curves","rect":[88,262,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4],"dash":[],"replay":{"y":[1.0849,1.3561,1.8081,2.8629],"sig":[0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0],"sig":[0,0,0,0]}}],"x":{"lo":0,"hi":4,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":"Series / exact"},"title":"bD\u2225 = 3","xs":[1,2,3,4],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,1.0849],[2.0,1.3561],[3.0,1.8081],[4.0,2.863]],"line":false}]},{"type":"curves","rect":[325,499,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5],"dash":[],"replay":{"y":[0.97658,1.1231,1.3062,1.6266,2.3476],"sig":[0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0]}}],"x":{"lo":0,"hi":5,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 4","xs":[1,2,3,4,5],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97664],[2.0,1.123],[3.0,1.3063],[4.0,1.6267],[5.0,2.3478]],"line":false}]},{"type":"curves","rect":[562,736,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6],"dash":[],"replay":{"y":[0.93643,1.0301,1.1237,1.2548,1.4908,2.01],"sig":[0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0]}}],"x":{"lo":0,"hi":6,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 5","xs":[1,2,3,4,5,6],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9365],[3.0,1.1238],[4.0,1.2549],[5.0,1.4908],[6.0,2.01]],"line":false}]},{"type":"curves","rect":[799,973,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7],"dash":[],"replay":{"y":[0.92499,0.99107,1.0461,1.1104,1.2067,1.3834,1.7661],"sig":[0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":7,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 6","xs":[1,2,3,4,5,6,7],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.92507],[2.0,0.99105],[3.0,1.0462],[4.0,1.1103],[5.0,1.2066],[6.0,1.3835],[7.0,1.7662]],"line":false}]},{"type":"curves","rect":[1036,1210,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8],"dash":[],"replay":{"y":[0.92643,0.97606,1.0115,1.047,1.0925,1.1642,1.2972,1.5822],"sig":[0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":8,"step":5,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 7","xs":[1,2,3,4,5,6,7,8],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.92644],[2.0,0.97602],[4.0,1.047],[5.0,1.0926],[6.0,1.1642],[7.0,1.2972],[8.0,1.5823]],"line":false}]},{"type":"curves","rect":[1273,1447,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9],"dash":[],"replay":{"y":[0.93333,0.97222,0.99652,1.0178,1.0417,1.0746,1.1281,1.2283,1.4413],"sig":[0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":9,"step":5,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 8","xs":[1,2,3,4,5,6,7,8,9],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.93339],[2.0,0.97229],[3.0,0.99652],[4.0,1.0178],[5.0,1.0418],[6.0,1.0747],[7.0,1.1281],[8.0,1.2284],[9.0,1.4414]],"line":false}]},{"type":"curves","rect":[88,262,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"replay":{"y":[0.94202,0.97342,0.99086,1.0044,1.018,1.0346,1.0585,1.0985,1.1739,1.3331],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":10,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":"Series / exact"},"title":"bD\u2225 = 9","xs":[1,2,3,4,5,6,7,8,9,10],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.94204],[2.0,0.97341],[3.0,0.99088],[5.0,1.018],[6.0,1.0346],[7.0,1.0585],[8.0,1.0985],[9.0,1.1739],[10.0,1.3331]],"line":false}]},{"type":"curves","rect":[325,499,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11],"dash":[],"replay":{"y":[0.95069,0.97662,0.98958,0.99866,1.0068,1.0158,1.0275,1.045,1.0748,1.1314,1.2502],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":11,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 10","xs":[1,2,3,4,5,6,7,8,9,10,11],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.95069],[2.0,0.97663],[3.0,0.9896],[4.0,0.99865],[5.0,1.0069],[6.0,1.0158],[7.0,1.0275],[8.0,1.045],[9.0,1.0748],[10.0,1.1314],[11.0,1.2502]],"line":false}]},{"type":"curves","rect":[562,736,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12],"dash":[],"replay":{"y":[0.95855,0.98033,0.99023,0.99653,1.0017,1.0068,1.0129,1.0212,1.0341,1.0563,1.0986,1.1871],"sig":[0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":12,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 11","xs":[1,2,3,4,5,6,7,8,9,10,11,12],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.95854],[2.0,0.98035],[3.0,0.99025],[4.0,0.99654],[6.0,1.0069],[7.0,1.0129],[8.0,1.0213],[9.0,1.0341],[10.0,1.0563],[11.0,1.0986],[12.0,1.1872]],"line":false}]},{"type":"curves","rect":[799,973,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13],"dash":[],"replay":{"y":[0.9653,0.98386,0.99159,0.99611,0.99949,1.0026,1.006,1.0102,1.0161,1.0255,1.042,1.0736,1.1395],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":13,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 12","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9653],[2.0,0.98386],[3.0,0.9916],[4.0,0.9961],[5.0,0.99948],[6.0,1.0026],[7.0,1.006],[8.0,1.0102],[9.0,1.0161],[10.0,1.0255],[11.0,1.042],[12.0,1.0736],[13.0,1.1395]],"line":false}]},{"type":"curves","rect":[1036,1210,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"dash":[],"replay":{"y":[0.97093,0.98693,0.99309,0.9964,0.9987,1.0006,1.0026,1.0048,1.0077,1.012,1.0189,1.0312,1.0547,1.1036],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":14,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 13","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97094],[2.0,0.98693],[3.0,0.99311],[4.0,0.99641],[5.0,0.9987],[7.0,1.0026],[8.0,1.0048],[9.0,1.0077],[10.0,1.012],[11.0,1.019],[12.0,1.0312],[13.0,1.0547],[14.0,1.1036]],"line":false}]},{"type":"curves","rect":[1273,1447,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"dash":[],"replay":{"y":[0.97555,0.98948,0.99446,0.99695,0.99855,0.99981,1.001,1.0022,1.0037,1.0058,1.0089,1.014,1.023,1.0405,1.0768],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":15,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 14","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97557],[2.0,0.9895],[3.0,0.99449],[4.0,0.99696],[5.0,0.99857],[6.0,0.99982],[7.0,1.001],[8.0,1.0022],[9.0,1.0037],[10.0,1.0058],[11.0,1.0089],[12.0,1.014],[13.0,1.023],[14.0,1.0405],[15.0,1.0768]],"line":false}]},{"type":"curves","rect":[88,262,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"dash":[],"replay":{"y":[0.97931,0.99155,0.99563,0.99753,0.99868,0.99951,1.0002,1.001,1.0018,1.0028,1.0043,1.0065,1.0103,1.017,1.0299,1.0568],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":16,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":"Series / exact"},"title":"bD\u2225 = 15","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9793],[2.0,0.99154],[3.0,0.99562],[4.0,0.99753],[5.0,0.99867],[6.0,0.99951],[8.0,1.001],[9.0,1.0018],[10.0,1.0028],[11.0,1.0043],[12.0,1.0065],[13.0,1.0103],[14.0,1.017],[15.0,1.0299],[16.0,1.0568]],"line":false}]},{"type":"curves","rect":[325,499,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"dash":[],"replay":{"y":[0.98235,0.99319,0.99658,0.99806,0.99889,0.99946,0.99993,1.0004,1.0008,1.0014,1.0021,1.0031,1.0048,1.0075,1.0125,1.0221,1.0419],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":17,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 16","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98236],[2.0,0.99319],[3.0,0.99658],[4.0,0.99806],[5.0,0.99889],[6.0,0.99946],[7.0,0.99992],[8.0,1.0004],[9.0,1.0008],[10.0,1.0014],[11.0,1.0021],[12.0,1.0031],[13.0,1.0048],[14.0,1.0075],[15.0,1.0125],[16.0,1.0221],[17.0,1.0419]],"line":false}]},{"type":"curves","rect":[562,736,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"dash":[],"replay":{"y":[0.98483,0.99448,0.99732,0.99849,0.99911,0.99951,0.99982,1.0001,1.0004,1.0007,1.001,1.0015,1.0023,1.0035,1.0055,1.0091,1.0163,1.0309],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":18,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 17","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98482],[2.0,0.99448],[3.0,0.99733],[4.0,0.99849],[5.0,0.99911],[6.0,0.99951],[7.0,0.99982],[9.0,1.0004],[10.0,1.0007],[11.0,1.001],[12.0,1.0015],[13.0,1.0023],[14.0,1.0035],[15.0,1.0055],[16.0,1.0091],[17.0,1.0163],[18.0,1.0309]],"line":false}]},{"type":"curves","rect":[799,973,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"dash":[],"replay":{"y":[0.98685,0.9955,0.99791,0.99884,0.99931,0.99959,0.9998,0.99997,1.0001,1.0003,1.0005,1.0008,1.0011,1.0016,1.0025,1.004,1.0067,1.012,1.0228],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":19,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 18","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98684],[2.0,0.9955],[3.0,0.99791],[4.0,0.99884],[5.0,0.99931],[6.0,0.99959],[7.0,0.9998],[8.0,0.99997],[10.0,1.0003],[11.0,1.0005],[12.0,1.0008],[13.0,1.0011],[14.0,1.0016],[15.0,1.0025],[16.0,1.004],[17.0,1.0067],[18.0,1.012],[19.0,1.0228]],"line":false}]},{"type":"curves","rect":[1036,1210,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"dash":[],"replay":{"y":[0.9885,0.9963,0.99836,0.99911,0.99947,0.99968,0.99982,0.99993,1.0,1.0001,1.0002,1.0004,1.0006,1.0008,1.0012,1.0018,1.0029,1.0049,1.0088,1.0168],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":20,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 19","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9885],[2.0,0.9963],[3.0,0.99836],[4.0,0.99911],[5.0,0.99947],[6.0,0.99968],[7.0,0.99982],[8.0,0.99993],[9.0,1.0],[10.0,1.0001],[11.0,1.0002],[12.0,1.0004],[13.0,1.0006],[14.0,1.0008],[15.0,1.0012],[16.0,1.0018],[17.0,1.0029],[18.0,1.0049],[19.0,1.0088],[20.0,1.0168]],"line":false}]},{"type":"curves","rect":[1273,1447,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"dash":[],"replay":{"y":[0.98986,0.99693,0.9987,0.99932,0.9996,0.99975,0.99985,0.99993,0.99999,1.0001,1.0001,1.0002,1.0003,1.0004,1.0006,1.0009,1.0013,1.0021,1.0036,1.0065,1.0124],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"dash":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":21,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 20","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98986],[2.0,0.99694],[3.0,0.99871],[4.0,0.99932],[5.0,0.99959],[6.0,0.99975],[7.0,0.99985],[8.0,0.99992],[10.0,1.0],[12.0,1.0002],[13.0,1.0003],[14.0,1.0004],[15.0,1.0006],[16.0,1.0009],[17.0,1.0013],[18.0,1.0021],[19.0,1.0036],[20.0,1.0065],[21.0,1.0124]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"The dashed line means agreement with the exact planar signal.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig3","frame":[1130,434],"box":{"x":0.083,"y":0.224,"w":0.4,"h":0.232},"panels":[{"type":"curves","rect":[105,532,50,370],"series":[{"label":"Planar","color":"#1f5fbf","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"replay":{"y":[5.1065,9.3459,13.241,17.143,21.081,25.041,29.012,32.988,36.968,40.95,44.934,48.919,52.904,56.891,60.877,64.864,68.852,72.839,76.827,80.815],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Spherical","color":"#24734f","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"replay":{"y":[4.1509,6.2304,7.4468,8.3098,8.9793,9.5262,9.9887,10.389,10.743,11.059,11.345,11.606,11.846,12.068,12.275,12.469,12.651,12.822,12.984,13.138],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":200,"step":50,"label":"Baseline signal / noise"},"y":{"lo":0,"hi":90,"step":15,"label":"Weighting limit, bD\u2225"},"title":"","xs":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[10.0,5.1071],[20.0,9.3454],[30.0,13.24],[40.0,17.142],[50.0,21.001],[70.0,28.999],[80.0,32.91],[140.0,56.911],[150.0,60.798],[160.0,64.808],[190.0,76.81],[200.0,81.05]],"line":false},{"label":"Spherical journal","color":"#24734f","points":[[10.0,4.1064],[20.0,6.2044],[30.0,7.4052],[40.0,8.3047],[60.0,9.5055],[70.0,9.9058],[90.0,10.711],[100.0,11.01],[110.0,11.312],[120.0,11.611],[130.0,11.811],[140.0,12.008],[160.0,12.411],[180.0,12.811],[190.0,12.91],[200.0,13.11]],"line":false}],"legend":{"x":135,"y":75,"w":155,"row":25,"font":15,"cols":1}},{"type":"curves","rect":[656,1082,50,370],"series":[{"label":"Linear","color":"#a33931","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"replay":{"y":[12.5,50.0,112.5,200.0,312.5,450.0,612.5,800.0,1012.5,1250.0,1512.5,1800.0,2112.5,2450.0,2812.5,3200.0,3612.5,4050.0,4512.5,5000.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":200,"step":50,"label":"Baseline signal / noise"},"y":{"lo":0,"hi":5000,"step":1000,"label":"Weighting limit, bD\u2225"},"title":"","xs":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"printed":[{"label":"Linear journal","color":"#a33931","points":[[10.0,12.427],[20.0,49.97],[30.0,112.5],[40.0,200.01],[50.0,312.51],[60.0,449.99],[70.0,612.59],[80.0,800.04],[90.0,1012.5],[100.0,1250.0],[110.0,1512.6],[120.0,1800.0],[130.0,2112.5],[140.0,2450.0],[150.0,2812.6],[160.0,3200.0],[170.0,3612.5],[180.0,4050.0],[190.0,4512.5],[200.0,5000.0]],"line":false}],"legend":{"x":686,"y":75,"w":155,"row":25,"font":15,"cols":1}}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"The axes separate the linear scale from the planar and spherical scales.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig4","frame":[1190,743],"box":{"x":0.087,"y":0.538,"w":0.82,"h":0.372},"panels":[{"type":"curves","rect":[96,394,49,206],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.055825,0.051597,0.048047,0.045028,0.042433,0.04018,0.038207],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.055612,0.051659,0.048217,0.045192,0.042514,0.040127,0.037987],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 0 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.07 \u00b7 \u03b2 0.44","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.055287],[0.13333,0.051732],[0.125,0.048323],[0.11765,0.044086],[0.11111,0.042289],[0.10526,0.040136],[0.1,0.038533]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.054654],[0.13333,0.051061],[0.125,0.047915],[0.11765,0.045134],[0.11111,0.042665],[0.10526,0.040449],[0.1,0.038455]],"line":false}]},{"type":"curves","rect":[473,771,49,206],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.051843,0.048263,0.045248,0.042675,0.040451,0.038507,0.036793],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.051649,0.048321,0.045402,0.04282,0.040521,0.03846,0.036602],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 0 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 0.97 \u00b7 \u03b2 0.34","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.051876],[0.13333,0.04795],[0.125,0.046022],[0.11765,0.043168],[0.11111,0.040983],[0.10526,0.039407],[0.1,0.037564]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.051583],[0.13333,0.048483],[0.125,0.045751],[0.11765,0.043325],[0.11111,0.041156],[0.10526,0.039204],[0.1,0.037439]],"line":false}]},{"type":"curves","rect":[850,1148,49,206],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.051033,0.047665,0.044806,0.042347,0.040207,0.038326,0.036657],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.050876,0.047711,0.04493,0.042465,0.040265,0.038288,0.036503],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 0 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 0.93 \u00b7 \u03b2 0.31","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.052054],[0.13333,0.048353],[0.125,0.045188],[0.11765,0.0411],[0.11111,0.039792],[0.10526,0.038411],[0.1,0.035869]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.051326],[0.13333,0.047949],[0.125,0.044988],[0.11765,0.042378],[0.11111,0.040049],[0.10526,0.037967],[0.1,0.036091]],"line":false}]},{"type":"curves","rect":[96,394,283,440],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.054855,0.050634,0.04709,0.044078,0.041488,0.03924,0.037271],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.05465,0.050695,0.047254,0.044235,0.041566,0.039189,0.03706],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 1 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.09 \u00b7 \u03b2 0.45","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.055127],[0.13333,0.050329],[0.125,0.047007],[0.11765,0.043501],[0.11111,0.041294],[0.10526,0.038433],[0.1,0.037626]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.054287],[0.13333,0.050375],[0.125,0.046969],[0.11765,0.043984],[0.11111,0.04134],[0.10526,0.038984],[0.1,0.036877]],"line":false}]},{"type":"curves","rect":[473,771,283,440],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.050875,0.047302,0.044294,0.041727,0.039508,0.037569,0.035858],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.050688,0.047359,0.044442,0.041867,0.039575,0.037523,0.035675],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 1 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 0.98 \u00b7 \u03b2 0.34","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.049489],[0.13333,0.04695],[0.125,0.045183],[0.11765,0.041812],[0.11111,0.039465],[0.10526,0.039844],[0.1,0.035403]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.050338],[0.13333,0.047201],[0.125,0.044443],[0.11765,0.042004],[0.11111,0.039822],[0.10526,0.037865],[0.1,0.036094]],"line":false}]},{"type":"curves","rect":[850,1148,283,440],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.050066,0.046705,0.043852,0.041399,0.039265,0.037388,0.035723],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.049915,0.04675,0.043971,0.041512,0.039319,0.037351,0.035576],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 1 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 0.95 \u00b7 \u03b2 0.32","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.049913],[0.13333,0.046493],[0.125,0.044387],[0.11765,0.040962],[0.11111,0.039095],[0.10526,0.037863],[0.1,0.03567]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.049762],[0.13333,0.046645],[0.125,0.043903],[0.11765,0.041478],[0.11111,0.039311],[0.10526,0.037369],[0.1,0.035611]],"line":false}]},{"type":"curves","rect":[96,394,517,674],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.051725,0.047565,0.044078,0.041118,0.038578,0.036377,0.034453],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.051537,0.047622,0.04423,0.041263,0.038649,0.036329,0.034256],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.15 \u00b7 \u03b2 0.48","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.052607],[0.13333,0.048624],[0.125,0.044235],[0.11765,0.042272],[0.11111,0.040572],[0.10526,0.037276],[0.1,0.034875]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.052325],[0.13333,0.048467],[0.125,0.045115],[0.11765,0.042174],[0.11111,0.039584],[0.10526,0.037274],[0.1,0.035211]],"line":false}]},{"type":"curves","rect":[473,771,517,674],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.047754,0.04424,0.041289,0.038773,0.036604,0.034711,0.033044],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.047579,0.044295,0.041428,0.038904,0.036666,0.034667,0.032872],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 1.04 \u00b7 \u03b2 0.36","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.048573],[0.13333,0.045491],[0.125,0.040989],[0.11765,0.040111],[0.11111,0.037203],[0.10526,0.033901],[0.1,0.034082]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.047953],[0.13333,0.044755],[0.125,0.041957],[0.11765,0.039488],[0.11111,0.037293],[0.10526,0.035329],[0.1,0.033559]],"line":false}]},{"type":"curves","rect":[850,1148,517,674],"series":[{"label":"Mean signal","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"replay":{"y":[0.046947,0.043645,0.040848,0.038447,0.036361,0.034531,0.03291],"sig":[0,0,0,0,0,0,0]}},{"label":"Power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[5,4],"replay":{"y":[0.046807,0.043688,0.040959,0.038552,0.036411,0.034496,0.032772],"sig":[0,0,0,0,0,0,0]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.02,"hi":0.07,"step":0.01,"label":""},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 1.00 \u00b7 \u03b2 0.33","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.047151],[0.13333,0.044235],[0.125,0.042708],[0.11765,0.039475],[0.11111,0.037572],[0.10526,0.035652],[0.1,0.033632]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.047384],[0.13333,0.044416],[0.125,0.041809],[0.11765,0.039503],[0.11111,0.037439],[0.10526,0.03559],[0.1,0.033919]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Blue shows the direction-averaged signal after averaging over possible noise values. Red shows the fitted power law.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig5","frame":[990,490],"box":{"x":0.381,"y":0.056,"w":0.554,"h":0.291},"panels":[{"type":"curves","rect":[100,455,30,174],"series":[{"label":"Planar","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"replay":{"y":[10,15,25,25,30,35,40,50,50,60],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Linear","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"replay":{"y":[10,20,25,30,35,40,50,50,60,60],"sig":[0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":1,"hi":10,"step":3,"label":"Diffusion weighting, b (ms/\u00b5m\u00b2)"},"y":{"lo":0,"hi":85,"step":20,"label":"Directions"},"title":"A","xs":[1,2,3,4,5,6,7,8,9,10],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[0.99994,4.9972],[1.9999,11.001],[2.9998,12.996],[4.0001,19.998],[5.0,23.0],[5.9999,23.997],[6.9999,30.999],[8.0001,36.998],[9.0001,45.002],[10.0,45.002]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[0.99994,10.997],[1.9999,19.0],[2.9998,23.997],[4.0001,31.996],[5.0,40.998],[5.9999,45.002],[6.9999,45.002],[8.0001,68.999],[9.0001,70.999],[10.0,78.998]],"line":false}]},{"type":"curves","rect":[578,930,30,174],"series":[{"label":"Planar","color":"#1f5fbf","x":[30,40,50,60,70,80],"dash":[],"replay":{"y":[1.0077,1.0005,1.0037,1.0014,1.0047,1.0049],"sig":[0,0,0,0,0,0]}},{"label":"Linear","color":"#a33931","x":[30,40,50,60,70,80],"dash":[],"replay":{"y":[0.59315,0.59203,0.5931,0.59193,0.59192,0.59248],"sig":[0,0,0,0,0,0]}}],"x":{"lo":30,"hi":80,"step":10,"label":"Directions"},"y":{"lo":0,"hi":1.15,"step":0.5,"label":"\u03b1"},"title":"B","xs":[30,40,50,60,70,80],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[30.0,0.92],[39.999,0.96999],[50.0,0.98],[60.001,0.96999],[70.001,1.04],[80.0,0.99001]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[30.0,0.61],[39.999,0.56996],[60.001,0.56996],[70.001,0.57997],[80.0,0.56001]],"line":false}]},{"type":"curves","rect":[100,455,285,429],"series":[{"label":"Planar","color":"#1f5fbf","x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"dash":[],"replay":{"y":[0.99505,0.972,0.91054,0.83996,0.77296,0.71323,0.66076,0.61467,0.57399,0.53789,0.50567],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Linear","color":"#a33931","x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"dash":[],"replay":{"y":[0.58673,0.5776,0.56012,0.54164,0.5234,0.50588,0.4892,0.47335,0.45831,0.44402,0.43045],"sig":[0,0,0,0,0,0,0,0,0,0,0]}}],"x":{"lo":0,"hi":0.05,"step":0.01,"label":"Still-water signal fraction"},"y":{"lo":0.4,"hi":1,"step":0.2,"label":"\u03b1"},"title":"C","xs":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[0.002,0.97001],[0.005,0.94999],[0.01,0.90998],[0.015,0.90998],[0.02,0.79],[0.025,0.66001],[0.03,0.69001],[0.035,0.58],[0.04,0.59999],[0.045,0.56002],[0.05,0.56002]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[0.002,0.54],[0.005,0.55001],[0.01,0.52001],[0.015,0.53002],[0.02,0.53002],[0.025,0.47],[0.03,0.48001],[0.04,0.44],[0.045,0.43003],[0.05,0.41001]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Planar in blue and linear in red. Panel D shows the published result.","no_difference":true,"windows":[[475,990,246,490]],"printed_note":"Open squares mark the values read from the journal article."}];</script>
+<script>window.REPLAY_FIGURES = [{"id":"fig1","frame":[1500,727],"box":{"x":0.088,"y":0.054,"w":0.82,"h":0.375},"panels":[{"type":"curves","rect":[88,262,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[1.0849,1.3561,1.8081,2.8629],"sig":[0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0],"sig":[0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4],"replay":{"y":[1.0846,1.3558,1.8077,2.8622],"sig":[0.0013054,0.0016318,0.0021757,0.0034448]}}],"x":{"lo":0,"hi":4,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":"Series / exact"},"title":"bD\u2225 = 3","xs":[1,2,3,4],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,1.0849],[2.0,1.3561],[3.0,1.8081],[4.0,2.863]],"line":false}]},{"type":"curves","rect":[325,499,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.97658,1.1231,1.3062,1.6266,2.3476],"sig":[0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5],"replay":{"y":[0.97616,1.1226,1.3056,1.6259,2.3466],"sig":[0.0015557,0.001789,0.0020807,0.0025912,0.0037397]}}],"x":{"lo":0,"hi":5,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 4","xs":[1,2,3,4,5],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97664],[2.0,1.123],[3.0,1.3063],[4.0,1.6267],[5.0,2.3478]],"line":false}]},{"type":"curves","rect":[562,736,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.93643,1.0301,1.1237,1.2548,1.4908,2.01],"sig":[0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6],"replay":{"y":[0.93584,1.0294,1.123,1.254,1.4899,2.0087],"sig":[0.0018586,0.0020445,0.0022304,0.0024906,0.0029589,0.0039894]}}],"x":{"lo":0,"hi":6,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 5","xs":[1,2,3,4,5,6],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9365],[3.0,1.1238],[4.0,1.2549],[5.0,1.4908],[6.0,2.01]],"line":false}]},{"type":"curves","rect":[799,973,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.92499,0.99107,1.0461,1.1104,1.2067,1.3834,1.7661],"sig":[0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6,7],"replay":{"y":[0.92425,0.99027,1.0453,1.1095,1.2057,1.3822,1.7647],"sig":[0.0021973,0.0023542,0.002485,0.0026376,0.0028665,0.0032861,0.0041953]}}],"x":{"lo":0,"hi":7,"step":2,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 6","xs":[1,2,3,4,5,6,7],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.92507],[2.0,0.99105],[3.0,1.0462],[4.0,1.1103],[5.0,1.2066],[6.0,1.3835],[7.0,1.7662]],"line":false}]},{"type":"curves","rect":[1036,1210,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.92643,0.97606,1.0115,1.047,1.0925,1.1642,1.2972,1.5822],"sig":[0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6,7,8],"replay":{"y":[0.92556,0.97515,1.0106,1.046,1.0915,1.1631,1.296,1.5807],"sig":[0.0025587,0.0026958,0.0027937,0.0028916,0.0030175,0.0032153,0.0035827,0.0043699]}}],"x":{"lo":0,"hi":8,"step":5,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 7","xs":[1,2,3,4,5,6,7,8],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.92644],[2.0,0.97602],[4.0,1.047],[5.0,1.0926],[6.0,1.1642],[7.0,1.2972],[8.0,1.5823]],"line":false}]},{"type":"curves","rect":[1273,1447,50,207],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.93333,0.97222,0.99652,1.0178,1.0417,1.0746,1.1281,1.2283,1.4413],"sig":[0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6,7,8,9],"replay":{"y":[0.93239,0.97124,0.99553,1.0168,1.0407,1.0735,1.1269,1.2271,1.4399],"sig":[0.0029328,0.003055,0.0031313,0.0031982,0.0032733,0.0033767,0.0035447,0.0038597,0.004529]}}],"x":{"lo":0,"hi":9,"step":5,"label":""},"y":{"lo":0.8,"hi":3.0,"step":0.2,"label":""},"title":"bD\u2225 = 8","xs":[1,2,3,4,5,6,7,8,9],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.93339],[2.0,0.97229],[3.0,0.99652],[4.0,1.0178],[5.0,1.0418],[6.0,1.0747],[7.0,1.1281],[8.0,1.2284],[9.0,1.4414]],"line":false}]},{"type":"curves","rect":[88,262,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.94202,0.97342,0.99086,1.0044,1.018,1.0346,1.0585,1.0985,1.1739,1.3331],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6,7,8,9,10],"replay":{"y":[0.94107,0.97244,0.98987,1.0034,1.017,1.0335,1.0575,1.0974,1.1727,1.3317],"sig":[0.0033115,0.0034218,0.0034832,0.0035309,0.0035786,0.0036369,0.0037211,0.0038614,0.0041265,0.0046861]}}],"x":{"lo":0,"hi":10,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":"Series / exact"},"title":"bD\u2225 = 9","xs":[1,2,3,4,5,6,7,8,9,10],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.94204],[2.0,0.97341],[3.0,0.99088],[5.0,1.018],[6.0,1.0346],[7.0,1.0585],[8.0,1.0985],[9.0,1.1739],[10.0,1.3331]],"line":false}]},{"type":"curves","rect":[325,499,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.95069,0.97662,0.98958,0.99866,1.0068,1.0158,1.0275,1.045,1.0748,1.1314,1.2502],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,7,8,9,10,11],"replay":{"y":[0.9498,0.97571,0.98866,0.99772,1.0059,1.0265,1.044,1.0738,1.1303,1.249],"sig":[0.0036882,0.0037888,0.0038391,0.0038743,0.003906,0.0039862,0.0040541,0.0041697,0.0043892,0.0048502]}}],"x":{"lo":0,"hi":11,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 10","xs":[1,2,3,4,5,6,7,8,9,10,11],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.95069],[2.0,0.97663],[3.0,0.9896],[4.0,0.99865],[5.0,1.0069],[6.0,1.0158],[7.0,1.0275],[8.0,1.045],[9.0,1.0748],[10.0,1.1314],[11.0,1.2502]],"line":false}]},{"type":"curves","rect":[562,736,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.95855,0.98033,0.99023,0.99653,1.0017,1.0068,1.0129,1.0212,1.0341,1.0563,1.0986,1.1871],"sig":[0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,3,5,6,7,8,10,11,12],"replay":{"y":[0.95778,0.97955,0.98944,1.0009,1.006,1.0121,1.0204,1.0554,1.0977,1.1862],"sig":[0.0040574,0.0041496,0.0041916,0.00424,0.0042619,0.0042877,0.0043228,0.0044711,0.0046503,0.0050251]}}],"x":{"lo":0,"hi":12,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 11","xs":[1,2,3,4,5,6,7,8,9,10,11,12],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.95854],[2.0,0.98035],[3.0,0.99025],[4.0,0.99654],[6.0,1.0069],[7.0,1.0129],[8.0,1.0213],[9.0,1.0341],[10.0,1.0563],[11.0,1.0986],[12.0,1.1872]],"line":false}]},{"type":"curves","rect":[799,973,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.9653,0.98386,0.99159,0.99611,0.99949,1.0026,1.006,1.0102,1.0161,1.0255,1.042,1.0736,1.1395],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,4,5,6,8,9,10,12,13],"replay":{"y":[0.96471,0.98327,0.99551,0.99889,1.002,1.0095,1.0155,1.0249,1.073,1.1388],"sig":[0.0044142,0.0044991,0.0045551,0.0045706,0.0045848,0.0046193,0.0046466,0.0046896,0.0049096,0.0052106]}}],"x":{"lo":0,"hi":13,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 12","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9653],[2.0,0.98386],[3.0,0.9916],[4.0,0.9961],[5.0,0.99948],[6.0,1.0026],[7.0,1.006],[8.0,1.0102],[9.0,1.0161],[10.0,1.0255],[11.0,1.042],[12.0,1.0736],[13.0,1.1395]],"line":false}]},{"type":"curves","rect":[1036,1210,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.97093,0.98693,0.99309,0.9964,0.9987,1.0006,1.0026,1.0048,1.0077,1.012,1.0189,1.0312,1.0547,1.1036],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,2,4,5,7,8,10,11,13,14],"replay":{"y":[0.97058,0.98658,0.99605,0.99834,1.0022,1.0045,1.0117,1.0186,1.0543,1.1032],"sig":[0.0047547,0.0048331,0.0048795,0.0048907,0.0049097,0.0049207,0.004956,0.0049899,0.0051651,0.0054044]}}],"x":{"lo":0,"hi":14,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 13","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97094],[2.0,0.98693],[3.0,0.99311],[4.0,0.99641],[5.0,0.9987],[7.0,1.0026],[8.0,1.0048],[9.0,1.0077],[10.0,1.012],[11.0,1.019],[12.0,1.0312],[13.0,1.0547],[14.0,1.1036]],"line":false}]},{"type":"curves","rect":[1273,1447,276,433],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.97555,0.98948,0.99446,0.99695,0.99855,0.99981,1.001,1.0022,1.0037,1.0058,1.0089,1.014,1.023,1.0405,1.0768],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,4,6,7,9,10,12,13,15],"replay":{"y":[0.97548,0.99439,0.99688,0.99974,1.0009,1.0037,1.0057,1.0139,1.023,1.0767],"sig":[0.0050761,0.0051745,0.0051875,0.0052024,0.0052084,0.0052228,0.0052336,0.0052761,0.0053233,0.0056028]}}],"x":{"lo":0,"hi":15,"step":5,"label":""},"y":{"lo":0.9,"hi":1.4,"step":0.1,"label":""},"title":"bD\u2225 = 14","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.97557],[2.0,0.9895],[3.0,0.99449],[4.0,0.99696],[5.0,0.99857],[6.0,0.99982],[7.0,1.001],[8.0,1.0022],[9.0,1.0037],[10.0,1.0058],[11.0,1.0089],[12.0,1.014],[13.0,1.023],[14.0,1.0405],[15.0,1.0768]],"line":false}]},{"type":"curves","rect":[88,262,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.97931,0.99155,0.99563,0.99753,0.99868,0.99951,1.0002,1.001,1.0018,1.0028,1.0043,1.0065,1.0103,1.017,1.0299,1.0568],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,4,6,8,9,11,13,14,16],"replay":{"y":[0.97952,0.99584,0.99775,0.99973,1.0012,1.002,1.0045,1.0105,1.0172,1.057],"sig":[0.0053768,0.0054665,0.0054769,0.0054878,0.0054958,0.0055003,0.005514,0.0055468,0.0055836,0.0058022]}}],"x":{"lo":0,"hi":16,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":"Series / exact"},"title":"bD\u2225 = 15","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9793],[2.0,0.99154],[3.0,0.99562],[4.0,0.99753],[5.0,0.99867],[6.0,0.99951],[8.0,1.001],[9.0,1.0018],[10.0,1.0028],[11.0,1.0043],[12.0,1.0065],[13.0,1.0103],[14.0,1.017],[15.0,1.0299],[16.0,1.0568]],"line":false}]},{"type":"curves","rect":[325,499,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.98235,0.99319,0.99658,0.99806,0.99889,0.99946,0.99993,1.0004,1.0008,1.0014,1.0021,1.0031,1.0048,1.0075,1.0125,1.0221,1.0419],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,5,6,8,10,12,13,15,17],"replay":{"y":[0.98283,0.99706,0.99937,0.99995,1.0008,1.0019,1.0036,1.0053,1.013,1.0424],"sig":[0.0056564,0.0057383,0.0057516,0.0057549,0.0057601,0.0057659,0.0057761,0.0057854,0.0058298,0.0059994]}}],"x":{"lo":0,"hi":17,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 16","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98236],[2.0,0.99319],[3.0,0.99658],[4.0,0.99806],[5.0,0.99889],[6.0,0.99946],[7.0,0.99992],[8.0,1.0004],[9.0,1.0008],[10.0,1.0014],[11.0,1.0021],[12.0,1.0031],[13.0,1.0048],[14.0,1.0075],[15.0,1.0125],[16.0,1.0221],[17.0,1.0419]],"line":false}]},{"type":"curves","rect":[562,736,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.98483,0.99448,0.99732,0.99849,0.99911,0.99951,0.99982,1.0001,1.0004,1.0007,1.001,1.0015,1.0023,1.0035,1.0055,1.0091,1.0163,1.0309],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,5,7,9,10,12,14,16,18],"replay":{"y":[0.98552,0.99802,0.99981,1.0005,1.0011,1.0014,1.0022,1.0042,1.0098,1.0316],"sig":[0.0059154,0.0059905,0.0060012,0.0060054,0.0060087,0.0060105,0.0060158,0.0060273,0.0060614,0.0061923]}}],"x":{"lo":0,"hi":18,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 17","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98482],[2.0,0.99448],[3.0,0.99733],[4.0,0.99849],[5.0,0.99911],[6.0,0.99951],[7.0,0.99982],[9.0,1.0004],[10.0,1.0007],[11.0,1.001],[12.0,1.0015],[13.0,1.0023],[14.0,1.0035],[15.0,1.0055],[16.0,1.0091],[17.0,1.0163],[18.0,1.0309]],"line":false}]},{"type":"curves","rect":[799,973,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.98685,0.9955,0.99791,0.99884,0.99931,0.99959,0.9998,0.99997,1.0001,1.0003,1.0005,1.0008,1.0011,1.0016,1.0025,1.004,1.0067,1.012,1.0228],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,5,7,9,11,13,15,17,19],"replay":{"y":[0.98767,0.99874,1.0001,1.0006,1.001,1.0013,1.002,1.0033,1.0075,1.0236],"sig":[0.0061554,0.0062244,0.0062331,0.0062362,0.0062383,0.0062406,0.0062444,0.0062531,0.0062792,0.0063796]}}],"x":{"lo":0,"hi":19,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 18","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98684],[2.0,0.9955],[3.0,0.99791],[4.0,0.99884],[5.0,0.99931],[6.0,0.99959],[7.0,0.9998],[8.0,0.99997],[10.0,1.0003],[11.0,1.0005],[12.0,1.0008],[13.0,1.0011],[14.0,1.0016],[15.0,1.0025],[16.0,1.004],[17.0,1.0067],[18.0,1.012],[19.0,1.0228]],"line":false}]},{"type":"curves","rect":[1036,1210,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.9885,0.9963,0.99836,0.99911,0.99947,0.99968,0.99982,0.99993,1.0,1.0001,1.0002,1.0004,1.0006,1.0008,1.0012,1.0018,1.0029,1.0049,1.0088,1.0168],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,5,7,9,12,14,16,18,20],"replay":{"y":[0.98937,0.99923,1.0003,1.0007,1.0009,1.0013,1.0017,1.0027,1.0058,1.0177],"sig":[0.0063785,0.0064421,0.0064493,0.0064515,0.0064529,0.0064551,0.0064579,0.0064644,0.0064843,0.0065609]}}],"x":{"lo":0,"hi":20,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 19","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.9885],[2.0,0.9963],[3.0,0.99836],[4.0,0.99911],[5.0,0.99947],[6.0,0.99968],[7.0,0.99982],[8.0,0.99993],[9.0,1.0],[10.0,1.0001],[11.0,1.0002],[12.0,1.0004],[13.0,1.0006],[14.0,1.0008],[15.0,1.0012],[16.0,1.0018],[17.0,1.0029],[18.0,1.0049],[19.0,1.0088],[20.0,1.0168]],"line":false}]},{"type":"curves","rect":[1273,1447,502,659],"series":[{"label":"Planar series","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.98986,0.99693,0.9987,0.99932,0.9996,0.99975,0.99985,0.99993,0.99999,1.0001,1.0001,1.0002,1.0003,1.0004,1.0006,1.0009,1.0013,1.0021,1.0036,1.0065,1.0124],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Exact signal / itself","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar series, walked signal","color":"#1f5fbf","joined":false,"x":[1,3,5,8,10,12,14,17,19,21],"replay":{"y":[0.99065,0.9995,1.0004,1.0007,1.0008,1.001,1.0012,1.0021,1.0044,1.0132],"sig":[0.0065872,0.006646,0.006652,0.0066542,0.006655,0.0066559,0.0066573,0.0066634,0.0066785,0.0067368]}}],"x":{"lo":0,"hi":21,"step":5,"label":"Truncation index"},"y":{"lo":0.96,"hi":1.08,"step":0.04,"label":""},"title":"bD\u2225 = 20","xs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"printed":[{"label":"Journal","color":"#1f5fbf","points":[[1.0,0.98986],[2.0,0.99694],[3.0,0.99871],[4.0,0.99932],[5.0,0.99959],[6.0,0.99975],[7.0,0.99985],[8.0,0.99992],[10.0,1.0],[12.0,1.0002],[13.0,1.0003],[14.0,1.0004],[15.0,1.0006],[16.0,1.0009],[17.0,1.0013],[18.0,1.0021],[19.0,1.0036],[20.0,1.0065],[21.0,1.0124]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Lines: calculated. Dots: the same partial sums over the signal read from stored walks, with one standard error. The dashed line means agreement with the exact planar signal.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig3","frame":[740,565],"box":{"x":0.083,"y":0.224,"w":0.4,"h":0.232},"panels":[{"type":"curves","rect":[74,352,22,506],"series":[{"label":"Planar","color":"#1f5fbf","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[5.1065,9.3459,13.241,17.143,21.081,25.041,29.012,32.988,36.968,40.95,44.934,48.919,52.904,56.891,60.877,64.864,68.852,72.839,76.827,80.815],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Spherical","color":"#24734f","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[4.1509,6.2304,7.4468,8.3098,8.9793,9.5262,9.9887,10.389,10.743,11.059,11.345,11.606,11.846,12.068,12.275,12.469,12.651,12.822,12.984,13.138],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar, walked","color":"#1f5fbf","joined":false,"x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"replay":{"y":[5.1096,9.3537,13.245,17.132,21.07,25.075,29.137,33.223,37.304,41.363,45.401,49.438,53.508,57.642,61.849,66.105,70.368,74.595,78.761,82.852],"sig":[0.0097989,0.028813,0.057768,0.094283,0.13603,0.18355,0.23814,0.29974,0.36448,0.42761,0.48921,0.5542,0.62776,0.71097,0.79968,0.88772,0.97154,1.051,1.1266,1.1986]}},{"label":"Spherical, walked","color":"#24734f","joined":false,"x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"replay":{"y":[4.1553,6.2389,7.4585,8.3239,8.995,9.5431,10.006,10.407,10.761,11.077,11.362,11.623,11.862,12.083,12.289,12.482,12.662,12.832,12.993,13.145],"sig":[0.0054598,0.010069,0.014022,0.017652,0.02108,0.024368,0.027553,0.03066,0.033706,0.036701,0.039656,0.042575,0.045466,0.04833,0.051173,0.053995,0.0568,0.059588,0.062362,0.065122]}}],"x":{"lo":0,"hi":200,"step":50,"label":"Baseline signal / noise"},"y":{"lo":0,"hi":90,"step":15,"label":"Weighting limit, bD\u2225"},"title":"","xs":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[10.0,5.1071],[20.0,9.3454],[30.0,13.24],[40.0,17.142],[50.0,21.001],[70.0,28.999],[80.0,32.91],[140.0,56.911],[150.0,60.798],[160.0,64.808],[190.0,76.81],[200.0,81.05]],"line":false},{"label":"Spherical journal","color":"#24734f","points":[[10.0,4.1064],[20.0,6.2044],[30.0,7.4052],[40.0,8.3047],[60.0,9.5055],[70.0,9.9058],[90.0,10.711],[100.0,11.01],[110.0,11.312],[120.0,11.611],[130.0,11.811],[140.0,12.008],[160.0,12.411],[180.0,12.811],[190.0,12.91],[200.0,13.11]],"line":false}],"legend":{"x":84,"y":32,"w":176,"row":20,"font":14,"cols":1}},{"type":"curves","rect":[448,726,22,506],"series":[{"label":"Linear","color":"#a33931","x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[12.5,50.0,112.5,200.0,312.5,450.0,612.5,800.0,1012.5,1250.0,1512.5,1800.0,2112.5,2450.0,2812.5,3200.0,3612.5,4050.0,4512.5,5000.0],"sig":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Linear, walked","color":"#a33931","joined":false,"x":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"replay":{"y":[12.425,49.535,111.54,198.58,309.43,441.65,600.03,791.38,977.47,1196.9,1461.0,1722.1,2022.6,2376.1,2725.5,3079.0,3465.0,3893.3,4345.2,4780.3],"sig":[0.046916,0.30708,0.90171,1.8781,3.1364,4.9686,7.2538,10.128,21.414,30.117,34.881,44.604,58.597,65.294,78.423,75.194,117.34,110.65,131.16,139.12]}}],"x":{"lo":0,"hi":200,"step":50,"label":"Baseline signal / noise"},"y":{"lo":0,"hi":5000,"step":1000,"label":"Weighting limit, bD\u2225"},"title":"","xs":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],"printed":[{"label":"Linear journal","color":"#a33931","points":[[10.0,12.427],[20.0,49.97],[30.0,112.5],[40.0,200.01],[50.0,312.51],[60.0,449.99],[70.0,612.59],[80.0,800.04],[90.0,1012.5],[100.0,1250.0],[110.0,1512.6],[120.0,1800.0],[130.0,2112.5],[140.0,2450.0],[150.0,2812.6],[160.0,3200.0],[170.0,3612.5],[180.0,4050.0],[190.0,4512.5],[200.0,5000.0]],"line":false}],"legend":{"x":458,"y":32,"w":176,"row":20,"font":14,"cols":1}}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Lines: calculated. Dots: read from stored walks, with one standard error. The linear limits have a scale of their own.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig4","frame":[1190,743],"box":{"x":0.087,"y":0.538,"w":0.82,"h":0.378},"panels":[{"type":"curves","rect":[96,394,49,206],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.055825,0.051597,0.048047,0.045028,0.042433,0.04018,0.038207],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.055612,0.051659,0.048217,0.045192,0.042514,0.040127,0.037987],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.055741,0.051512,0.047961,0.044944,0.042352,0.040103,0.038134],"sig":[0.0002236,0.0002041,0.00018768,0.0001739,0.00016239,0.00015283,0.00014493]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 0 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.07 \u00b7 \u03b2 0.44","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.055287],[0.13333,0.051732],[0.125,0.048323],[0.11765,0.044086],[0.11111,0.042289],[0.10526,0.040136],[0.1,0.038533]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.054654],[0.13333,0.051061],[0.125,0.047915],[0.11765,0.045134],[0.11111,0.042665],[0.10526,0.040449],[0.1,0.038455]],"line":false}]},{"type":"curves","rect":[473,771,49,206],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.051843,0.048263,0.045248,0.042675,0.040451,0.038507,0.036793],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.051649,0.048321,0.045402,0.04282,0.040521,0.03846,0.036602],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.051724,0.048142,0.04513,0.04256,0.040341,0.038403,0.036694],"sig":[0.00021534,0.00019691,0.00018152,0.00016869,0.00015805,0.00014925,0.00014198]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 0 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 0.97 \u00b7 \u03b2 0.34","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.051876],[0.13333,0.04795],[0.125,0.046022],[0.11765,0.043168],[0.11111,0.040983],[0.10526,0.039407],[0.1,0.037564]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.051583],[0.13333,0.048483],[0.125,0.045751],[0.11765,0.043325],[0.11111,0.041156],[0.10526,0.039204],[0.1,0.037439]],"line":false}]},{"type":"curves","rect":[850,1148,49,206],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.051033,0.047665,0.044806,0.042347,0.040207,0.038326,0.036657],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.050876,0.047711,0.04493,0.042465,0.040265,0.038288,0.036503],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.050877,0.047514,0.044662,0.042212,0.040081,0.038209,0.03655],"sig":[0.00021213,0.00019437,0.00017955,0.00016721,0.00015696,0.00014846,0.00014142]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 0 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 0.93 \u00b7 \u03b2 0.31","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.052054],[0.13333,0.048353],[0.125,0.045188],[0.11765,0.0411],[0.11111,0.039792],[0.10526,0.038411],[0.1,0.035869]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.051326],[0.13333,0.047949],[0.125,0.044988],[0.11765,0.042378],[0.11111,0.040049],[0.10526,0.037967],[0.1,0.036091]],"line":false}]},{"type":"curves","rect":[96,394,283,440],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.055331,0.051106,0.047559,0.044542,0.04195,0.039699,0.037727],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.055123,0.051168,0.047725,0.044703,0.042029,0.039647,0.037512],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.05507,0.05085,0.047306,0.044292,0.041702,0.039454,0.037484],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.055383,0.051154,0.047602,0.044581,0.041985,0.039731,0.037756],"sig":[0.00027615,0.00025235,0.00023205,0.00021464,0.00019963,0.00018666,0.00017542]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 1 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.08 \u00b7 \u03b2 0.45","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.055127],[0.13333,0.050329],[0.125,0.047007],[0.11765,0.043501],[0.11111,0.041294],[0.10526,0.038433],[0.1,0.037626]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.054287],[0.13333,0.050375],[0.125,0.046969],[0.11765,0.043984],[0.11111,0.04134],[0.10526,0.038984],[0.1,0.036877]],"line":false}],"legend":{"x":218,"y":374,"w":172,"row":14,"font":11,"cols":1,"border":false}},{"type":"curves","rect":[473,771,283,440],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.051351,0.047773,0.044761,0.04219,0.039968,0.038027,0.036313],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.05116,0.04783,0.044912,0.042333,0.040037,0.03798,0.036126],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.051091,0.047517,0.044509,0.041941,0.039721,0.037782,0.036071],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.051362,0.047781,0.044767,0.042195,0.039972,0.038029,0.036315],"sig":[0.00026737,0.00024473,0.00022555,0.00020918,0.00019511,0.00018297,0.00017241]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 1 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 0.98 \u00b7 \u03b2 0.34","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.049489],[0.13333,0.04695],[0.125,0.045183],[0.11765,0.041812],[0.11111,0.039465],[0.10526,0.039844],[0.1,0.035403]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.050338],[0.13333,0.047201],[0.125,0.044443],[0.11765,0.042004],[0.11111,0.039822],[0.10526,0.037865],[0.1,0.036094]],"line":false}]},{"type":"curves","rect":[850,1148,283,440],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.050541,0.047175,0.044319,0.041863,0.039725,0.037845,0.036178],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.050387,0.047221,0.04444,0.041977,0.039781,0.037808,0.036028],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.050281,0.04692,0.044067,0.041613,0.039478,0.037601,0.035936],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.050513,0.047151,0.044299,0.041846,0.039712,0.037835,0.036171],"sig":[0.00026399,0.0002421,0.00022355,0.0002077,0.00019405,0.00018223,0.00017192]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":""},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 1 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 0.94 \u00b7 \u03b2 0.31","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.049913],[0.13333,0.046493],[0.125,0.044387],[0.11765,0.040962],[0.11111,0.039095],[0.10526,0.037863],[0.1,0.03567]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.049762],[0.13333,0.046645],[0.125,0.043903],[0.11765,0.041478],[0.11111,0.039311],[0.10526,0.037369],[0.1,0.035611]],"line":false}]},{"type":"curves","rect":[96,394,517,674],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.05361,0.049407,0.045879,0.042882,0.040306,0.038071,0.036114],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.053415,0.049466,0.046037,0.043033,0.04038,0.038021,0.035911],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.052551,0.048376,0.044874,0.0419,0.039346,0.037131,0.035193],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.0537,0.049475,0.04593,0.042917,0.04033,0.038085,0.036121],"sig":[0.0003052,0.00027682,0.00025239,0.00023131,0.00021312,0.00019747,0.000184]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":"Signal / baseline"},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.25 \u00b7 \u03b1 1.11 \u00b7 \u03b2 0.47","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.052607],[0.13333,0.048624],[0.125,0.044235],[0.11765,0.042272],[0.11111,0.040572],[0.10526,0.037276],[0.1,0.034875]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.052325],[0.13333,0.048467],[0.125,0.045115],[0.11765,0.042174],[0.11111,0.039584],[0.10526,0.037274],[0.1,0.035211]],"line":false}]},{"type":"curves","rect":[473,771,517,674],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.049634,0.046078,0.043086,0.040533,0.038328,0.036402,0.034703],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.049454,0.046133,0.043229,0.040668,0.038392,0.036357,0.034526],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.048578,0.04505,0.042083,0.039554,0.03737,0.035464,0.033783],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.049682,0.046106,0.043099,0.040535,0.03832,0.036387,0.034683],"sig":[0.00029546,0.00026833,0.00024513,0.00022523,0.00020812,0.0001934,0.00018071]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.5 \u00b7 \u03b1 1.01 \u00b7 \u03b2 0.35","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.048573],[0.13333,0.045491],[0.125,0.040989],[0.11765,0.040111],[0.11111,0.037203],[0.10526,0.033901],[0.1,0.034082]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.047953],[0.13333,0.044755],[0.125,0.041957],[0.11765,0.039488],[0.11111,0.037293],[0.10526,0.035329],[0.1,0.033559]],"line":false}]},{"type":"curves","rect":[850,1148,517,674],"series":[{"label":"signal, calculated","color":"#1f5fbf","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.048826,0.045481,0.042645,0.040206,0.038085,0.036221,0.034568],"sig":[0,0,0,0,0,0,0]}},{"label":"power-law fit","color":"#a33931","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[5,4],"replay":{"y":[0.048681,0.045525,0.042759,0.040314,0.038137,0.036186,0.034427],"sig":[0,0,0,0,0,0,0]}},{"label":"as the authors\u2019 code","color":"#8a8f98","x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.04777,0.044454,0.041643,0.039227,0.037127,0.035283,0.033649],"sig":[0,0,0,0,0,0,0]}},{"label":"signal, walked","color":"#1f5fbf","joined":false,"x":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"replay":{"y":[0.048834,0.045477,0.042631,0.040186,0.03806,0.036193,0.034538],"sig":[0.00029174,0.00026545,0.00024297,0.00022367,0.00020704,0.00019268,0.00018026]}}],"x":{"lo":0.1,"hi":0.15,"step":0.01,"label":"Inverse weighting, 1/b (\u00b5m\u00b2/ms)"},"y":{"lo":0.03,"hi":0.06,"step":0.01,"label":""},"title":"R \u00d7 1.5 \u00b7 D\u22a5 0.75 \u00b7 \u03b1 0.97 \u00b7 \u03b2 0.32","xs":[0.14286,0.13333,0.125,0.11765,0.11111,0.10526,0.1],"printed":[{"label":"Journal signal","color":"#1f5fbf","points":[[0.14286,0.047151],[0.13333,0.044235],[0.125,0.042708],[0.11765,0.039475],[0.11111,0.037572],[0.10526,0.035652],[0.1,0.033632]],"line":false},{"label":"Journal fit","color":"#a33931","points":[[0.14286,0.047384],[0.13333,0.044416],[0.125,0.041809],[0.11765,0.039503],[0.11111,0.037439],[0.10526,0.03559],[0.1,0.033919]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Blue line: the direction-averaged signal, calculated and averaged over possible noise values. Blue dots: the same from stored walks, with one standard error. Broken red line: the fitted power law. Thin grey line: the calculated signal with the loss across the fibre counted as in the authors\u2019 public code.","no_difference":true,"printed_note":"Open squares mark the values read from the journal article."},{"id":"fig5","frame":[990,490],"box":{"x":0.381,"y":0.056,"w":0.554,"h":0.291},"panels":[{"type":"curves","rect":[100,455,30,174],"series":[{"label":"Planar","color":"#1f5fbf","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[10,15,25,25,30,35,40,50,50,60],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar, walked","color":"#1f5fbf","joined":false,"x":[1,2,3,4,5,6,7,8,9,10],"replay":{"y":[10.0,15.0,25.0,25.0,30.0,35.0,40.0,50.0,50.0,60.0],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.5376,0.0]}},{"label":"Linear","color":"#a33931","x":[1,2,3,4,5,6,7,8,9,10],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[10,20,25,30,35,40,50,50,60,60],"sig":[0,0,0,0,0,0,0,0,0,0]}},{"label":"Linear, walked","color":"#a33931","joined":false,"x":[1,2,3,4,5,6,7,8,9,10],"replay":{"y":[10.0,20.0,25.0,30.0,35.0,40.0,50.0,50.0,60.0,60.0],"sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7]}}],"x":{"lo":1,"hi":10,"step":3,"label":"Diffusion weighting, b (ms/\u00b5m\u00b2)"},"y":{"lo":0,"hi":85,"step":20,"label":"Directions"},"title":"A","xs":[1,2,3,4,5,6,7,8,9,10],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[0.99994,4.9972],[1.9999,11.001],[2.9998,12.996],[4.0001,19.998],[5.0,23.0],[5.9999,23.997],[6.9999,30.999],[8.0001,36.998],[9.0001,45.002],[10.0,45.002]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[0.99994,10.997],[1.9999,19.0],[2.9998,23.997],[4.0001,31.996],[5.0,40.998],[5.9999,45.002],[6.9999,45.002],[8.0001,68.999],[9.0001,70.999],[10.0,78.998]],"line":false}]},{"type":"curves","rect":[578,930,30,174],"series":[{"label":"Planar","color":"#1f5fbf","x":[30,40,50,60,70,80],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.9779,0.97104,0.97404,0.97167,0.97518,0.97527],"sig":[0,0,0,0,0,0]}},{"label":"Planar, walked","color":"#1f5fbf","joined":false,"x":[30,40,50,60,70,80],"replay":{"y":[0.98057,0.97383,0.97679,0.9744,0.97793,0.97801],"sig":[0.0023978,0.0026507,0.0025029,0.0025051,0.0025449,0.0025174]}},{"label":"Linear","color":"#a33931","x":[30,40,50,60,70,80],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.55186,0.55054,0.5517,0.55056,0.55053,0.55111],"sig":[0,0,0,0,0,0]}},{"label":"Linear, walked","color":"#a33931","joined":false,"x":[30,40,50,60,70,80],"replay":{"y":[0.55335,0.55205,0.5533,0.55211,0.55206,0.55266],"sig":[0.00096872,0.0010642,0.0010849,0.0010387,0.0010283,0.0010391]}}],"x":{"lo":30,"hi":80,"step":10,"label":"Directions"},"y":{"lo":0,"hi":1.15,"step":0.5,"label":"\u03b1"},"title":"B","xs":[30,40,50,60,70,80],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[30.0,0.92],[39.999,0.96999],[50.0,0.98],[60.001,0.96999],[70.001,1.04],[80.0,0.99001]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[30.0,0.61],[39.999,0.56996],[60.001,0.56996],[70.001,0.57997],[80.0,0.56001]],"line":false}]},{"type":"curves","rect":[100,455,285,429],"series":[{"label":"Planar","color":"#1f5fbf","x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.96607,0.94495,0.88774,0.82142,0.75803,0.7012,0.65104,0.60679,0.56759,0.5327,0.50147],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Planar, walked","color":"#1f5fbf","joined":false,"x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"replay":{"y":[0.97092,0.95238,0.89743,0.83145,0.76761,0.71012,0.65931,0.61447,0.57474,0.53938,0.50772],"sig":[0.0043139,0.0070364,0.0096016,0.010058,0.0096012,0.0089297,0.0082705,0.0076746,0.0071463,0.0066792,0.0062651]}},{"label":"Linear","color":"#a33931","x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"dash":[],"exact":true,"stroke":[1,0],"replay":{"y":[0.54601,0.53798,0.52252,0.50608,0.4898,0.47411,0.45912,0.44484,0.43126,0.41832,0.406],"sig":[0,0,0,0,0,0,0,0,0,0,0]}},{"label":"Linear, walked","color":"#a33931","joined":false,"x":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"replay":{"y":[0.54784,0.54014,0.525,0.50864,0.49233,0.47657,0.4615,0.44715,0.43348,0.42047,0.40808],"sig":[0.0011479,0.0013489,0.0016016,0.0016945,0.0016937,0.0016583,0.0016125,0.0015644,0.0015168,0.0014706,0.0014263]}}],"x":{"lo":0,"hi":0.05,"step":0.01,"label":"Still-water signal fraction"},"y":{"lo":0.4,"hi":1,"step":0.2,"label":"\u03b1"},"title":"C","xs":[0.002,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05],"printed":[{"label":"Planar journal","color":"#1f5fbf","points":[[0.002,0.97001],[0.005,0.94999],[0.01,0.90998],[0.015,0.90998],[0.02,0.79],[0.025,0.66001],[0.03,0.69001],[0.035,0.58],[0.04,0.59999],[0.045,0.56002],[0.05,0.56002]],"line":false},{"label":"Linear journal","color":"#a33931","points":[[0.002,0.54],[0.005,0.55001],[0.01,0.52001],[0.015,0.53002],[0.02,0.53002],[0.025,0.47],[0.03,0.48001],[0.04,0.44],[0.045,0.43003],[0.05,0.41001]],"line":false}]}],"fonts":{"tick":15,"label":17,"ylabel":17,"title":18,"inside":14,"dot":3},"note":"Planar in blue and linear in red. Lines: calculated. Dots: read from stored walks, with one standard error. Panel D shows the published result.","no_difference":true,"windows":[[475,990,246,490]],"printed_note":"Open squares mark the values read from the journal article."}];</script>
 <script>/* Replaying the field: one renderer for every replayed figure.
  *
  * A figure is a JSON description (built by tools/replay_tools/figure.py) drawn on a canvas laid over the printed
@@ -2199,9 +2633,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
