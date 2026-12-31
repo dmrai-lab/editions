@@ -77,7 +77,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Calculated, as in the article. <b>Printed</b>: lines, read from the article&#x27;s Fig. 1 to about 3 % of the value.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>The idea of the article:</b> water diffuses in its cell and loses its signal where it meets a sink; in this figure the wall is the only sink. Water close by goes first, water in the middle has to travel. So the signal does not fade in one step but as a sum of steps, called modes, each with its own decay time.</p>
@@ -142,7 +142,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1000/720">
   <div class="figbox" id="fig1" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -155,7 +155,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Calculated, as in the article. Dotted: where the first mode ends when the wall takes everything. <b>Printed</b>: lines, read from the article&#x27;s Fig. 2 to about 0.5 % of the signal for the first mode, and to about 3 % of the value for the second and the third, which the article draws on a logarithmic scale.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> how much of the signal each mode carries. For a weak wall the first has it all. For a strong one it keeps 81 per cent between plates, 69 in a cylinder and 61 in a sphere (dotted), and the rest goes to the faster ones.</p>
@@ -220,7 +220,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1520/660">
   <div class="figbox" id="fig2" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -233,7 +233,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="replay" class="on">Replayed</button><button data-v="diff">Difference</button>
   </span>
-  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <span class="note">Plates. Dotted: the table's law for a weak wall. Broken: its law for a strong one. Dots: walked.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the article's table of laws, drawn. How long the first three modes last between plates, against the strength of the wall. Full lines: exact. Dotted: the table's law for a weak wall. Broken: its law for a strong one.</p>
@@ -362,8 +362,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs"><summary>The packs behind this figure (1)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>1151067647f6b411e8345c496d3e6c9c1a2d27a1</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/1151067647f6b411e8345c496d3e6c9c1a2d27a1/packs/plane/d20.00um.rpk">packs/plane/d20.00um.rpk</a></td><td><code>514ec3d9af60d37724d8121ecb0bd9228d2c108443af539bdc0f1e9cb4ee107a</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (1)</summary><p class="terms"><b>Free for research and teaching (CC BY-NC-SA 4.0). Use in a product or a paid service needs a licence: rutger.fick@dmrai-lab.org</b> <a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/main/LICENSING.md">The terms</a></p><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>1151067647f6b411e8345c496d3e6c9c1a2d27a1</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/1151067647f6b411e8345c496d3e6c9c1a2d27a1/packs/plane/d20.00um.rpk">packs/plane/d20.00um.rpk</a></td><td><code>514ec3d9af60d37724d8121ecb0bd9228d2c108443af539bdc0f1e9cb4ee107a</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1000/720">
   <div class="figbox" id="table1" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -376,7 +376,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span><label>the cell is <select id="fig4-cell"></select> </label>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Calculated, as in the article. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 4 to about 0.001 in the logarithm of the signal and 0.02 ms; the grey ones are the points measured by Hazelwood and co-workers, as the article shows them.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the signal of water in rat muscle in its first five milliseconds, as the article's theory gives it. A tenth of the water lies outside the cell and fades slowly. Inside, the cell is a solid cylinder; the text also tries plates and a sphere, and the switch shows them.</p>
@@ -437,7 +437,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1000/720">
   <div class="figbox" id="fig4" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -450,7 +450,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span><label>outer over inner radius <select id="fig5-cell"></select> </label>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Calculated, as in the article. Dotted: the six modes of Table II alone. <b>Printed</b>: open squares, read from the article&#x27;s Fig. 5 to about 0.001 in the logarithm of the signal and 0.02 ms; the grey ones are the points measured by Hazelwood and co-workers, as the article shows them.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the same decay for a cell that is a ring between two walls: the inner one takes all signal that touches it, the outer one some. The article tried several ratios of the two radii and judged by eye; it chose 3 and found 3.5 almost as good.</p>
@@ -510,7 +510,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1000/720">
   <div class="figbox" id="fig5" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -523,7 +523,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">The six slowest modes of a ring, outer over inner radius 3. Calculated, as in the article. <b>Printed</b>: open squares, the numbers printed in the article&#x27;s Table 2; it gives two decimals, so its two smallest shares (0.01 %) are known only to within half their size.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the article's table of the first six modes of the ring in Figure 5: how long each lasts, and how much of the signal it carries. Together they hold 97.8 per cent.</p>
@@ -580,7 +580,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1520/580">
   <div class="figbox" id="table2" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -1629,9 +1629,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1745,7 +1755,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
