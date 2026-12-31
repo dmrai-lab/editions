@@ -99,7 +99,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="replay" class="on">Replayed</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">A and B share the first colour bar. The line in C marks equal sensitivity.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> In this comparison, conventional diffusion MRI uses two shots in the time INDI uses one. The first two panels show the predicted signal with diffusion weighting turned off. The last divides the INDI signal by the conventional signal. With the same noise in both, this is also the ratio of their signal-to-noise ratios.</p>
@@ -108,6 +108,7 @@ header.top p{margin:4px 0;color:#444}
 <p><b>Checked by two methods.</b> The recovery formulas and numerical recovery followed by radio-frequency pulses agree within 0.000000000001 across 3,731 points per map. The model describes signal recovery with diffusion weighting off.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
+  <details class="tab settings"><summary>The settings of this figure</summary><p><b>Panels: a, b, c</b>. Shown: signal. Free, closed, steady state. Made with: formula.</p><div class="scroll"><table class="replayed settings"><tbody><tr><th style="white-space:normal;text-align:left;vertical-align:top">Direction of the fibres</th><td style="white-space:normal;text-align:left;vertical-align:top">every direction<br><small>Our choice. Nothing is diffusion weighted here, so no direction is in play.</small></td></tr><tr><th style="white-space:normal;text-align:left;vertical-align:top">Main field</th><td style="white-space:normal;text-align:left;vertical-align:top">1 to 16.4 T<br><small>Printed, p. 2203. A range, not a sweep: the caption says the T1 and TR values are typical of tissue at these field strengths; the calculation itself holds no field.</small></td></tr><tr><th style="white-space:normal;text-align:left;vertical-align:top">What the figure finds</th><td style="white-space:normal;text-align:left;vertical-align:top">1.76<br><small>Printed, p. 2203. TR divided by T1 at which INDI and conventional dMRI give the same signal (the dashed line in c); the caption and the Discussion print about 1.76, the formula gives 1.7627.</small></td></tr></tbody></table></div><p>Signal with no diffusion weighting, in units of the equilibrium magnetisation, after the dummy scans have brought it to a steady state (p. 2200, p. 2203). a and b compare conventional diffusion MRI (each of two images gets half of TR) with INDI (first pulse 45 deg, second 90 deg, both images in one TR); c is INDI divided by conventional, which is also the ratio of their SNR for the same noise, standard deviation 1 (p. 2203). the form has no place for TR or T1: TR from 0.5 to 5 s and T1 from 0.5 to 2.5 s (p. 2200, axes p. 2203); ours is drawn every 0.05 s on both, the article gives no spacing. T2 does not enter. The Methods print the recovery exponents without a minus sign and the Discussion with one; the figure follows the Discussion.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/ianus-2018/figures/fig5/replay.py</code> then <code>papers/ianus-2018/figures/fig5/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/ianus-2018/figures/fig5/replay.py</span><button type="button" data-copy="code-fig5-0">Copy</button></div><pre id="code-fig5-0"><code>&quot;&quot;&quot;Recompute the three Fig. 5 maps of Ianuş and Shemesh (2018).&quot;&quot;&quot;
 
@@ -197,7 +198,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-06.avif" alt="Page 6 of the original article" loading="eager">
   <div class="figbox" id="fig5" style="left:11.2459%;top:9.2533%;width:77.7054%;height:18.8055%"><canvas></canvas></div>
@@ -1068,9 +1069,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1184,7 +1195,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
