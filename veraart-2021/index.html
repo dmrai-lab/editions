@@ -122,7 +122,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="replay" class="on">Replayed</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">Gamma radius distributions and their effective radii.</span>
   <details><summary>How this figure was replayed</summary>
 <p><b>What you see.</b> Each dot represents one distribution of axon radii. Each color keeps the Gamma scale fixed. The three insets show the distributions behind the filled circles.</p>
@@ -131,6 +131,7 @@ header.top p{margin:4px 0;color:#444}
 <p><b>Checked by two methods.</b> The Gamma moment formulas and numerical integration give radii within 0.000000000001 µm across 100 pairs. The density formula and SciPy agree within 0.000000000001 µm⁻¹ at 1,500 samples. These panels show radius distributions and their moments.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
+  <details class="tab settings"><summary>The settings of this figure</summary><p><b>Panels: scatter, three insets</b>. Shown: sensitivity. Cylinder, closed, pulse pair. Made with: formula.</p><div class="scroll"><table class="replayed settings"><tbody><tr><th style="white-space:normal;text-align:left;vertical-align:top">Size (diameter or distance between walls)</th><td style="white-space:normal;text-align:left;vertical-align:top">1, 1.2, 1.4 µm<br><small>Calculated from the others, p. 8. The legend prints the Gamma scale of the radii as 0.5, 0.6 and 0.7 (one per colour, no unit printed; read as µm like the radius axes); doubled here to diameters, 1.0, 1.2 and 1.4. The shape is dimensionless: 2.6, 1.6 and 0.9 are printed over the three insets (p. 8); the shapes of the open dots are read off the drawing, not printed. The axes show mean radius 0.2 to 1.8 and effective radius 2 to 4 (ticks, p. 8), that is mean diameter 0.4 to 3.6 and effective diameter 4 to 8; the three insets run to a radius of 5, a diameter of 10.</small></td></tr><tr><th style="white-space:normal;text-align:left;vertical-align:top">Direction of the fibres</th><td style="white-space:normal;text-align:left;vertical-align:top">every direction<br><small>Printed, p. 2. The effective radius is the one of the powder-averaged signal (p. 2); the figure draws no direction.</small></td></tr><tr><th style="white-space:normal;text-align:left;vertical-align:top">What the figure finds</th><td style="white-space:normal;text-align:left;vertical-align:top">6 µm<br><small>Calculated from the others, p. 8. The effective diameter of the three filled circles, twice the effective radius of 3 that the caption prints (p. 8, no unit printed); the radius axes of the article are in µm.</small></td></tr></tbody></table></div><p>Calculated from the Gamma distribution of axon radii alone: the effective radius is the ratio of the sixth to the second moment, to the power one quarter, in the limit of long pulses (p. 2). No gradient, time, diffusivity or noise enters the figure. The scan of the article (pulses of 15 ms, 30 ms from the start of one to the start of the next, up to 273 mT/m, b of 6 and 30 ms/µm²; p. 3) is not part of this figure.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
   <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/veraart-2021/figures/fig7/replay.py</code> then <code>papers/veraart-2021/figures/fig7/figure.py</code>. Step 1 does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the settings to the values</span><span class="path">papers/veraart-2021/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Figure 7: calculate the Gamma scatter and the three highlighted distributions.&quot;&quot;&quot;
 import json
@@ -220,7 +221,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 scipy==1.17.1</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/fc108a50e57b7c1875409a3078b1184e4dc36571">dmipy-replay <code>fc108a50</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/e63be8f13d242dd75ccc59d4c03d621970153675">dmipy-analytic <code>e63be8f1</code></a>. These are earlier commits of the public main branch. The latest reader asks more of a pack’s header than these packs state; a corrected set is being prepared.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 git+https://github.com/dmrai-lab/dmipy-replay@fc108a50e57b7c1875409a3078b1184e4dc36571 git+https://github.com/dmrai-lab/dmipy-analytic@e63be8f13d242dd75ccc59d4c03d621970153675 scipy==1.17.1</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-10.avif" alt="Page 10 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:7.9429%;top:6.6160%;width:40.5083%;height:24.9999%"><canvas></canvas></div>
@@ -1085,9 +1086,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1201,7 +1212,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
