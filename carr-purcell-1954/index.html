@@ -28,6 +28,7 @@ header.top p{margin:4px 0;color:#444}
 .audit h2{font-size:17px;margin:0 0 6px}
 .audit .lede{margin:0 0 8px;color:#444}
 .audit ol.finds{margin:0 0 10px;padding-left:22px}.audit ol.finds li{margin:0 0 7px}
+.audit h3{font-size:14px;margin:10px 0 4px}.audit ul.differ{margin:0 0 4px;padding-left:20px}.audit ul.differ li{margin:0 0 5px}.audit p.differ{margin:0 0 10px;color:#666;font-size:12px}
 .audit .reply{display:block;margin-top:3px;color:#555;font-style:italic}
 .audit a{color:var(--accent)}
 .audit table{border-collapse:collapse;width:100%;font-size:13px}
@@ -92,7 +93,7 @@ header.top p{margin:4px 0;color:#444}
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as printed in 1954. Original: Carr HY, Purcell EM. Phys Rev 1954;94(3):630-638, <a href='https://doi.org/10.1103/physrev.94.630'>doi:10.1103/PhysRev.94.630</a>. In the public domain in the United States: no renewal of its copyright was found. Not the journal's edition; not endorsed by the authors or the journal.</div>
 <div class="ctrl player" id="ctrl-fig3">
   <span class="figname">Fig. 3</span>
-  
+
   <button class="play" type="button">Play</button>
   <input type="range" min="0" max="1000" value="0" aria-label="moment in the sequence"><span class="clock note"></span>
   <span class="cert">An illustration, not a measurement</span>
@@ -107,8 +108,7 @@ header.top p{margin:4px 0;color:#444}
   <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the article’s exact formula, within 1.4 standard errors.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig3/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig3/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, played, part 1 of 2: how an echo is made, after a short and after a long wait. In the gradient of the article&#x27;s coil; the times are our choice. Output: spins.npz and illustration.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig3/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig3/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig3/replay.py</span><button type="button" data-copy="code-fig3-0">Copy</button></div><pre id="code-fig3-0"><code>&quot;&quot;&quot;Fig. 3, played, part 1 of 2: how an echo is made, after a short and after a long wait. In the gradient of the article&#x27;s coil; the times are our choice. Output: spins.npz and illustration.json beside this script.
 
     PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig3/replay.py
 &quot;&quot;&quot;
@@ -136,7 +136,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-03.avif" alt="Page 3 of the original article" loading="lazy">
   <div class="figbox" id="fig3" style="display:none;left:10.0000%;top:10.0000%;width:80.0000%;height:30.0000%"><canvas></canvas></div>
@@ -151,7 +151,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="banner"><b>Replayed edition by dmrai-lab.</b> Figures recomputed; text and layout as printed in 1954. Original: Carr HY, Purcell EM. Phys Rev 1954;94(3):630-638, <a href='https://doi.org/10.1103/physrev.94.630'>doi:10.1103/PhysRev.94.630</a>. In the public domain in the United States: no renewal of its copyright was found. Not the journal's edition; not endorsed by the authors or the journal.</div>
 <div class="ctrl player" id="ctrl-fig6">
   <span class="figname">Fig. 6</span>
-  
+
   <button class="play" type="button">Play</button>
   <input type="range" min="0" max="1000" value="0" aria-label="moment in the sequence"><span class="clock note"></span>
   <span class="cert">An illustration, not a measurement</span>
@@ -165,8 +165,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Checked by two methods:</b> the echoes at the end of the random walk and the article’s exact formula, within 1.4 standard errors.</p>
 </details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig6/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig6/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, played, part 1 of 2: the two methods side by side, the same water for the same time. In the gradient of the article&#x27;s coil; the times are our choice. Output: spins.npz and illustration.json beside this script.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig6/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig6/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig6/replay.py</span><button type="button" data-copy="code-fig6-0">Copy</button></div><pre id="code-fig6-0"><code>&quot;&quot;&quot;Fig. 6, played, part 1 of 2: the two methods side by side, the same water for the same time. In the gradient of the article&#x27;s coil; the times are our choice. Output: spins.npz and illustration.json beside this script.
 
     PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig6/replay.py
 &quot;&quot;&quot;
@@ -194,7 +193,7 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-05.avif" alt="Page 5 of the original article" loading="lazy">
   <div class="figbox" id="fig6" style="display:none;left:10.0000%;top:10.0000%;width:80.0000%;height:30.0000%"><canvas></canvas></div>
@@ -207,7 +206,7 @@ if __name__ == &quot;__main__&quot;:
   <span class="seg" role="group" aria-label="view">
     <button data-v="orig">Original</button><button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button><button data-v="diff">Difference</button>
   </span>
-  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <span class="note">Water at 25 °C. A: 0.28 gauss/cm. B: the magnet's own 0.03 gauss/cm, our choice. <b>Printed</b>: open squares, the heights of the echoes in the article&#x27;s photographs, Fig. 7, read to about 0.02 of the first; the photographs have no scales, so one height scale and one time between echoes were fitted for each. Its base line climbs at the right, into the last two echoes of B.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>Replayed on a random walk:</b> the two photographs of the article. Water at 25 &deg;C, its diffusion 2.5 &times; 10<sup>&minus;5</sup> cm&sup2;/s and its T2 of 2.4 s are the article's own numbers. One walk of free water serves every echo.</p>
@@ -220,8 +219,7 @@ if __name__ == &quot;__main__&quot;:
 
   <p>Walked, and calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
-  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig7/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig7/figure.py</code>. Step 1 reads the replay packs and writes every replayed value with its error; step 2 only
-  arranges those values to match the paper’s figure.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the echoes of water by Method A (thirteen shots, one 180 pulse each, in the coil&#x27;s gradient) and by Method B (one shot, fifteen 180 pulses, in the magnet&#x27;s own gradient): walked and by Eq. 21.
+  <p class="run">Run it yourself: <code>PYTHONPATH=tools python papers/carr-purcell-1954/figures/fig7/replay.py</code> then <code>papers/carr-purcell-1954/figures/fig7/figure.py</code>. Step 1 reads the stored walks, does the calculation and writes the values; step 2 draws them.</p><div class="codefile"><div class="codehead"><span class="step">1</span><span class="what">Replay: from the packs to the signals</span><span class="path">papers/carr-purcell-1954/figures/fig7/replay.py</span><button type="button" data-copy="code-fig7-0">Copy</button></div><pre id="code-fig7-0"><code>&quot;&quot;&quot;Fig. 7, part 1 of 2: the echoes of water by Method A (thirteen shots, one 180 pulse each, in the coil&#x27;s gradient) and by Method B (one shot, fifteen 180 pulses, in the magnet&#x27;s own gradient): walked and by Eq. 21.
 
 The article gives the gradient of A, D and T2, not the time between the echoes and not the gradient of B. Our choice: the times (SPACING) that lay the thirteen, and the fifteen, best on the photograph
 (checks/photograph.py, checks/spacing.py); and for B the gradient of the magnet without the coil, which gives the article&#x27;s decay time of about 2.0 s. Output: signals.json beside this script.
@@ -279,8 +277,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs"><summary>The packs behind this figure (1)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>6bc673a5c4d12e4d62865a7210d5414d202c6820</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/6bc673a5c4d12e4d62865a7210d5414d202c6820/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (1)</summary><p class="terms"><b>Free for research and teaching (CC BY-NC-SA 4.0). Use in a product or a paid service needs a licence: rutger.fick@dmrai-lab.org</b> <a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/main/LICENSING.md">The terms</a></p><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>6bc673a5c4d12e4d62865a7210d5414d202c6820</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/6bc673a5c4d12e4d62865a7210d5414d202c6820/packs/free/T1000.00ms.rpk">packs/free/T1000.00ms.rpk</a></td><td><code>3d9fcae5aee0072aec3f5e4a0b11c8e6af72bb9fcc580370bd97b0c5512343c8</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet"><img src="pages/p-06.avif" alt="Page 6 of the original article" loading="eager">
   <div class="figbox" id="fig7" style="left:50.9300%;top:9.3700%;width:39.3900%;height:37.9000%"><canvas></canvas></div>
@@ -1028,7 +1026,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return MAGMA[i].map((v, k) => v + f * (MAGMA[i + 1][k] - v));
   }
-  const SCALES = {magma, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const VIRIDIS = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]];
+  function viridis(t) {                                               // violet, blue, green, yellow
+    t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
+    return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1047,6 +1050,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     const box = document.getElementById(F.id), cv = box.querySelector('canvas'), cx = cv.getContext('2d');
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
+    if (F.windows) box.style.background = 'transparent';
     const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
@@ -1059,8 +1063,9 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
     function grid(A, xr, yr) {
       cx.strokeStyle = '#999'; cx.lineWidth = 1; cx.setLineDash([2, 4]);
-      ticks(xr).forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
-      ticks(yr).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
+      const xmarks = xr.ticks ? xr.ticks.map(([v]) => v) : ticks(xr);
+      xmarks.forEach(v => { if (v > xr.lo && v < xr.hi) { cx.beginPath(); cx.moveTo(A.X(v), A.y0); cx.lineTo(A.X(v), A.y1); cx.stroke(); } });
+      (yr.ticks ? yr.ticks.map(([v]) => v) : ticks(yr)).forEach(v => { if (v > yr.lo + 1e-12 && v < yr.hi - 1e-12) { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x1, A.Y(v)); cx.stroke(); } });
       cx.setLineDash([]);
     }
     function frame(A, p, xr, yr, ylab, title) {
@@ -1069,7 +1074,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
-      (p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
+      const marks = p.y.ticks && state.view !== 'diff' || p.y.ticks && p.type === 'map' ? p.y.ticks : ticks(yr).map(v => [v, fmt(v, yr.step)]), beside = Math.max(0, ...marks.map(([, t]) => cx.measureText(t).width)) + 9 + (fs.ylabel || lab) / 2;
+      marks.forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.x0, A.Y(v)); cx.lineTo(A.x0 + 6, A.Y(v)); cx.stroke(); cx.fillText(t, A.x0 - 5, A.Y(v)); });
       cx.font = `${lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       if (p.x.label) cx.fillText(p.x.label, (A.x0 + A.x1) / 2, A.y1 + (p.xlabel_dy || tick + 6));
       if (state.view === 'diff') { // no room for a rotated label beside diff ticks: it goes inside, top left
@@ -1077,7 +1083,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const w = cx.measureText(ylab).width; cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(A.x0 + 3, A.y0 + 3, w + 8, (fs.inside || 15) + 5);
         cx.fillStyle = '#000'; cx.fillText(ylab, A.x0 + 7, A.y0 + 6);
       } else if (ylab) {
-        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - (p.ylabel_dx || 47), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
+        cx.save(); cx.font = `${fs.ylabel || lab}px ${FONT}`; cx.translate(A.x0 - Math.max(p.ylabel_dx || 47, Math.min(beside, A.x0 - (fs.ylabel || lab) / 2)), (A.y0 + A.y1) / 2); cx.rotate(-Math.PI / 2); cx.textBaseline = 'middle'; cx.fillText(ylab, 0, 0); cx.restore();
       }
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
@@ -1091,8 +1097,23 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       if (s.bars) {                                                                                  // bars of width s.bars (in units of x), each from its own floor s.base upwards or downwards: parts of a sum stand on one another
         cx.fillStyle = s.color; cx.strokeStyle = '#000'; cx.lineWidth = 0.8;
-        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); cx.strokeRect(l, t, w, h); });
+        xs.forEach((x, i) => { if (ys[i] === null) return; const b = s.base ? s.base[i] : 0, l = A.X(x - s.bars / 2), t = A.Y(b), w = A.X(x + s.bars / 2) - l, h = A.Y(b + ys[i]) - t; cx.fillRect(l, t, w, h); if (s.edge !== false) cx.strokeRect(l, t, w, h); });
         return;
+      }
+      if (s.band) {
+        let start = 0;
+        while (start < ys.length) {
+          if (ys[start] === null) { start++; continue; }
+          let end = start + 1;
+          while (end < ys.length && ys[end] !== null) end++;
+          cx.beginPath();
+          cx.moveTo(A.X(xs[start]), A.Y(M.lo[start]));
+          for (let i = start + 1; i < end; i++) cx.lineTo(A.X(xs[i]), A.Y(M.lo[i]));
+          for (let i = end - 1; i >= start; i--) cx.lineTo(A.X(xs[i]), A.Y(M.hi[i]));
+          cx.closePath();
+          cx.fillStyle = s.color; cx.globalAlpha = 0.18; cx.fill(); cx.globalAlpha = 1;
+          start = end;
+        }
       }
       cx.strokeStyle = s.color; cx.lineWidth = 1.2; cx.globalAlpha = 0.6; cx.setLineDash(s.dash || []); cx.beginPath();
       let on = false;
@@ -1105,6 +1126,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         if (ys[i] === null) return;
         const px = A.X(x), lo = A.Y(M && M.lo ? M.lo[i] : ys[i] - sig[i]), hi = A.Y(M && M.hi ? M.hi[i] : ys[i] + sig[i]);
         if (lo - hi > 2) { cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi); cx.moveTo(px - 4, lo); cx.lineTo(px + 4, lo); cx.moveTo(px - 4, hi); cx.lineTo(px + 4, hi); cx.stroke(); }
+        if (s.x_sig) {
+          const left = A.X(x - s.x_sig[i]), right = A.X(x + s.x_sig[i]), y = A.Y(ys[i]);
+          cx.beginPath(); cx.moveTo(left, y); cx.lineTo(right, y);
+          cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
+          cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
+        }
         cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
@@ -1124,7 +1151,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       named.forEach((s, k) => {
         const c = at.colmajor ? Math.floor(k / rows) : k % cols, r = at.colmajor ? k % rows : Math.floor(k / cols);
         const x = at.x + 6 + c * (at.w / cols), y = at.y + 4 + row / 2 + r * row;
-        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, row / 4, 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
+        if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
@@ -1138,9 +1165,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
-        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); at.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.restore(); return; }
-        const r = (fs.dot || 3.5) * 1.5; cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        cx.strokeStyle = s.color || '#555';
+        if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1150,8 +1187,14 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
-      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
-        cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath();
+      if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
+        cx.strokeStyle = cx.fillStyle = s.color;
+        if (error !== undefined) {
+          const lo = A.Y(y - error), hi = A.Y(y + error);
+          cx.lineWidth = 2; cx.beginPath(); cx.moveTo(u, lo); cx.lineTo(u, hi);
+          cx.moveTo(u - 4, lo); cx.lineTo(u + 4, lo); cx.moveTo(u - 4, hi); cx.lineTo(u + 4, hi); cx.stroke();
+        }
+        cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
         if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
@@ -1187,8 +1230,8 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       }
       let yr;
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
-      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
-      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, A = axes(p, xr, yr);
+      else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
+      const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
       grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
@@ -1248,7 +1291,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
@@ -1326,6 +1375,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
       F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
     (F.selectors || []).forEach(s => {
@@ -1385,6 +1435,9 @@ document.addEventListener("click", e => {
   function pore(cx, X, Y, k, p) {                                  // a sphere, or a closed cylinder seen from the side it lies on
     const R = p.d / 2 * k, [a, b] = p.at;
     cx.fillStyle = '#eef3f9'; cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1;
+    if (p.shape === 'square') {
+      cx.fillRect(X(a) - R, Y(b) - R, 2 * R, 2 * R); cx.strokeRect(X(a) - R, Y(b) - R, 2 * R, 2 * R); return;
+    }
     if (!p.L) { cx.beginPath(); cx.arc(X(a), Y(b), R, 0, 7); cx.fill(); cx.stroke(); return; }
     const [ux, uy, uz] = p.axis, side = Math.hypot(ux, uy), h = p.L / 2 * side * k;
     cx.save(); cx.translate(X(a), Y(b)); cx.rotate(-Math.atan2(uy, ux));
@@ -1397,7 +1450,7 @@ document.addEventListener("click", e => {
     cx.font = size + 'px ' + FONT; cx.textBaseline = 'alphabetic'; cx.fillStyle = INK; cx.strokeStyle = INK; cx.lineWidth = 1;
     cx.beginPath(); if (r.rf.length) { cx.moveTo(x, yr); cx.lineTo(x + w, yr); } if (r.g) { cx.moveTo(x, yg); cx.lineTo(x + w, yg); } cx.stroke();
     r.rf.forEach(([t, f]) => { cx.fillRect(X(t) - 2, yr - h * 0.16, 4, h * 0.16); cx.textAlign = t < 1 ? 'left' : 'center'; const many = r.rf.length > 4, mid = r.rf[Math.ceil((r.rf.length - 1) / 2)][0]; if (many && t >= 1 && t !== mid) return; cx.fillText((many && t >= 1 ? r.rf.length - 1 + ' × ' : '') + Math.round(f) + '°', t < 1 ? x : X(t), yr - h * 0.19); });   // a train of pulses is named once, in its middle
-    cx.textAlign = 'right'; if (r.rf.length) cx.fillText('echo', x + w, yr - h * 0.19);
+    cx.textAlign = 'right'; if (r.rf.length) cx.fillText(r.end === undefined ? 'echo' : r.end, x + w, yr - h * 0.19);   // a last pulse so near the end that its angle would run into the word: end: ""
     [r.g, r.g2, r.g3].map((g, i) => [g, (r.inks || ['#cfcac0', '#4a4a4a'])[i]]).forEach(([g, colour]) => {   // g2, g3: more gradients, or the three axes of one
       if (!g) return;
       cx.beginPath(); cx.moveTo(x, yg); g.forEach((v, i) => cx.lineTo(X(r.t_ms[i]), yg - v * a)); cx.lineTo(x + w, yg); cx.closePath();
@@ -1424,7 +1477,7 @@ document.addEventListener("click", e => {
       const k = s / (2 * P.half_um), v = u * (r.k - 1), i = Math.min(r.k - 2, Math.floor(v)), w = v - i, [bx, by] = P.box_um;
       cx.save(); cx.beginPath(); cx.rect(x, y, s, s); cx.clip(); cx.fillStyle = '#fff'; cx.fillRect(x, y, s, s);
       const X = a => x + s / 2 + a * k, Y = b => y + s / 2 - b * k;
-      (P.pores || []).forEach(p => pore(cx, X, Y, k, p));
+      (r.pores || P.pores || []).forEach(p => pore(cx, X, Y, k, p));
       (P.cylinders || []).forEach(([a, b]) => { cx.beginPath(); cx.arc(X(a), Y(b), P.radius_um * k, 0, 7); cx.fillStyle = '#eef3f9'; cx.fill(); cx.strokeStyle = '#5b6b7d'; cx.lineWidth = 1.1; cx.stroke(); });
       if (P.globe) {                                                 // spins as arrows from the middle of a sphere, seen from a little above (their ends are projected beforehand)
         const g = P.globe, r0 = k, X0 = X(0), Y0 = Y(0); cx.strokeStyle = '#8a857c'; cx.lineWidth = 1; cx.beginPath(); cx.arc(X0, Y0, r0, 0, 7); cx.stroke(); cx.beginPath(); cx.ellipse(X0, Y0, r0, r0 * g.tilt, 0, 0, 7); cx.stroke();
@@ -1445,14 +1498,22 @@ document.addEventListener("click", e => {
     function wheel(cx, r, which, x, y, R, size, words) {
       const i = Math.min(r.k - 1, Math.round(u * (r.k - 1))), from = which ? r.inside : 0, to = which ? r.n : r.inside, colour = which ? OUT : IN, m = net(r, which);
       cx.strokeStyle = '#bdb7ab'; cx.lineWidth = 1; cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.stroke();
-      if (words) for (let j = from; j < to; j++) {
+      if (words && !(which && P.second_dots === false)) for (let j = from; j < to; j++) {      // a second arrow that is a part of the same water has no dots of its own
         const b = r.f[i * r.n + j], p = (b / 255 * 2 - 1) * Math.PI;
         cx.beginPath(); cx.arc(x + R * Math.cos(p), y - R * Math.sin(p), Math.max(1.8, R / 26), 0, 7); cx.fillStyle = HUE[b]; cx.fill();
       }
       cx.strokeStyle = colour; cx.lineCap = 'round'; cx.lineWidth = Math.max(2.5, R / 14); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + R * m[0], y - R * m[1]); cx.stroke(); cx.lineCap = 'butt';
       cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
       if (words) { cx.font = 'bold ' + size + 'px ' + FONT; cx.fillStyle = colour; cx.fillText(R > 45 ? WORDS[which] : SHORT[which], x, y - R - size * 0.8); }
-      cx.font = size + 'px ' + FONT; cx.fillStyle = INK; cx.fillText((words && R > 24 ? 'signal ' : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + R + size * 1.35);
+      cx.font = size + 'px ' + FONT; cx.fillStyle = INK;
+      if (words && r.echo && u >= 1) {
+        const {walked, error, exact} = r.echo;
+        cx.fillText(walked === null ? 'Walk below 2 errors' : 'Walk ' + walked.toFixed(5), x, y + R + size * 1.35);
+        cx.fillText('Error ' + error.toFixed(5), x, y + R + size * 2.55);
+        cx.fillText('Exact ' + exact.toFixed(5), x, y + R + size * 3.75);
+      } else {
+        cx.fillText((words && R > 24 ? (P.dial_words || ['signal ', 'signal '])[which] : '') + Math.hypot(m[0], m[1]).toFixed(2), x, y + Math.max(R, -R * m[1]) + size * 1.35);      // under the arrow too, where it leaves the circle
+      }
     }
     function fit(cv, h) {                                          // sharp on every screen
       const w = cv.clientWidth, d = window.devicePixelRatio || 1;
@@ -1464,16 +1525,24 @@ document.addEventListener("click", e => {
     function draw() {
       const wide = big.clientWidth >= 560, shown = P.runs, n = shown.length, gap = wide ? 24 : 10, top = 22,      // side by side: the comparison is the figure; four on a narrow screen stand two by two
         cols = wide || n < 4 ? n : 2, rows = Math.ceil(n / cols);
-      const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
+      const s = Math.min((big.clientWidth - 2 - gap * (cols - 1)) / cols, P.globe || n === 1 ? 520 : 1e9), size = Math.max(11, Math.min(14, s / 30)), hs = Math.max(74, s * 0.25), R = s * 0.17;
       if (ctrl.querySelector('.stage').open !== false && big.clientWidth) {
-        const tall = top + hs + 12 + s + size * 2.6 + 2 * R + size * 2.4, [cx] = fit(big, tall * rows + 14 * (rows - 1));
+        const dials = shown.some(r => r.net), low = Math.max(1, ...shown.flatMap(r => (r.net || []).map(m => -m[1]))), footer = (shown.some(r => r.echo) ? 4.4 : 2.4) + (low - 1) * R / size;
+        const tall = top + hs + 12 + s + (dials ? size * 2.6 + 2 * R + size * footer : 0), [cx] = fit(big, tall * rows + 14 * (rows - 1));
         shown.forEach((r, c) => {
           const x = 1 + (c % cols) * (s + gap);
           cx.save(); cx.translate(0, Math.floor(c / cols) * (tall + 14));
           cx.font = 'bold ' + (size + 2) + 'px ' + FONT; cx.fillStyle = INK; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.fillText(r.head ? (wide ? r.head : r.head_short) : (wide ? r.title + ' gradient (' + r.name + ')' : r.title + ' (' + r.name.split(',')[0] + ')'), x, 15);
           sequence(cx, r, x, top, s, hs, u, size, ''); tissue(cx, r, x, top + hs + 10, s);
           const y = top + hs + 10 + s + size * 2.6 + R;
-          if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); } cx.restore();
+          if (r.net) {
+            if (r.inside >= r.n) wheel(cx, r, 0, x + s * 0.5, y, R, size, true); else { wheel(cx, r, 0, x + s * 0.27, y, R, size, true); wheel(cx, r, 1, x + s * 0.73, y, R, size, true); }
+          }
+          if (r.exact !== undefined) {
+            cx.textAlign = 'center'; cx.fillStyle = SOFT;
+            cx.fillText('Calculated echo ' + r.exact.toFixed(3), x + s * 0.5, y + R + size * 2.35);
+          }
+          cx.restore();
         });
       }
       if (view === 'replay' && small.clientWidth) {                 // no width: a page with our own figures only, where the stage above is the whole figure
@@ -1481,6 +1550,7 @@ document.addEventListener("click", e => {
         const row = h / P.runs.length, z = P.pores ? Math.max(5, Math.min(w / 36, row * 0.17)) : Math.max(5.5, w / 36), dial = P.pores ? Math.min(w * 0.07, row * 0.25) : h * 0.13;
         P.runs.forEach((r, c) => {
           const H = h / P.runs.length, y = c * H; sequence(cx, r, w * 0.02, y, w * 0.62, H - 4, u, z, r.label || r.name.split(',')[0]);
+          if (!r.net) return;
           const mid = y + H * (P.pores ? 0.49 : 0.44); const one = r.inside >= r.n; wheel(cx, r, 0, w * (one ? 0.83 : 0.75), mid, dial, z, false); if (!one) wheel(cx, r, 1, w * 0.91, mid, dial, z, false);
           cx.font = z + 'px ' + FONT; cx.fillStyle = IN; cx.textAlign = 'center'; if (!c) { const up = P.pores ? z * 0.95 : h * 0.06; cx.fillText(SHORT[0], w * (one ? 0.83 : 0.75), up); if (!one) { cx.fillStyle = OUT; cx.fillText(SHORT[1], w * 0.91, up); } }
         });
