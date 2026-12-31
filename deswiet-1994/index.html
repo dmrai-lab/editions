@@ -77,7 +77,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view" style="display:none">
     <button data-v="replay" class="on">Replayed</button>
   </span>
-  <span class="cert">Calculated, no packs</span>
+  <span class="cert">Calculated</span>
   <span class="note">The magnetisation left at every place of the cylinder at the echo, over the largest in the picture.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> a gradient that never stops, across a cylinder of water. The colour is the signal left at each place when the echo comes, for three waiting times. The article sketches the end of this story: two caps, where the wall stands across the gradient. Here they are solved.</p>
@@ -180,7 +180,7 @@ d.write_figure(HERE, &quot;fig1&quot;, [1620, 560], panels, dict(tick=17, label=
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1620/560">
   <div class="figbox" id="fig1" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -193,7 +193,7 @@ d.write_figure(HERE, &quot;fig1&quot;, [1620, 560], panels, dict(tick=17, label=
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button><button data-v="diff">Difference</button>
   </span>
-  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <span class="note">Planes 17.1 critical lengths apart, (D/g)¹ᐟ³ each; a gradient that never stops, a 180° pulse at τ, the echo at 2τ. Lines exact, dots walked. <b>Printed</b>: read from the article&#x27;s Fig. 2 to about 0.02 in the logarithm: its full line (the simulated echo) as a line, its triangles (the short-time formula) and squares (the long-time decay) as open squares.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> the logarithm of the echo between two planes. It begins on the law for free water, &minus;2&tau;&sup3;/3, and ends on a straight line: the slow decay of the water beside the walls.</p>
@@ -240,8 +240,8 @@ d.draw(HERE, &quot;fig2&quot;, [d.line(&quot;between planes&quot;, d.BLACK, q[&q
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs"><summary>The packs behind this figure (1)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>13e3be541375715f4e1a469c407e8ba95a364ab6</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/plane/d100.00um-T210.00ms.rpk">packs/plane/d100.00um-T210.00ms.rpk</a></td><td><code>79271519c1b0c5685846caf98c840f7ab168a6b9fd9e1f36ef9f37aa46efe1cc</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (1)</summary><p class="terms"><b>Free for research and teaching (CC BY-NC-SA 4.0). Use in a product or a paid service needs a licence: rutger.fick@dmrai-lab.org</b> <a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/main/LICENSING.md">The terms</a></p><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>13e3be541375715f4e1a469c407e8ba95a364ab6</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/plane/d100.00um-T210.00ms.rpk">packs/plane/d100.00um-T210.00ms.rpk</a></td><td><code>79271519c1b0c5685846caf98c840f7ab168a6b9fd9e1f36ef9f37aa46efe1cc</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1100/700">
   <div class="figbox" id="fig2" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -254,7 +254,7 @@ d.draw(HERE, &quot;fig2&quot;, [d.line(&quot;between planes&quot;, d.BLACK, q[&q
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button><button data-v="diff">Difference</button>
   </span>
-  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <span class="note">Lengths in critical lengths, (D/g)¹ᐟ³. Lines exact, dots walked. <b>Printed</b>: open squares, the article&#x27;s simulated points, read from its Fig. 3 to about 0.02 in the logarithm; four of its first five points for the cylinder lie under those for the slab and are left out.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> planes against a cylinder. In the cylinder far less water lies where the wall stands across the gradient.</p>
@@ -296,8 +296,8 @@ d.draw(HERE, &quot;fig3&quot;, [d.line(n, INK[s], q[&quot;tau&quot;], q[&quot;cy
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs"><summary>The packs behind this figure (3)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>13e3be541375715f4e1a469c407e8ba95a364ab6</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/plane/d100.00um-T210.00ms.rpk">packs/plane/d100.00um-T210.00ms.rpk</a></td><td><code>79271519c1b0c5685846caf98c840f7ab168a6b9fd9e1f36ef9f37aa46efe1cc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/cylinder/d100.00um-T205.19ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T205.19ms-fixed-pulses.rpk</a></td><td><code>c02bdaff10516d8629fa4a10f9aac2a13cf3b1c4e8bcc241a6b154c98ab6bb63</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/cylinder/d100.00um-T51.30ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T51.30ms-fixed-pulses.rpk</a></td><td><code>8998f9b8c9dc341793514544f200b8d31a4adae7be53ef542406d762515ad688</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (3)</summary><p class="terms"><b>Free for research and teaching (CC BY-NC-SA 4.0). Use in a product or a paid service needs a licence: rutger.fick@dmrai-lab.org</b> <a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/main/LICENSING.md">The terms</a></p><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>13e3be541375715f4e1a469c407e8ba95a364ab6</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/plane/d100.00um-T210.00ms.rpk">packs/plane/d100.00um-T210.00ms.rpk</a></td><td><code>79271519c1b0c5685846caf98c840f7ab168a6b9fd9e1f36ef9f37aa46efe1cc</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/cylinder/d100.00um-T205.19ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T205.19ms-fixed-pulses.rpk</a></td><td><code>c02bdaff10516d8629fa4a10f9aac2a13cf3b1c4e8bcc241a6b154c98ab6bb63</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/13e3be541375715f4e1a469c407e8ba95a364ab6/packs/cylinder/d100.00um-T51.30ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T51.30ms-fixed-pulses.rpk</a></td><td><code>8998f9b8c9dc341793514544f200b8d31a4adae7be53ef542406d762515ad688</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/0696e84e9c3251ec1075d30fa1a20768afb8d136">dmipy-replay <code>0696e84e</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/202e5cd86ae166fcf09282f3c644d1182cbf8dd3">dmipy-analytic <code>202e5cd8</code></a>. Read again on the public main branch of 2026-12-25. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@0696e84e9c3251ec1075d30fa1a20768afb8d136 git+https://github.com/dmrai-lab/dmipy-analytic@202e5cd86ae166fcf09282f3c644d1182cbf8dd3</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1100/700">
   <div class="figbox" id="fig3" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -1252,9 +1252,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1368,7 +1378,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
