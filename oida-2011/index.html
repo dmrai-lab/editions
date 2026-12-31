@@ -77,7 +77,7 @@ header.top p{margin:4px 0;color:#444}
   <span class="seg" role="group" aria-label="view">
     <button data-v="print">Printed</button><button data-v="replay">Replayed</button><button data-v="both" class="on">Both</button><button data-v="diff">Difference</button>
   </span>
-  <span class="cert">Read from packs that state their accuracy as a whole; per voxel pending</span>
+  <span class="cert">Read from stored walks; each states one accuracy for the whole walk</span>
   <span class="note">Dots: walked, one standard error. Capillaries 2 mm long, b 1000 s/mm². <b>Printed</b>: open squares, read from the article&#x27;s Fig. 5 to about 0.005; where the curves of the two narrowest run into one another both have the one value that can be read.</span>
   <details><summary>How this figure was replayed</summary>
   <p><b>What you see:</b> simulated water in capillaries of five widths, under five pulse pairs of one b-value. A small q means short pulses far apart. Across the capillary (A) the walls hold the water back; along it (B) it moves nearly freely. From six directions follows the anisotropy (C): one means that the water moves in one direction only.</p>
@@ -149,8 +149,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre></div>
   <p class="run">What this code imports, the paper’s conventions and the lab wiring, is the same for every figure and <a href="#shared-code" onclick="document.querySelector(&quot;#shared-code details&quot;).open=true">stands once at the foot of this page</a>.</p>
   </details>
-  <details class="packs"><summary>The packs behind this figure (5)</summary><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>35df0930e9731e0e535b16f3cfc356f466bc0829</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d05.70um.rpk">packs/cylinder/d05.70um.rpk</a></td><td><code>567bf47626c5278496a356c259d186306331fa3cee6102d36d1e25b8154fafb6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d11.50um.rpk">packs/cylinder/d11.50um.rpk</a></td><td><code>00203f1ab9a95b347843f275b0a9e11afd1c5cdd650b21fd6eca4924bbfbba68</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>f7fec1d331fee4a7af847b96bd7c601f59be5f54d947f17ed74eae8af56ae388</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>5b393123996673107b2d8c446bb3d0a90bf7eae23666068a89837ff08d99f158</code></td></tr></tbody></table></details>
-  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Everything needed to run it again</a>: the code of every replayed figure in its folders, the paper’s settings, the values shown here, and how to start.</p></details>
+  <details class="packs"><summary>The packs behind this figure (5)</summary><p class="terms"><b>Free for research and teaching (CC BY-NC-SA 4.0). Use in a product or a paid service needs a licence: rutger.fick@dmrai-lab.org</b> <a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/main/LICENSING.md">The terms</a></p><p>From the Hugging Face Hub, dataset SubstrateCommons/canonical-pores at commit <code>35df0930e9731e0e535b16f3cfc356f466bc0829</code>.</p><table><thead><tr><th>Pack</th><th>sha256 of the file</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d03.40um.rpk">packs/cylinder/d03.40um.rpk</a></td><td><code>809529a7da9d6e1e68517d28e92f534d5a8b7350553d6b06739d82eabf7996b9</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d05.70um.rpk">packs/cylinder/d05.70um.rpk</a></td><td><code>567bf47626c5278496a356c259d186306331fa3cee6102d36d1e25b8154fafb6</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d11.50um.rpk">packs/cylinder/d11.50um.rpk</a></td><td><code>00203f1ab9a95b347843f275b0a9e11afd1c5cdd650b21fd6eca4924bbfbba68</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d50.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>f7fec1d331fee4a7af847b96bd7c601f59be5f54d947f17ed74eae8af56ae388</code></td></tr><tr><td><a href="https://huggingface.co/datasets/SubstrateCommons/canonical-pores/blob/35df0930e9731e0e535b16f3cfc356f466bc0829/packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk">packs/cylinder/d100.00um-T260.63ms-fixed-pulses.rpk</a></td><td><code>5b393123996673107b2d8c446bb3d0a90bf7eae23666068a89837ff08d99f158</code></td></tr></tbody></table></details>
+  <details class="packs versions"><summary>The versions this figure ran on</summary><p><a href="https://github.com/dmrai-lab/dmipy-replay/tree/ea13fc6fbefca267887300f61e2d90ee699565d1">dmipy-replay <code>ea13fc6f</code></a>; <a href="https://github.com/dmrai-lab/dmipy-analytic/tree/99ce74edfa78599272815b9291bab479a0b7fe45">dmipy-analytic <code>99ce74ed</code></a>. Read again on the public main branch of 2026-12-24. The packs behind the figures state their accuracy for the whole pack; the reader opens them when told so (allow_uncertified, which this code does).</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">pip install pyyaml numpy==2.4.6 scipy==1.17.1 git+https://github.com/dmrai-lab/dmipy-replay@ea13fc6fbefca267887300f61e2d90ee699565d1 git+https://github.com/dmrai-lab/dmipy-analytic@99ce74edfa78599272815b9291bab479a0b7fe45</pre><p><a href="run-it-again.zip" download>Download the scripts and recorded values</a> with the paper’s settings and instructions.</p></details>
 </div>
   <div class="sheet" style="aspect-ratio:1580/560">
   <div class="figbox" id="fig5" style="left:0.0000%;top:0.0000%;width:100.0000%;height:100.0000%"><canvas></canvas></div>
@@ -1048,9 +1048,19 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (!p.printed || state.view === 'diff' || state.view === 'replay') return;
       p.printed.forEach(s => {
         if (s.when && Object.keys(s.when).some(k => state[k] !== s.when[k])) return;
-        const at = s.points.filter(q => q[1] !== null); cx.strokeStyle = s.color || '#555';
+        cx.strokeStyle = s.color || '#555';
         if (s.line) { cx.save(); cx.globalAlpha = 0.38; cx.lineWidth = 9; cx.lineJoin = 'round'; cx.beginPath(); let up = true; s.points.forEach(([x, y]) => { if (y === null) { up = true; return; } cx[up ? 'moveTo' : 'lineTo'](A.X(x), A.Y(y)); up = false; }); cx.stroke(); cx.restore(); return; }      // a point without a value breaks the band: nothing was read there
-        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2; at.forEach(([x, y]) => { cx.strokeRect(A.X(x) - r, A.Y(y) - r, 2 * r, 2 * r); });
+        const r = (fs.dot || 3.5) * 1.5 * (s.size || 1); cx.lineWidth = 2;
+        s.points.forEach(([x, y], i) => {
+          if (y === null) return;
+          const px = A.X(x), py = A.Y(y), error = s.sig?.[i];
+          if (error !== undefined) {
+            const lo = A.Y(y - error), hi = A.Y(y + error);
+            cx.beginPath(); cx.moveTo(px, lo); cx.lineTo(px, hi);
+            cx.moveTo(px - r, lo); cx.lineTo(px + r, lo); cx.moveTo(px - r, hi); cx.lineTo(px + r, hi); cx.stroke();
+          }
+          cx.strokeRect(px - r, py - r, 2 * r, 2 * r);
+        });
       });
     }
 
@@ -1164,7 +1174,13 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
-        if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
+        if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
+          const tx = A.X(m.at[0]), ty = A.Y(m.at[1]), fh = m.size || fs.inside || 15;
+          cx.font = `${fh}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.beginPath(); cx.moveTo(tx, ty + fh / 2 + 2); cx.lineTo(x - q * 0.5, y - q);
+          cx.strokeStyle = '#fff'; cx.lineWidth = 3.5; cx.stroke(); cx.strokeStyle = '#111'; cx.lineWidth = 1; cx.stroke();
+          cx.fillStyle = '#111'; cx.fillText(w, tx, ty);
+        } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
       if (!p.colorbar) return; // it shares the bar of its row
