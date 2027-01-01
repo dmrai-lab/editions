@@ -65,7 +65,7 @@ header.top p{margin:4px 0;color:#444}
 <p class="lede">The figures track apparent diffusivity and kurtosis, a measure of one kind of departure from Gaussian spreading. The replay includes the four calculated figures and points read from their printed plots.</p>
 <ol class="finds"></ol>
 <h3>Where the numbers differ</h3>
-<ul class="differ"><li><a href="#page-2">Fig. 3</a>: In Figure 3A at 480 ms, the printed diffusivity curve reads about 0.664 µm²/ms and our curve from the table gives 0.697 µm²/ms. Rounding the tabulated coefficients accounts for at most 0.008 µm²/ms. We do not know why the curves differ.</li><li><a href="#page-2">Fig. 3</a>: In Figure 3D the plotted positions give a time constant near 8 ms, while our calculation uses the table’s 1.65 ms. The printed slopes are about 2.38 for diffusivity and 5.16 for kurtosis, against the table’s 0.48 and 1.25 in our calculation. The marker positions do not fit the tabulated time constant, and we do not know why.</li><li><a href="#page-1">Fig. 2</a>: In Figure 2 the printed inositol kurtosis curve reads about 1.54 near 149 ms, and our calculation gives 1.49. Two calculations of the sphere signal agree at the shortest and longest measurement times. We do not know why the fitted curves differ.</li></ul>
+<ul class="differ"><li><a href="#page-2">Fig. 3</a>: In Figure 3A at 480 ms, the printed diffusivity curve reads about 0.664 µm²/ms and our curve from the table gives 0.697 µm²/ms. Rounding the tabulated coefficients accounts for at most 0.008 µm²/ms. We do not know why the curves differ.</li><li><a href="#page-2">Fig. 3</a>: In Figure 3D the plotted positions give a time constant near 8 ms, while our calculation uses the table’s 1.65 ms. The printed slopes are about 2.38 for diffusivity and 5.16 for kurtosis, against the table’s 0.48 and 1.25 in our calculation. The marker positions do not fit the tabulated time constant, and we do not know why.</li><li><a href="#page-1">Fig. 2</a>: In Figure 2 the printed inositol kurtosis curve reads about 1.54 near 149 ms, and our calculation gives 1.49. Two calculations of the sphere signal agree at the shortest and longest measurement times. We do not know why the fitted curves differ.</li><li><a href="#page-2">Fig. 3</a>: Fitted to the same twelve points, the free exponent comes out near 0 and fits better than 0.5; the table gives 0.35 with an uncertainty of 0.78. Six diffusion times may be too few to fix it.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Spectra and their fitted components.</td></tr><tr><td><a href="#page-1">Fig. 2</a></td><td><span class="ok">Calculated and checked.</span> Calculated curves using the stated parameters and our choice of fit.</td></tr><tr><td><a href="#page-2">Fig. 3</a></td><td><span class="no">Calculated; differs from print.</span> Calculated from the four printed tables of fitted coefficients. In panels A and D the tables and the plotted lines disagree.</td></tr><tr><td>Fig. 4</td><td>Measurements and exchange diagrams.</td></tr><tr><td><a href="#page-3">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Calculated three-compartment curves with our choice of fit.</td></tr><tr><td><a href="#page-4">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated two-compartment curves with our choice of fit.</td></tr></tbody></table>
 </section>
@@ -1500,7 +1500,7 @@ def packs():
     }
 
     function dots(xs, ys, sig, A, s, M) { // M.lo, M.hi: a range that is not the same on both sides, in place of sig
-      const r = fs.dot || 3.5;
+      const r = s.size || fs.dot || 3.5;                                                              // s.size: a smaller dot for a calculated value beside a walked one
       if (s.area) {                                                                                  // a spectrum or a waveform: calculated, drawn as a filled shape down to zero
         const line = () => { cx.beginPath(); xs.forEach((x, i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(ys[i]))); };
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
@@ -1566,7 +1566,7 @@ def packs():
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
-        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
+        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, s.size || fs.dot || 3.5, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
         cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y);
       });
@@ -1699,7 +1699,7 @@ def packs():
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
       (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
-        const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
+        const x = A.X(m.x), y = A.Y(m.y), q = m.r || p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
         if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
