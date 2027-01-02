@@ -65,7 +65,7 @@ header.top p{margin:4px 0;color:#444}
 <p class="lede">How tightly solid fibres are packed affects how easily water spreads through the gaps across the bundle. The time before an MRI echo affects how much of the remaining signal comes from free water. In these models, tighter packing slows water spreading across the bundle. With the phantom’s relaxation times, a later echo gives free water a larger share of the signal.</p>
 <ol class="finds"></ol>
 <h3>Where the numbers differ</h3>
-<ul class="differ"><li><a href="#page-13">Fig. 6</a>: The caption gives a fibre relaxation time of 0.76 ± 0.10 s, which the replay uses. Section 4.4 gives 0.77 ± 0.08 s. Using 0.77 s reduces the largest offset across both phantom curves, but the 500 ms line still differs by up to 0.0010.</li><li><a href="#page-13">Fig. 6</a>: At a free-water fraction of 0.037 the in vivo curve reads about 0.1059 and Equation 5 gives 0.1105. A separate calculation of the two water signals gives the same value as Equation 5. We do not know why the printed curve is lower.</li></ul>
+<ul class="differ"><li><a href="#page-13">Fig. 6</a>: The caption gives a fibre relaxation time of 0.76 ± 0.10 s, which the replay uses. Section 4.4 gives 0.77 ± 0.08 s. Using 0.77 s reduces the largest offset across both phantom curves, but the 500 ms line still differs by up to 0.0010.</li><li><a href="#page-13">Fig. 6</a>: At a free-water fraction of 0.037 the in vivo curve reads 0.1110 and Equation 5 gives 0.1105. Reading the PDF outline in finer steps puts all 990 sampled cuts within 0.0006 of Equation 5. A separate calculation of the two water signals gives the same value as Equation 5.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>Phantom photographs and schematics.</td></tr><tr><td>Fig. 2</td><td>Scans and profiles for Phantom 1.</td></tr><tr><td>Fig. 3</td><td>Scans and profiles for Phantom 2.</td></tr><tr><td>Fig. 4</td><td>Scan-derived proton density and fraction profiles, with a diagram of what the fractions mean.</td></tr><tr><td><a href="#page-12">Fig. 5</a></td><td><span class="ok">Calculated and checked.</span> Three packing formulas, and two lattices with nothing cut off, with two walked values.</td></tr><tr><td><a href="#page-13">Fig. 6</a></td><td><span class="ok">Calculated and checked.</span> Calculated free-water signal fraction for three echo and relaxation settings.</td></tr><tr><td>Fig. 7</td><td>Session and site variability in scans.</td></tr><tr><td>Fig. 8</td><td>Qualitative diagram of water near interfaces.</td></tr></tbody></table>
 </section>
@@ -243,6 +243,7 @@ draw(HERE, [480, 650], [a, b])
 <p><b>What to look for.</b> Free water contributes more than its starting share when its signal fades more slowly than the signal from the other compartment. The two phantom curves use echo times of 70 and 500 ms and the same relaxation times.</p>
 <p><b>Check.</b> We used the Figure 6 caption's relaxation times and read the theoretical lines from the printed figure using its axis ticks. At sampled positions on the printed curves, the replay differs by less than 0.005 on the vertical axis. The orange points are the article&rsquo;s measurements with their standard deviations, taken from the shapes its PDF draws.</p>
 <p><b>Checked by two methods:</b> Eq. 5 and the two transverse signals evolved with dmipy-analytic agree within 0.000000000001. The calculation uses zero diffusion weighting.</p>
+  <p><b>In vivo:</b> at a free-water fraction of 0.037 the printed curve reads 0.1110 and Equation 5 gives 0.1105. The 990 cuts through the printed outline are all within 0.0006 of Equation 5.</p>
 
   <p>Calculated from the article&#x27;s settings.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1265,7 +1266,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
   }
-  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const RDYLGN = [[0, 104, 55], [26, 152, 80], [102, 189, 99], [166, 217, 106], [217, 239, 139], [255, 255, 191], [254, 224, 139], [253, 174, 97], [244, 109, 67], [215, 48, 39], [165, 0, 38]];
+  function rdylgn(t) {                                                // green (low), pale yellow (middle), red (high): p.scale = 'rdylgn', a signed scale as printed maps of a magnetisation have it
+    t = 10 * Math.max(0, Math.min(1, t)); const i = Math.min(9, Math.floor(t)), f = t - i;
+    return RDYLGN[i].map((v, k) => v + f * (RDYLGN[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, rdylgn, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1323,7 +1329,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
 
     function dots(xs, ys, sig, A, s, M) { // M.lo, M.hi: a range that is not the same on both sides, in place of sig
-      const r = fs.dot || 3.5;
+      const r = s.size || fs.dot || 3.5;                                                              // s.size: a smaller dot for a calculated value beside a walked one
       if (s.area) {                                                                                  // a spectrum or a waveform: calculated, drawn as a filled shape down to zero
         const line = () => { cx.beginPath(); xs.forEach((x, i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(ys[i]))); };
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
@@ -1389,7 +1395,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
-        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
+        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, s.size || fs.dot || 3.5, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
         cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y);
       });
@@ -1522,7 +1528,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
       (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
-        const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
+        const x = A.X(m.x), y = A.Y(m.y), q = m.r || p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
         if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
