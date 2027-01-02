@@ -79,7 +79,7 @@ header.top p{margin:4px 0;color:#444}
 <p class="lede">In 1950 Erwin Hahn described how two short radio pulses make the signal of water come back by itself: the spin echo. Much of MRI is built on it. In the same article he saw that the echo fades faster when the water moves. Here his drawings move, and water walks through his two diffusion experiments, beside his own photographs and points. With the gradients and the height of the photograph fitted, the walked water follows his twelve echoes after two pulses within 0.02 and his seven measured rates within 0.06 per second. His stimulated echoes stand up to 0.09 higher. For the echo of two pulses it follows the law as Carr and Purcell corrected it in 1954.</p>
 <ol class="finds"></ol>
 <h3>Where the numbers differ</h3>
-<ul class="differ"><li><a href="#page-10">Fig. 8</a>: In Figure 8 the ticks at 1, 2 and 3 per second put the top of the scale near 3.8 per second. The top label in print is 4.8. Fitting the seven points gives a gradient of about 0.785 gauss/cm. Taking the line to the printed top label gives 0.90 gauss/cm, as in the text. We do not know why the top label differs.</li></ul>
+<ul class="differ"><li><a href="#page-10">Fig. 8</a>: In Figure 8, the ticks at 1, 2 and 3 per second put the top of the frame at about 3.80 per second, where the print says 4.8. The seven circles give a gradient of about 0.785 gauss/cm on the tick scale. Taking the line to the printed top label gives 0.90 gauss/cm, as in the text.</li></ul>
 <p class="differ">These stay here until they are cleared up.</p>
 <table class="verdicts"><thead><tr><th>Figure</th><th>Status</th></tr></thead><tbody><tr><td>Fig. 1</td><td>How two pulses make an echo, played: an illustration.</td></tr><tr><td>Fig. 2</td><td>Measured: glycerine.</td></tr><tr><td>Fig. 3</td><td>Measured: water with iron.</td></tr><tr><td>Fig. 4</td><td>Measured: T2 and iron.</td></tr><tr><td>Fig. 5</td><td>Measured: the echoes after three pulses.</td></tr><tr><td>Fig. 6</td><td>The stimulated echo, played: an illustration.</td></tr><tr><td><a href="#page-10">Fig. 7</a></td><td><span class="ok">Replayed and checked.</span> Echoes of water beside the photographs, all walked. The gradients are fitted; how fast the photograph of a falls hangs on its base line.</td></tr><tr><td><a href="#page-10">Fig. 8</a></td><td><span class="ok">Replayed and checked.</span> A measurement of T1 in which diffusion shows, all seven points walked; the gradient is fitted, the times of the third pulse our choice.</td></tr><tr><td>Fig. 9</td><td>Measured: fluorine, two and more frequencies.</td></tr><tr><td>Fig. 10</td><td>Measured: ethanol.</td></tr><tr><td>Fig. 11</td><td>Measured: paraffin.</td></tr><tr><td>Figs. 12 to 14</td><td>Circuits.</td></tr></tbody></table>
 </section>
@@ -326,6 +326,7 @@ if __name__ == &quot;__main__&quot;:
   <p><b>Our choice:</b> the third pulse comes after 5, 10, 15 and 20 times the first waiting time; the rate is the slope through these four echoes.</p>
   <p><b>Check:</b> 'Difference' shows walked minus exact: at most 0.007 per second, within one standard error.</p>
   <p><b>Checked by two methods:</b> the walked water of Figure 7, and the formula for the rate: at most 0.007 per second. All dots come from the same molecules, so they stray together.</p>
+  <p><b>In print:</b> the ticks at 1, 2 and 3 per second put the top of the frame at about 3.80 per second, where the print says 4.8.</p>
 
   <p>Walked, and calculated from the article&#x27;s equations.</p></details>
   <details class="code"><summary>The code behind this figure</summary>
@@ -1295,7 +1296,12 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
   }
-  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const RDYLGN = [[0, 104, 55], [26, 152, 80], [102, 189, 99], [166, 217, 106], [217, 239, 139], [255, 255, 191], [254, 224, 139], [253, 174, 97], [244, 109, 67], [215, 48, 39], [165, 0, 38]];
+  function rdylgn(t) {                                                // green (low), pale yellow (middle), red (high): p.scale = 'rdylgn', a signed scale as printed maps of a magnetisation have it
+    t = 10 * Math.max(0, Math.min(1, t)); const i = Math.min(9, Math.floor(t)), f = t - i;
+    return RDYLGN[i].map((v, k) => v + f * (RDYLGN[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, rdylgn, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1353,7 +1359,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
     }
 
     function dots(xs, ys, sig, A, s, M) { // M.lo, M.hi: a range that is not the same on both sides, in place of sig
-      const r = fs.dot || 3.5;
+      const r = s.size || fs.dot || 3.5;                                                              // s.size: a smaller dot for a calculated value beside a walked one
       if (s.area) {                                                                                  // a spectrum or a waveform: calculated, drawn as a filled shape down to zero
         const line = () => { cx.beginPath(); xs.forEach((x, i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(ys[i]))); };
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
@@ -1419,7 +1425,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
         if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
-        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
+        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, s.size || fs.dot || 3.5, 0, 2 * Math.PI);
         if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
         cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y);
       });
@@ -1552,7 +1558,7 @@ def write_figure(here, fid, frame, panels, fonts, note, difference=True, selecto
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
       (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
-        const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
+        const x = A.X(m.x), y = A.Y(m.y), q = m.r || p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
         if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
