@@ -59,6 +59,7 @@ header.top p{margin:4px 0;color:#444}
 <header class="top">
 <h1>Replayed edition: GPU accelerated Monte Carlo simulation of pulsed-field gradient NMR experiments</h1>
 <p>The article is not openly licensed, so its pages are not shown. These are our own drawings: our values beside the ones the article prints, read from its figures. Read it <a href="https://doi.org/10.1016/j.jmr.2011.04.004">at the publisher</a>, and lay the two side by side.</p>
+
 </header>
 <section class="audit" aria-labelledby="audit-h">
 <h2 id="audit-h">What this replay shows</h2>
@@ -78,7 +79,7 @@ header.top p{margin:4px 0;color:#444}
   <details class="stage" open><summary>Two pulses on free water and a steady gradient across reflecting plates</summary>
   <canvas role="img" aria-label="Two side-by-side sequences with moving water molecules and phase dials"></canvas></details>
   <details><summary>How this figure was made</summary>
-<p><b>What you see.</b> Press Play or move the time slider to see both sequences. Each dot is a water molecule. Its colour shows its phase. Each arrow shows the combined signal of all 22,000 molecules of the walk. The player shows 128 dots per sequence. The two vertical edges in B mark the reflecting plates. Molecules can spread freely beyond the view along the plates, and in both directions in A.</p>
+<p><b>What you see.</b> Press Play or move the time slider to see both sequences. Each dot is a water molecule. Its colour shows its phase. Each arrow shows the combined signal of all 40,000 molecules of the walk. The player shows 128 dots per sequence. The two vertical edges in B mark the reflecting plates. Molecules can spread freely beyond the view along the plates, and in both directions in A.</p>
 <p><b>A · Free water.</b> In this player, the two trapezoid pulses start 25 ms apart. Each has 0.1 ms ramps, the area of a 5 ms square pulse and a peak of 1 T/m. In the player the effective gradient is positive for the first lobe and negative for the second. Figure 2 draws the opposite signs.</p>
 <p><b>B · Between plates.</b> The applied gradient stays at 10 T/m across a 5 µm gap. The player’s effective gradient changes from positive to negative at 2 ms in the 4 ms echo. The article’s diagram changes it from negative to positive. The molecules keep moving and their phase keeps accumulating with the new sign.</p>
 <p><b>Check.</b> The timings and gradient signs follow the free-water and 4 ms plate settings used for Figure 3. Every dot is a molecule on its own path in one stored walk between plates 20 &micro;m apart, seen smaller, with the times to match: across the gap in B, along it, where the water is free, in A. A stored path lacks its fastest wiggles. The pale trace is the applied gradient and the dark trace includes the 180° pulse. The starting positions along the plates extend four gap widths each way. The two players run through their own echo times together.</p>
@@ -1391,7 +1392,7 @@ def packs():
  * difference arrives in the JSON.
  *
  * Panel types: "curves" (series over x) and "map" (a value over a 2-D grid, with its colour bar) and "slices" (maps standing one behind
- * the other along a third axis, in the printed figure's own perspective).
+ * the other along a third axis, in the printed figure's own perspective), or "radial_glyphs" (lit radial surfaces).
  * A panel with `by` takes its data from `panel.data[<value of selector by>]`, so a selector can turn the figure.
  */
 (function () {
@@ -1412,7 +1413,12 @@ def packs():
     t = 8 * Math.max(0, Math.min(1, t)); const i = Math.min(7, Math.floor(t)), f = t - i;
     return VIRIDIS[i].map((v, k) => v + f * (VIRIDIS[i + 1][k] - v));
   }
-  const SCALES = {magma, viridis, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
+  const RDYLGN = [[0, 104, 55], [26, 152, 80], [102, 189, 99], [166, 217, 106], [217, 239, 139], [255, 255, 191], [254, 224, 139], [253, 174, 97], [244, 109, 67], [215, 48, 39], [165, 0, 38]];
+  function rdylgn(t) {                                                // green (low), pale yellow (middle), red (high): p.scale = 'rdylgn', a signed scale as printed maps of a magnetisation have it
+    t = 10 * Math.max(0, Math.min(1, t)); const i = Math.min(9, Math.floor(t)), f = t - i;
+    return RDYLGN[i].map((v, k) => v + f * (RDYLGN[i + 1][k] - v));
+  }
+  const SCALES = {magma, viridis, rdylgn, grey: t => Array(3).fill(255 * Math.max(0, Math.min(1, t))), signed: t => div(2 * t - 1)};
   function div(t) { // -1..1 -> blue-white-red
     t = Math.max(-1, Math.min(1, t));
     return t < 0 ? [255 * (1 + t) + 33 * -t, 255 * (1 + t) + 102 * -t, 255 * (1 + t) + 172 * -t]
@@ -1432,10 +1438,19 @@ def packs():
     const ctrl = document.getElementById('ctrl-' + F.id);
     const [W, H] = F.frame, fs = F.fonts || {};
     if (F.windows) box.style.background = 'transparent';
-    const state = {view: F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
+    const state = {view: !F.printed_in_selector && F.panels.some(p => p.printed) ? 'both' : 'replay'};                             // both: our values over the numbers read from the printed figure (an article whose pages we may not show)
     (F.selectors || []).forEach(s => { state[s.id] = s.default; });
 
     function resolved(p) { return p.by ? Object.assign({}, p, p.data[[].concat(p.by).map(k => state[k]).join('|')]) : p; }   // by: one switch, or several: their options joined by |
+
+    function scaleBar(p, A) {
+      if (!p.scale_bar) return;
+      const length = (A.x1 - A.x0) * p.scale_bar.fraction, x = A.x1 - 8, y = A.y1 - 17;
+      cx.strokeStyle = cx.fillStyle = '#fff'; cx.lineWidth = 2;
+      cx.beginPath(); cx.moveTo(x - length, y); cx.lineTo(x, y); cx.stroke();
+      cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = 'right'; cx.textBaseline = 'top';
+      cx.fillText(p.scale_bar.label, x, y + 3);
+    }
 
     function axes(p, xr, yr) {
       const [x0, x1, y0, y1] = p.rect;
@@ -1451,7 +1466,19 @@ def packs():
     }
     function frame(A, p, xr, yr, ylab, title) {
       const tick = fs.tick || 16, lab = fs.label || 18;
-      cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
+      if (p.bare) {
+        if (title) {
+          cx.fillStyle = '#000'; cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom';
+          cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4);
+        }
+        return;
+      }
+      cx.strokeStyle = '#000'; cx.lineWidth = 1.5;
+      if (p.open_frame) {
+        cx.beginPath(); cx.moveTo(A.x0, A.y0); cx.lineTo(A.x0, A.y1); cx.lineTo(A.x1, A.y1); cx.stroke();
+      } else {
+        cx.strokeRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
+      }
       cx.fillStyle = '#000'; cx.font = `${tick}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top';
       (p.x && p.x.ticks || ticks(xr).map(v => [v, fmt(v, xr.step)])).forEach(([v, t]) => { cx.beginPath(); cx.moveTo(A.X(v), A.y1); cx.lineTo(A.X(v), A.y1 - 6); cx.stroke(); cx.fillText(t, A.X(v), A.y1 + 3); });
       cx.textAlign = 'right'; cx.textBaseline = 'middle';
@@ -1469,8 +1496,24 @@ def packs():
       if (title) { cx.font = `${fs.title || lab}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'bottom'; cx.fillText(title, (A.x0 + A.x1) / 2, A.y0 - 4); }
     }
 
+    function curveSymbol(symbol, x, y, r) {
+      cx.beginPath();
+      if (symbol === 'square') cx.rect(x - r, y - r, 2 * r, 2 * r);
+      else if (symbol === 'cross') {
+        cx.moveTo(x - r, y - r); cx.lineTo(x + r, y + r);
+        cx.moveTo(x - r, y + r); cx.lineTo(x + r, y - r);
+        return;
+      } else if (symbol === 'diamond' || symbol === 'triangle') {
+        cx.moveTo(x - r, y - (symbol === 'triangle' ? r : 0));
+        if (symbol === 'diamond') cx.lineTo(x, y - r);
+        cx.lineTo(x + r, y - (symbol === 'triangle' ? r : 0));
+        cx.lineTo(x, y + r);
+        cx.closePath();
+      } else cx.arc(x, y, r, 0, 2 * Math.PI);
+    }
+
     function dots(xs, ys, sig, A, s, M) { // M.lo, M.hi: a range that is not the same on both sides, in place of sig
-      const r = fs.dot || 3.5;
+      const r = s.size || fs.dot || 3.5;                                                              // s.size: a smaller dot for a calculated value beside a walked one
       if (s.area) {                                                                                  // a spectrum or a waveform: calculated, drawn as a filled shape down to zero
         const line = () => { cx.beginPath(); xs.forEach((x, i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(ys[i]))); };
         line(); cx.lineTo(A.X(xs[xs.length - 1]), A.Y(0)); cx.lineTo(A.X(xs[0]), A.Y(0)); cx.closePath(); cx.globalAlpha = 0.45; cx.fillStyle = s.color; cx.fill(); cx.globalAlpha = 1;
@@ -1513,8 +1556,9 @@ def packs():
           cx.moveTo(left, y - r - 2); cx.lineTo(left, y + r + 2);
           cx.moveTo(right, y - r - 2); cx.lineTo(right, y + r + 2); cx.stroke();
         }
-        cx.beginPath(); cx.arc(px, A.Y(ys[i]), r, 0, 2 * Math.PI);
-        if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
+        curveSymbol(s.symbol, px, A.Y(ys[i]), r);
+        if (s.symbol === 'cross') cx.stroke();
+        else if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
       });
       if (s.mark !== undefined && s.mark !== null && state.view !== 'diff') { // a marked point, e.g. where a curve flattens
         const px = A.X(xs[s.mark]), py = A.Y(ys[s.mark]); cx.lineWidth = 3; cx.beginPath();
@@ -1535,9 +1579,10 @@ def packs():
         if (s.area || s.mark || s.bars) { cx.fillStyle = s.color; cx.globalAlpha = s.area ? 0.6 : 1; cx.beginPath(); if (s.mark === 'disc') cx.arc(x + 13, y, Math.min(row / 4, s.size || row / 4), 0, 7); else if (s.mark === 'square') cx.rect(x + 13 - row / 4, y - row / 4, row / 2, row / 2); else cx.rect(x, y - row / 3, 40, row / 1.6); cx.fill(); cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillText(s.label, x + (s.area || s.bars ? 48 : 31), y); return; }
         cx.strokeStyle = s.color; if (!s.points && s.joined !== false) { cx.lineWidth = s.exact || s.truth ? 1.8 : 1.2; cx.setLineDash(s.exact || s.truth ? s.stroke || [7, 4] : s.dash || []); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 26, y); cx.stroke(); } cx.setLineDash([]);
         if (s.exact || s.truth) { cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
-        if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
-        cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x + 13, y, fs.dot || 3.5, 0, 2 * Math.PI);
-        if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
+        if (s.points) { cx.strokeStyle = cx.fillStyle = s.color; cx.beginPath(); if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(x + 6, y); cx.lineTo(x + 20, y); cx.moveTo(x + 13, y - 7); cx.lineTo(x + 13, y + 7); cx.stroke(); } else { cx.arc(x + 13, y, s.radius ?? 2.6, 0, 7); cx.fill(); } cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y); return; }
+        cx.lineWidth = 1.5; curveSymbol(s.symbol, x + 13, y, s.size || fs.dot || 3.5);
+        if (s.symbol === 'cross') cx.stroke();
+        else if (s.hollow) { cx.fillStyle = '#fff'; cx.fill(); cx.stroke(); } else { cx.fillStyle = s.color; cx.fill(); }
         cx.fillStyle = '#000'; cx.fillText(s.label, x + 31, y);
       });
     }
@@ -1564,8 +1609,10 @@ def packs():
 
     function scatter(p) {                                            // single points: series of {points: [[x, y], ...]}, small dots or, with cross, a cross each
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
-      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); grid(A, xr, yr);
-      cx.save(); cx.beginPath(); cx.rect(A.x0 - 6, A.y0 - 6, A.x1 - A.x0 + 12, A.y1 - A.y0 + 12); cx.clip();
+      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
+      if (p.grid !== false) grid(A, xr, yr);
+      const pad = p.clip ? 0 : 6;
+      cx.save(); cx.beginPath(); cx.rect(A.x0 - pad, A.y0 - pad, A.x1 - A.x0 + 2 * pad, A.y1 - A.y0 + 2 * pad); cx.clip();
       if (p.line) { cx.strokeStyle = '#777'; cx.lineWidth = 3; cx.setLineDash([12, 8]); cx.beginPath(); p.line.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](A.X(x), A.Y(y))); cx.stroke(); cx.setLineDash([]); }
       printed(p, A);
       if (state.view !== 'print') p.series.forEach(s => s.points.forEach(([x, y, error]) => { const u = A.X(x), v = A.Y(y), q = s.size || 7;
@@ -1577,22 +1624,45 @@ def packs():
         }
         cx.beginPath();
         if (s.mark) { if (s.mark === 'square') cx.rect(u - q, v - q, 2 * q, 2 * q); else cx.arc(u, v, q, 0, 7); cx.fill(); cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.stroke(); return; }          // one value, drawn large
-        if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = 0.6; cx.arc(u, v, 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
+        if (s.cross) { cx.lineWidth = 3.5; cx.moveTo(u - q, v); cx.lineTo(u + q, v); cx.moveTo(u, v - q); cx.lineTo(u, v + q); cx.stroke(); } else { cx.globalAlpha = s.opacity ?? 0.6; cx.arc(u, v, s.radius ?? 2.6, 0, 7); cx.fill(); cx.globalAlpha = 1; } }));
       cx.restore(); frame(A, p, xr, yr, p.y.label, p.title); legend(p);
     }
 
     function boxes(p) {                                              // one box for each set: the middle half, the median, whiskers from the smallest to the largest, and the values themselves as dots
-      const xr = {lo: 0, hi: p.groups.length, step: 1}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr), n = Math.max(...p.groups.map(g => g.sets.length));
-      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.save(); grid(A, {lo: 1, hi: 0, step: 1}, yr); cx.restore();
+      const xr = {lo: 0, hi: p.groups.length, step: 1}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks}, A = axes(p, xr, yr), n = Math.max(...p.groups.map(g => g.sets.length));
+      cx.fillStyle = '#fff'; cx.fillRect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0);
+      if (p.grid !== false) {
+        cx.save(); grid(A, {lo: 1, hi: 0, step: 1}, yr); cx.restore();
+      }
       p.groups.forEach((g, i) => {
+        cx.save();
+        if (p.clip) { cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip(); }
         g.sets.forEach((s, k) => {
           const x = A.X(i + 0.5 + (k - (n - 1) / 2) * 0.72 / n), w = (A.X(1) - A.X(0)) * 0.3 / n, [a, b, m, c, d] = s.box.map(A.Y);
-          cx.strokeStyle = '#000'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, a); cx.lineTo(x, d); [a, d].forEach(v => { cx.moveTo(x - w / 2, v); cx.lineTo(x + w / 2, v); }); cx.stroke();
-          cx.fillStyle = s.color; cx.fillRect(x - w, c, 2 * w, b - c); cx.strokeRect(x - w, c, 2 * w, b - c);
-          cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - w, m); cx.lineTo(x + w, m); cx.stroke();
+          const notched = s.notch !== undefined, waist = notched ? w / 2 : w;
+          cx.strokeStyle = notched ? s.color : '#000'; cx.lineWidth = notched ? 1.5 : 2;
+          cx.beginPath(); cx.moveTo(x, a);
+          if (notched) { cx.lineTo(x, b); cx.moveTo(x, c); }
+          cx.lineTo(x, d);
+          [a, d].forEach(v => { cx.moveTo(x - w / 2, v); cx.lineTo(x + w / 2, v); }); cx.stroke();
+          cx.fillStyle = s.color;
+          if (notched) {
+            const notch = A.Y(s.box[2] - s.notch) - m;
+            const upper = Math.max(c, m - notch), lower = Math.min(b, m + notch);
+            cx.beginPath(); cx.moveTo(x - w, c); cx.lineTo(x + w, c);
+            cx.lineTo(x + w, upper); cx.lineTo(x + waist, m); cx.lineTo(x + w, lower); cx.lineTo(x + w, b);
+            cx.lineTo(x - w, b); cx.lineTo(x - w, lower); cx.lineTo(x - waist, m); cx.lineTo(x - w, upper);
+            cx.closePath(); cx.fill();
+          } else {
+            cx.fillRect(x - w, c, 2 * w, b - c); cx.strokeRect(x - w, c, 2 * w, b - c);
+          }
+          cx.strokeStyle = s.median_color || '#000'; cx.lineWidth = notched ? 1.5 : 3;
+          cx.beginPath(); cx.moveTo(x - waist, m); cx.lineTo(x + waist, m); cx.stroke();
           cx.fillStyle = 'rgba(90,90,90,0.7)'; s.values.forEach((v, j) => { cx.beginPath(); cx.arc(x + ((j * 0.618) % 1 - 0.5) * w * 0.5, A.Y(v), (fs.dot || 3.5) * 0.8, 0, 7); cx.fill(); });
         });
+        cx.restore();
         cx.fillStyle = '#000'; cx.font = `${fs.label || 18}px ${FONT}`; cx.textAlign = 'center'; cx.textBaseline = 'top'; cx.fillText(g.label, A.X(i + 0.5), A.y1 + 10);
+        if (p.group_sublabel) cx.fillText(p.group_sublabel, A.X(i + 0.5), A.y1 + 11 + (fs.label || 18));
       });
       frame(A, p, {lo: 1, hi: 0, step: 1}, yr, p.y.label, p.title); legend(Object.assign({series: p.groups[0].sets.map(s => ({label: s.label, color: s.color, mark: 'square'}))}, {legend: p.legend}));
     }
@@ -1613,7 +1683,7 @@ def packs():
       if (v === 'diff') yr = symRange(p.series.flatMap(s => s[key].y.map((y, i) => y === null ? 0 : s[key].lo ? Math.max(Math.abs(s[key].lo[i]), Math.abs(s[key].hi[i])) : Math.abs(y) + (s[key].sig[i] || 0))));
       else yr = p.y.lo !== undefined ? {lo: p.y.lo, hi: p.y.hi, step: p.y.step, ticks: p.y.ticks} : nice(Math.min(...p.series.flatMap(s => s[key].y.filter(y => y !== null))), 1, 7);
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step, ticks: p.x.ticks}, A = axes(p, xr, yr);
-      grid(A, xr, yr);
+      if (p.grid !== false) grid(A, xr, yr);
       cx.save(); cx.beginPath(); cx.rect(A.x0, A.y0, A.x1 - A.x0, A.y1 - A.y0); cx.clip();
       if (v === 'diff') { cx.strokeStyle = '#666'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x0, A.Y(0)); cx.lineTo(A.x1, A.Y(0)); cx.stroke(); }
       printed(p, A);
@@ -1643,6 +1713,11 @@ def packs():
     }
     function map(p) {
       const v = state.view, key = v === 'diff' ? 'diff' : 'replay', M = p[key], Z = M.z, xs = p.xs, ys = p.ys;
+      const colour = p.palette ? t => {
+        const pos = Math.max(0, Math.min(1, t)) * (p.palette.length - 1);
+        const i = Math.min(p.palette.length - 2, Math.floor(pos));
+        return p.palette[i].map((c, channel) => c + (pos - i) * (p.palette[i + 1][channel] - c));
+      } : SCALES[p.scale] || jet;
       const vals = Z.flat().filter(z => z !== null);
       const zmax = M.zmax !== undefined ? M.zmax : v === 'diff' ? Math.max(1e-12, ...vals.map(Math.abs)) : Math.max(...vals), zmin = v === 'diff' ? -zmax : (M.zmin !== undefined ? M.zmin : Math.min(...vals));
       const xr = {lo: p.x.lo, hi: p.x.hi, step: p.x.step}, yr = {lo: p.y.lo, hi: p.y.hi, step: p.y.step}, A = axes(p, xr, yr);
@@ -1655,21 +1730,33 @@ def packs():
         for (let px = 0; px < xe - xsPx; px++) {
           if (p.cells) {                                             // each value fills its own cell; a cell without one is grey
             const a = near(xs, xr.lo + (px + 0.5) / (xe - xsPx) * (xr.hi - xr.lo)), b = near(ys, yv), z = a < 0 || b < 0 ? null : Z[b][a];
-            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
+            const c = z === null ? [225, 225, 225] : v === 'diff' ? div(z / zmax) : colour((z - zmin) / (zmax - zmin)), o = 4 * (py * (xe - xsPx) + px);
             img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; continue;
           }
           const xv = xs[0] + (px + 0.5) / (xe - xsPx) * (xr.hi - xs[0]), [j, fx] = at(xs, xv);
           const z = (Z[i - 1][j - 1] * (1 - fx) + Z[i - 1][j] * fx) * (1 - fy) + (Z[i][j - 1] * (1 - fx) + Z[i][j] * fx) * fy;
-          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : (SCALES[p.scale] || jet)((z - zmin) / (zmax - zmin));
+          const c = v === 'diff' ? (M.mask && Math.abs(z) < M.mask ? [214, 214, 214] : div(z / zmax)) : colour((z - zmin) / (zmax - zmin));
           const o = 4 * (py * (xe - xsPx) + px); img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
         }
       }
       const off = document.createElement('canvas'); off.width = xe - xsPx; off.height = y1 - y0; off.getContext('2d').putImageData(img, 0, 0);
       cx.drawImage(off, xsPx, y0);
       if (v !== 'diff') (p.contours || []).forEach(k => contour(p, Z, A, k));
+      for (const shape of p.polygons || []) {
+        cx.fillStyle = shape.color;
+        cx.beginPath();
+        for (const [i, [x, y]] of shape.points.entries()) {
+          if (i === 0) cx.moveTo(A.X(x), A.Y(y));
+          else cx.lineTo(A.X(x), A.Y(y));
+        }
+        cx.closePath();
+        cx.fill();
+      }
+      cx.save(); cx.lineCap = p.ray_cap || 'butt';
       (p.rays || []).forEach(q => { cx.strokeStyle = q.color; cx.lineWidth = q.width || 2.5; cx.beginPath(); cx.moveTo(A.X(q.from[0]), A.Y(q.from[1])); cx.lineTo(A.X(q.to[0]), A.Y(q.to[1])); cx.stroke(); });   // straight lines over the map
+      cx.restore();
       (p.spots || []).forEach(m => {                                 // a marked place with its value written beside it
-        const x = A.X(m.x), y = A.Y(m.y), q = p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
+        const x = A.X(m.x), y = A.Y(m.y), q = m.r || p.spot_r || 8, w = v === 'diff' ? m.diff_label : m.label;
         cx.strokeStyle = cx.fillStyle = v === 'diff' ? '#111' : '#fff'; cx.lineWidth = 2;
         (m.shape || '').split('+').forEach(t => { if (t === 'square') cx.strokeRect(x - q, y - q, 2 * q, 2 * q); else { cx.beginPath(); cx.arc(x, y, q * 0.6, 0, 7); cx.fill(); } });
         if (w && m.at) {                                              // the value written dark in the grey field at m.at, a thin line to its square
@@ -1681,21 +1768,22 @@ def packs():
         } else if (w) { cx.font = `${fs.inside || 15}px ${FONT}`; cx.textAlign = m.align || 'left'; cx.textBaseline = 'middle'; if (p.spot_ink) cx.fillStyle = p.spot_ink; cx.fillText(w, x + (m.dx || 0), y + (m.dy || 0)); }
       });
       frame(A, p, xr, yr, p.y.label, v === 'diff' && p.title_diff ? p.title_diff : p.title);
+      scaleBar(p, A);
       if (!p.colorbar) return; // it shares the bar of its row
       const [c0, c1, d0, d1] = p.colorbar, n = d1 - d0;
       for (let k = 0; k < n; k++) {
-        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : (SCALES[p.scale] || jet)(t);
+        const t = 1 - k / n, z = zmin + t * (zmax - zmin), c = v === 'diff' ? div(z / zmax) : colour(t);
         cx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; cx.fillRect(c0, d0 + k, c1 - c0, 1.5);
       }
       cx.strokeStyle = '#000'; cx.lineWidth = 1.5; cx.strokeRect(c0, d0, c1 - c0, n);
       const r = nice(zmin, zmax, 6), sc = Math.pow(10, Math.floor(Math.log10(Math.max(Math.abs(zmin), Math.abs(zmax))))), useExp = sc < 0.01;
       cx.fillStyle = '#000'; cx.font = `${fs.tick || 16}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'middle';
-      ticks(r).forEach(t => {
+      (p.bar_ticks || ticks(r)).forEach(t => {
         if (t < zmin - 1e-12 || t > zmax + 1e-12) return;
         const y = d1 - (t - zmin) / (zmax - zmin) * n;
-        cx.beginPath(); cx.moveTo(c1, y); cx.lineTo(c1 - 6, y); cx.stroke(); cx.fillText(useExp ? fmt(t / sc, r.step / sc) : fmt(t, r.step), c1 + 6, y);
+        cx.beginPath(); cx.moveTo(c1, y); cx.lineTo(c1 - 6, y); cx.stroke(); cx.fillText(useExp ? fmt(t / sc, r.step / sc) : p.bar_ticks ? String(t) : fmt(t, r.step), c1 + 6, y);
       });
-      if (useExp) { cx.textBaseline = 'bottom'; cx.fillText(`x 10^${Math.round(Math.log10(sc))}`, c0, d0 - 6); }
+      if (useExp) { cx.textBaseline = 'bottom'; cx.fillText(`× 10${String(Math.round(Math.log10(sc))).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻')}`, c0, d0 - 6); }
     }
 
     function bar(rect, zmin, zmax, colour) { // a colour bar with its ticks
@@ -1706,7 +1794,7 @@ def packs():
       cx.fillStyle = '#000'; cx.font = `${fs.bar || fs.tick || 16}px ${FONT}`; cx.textAlign = 'left'; cx.textBaseline = 'middle';
       ticks(r).forEach(t => { if (t < zmin * (1 + 1e-9) - 1e-15 || t > zmax * (1 + 1e-9)) return;
         const y = d1 - (t - zmin) / (zmax - zmin) * n; cx.beginPath(); cx.moveTo(c1, y); cx.lineTo(c1 - 5, y); cx.stroke(); cx.fillText(useExp ? fmt(t / sc, r.step / sc) : fmt(t, r.step), c1 + 4, y); });
-      if (useExp) { cx.textAlign = 'right'; cx.textBaseline = 'bottom'; cx.fillText(`x 10^${Math.round(Math.log10(sc))}`, c1 + 30, d0 - 4); }
+      if (useExp) { cx.textAlign = 'right'; cx.textBaseline = 'bottom'; cx.fillText(`× 10${String(Math.round(Math.log10(sc))).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻')}`, c1 + 30, d0 - 4); }
     }
 
     function slices(p) { // xs along the floor to the front, ys upwards, one map per value of `zs` standing behind the other
@@ -1747,6 +1835,60 @@ def packs():
         cx.strokeStyle = '#000'; cx.lineWidth = r / 3.6; for (let q = 0; q < 4; q++) { const w = q * Math.PI / 4; line([c[0] - r * Math.cos(w), c[1] - r * Math.sin(w)], [c[0] + r * Math.cos(w), c[1] + r * Math.sin(w)]); } });
     }
 
+    function radialGlyph(mesh, values, maximum, x, y, radius) {
+      if (maximum <= 0) return;
+      const heights = values.map(value => Math.max(0, value) / maximum);
+      const peak = Math.max(...heights);
+      // Tilt and roll the orthographic view; light the faces from the upper left.
+      const vertices = mesh.axes.map(([u, v, w], i) => {
+        const vertical = 0.8 * v - 0.6 * w;
+        return [0.92 * u - 0.39 * vertical, 0.39 * u + 0.92 * vertical, 0.6 * v + 0.8 * w]
+          .map(value => value * heights[i]);
+      });
+      const visible = [];
+      for (const [i, j, k] of mesh.faces) {
+        const a = vertices[i], b = vertices[j], c = vertices[k];
+        const [ux, uy, uz] = b.map((value, axis) => value - a[axis]);
+        const [vx, vy, vz] = c.map((value, axis) => value - a[axis]);
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        if (nz <= 0) continue;
+        const shade = 0.42 + 0.58 * Math.max(0, (-0.36 * nx + 0.48 * ny + 0.8 * nz) / Math.hypot(nx, ny, nz));
+        const color = magma((heights[i] + heights[j] + heights[k]) / (3 * peak)).map(value => Math.round(value * shade));
+        visible.push({points: [a, b, c], color, depth: a[2] + b[2] + c[2]});
+      }
+      visible.sort((a, b) => a.depth - b.depth);
+      cx.lineWidth = 0.65;
+      for (const {points, color} of visible) {
+        cx.fillStyle = cx.strokeStyle = `rgb(${color.join(',')})`;
+        cx.beginPath();
+        points.forEach(([u, v], i) => cx[i ? 'lineTo' : 'moveTo'](x + radius * u, y - radius * v));
+        cx.closePath(); cx.fill(); cx.stroke();
+      }
+    }
+
+    function radial_glyphs(p) {
+      if (state.view === 'print' || state.view === 'diff') return;
+      const [left, right, top, bottom] = p.rect, halfWidth = (right - left) / 2;
+      const step = (halfWidth - 20) / p.labels.length, radius = Math.min(46, step * 0.47);
+      const signalMax = Math.max(...p.halves.flatMap(half => half.signal.flat()));
+      cx.fillStyle = '#222'; cx.font = `bold 17px ${FONT}`;
+      cx.textBaseline = 'middle'; cx.textAlign = 'left';
+      cx.fillText(p.title, left, top);
+      cx.font = `15px ${FONT}`;
+      cx.fillText('Signal', left - 72, top + 92);
+      cx.fillText('ODF', left - 72, bottom - 50);
+      p.halves.forEach((half, side) => {
+        const odfMax = Math.max(...half.odf.flat());
+        half.signal.forEach((values, i) => {
+          const x = left + halfWidth * side + 10 + (i + 0.5) * step;
+          cx.fillStyle = '#222'; cx.textAlign = 'center';
+          cx.fillText(p.labels[i], x, top + 27);
+          radialGlyph(p.signal_mesh, values, signalMax, x, top + 92, radius);
+          radialGlyph(p.odf_mesh, half.odf[i], odfMax, x, bottom - 50, radius);
+        });
+      });
+    }
+
     function draw() {
       const dpr = window.devicePixelRatio || 1, rect = box.getBoundingClientRect();
       if (!rect.width) return;
@@ -1755,7 +1897,7 @@ def packs():
       cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
       box.classList.toggle('orig', state.view === 'orig');
       if (state.view === 'orig') return;
-      F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes}[p.type] || curves)(p); });
+      F.panels.forEach(p0 => { const p = resolved(p0); if (p.only_on && p.only_on !== (state.view === 'diff' ? 'diff' : 'replay')) return; if (p.inset) { cx.fillStyle = '#fff'; cx.fillRect(p.rect[0], p.rect[2], p.rect[1] - p.rect[0], p.rect[3] - p.rect[2]); } ({map, slices, scatter, boxes, radial_glyphs}[p.type] || curves)(p); });
       (F.windows || []).forEach(([x0, x1, y0, y1]) => cx.clearRect(x0, y0, x1 - x0, y1 - y0));              // the printed page shows through: a measured panel among calculated ones stays as it is
     }
 
